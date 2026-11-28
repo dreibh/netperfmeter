@@ -173,6 +173,10 @@ static ssize_t sendNetPerfMeterData(Flow*                    flow,
             msg.msg_iov     = &iov;
             msg.msg_iovlen  = 1;
 
+#if defined(__GNUC__) || defined(__clang__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wsign-conversion"
+#endif
             alignas(struct cmsghdr) char cmsgBuf[CMSG_SPACE(sizeof(int))];
             memset(cmsgBuf, 0, sizeof(cmsgBuf));
             if(spec.TrafficClass.has_value()) {
@@ -180,11 +184,11 @@ static ssize_t sendNetPerfMeterData(Flow*                    flow,
                if(isNativeIPv6) {
 #if defined(IPV6_TCLASS)
                   msg.msg_control    = cmsgBuf;
-                  msg.msg_controllen = CMSG_SPACE(sizeof(int));
+                  msg.msg_controllen = static_cast<decltype(msg.msg_controllen)>(CMSG_SPACE(sizeof(int)));
                   struct cmsghdr* cmsg = CMSG_FIRSTHDR(&msg);
                   cmsg->cmsg_level = IPPROTO_IPV6;
                   cmsg->cmsg_type  = IPV6_TCLASS;
-                  cmsg->cmsg_len   = CMSG_LEN(sizeof(int));
+                  cmsg->cmsg_len   = static_cast<decltype(cmsg->cmsg_len)>(CMSG_LEN(sizeof(int)));
                   const int tclass = static_cast<int>(tcByte);
                   memcpy(CMSG_DATA(cmsg), &tclass, sizeof(tclass));
 #endif
@@ -192,18 +196,23 @@ static ssize_t sendNetPerfMeterData(Flow*                    flow,
                else {
 #if defined(IP_TOS)
                   msg.msg_control    = cmsgBuf;
-                  msg.msg_controllen = CMSG_SPACE(sizeof(uint8_t));
+                  msg.msg_controllen = static_cast<decltype(msg.msg_controllen)>(CMSG_SPACE(sizeof(uint8_t)));
                   struct cmsghdr* cmsg = CMSG_FIRSTHDR(&msg);
                   cmsg->cmsg_level = IPPROTO_IP;
                   cmsg->cmsg_type  = IP_TOS;
-                  cmsg->cmsg_len   = CMSG_LEN(sizeof(uint8_t));
+                  cmsg->cmsg_len   = static_cast<decltype(cmsg->cmsg_len)>(CMSG_LEN(sizeof(uint8_t)));
                   memcpy(CMSG_DATA(cmsg), &tcByte, sizeof(tcByte));
 #endif
                }
             }
+#if defined(__GNUC__) || defined(__clang__)
+#pragma GCC diagnostic pop
+#endif
 
             sent = ext_sendmsg(sd, &msg, 0);
-            if((sent < 0) && ((errno == EINVAL) || (errno == ENOPROTOOPT)) && (msg.msg_controllen > 0)) {
+            if((sent < 0) &&
+               ((errno == EINVAL) || (errno == ENOPROTOOPT) || (errno == EOPNOTSUPP)) &&
+               (msg.msg_controllen > 0)) {
                static bool warnedCmsgUnsupported = false;
                if(!warnedCmsgUnsupported) {
                   warnedCmsgUnsupported = true;
@@ -248,7 +257,14 @@ static ssize_t sendNetPerfMeterData(Flow*                    flow,
                sinfo.sinfo_timetolive = flow->getTrafficSpec().RetransmissionTrials;
                sinfo.sinfo_flags |= SCTP_PR_SCTP_RTX;
 #else
-#warning SCTP option SCTP_PR_SCTP_RTX is not supported by the API of this system!
+               static bool warnedPrSctpRtxUnsupported = false;
+               if(!warnedPrSctpRtxUnsupported) {
+                  warnedPrSctpRtxUnsupported = true;
+                  LOG_WARNING
+                  // TRANSLATORS: Warning when count-based PR-SCTP (SCTP_PR_SCTP_RTX) is unsupported on the OS.
+                  stdlog << gettext("SCTP option SCTP_PR_SCTP_RTX is not supported on this platform; sending reliably!") << "\n";
+                  LOG_END
+               }
 #endif
             }
          }
