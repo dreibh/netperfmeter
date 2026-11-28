@@ -865,6 +865,7 @@ bool configureTCPKeepAlive(const int                      sd,
    }
 
    if(hbInterval.has_value()) {
+#if (defined(TCP_KEEPIDLE) || (defined(__APPLE__) && defined(TCP_KEEPALIVE)) || defined(TCP_KEEPINTVL)) && !defined(__GNU__)
       if((*hbInterval < 1000) || ((*hbInterval % 1000) != 0)) {
          LOG_WARNING
          // TRANSLATORS: Warning when TCP keep-alive interval in milliseconds is rounded to seconds. Placeholders: {} 1: milliseconds, 2: socket fd.
@@ -873,7 +874,7 @@ bool configureTCPKeepAlive(const int                      sd,
          LOG_END
       }
       const int intervalSec = std::max(1, static_cast<int>(*hbInterval / 1000));
-#if defined(TCP_KEEPIDLE) && !defined(__GNU__)
+#if defined(TCP_KEEPIDLE)
       if(ext_setsockopt(sd, IPPROTO_TCP, TCP_KEEPIDLE,
                         reinterpret_cast<const char*>(&intervalSec), sizeof(intervalSec)) < 0) {
          if((!isMPTCP) || ((errno != ENOENT) && (errno != ENOPROTOOPT) && (errno != EOPNOTSUPP))) {
@@ -890,10 +891,24 @@ bool configureTCPKeepAlive(const int                      sd,
                               sd, strerror(errno)) << "\n";
          LOG_END
       }
+#elif defined(__APPLE__) && defined(TCP_KEEPALIVE)
+      if(ext_setsockopt(sd, IPPROTO_TCP, TCP_KEEPALIVE,
+                        reinterpret_cast<const char*>(&intervalSec), sizeof(intervalSec)) < 0) {
+         LOG_ERROR
+         // TRANSLATORS: Error setting TCP keepalive idle time on macOS. Placeholders: {} 1: socket fd, 2: strerror() message.
+         stdlog << formatText(gettext("Unable to set TCP_KEEPALIVE on TCP socket {}: {}!"),
+                              sd, strerror(errno)) << "\n";
+         LOG_END
+         return false;
+      }
 #else
-#warning No TCP_KEEPIDLE option available!
+      LOG_DEBUG
+      // TRANSLATORS: Debug note when per-socket TCP keep-alive idle time option is not supported by the OS. Placeholder: {} is socket fd.
+      stdlog << formatText(gettext("TCP_KEEPIDLE option is not supported on this platform (socket {}); using system default."),
+                           sd) << "\n";
+      LOG_END
 #endif
-#if defined(TCP_KEEPINTVL) && !defined(__GNU__)
+#if defined(TCP_KEEPINTVL)
       if(ext_setsockopt(sd, IPPROTO_TCP, TCP_KEEPINTVL,
                         reinterpret_cast<const char*>(&intervalSec), sizeof(intervalSec)) < 0) {
          if((!isMPTCP) || ((errno != ENOENT) && (errno != ENOPROTOOPT) && (errno != EOPNOTSUPP))) {
@@ -911,7 +926,18 @@ bool configureTCPKeepAlive(const int                      sd,
          LOG_END
       }
 #else
-#warning No TCP_KEEPINTVL option available!
+      LOG_DEBUG
+      // TRANSLATORS: Debug note when per-socket TCP keep-alive probe interval option is not supported by the OS. Placeholder: {} is socket fd.
+      stdlog << formatText(gettext("TCP_KEEPINTVL option is not supported on this platform (socket {}); using system default."),
+                           sd) << "\n";
+      LOG_END
+#endif
+#else
+      LOG_DEBUG
+      // TRANSLATORS: Debug note when per-socket TCP keep-alive interval options are not supported by the OS. Placeholder: {} is socket fd.
+      stdlog << formatText(gettext("TCP_KEEPIDLE/TCP_KEEPINTVL options are not supported on this platform (socket {}); using system defaults."),
+                           sd) << "\n";
+      LOG_END
 #endif
    }
 
@@ -935,7 +961,11 @@ bool configureTCPKeepAlive(const int                      sd,
          LOG_END
       }
 #else
-#warning No TCP_KEEPCNT option available!
+      LOG_DEBUG
+      // TRANSLATORS: Debug note when per-socket TCP keep-alive probe count option is not supported by the OS. Placeholder: {} is socket fd.
+      stdlog << formatText(gettext("TCP_KEEPCNT option is not supported on this platform (socket {}); using system default."),
+                           sd) << "\n";
+      LOG_END
 #endif
    }
    return true;
@@ -1087,7 +1117,6 @@ bool Flow::configureSocket(const int             socketDescriptor,
             return false;
          }
 #else
-#warning TCP option TCP_CONGESTION is not supported by the API of this system!
          LOG_ERROR
          // TRANSLATORS: Error message when congestion control configuration is unsupported on TCP socket. Placeholders: {} 1: congestion control algorithm name, 2: socket fd.
          stdlog << formatText(gettext("Congestion control configuration to {} is not supported by TCP socket {}!"),
