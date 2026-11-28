@@ -552,7 +552,6 @@ bool Flow::configureSocket(const int socketDescriptor)
             return false;
          }
 #else
-#warning TCP option TCP_CONGESTION is not supported by the API of this system!
          LOG_ERROR
          stdlog << format("Congestion control configuration to %s is not supported by TCP socket %d!",
                           congestionControl, socketDescriptor) << "\n";

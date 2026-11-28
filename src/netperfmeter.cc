@@ -1326,8 +1326,21 @@ static bool configureTCPControlSocket(const int sd, const bool isMPTCP = false)
                        sd, strerror(errno)) << "\n";
       LOG_END
    }
+#elif defined(__APPLE__) && defined(TCP_KEEPALIVE)
+   const int keepIdleOption = std::max(1, (int)gControlHBInterval / 1000);   // in s
+   if(ext_setsockopt(sd, IPPROTO_TCP, TCP_KEEPALIVE,
+                     (const char*)&keepIdleOption, sizeof(keepIdleOption)) < 0) {
+      LOG_ERROR
+      stdlog << format("Unable to set TCP_KEEPALIVE on TCP control socket %d: %s!",
+                       sd, strerror(errno)) << "\n";
+      LOG_END
+      return false;
+   }
 #else
-#warning No TCP_KEEPIDLE option available!
+   LOG_DEBUG
+   stdlog << format("TCP_KEEPIDLE option is not supported on this platform (socket %d); using system default.",
+                    sd) << "\n";
+   LOG_END
 #endif
 #if defined(TCP_KEEPINTVL) && !defined(__GNU__)
    const int keepIntervalOption = std::max(1, (int)gControlHBInterval / 1000);   // in s
@@ -1347,7 +1360,10 @@ static bool configureTCPControlSocket(const int sd, const bool isMPTCP = false)
       LOG_END
    }
 #else
-#warning No TCP_KEEPINTVL option available!
+   LOG_DEBUG
+   stdlog << format("TCP_KEEPINTVL option is not supported on this platform (socket %d); using system default.",
+                    sd) << "\n";
+   LOG_END
 #endif
 #if defined(TCP_KEEPCNT) && !defined(__GNU__)
    const int keepCountOption = (int)gControlHBPathMaxRtx;
@@ -1367,7 +1383,10 @@ static bool configureTCPControlSocket(const int sd, const bool isMPTCP = false)
       LOG_END
    }
 #else
-#warning No TCP_KEEPCNT option available!
+   LOG_DEBUG
+   stdlog << format("TCP_KEEPCNT option is not supported on this platform (socket %d); using system default.",
+                    sd) << "\n";
+   LOG_END
 #endif
    return true;
 }

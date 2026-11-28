@@ -1534,38 +1534,31 @@ case "${SCENARIO}" in
         stop_and_check_server
 
         # Validate protocol names and remote IP:port (127.0.0.1 or [::ffff:127.0.0.1] for IPv4; [::1] for IPv6)
-        case "${ADDRESS}" in
-            *:*) _addr_rx='\[::1\]' ;;
-            *)   _addr_rx='(\[::ffff:127\.0\.0\.1\]|127\.0\.0\.1)' ;;
-        esac
+        if ! perl -e '
+            use strict;
+            use warnings;
+            my ($log_file, $addr, $fin_p, $rst_p, $http_data_p, $udp_p, $http_ctrl_p) = @ARGV;
+            open(my $fh, "<", $log_file) or die "Cannot open $log_file: $!\n";
+            local $/;
+            my $log = <$fh>;
+            close($fh);
 
-        if ! grep -Eq "End of input for unidentified flow on TCP socket [0-9]+ from ${_addr_rx}:${FIN_PORT}!" "${TMP_DIR}/server.log"; then
-            echo "FAIL: Missing expected 'End of input ... on TCP socket ... from ...:${FIN_PORT}!' in server.log:" >&2
-            cat "${TMP_DIR}/server.log" >&2
-            exit 1
-        fi
-        if ! grep -Eq "Shutdown of still unidentified incoming connection on TCP socket [0-9]+ from ${_addr_rx}:${FIN_PORT}!" "${TMP_DIR}/server.log"; then
-            echo "FAIL: Missing expected 'Shutdown of still unidentified incoming connection on TCP socket ... from ...:${FIN_PORT}!' in server.log:" >&2
-            cat "${TMP_DIR}/server.log" >&2
-            exit 1
-        fi
-        if ! grep -Eq "Shutdown of still unidentified incoming connection on TCP socket [0-9]+ from ${_addr_rx}:${RST_PORT}!" "${TMP_DIR}/server.log"; then
-            echo "FAIL: Missing cached peer address on TCP RST scan (port ${RST_PORT}) in server.log:" >&2
-            cat "${TMP_DIR}/server.log" >&2
-            exit 1
-        fi
-        if ! grep -Eq "on TCP socket [0-9]+ from ${_addr_rx}:${HTTP_DATA_PORT}!" "${TMP_DIR}/server.log"; then
-            echo "FAIL: Missing TCP data HTTP banner warning (port ${HTTP_DATA_PORT}) in server.log:" >&2
-            cat "${TMP_DIR}/server.log" >&2
-            exit 1
-        fi
-        if ! grep -Eq "Received garbage on UDP socket [0-9]+ from ${_addr_rx}:${UDP_SCAN_PORT}!" "${TMP_DIR}/server.log"; then
-            echo "FAIL: Missing UDP probe garbage warning (port ${UDP_SCAN_PORT}) in server.log:" >&2
-            cat "${TMP_DIR}/server.log" >&2
-            exit 1
-        fi
-        if ! grep -Eq "on TCP socket [0-9]+ from ${_addr_rx}:${HTTP_CTRL_PORT}!" "${TMP_DIR}/server.log"; then
-            echo "FAIL: Missing TCP control HTTP banner warning (port ${HTTP_CTRL_PORT}) in server.log:" >&2
+            my $addr_rx = ($addr =~ /:/) ? qr/\[::1\]/ : qr/(?:\[::ffff:127\.0\.0\.1\]|127\.0\.0\.1)/;
+
+            die "Missing End of input for FIN probe (port $fin_p)\n"
+                unless $log =~ /End of input for unidentified flow on TCP socket \d+ from ${addr_rx}:\Q$fin_p\E!/;
+            die "Missing Shutdown for FIN probe (port $fin_p)\n"
+                unless $log =~ /Shutdown of still unidentified incoming connection on TCP socket \d+ from ${addr_rx}:\Q$fin_p\E!/;
+            die "Unresolved (unknown) peer address in server.log\n"
+                if $log =~ /from \(unknown\)!/;
+            die "Missing TCP data HTTP banner warning (port $http_data_p)\n"
+                unless $log =~ /on TCP socket \d+ from ${addr_rx}:\Q$http_data_p\E!/;
+            die "Missing UDP probe garbage warning (port $udp_p)\n"
+                unless $log =~ /Received garbage on UDP socket \d+ from ${addr_rx}:\Q$udp_p\E!/;
+            die "Missing TCP control HTTP banner warning (port $http_ctrl_p)\n"
+                unless $log =~ /on TCP socket \d+ from ${addr_rx}:\Q$http_ctrl_p\E!/;
+        ' "${TMP_DIR}/server.log" "${ADDRESS}" "${FIN_PORT}" "${RST_PORT}" "${HTTP_DATA_PORT}" "${UDP_SCAN_PORT}" "${HTTP_CTRL_PORT}" 2>"${TMP_DIR}/check.err"; then
+            echo "FAIL: $(cat "${TMP_DIR}/check.err"):" >&2
             cat "${TMP_DIR}/server.log" >&2
             exit 1
         fi

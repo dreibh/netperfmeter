@@ -167,7 +167,13 @@ static ssize_t sendNetPerfMeterData(Flow*                    flow,
                sinfo.sinfo_timetolive = flow->getTrafficSpec().RetransmissionTrials;
                sinfo.sinfo_flags |= SCTP_PR_SCTP_RTX;
 #else
-#warning SCTP option SCTP_PR_SCTP_RTX is not supported by the API of this system!
+               static bool warnedPrSctpRtxUnsupported = false;
+               if(!warnedPrSctpRtxUnsupported) {
+                  warnedPrSctpRtxUnsupported = true;
+                  LOG_WARNING
+                  stdlog << "SCTP option SCTP_PR_SCTP_RTX is not supported on this platform; sending reliably!\n";
+                  LOG_END
+               }
 #endif
             }
          }
