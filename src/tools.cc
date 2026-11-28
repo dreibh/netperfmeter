@@ -304,11 +304,17 @@ bool address2string(const struct sockaddr* address,
    switch(address->sa_family) {
       case AF_INET: {
          const auto* ipv4 = reinterpret_cast<const struct sockaddr_in*>(address);
-         const std::string formatted = port ?
-            std::format("{}:{}", inet_ntoa(ipv4->sin_addr), be16toh(ipv4->sin_port)) :
-            std::string(inet_ntoa(ipv4->sin_addr));
-         strlcpy(buffer, formatted.c_str(), length);
-         return true;
+         if(inet_ntop(AF_INET, &ipv4->sin_addr, str, sizeof(str)) != nullptr) {
+            if(port) {
+               snprintf(buffer, length, "%s:%u",
+                        str, static_cast<unsigned int>(be16toh(ipv4->sin_port)));
+            }
+            else {
+               snprintf(buffer, length, "%s", str);
+            }
+            return true;
+         }
+         break;
       }
 
       case AF_INET6: {
@@ -325,10 +331,13 @@ bool address2string(const struct sockaddr* address,
             scope[0] = 0x00;
          }
          if(inet_ntop(AF_INET6, &ipv6->sin6_addr, str, sizeof(str)) != nullptr) {
-            const std::string formatted = port ?
-               std::format("[{}{}]:{}", str, scope, be16toh(ipv6->sin6_port)) :
-               std::format("{}{}", str, scope);
-            strlcpy(buffer, formatted.c_str(), length);
+            if(port) {
+               snprintf(buffer, length, "[%s%s]:%u",
+                        str, scope, static_cast<unsigned int>(be16toh(ipv6->sin6_port)));
+            }
+            else {
+               snprintf(buffer, length, "%s%s", str, scope);
+            }
             return true;
          }
          break;
@@ -336,7 +345,7 @@ bool address2string(const struct sockaddr* address,
 
       case AF_UNSPEC:
          // TRANSLATORS: Representation for an uninitialized or unspecified network address.
-         strlcpy(buffer, gettext("(unspecified)"), length);
+         snprintf(buffer, length, "%s", gettext("(unspecified)"));
          return true;
    }
    return false;
