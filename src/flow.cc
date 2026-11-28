@@ -573,30 +573,47 @@ bool setTrafficClass(const int sd, const uint8_t trafficClass, const bool isMPTC
    if((localAddr.sa.sa_family == AF_INET) || isIPv4Mapped) {
 #if defined(IP_TOS)
       if(ext_setsockopt(sd, IPPROTO_IP, IP_TOS, &tc, sizeof(tc)) < 0) {
-         if(isIPv4Mapped && ((errno == ENOPROTOOPT) || (errno == EINVAL) || (errno == EAFNOSUPPORT))) {
+         const int savedErrno = errno;
+         if((isIPv4Mapped && ((savedErrno == ENOPROTOOPT) || (savedErrno == EINVAL) || (savedErrno == EAFNOSUPPORT) || (savedErrno == EOPNOTSUPP))) ||
+            (savedErrno == EOPNOTSUPP)) {
 #if defined(IPV6_TCLASS)
-            if(ext_setsockopt(sd, IPPROTO_IPV6, IPV6_TCLASS, &tc, sizeof(tc)) < 0) {
+            if(ext_setsockopt(sd, IPPROTO_IPV6, IPV6_TCLASS, &tc, sizeof(tc)) == 0) {
+               return true;
+            }
+            if(isIPv4Mapped) {
                LOG_WARNING
                // TRANSLATORS: Warning when setting Traffic Class on an IPv4-mapped IPv6 socket fails. Placeholders: {:02x} 1: hex TC value, {} 2: socket fd, 3: strerror() message.
                stdlog << formatText(gettext("Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on socket {}: {}!"),
                                     static_cast<unsigned int>(tc), sd, strerror(errno)) << "\n";
                LOG_END
+               return true;
+            }
+#else
+            if(isIPv4Mapped) {
+               return true;
             }
 #endif
-            return true;
          }
-         if(isMPTCP && ((errno == ENOENT) || (errno == ENOPROTOOPT) || (errno == EOPNOTSUPP))) {
+         if(isMPTCP && ((savedErrno == ENOENT) || (savedErrno == ENOPROTOOPT) || (savedErrno == EOPNOTSUPP))) {
             LOG_WARNING
             // TRANSLATORS: Warning when setsockopt(IP_TOS) is unsupported on MPTCP socket. Placeholders: {:02x} 1: hex TC value, {} 2: socket fd, 3: strerror() message.
             stdlog << formatText(gettext("Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on MPTCP socket {}: {}!"),
-                                 static_cast<unsigned int>(tc), sd, strerror(errno)) << "\n";
+                                 static_cast<unsigned int>(tc), sd, strerror(savedErrno)) << "\n";
+            LOG_END
+            return true;
+         }
+         if(savedErrno == EOPNOTSUPP) {
+            LOG_WARNING
+            // TRANSLATORS: Warning when setsockopt(IP_TOS) is unsupported on socket. Placeholders: {:02x} 1: hex TC value, {} 2: socket fd, 3: strerror() message.
+            stdlog << formatText(gettext("Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on socket {}: {}!"),
+                                 static_cast<unsigned int>(tc), sd, strerror(savedErrno)) << "\n";
             LOG_END
             return true;
          }
          LOG_ERROR
          // TRANSLATORS: Error message when setsockopt(IP_TOS) fails. Placeholders: {:02x} 1: hex TC value, {} 2: socket fd, 3: strerror() message.
          stdlog << formatText(gettext("Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on socket {}: {}!"),
-                              static_cast<unsigned int>(tc), sd, strerror(errno)) << "\n";
+                              static_cast<unsigned int>(tc), sd, strerror(savedErrno)) << "\n";
          LOG_END
          return false;
       }
@@ -614,6 +631,13 @@ bool setTrafficClass(const int sd, const uint8_t trafficClass, const bool isMPTC
             LOG_WARNING
             // TRANSLATORS: Warning when setsockopt(IPV6_TCLASS) is unsupported on MPTCP socket. Placeholders: {:02x} 1: hex TC value, {} 2: socket fd, 3: strerror() message.
             stdlog << formatText(gettext("Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on MPTCP socket {}: {}!"),
+                                 static_cast<unsigned int>(tc), sd, strerror(errno)) << "\n";
+            LOG_END
+         }
+         else if(errno == EOPNOTSUPP) {
+            LOG_WARNING
+            // TRANSLATORS: Warning when setsockopt(IPV6_TCLASS) is unsupported on socket. Placeholders: {:02x} 1: hex TC value, {} 2: socket fd, 3: strerror() message.
+            stdlog << formatText(gettext("Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on socket {}: {}!"),
                                  static_cast<unsigned int>(tc), sd, strerror(errno)) << "\n";
             LOG_END
          }
