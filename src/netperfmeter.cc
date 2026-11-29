@@ -30,6 +30,9 @@
 #include "assure.h"
 #include "flow.h"
 #include "control.h"
+
+void setControlOperationTimeout(unsigned int hbIntervalMs,
+                                unsigned int hbAssocMaxRtx);
 #include "fileio.h"
 #include "loglevel.h"
 #include "package-version.h"
@@ -1863,6 +1866,7 @@ static bool mainLoop(const bool     isActiveMode,
                }
                if(!controlOkay) {
                   if(isActiveMode) {
+                     handleControlAssocShutdown(fds[controlID].fd);
 #if defined(HAVE_QUIC)
                      quicDeregisterControlSocket(fds[controlID].fd);
 #endif
@@ -2962,6 +2966,7 @@ static void activeMode(const char* remoteEndpoint)
    LOG_TRACE
    stdlog << "<okay; sd=" << gControlSocket << ">\n";
    LOG_END
+   setControlOperationTimeout(gControlHBInterval, gControlHBAssocMaxRtx);
    gMessageReader.registerSocket(gActiveControlProtocol, gControlSocket, true, 65535, &controlAddress);
 
 
@@ -2979,6 +2984,7 @@ static void activeMode(const char* remoteEndpoint)
             lastFlow = createFlow(lastFlow, flowSpec, measurementID,
                                   assocSpec.Protocol, remoteAddress);
             if(!performNetPerfMeterAddFlow(&gMessageReader, gControlSocket, lastFlow, gVectorFileFormat)) {
+               FlowManager::getFlowManager()->removeAllMeasurements(gControlSocket);
                LOG_FATAL
                // TRANSLATORS: Fatal error when sending ADD_FLOW command to passive peer over control channel.
                stdlog << gettext("ERROR: Unable to add flow to remote node!") << "\n";
@@ -3017,11 +3023,13 @@ static void activeMode(const char* remoteEndpoint)
    signal(SIGPIPE, SIG_IGN);
    installBreakDetector();
 
+   bool controlChannelBroken = false;
    FlowManager::getFlowManager()->configureDisplay(gDisplayEnabled);
    while( (!breakDetected()) && (!gStopTimeReached) ) {
       if(!mainLoop(true, stopAt)) {
          // TRANSLATORS: Notification when measurement is aborted due to error or break.
          std::cout << "\n" << gettext("*** Aborted ***") << "\n";
+         controlChannelBroken = true;
          break;
       }
    }
@@ -3037,7 +3045,22 @@ static void activeMode(const char* remoteEndpoint)
    // TRANSLATORS: Log notification indicating measurement shutdown sequence.
    stdlog << gettext("Shutdown") << "\n";
    LOG_END
-   if(!performNetPerfMeterStop(&gMessageReader, gControlSocket, measurementID)) {
+   if(controlChannelBroken ||
+      !performNetPerfMeterStop(&gMessageReader, gControlSocket, measurementID)) {
+#if defined(HAVE_QUIC)
+      if(gActiveControlProtocol == IPPROTO_QUIC) {
+         quicDeregisterControlSocket(gControlSocket);
+      }
+#endif
+      if(gControlSocket >= 0) {
+         if(gControlHasFlowLabel) {
+            releaseFlowLabel(gControlSocket, gControlFlowLabelAddr, gControlFlowLabelValue);
+            gControlHasFlowLabel = false;
+         }
+         gMessageReader.deregisterSocket(gControlSocket);
+         ext_close(gControlSocket);
+         gControlSocket = -1;
+      }
       LOG_FATAL
       // TRANSLATORS: Fatal error when STOP command or result retrieval fails.
       stdlog << gettext("Unable to stop measurement and download the results!") << "\n";

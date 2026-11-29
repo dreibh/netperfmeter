@@ -35,6 +35,8 @@
 #include "tools.h"
 #include "outputfile.h"
 
+#include <algorithm>
+#include <climits>
 #include <cmath>
 #include <cstdint>
 #include <cstring>
@@ -50,6 +52,113 @@
 #define UNRELIABLE_IDENTIFY_TIMEOUT     2000   // UDP, DCCP
 #define RELIABLE_IDENTIFY_MAX_TRIALS       1   // TCP+MPTCP, SCTP, QUIC
 #define RELIABLE_IDENTIFY_TIMEOUT      10000   // TCP+MPTCP, SCTP, QUIC
+
+
+static int gControlTimeoutMs = 30000;
+
+
+// ###### Configure timeout for active control & download operations ########
+void setControlOperationTimeout(const unsigned int hbIntervalMs,
+                                const unsigned int hbAssocMaxRtx)
+{
+   if(hbIntervalMs == 0) {
+      gControlTimeoutMs = 30000;
+   }
+   else {
+      const uint64_t totalMs =
+         std::max<uint64_t>(1500ULL,
+                            static_cast<uint64_t>(hbIntervalMs) *
+                            static_cast<uint64_t>(std::max(1U, hbAssocMaxRtx)));
+      gControlTimeoutMs = static_cast<int>(
+         std::min<uint64_t>(totalMs, 86400000ULL));
+   }
+}
+
+
+// ###### Read one full control TLV message within a monotonic deadline #####
+static ssize_t receiveControlMessageWithTimeout(MessageReader* messageReader,
+                                                const int      controlSocket,
+                                                void*          buffer,
+                                                const size_t   bufferSize,
+                                                const int      timeoutMs)
+{
+   const int      chosenTimeoutMs    = std::max(0, (timeoutMs >= 0) ? timeoutMs : gControlTimeoutMs);
+   const uint64_t effectiveTimeoutMs = static_cast<uint64_t>(chosenTimeoutMs);
+   const uint64_t deadlineUs =
+      getMonotonicMicroTime().value + (effectiveTimeoutMs * UINT64_C(1000));
+
+   while(true) {
+      if(!messageReader->hasReadyMessage(controlSocket)) {
+         const uint64_t nowUs = getMonotonicMicroTime().value;
+         if(nowUs >= deadlineUs) {
+            LOG_TRACE
+            stdlog << "<timeout>\n";
+            LOG_END
+            errno = ETIMEDOUT;
+            return MRRM_SOCKET_ERROR;
+         }
+         const uint64_t remainingUs = deadlineUs - nowUs;
+         const int remainingMs = static_cast<int>(
+            std::min<uint64_t>((remainingUs + UINT64_C(999)) / UINT64_C(1000),
+                               static_cast<uint64_t>(INT_MAX)));
+
+         struct pollfd pfd;
+         pfd.fd      = controlSocket;
+         pfd.events  = POLLIN;
+         pfd.revents = 0;
+         const int result = ext_poll(&pfd, 1, remainingMs);
+         if(result == 0) {
+            LOG_TRACE
+            stdlog << "<timeout>\n";
+            LOG_END
+            errno = ETIMEDOUT;
+            return MRRM_SOCKET_ERROR;
+         }
+         if(result < 0) {
+            if(errno == EINTR) {
+               continue;
+            }
+            return MRRM_SOCKET_ERROR;
+         }
+         if((pfd.revents & POLLNVAL) ||
+            ((pfd.revents & (POLLERR|POLLHUP)) && !(pfd.revents & POLLIN))) {
+            LOG_TRACE
+            stdlog << "<no answer>\n";
+            LOG_END
+            errno = ECONNRESET;
+            return MRRM_SOCKET_ERROR;
+         }
+      }
+
+#if defined(MSG_DONTWAIT)
+      int flags = MSG_DONTWAIT;
+#else
+      int flags = 0;
+#endif
+      const ssize_t received =
+         messageReader->receiveMessage(controlSocket, buffer, bufferSize,
+                                       nullptr, nullptr, nullptr, &flags);
+      if(received == MRRM_PARTIAL_READ) {
+         continue;
+      }
+#if defined(HAVE_SCTP)
+      if((received > 0) && (flags & MSG_NOTIFICATION)) {
+         const auto* notification = reinterpret_cast<const sctp_notification*>(buffer);
+         if((notification->sn_header.sn_type == SCTP_ASSOC_CHANGE) &&
+            ((notification->sn_assoc_change.sac_state == SCTP_COMM_LOST) ||
+             (notification->sn_assoc_change.sac_state == SCTP_SHUTDOWN_COMP))) {
+            errno = ECONNRESET;
+            return 0;
+         }
+         continue;
+      }
+#endif
+      if(received == 0) {
+         errno = ECONNRESET;
+      }
+      return received;
+   }
+}
 
 
 // ###### Send message over control socket (TCP, MPTCP, SCTP, or QUIC) ######
@@ -85,8 +194,11 @@ static bool downloadOutputFile(MessageReader* messageReader,
       return false;
    }
    bool success = false;
-   ssize_t received = messageReader->receiveMessage(controlSocket, resultsMsg, sizeof(messageBuffer));
-   while( (received == MRRM_PARTIAL_READ) || (received >= (ssize_t)sizeof(NetPerfMeterResults)) ) {
+   ssize_t received =
+      receiveControlMessageWithTimeout(messageReader, controlSocket,
+                                       resultsMsg, sizeof(messageBuffer),
+                                       gControlTimeoutMs);
+   while( (received == MRRM_PARTIAL_READ) || (received >= static_cast<ssize_t>(sizeof(NetPerfMeterResults))) ) {
       if(received > 0) {
          const size_t bytes = be16toh(resultsMsg->Header.Length);
          if(resultsMsg->Header.Type != NETPERFMETER_RESULTS) {
@@ -98,7 +210,7 @@ static bool downloadOutputFile(MessageReader* messageReader,
             fclose(fh);
             return false;
          }
-         if(bytes != (size_t)received) {
+         if(bytes != static_cast<size_t>(received)) {
             LOG_ERROR
             // TRANSLATORS: Error message when NETPERFMETER_RESULTS message header length does not match bytes received.
             stdlog << gettext("Received malformed NETPERFMETER_RESULTS message!") << "\n";
@@ -134,13 +246,27 @@ static bool downloadOutputFile(MessageReader* messageReader,
             break;
          }
       }
-      received = messageReader->receiveMessage(controlSocket, resultsMsg, sizeof(messageBuffer));
+      received =
+         receiveControlMessageWithTimeout(messageReader, controlSocket,
+                                          resultsMsg, sizeof(messageBuffer),
+                                          gControlTimeoutMs);
    }
    if(!success) {
+      const int savedErrno = errno;
+      if((received < 0) && (savedErrno == ETIMEDOUT)) {
+         const std::string peerStr = messageReader->formatSocketEndpoint(controlSocket);
+         LOG_WARNING
+         // TRANSLATORS: Warning when downloading measurement results times out on the control channel. Placeholders: {} 1: timeout in ms, 2: file path, 3: protocol name, 4: socket descriptor, 5: remote endpoint.
+         stdlog << formatText(gettext("Timeout ({} ms) waiting for NETPERFMETER_RESULTS [{}] on {} socket {} from {}!"),
+                              gControlTimeoutMs, fileName,
+                              getProtocolName(messageReader->getSocketProtocol(controlSocket)),
+                              controlSocket, peerStr) << "\n";
+         LOG_END
+      }
       LOG_ERROR
       // TRANSLATORS: Error message when downloading results from a socket fails. Placeholders: {} 1: socket descriptor, 2: strerror() message.
       stdlog << formatText(gettext("Unable to download results from socket {} (errno={})!"),
-                           controlSocket, strerror(errno)) << "\n";
+                           controlSocket, strerror(savedErrno)) << "\n";
       LOG_END
    }
    fclose(fh);
@@ -448,6 +574,8 @@ bool performNetPerfMeterStart(MessageReader*                messageReader,
                               const unsigned int            controlHBPathMaxRtx,
                               const unsigned int            controlHBAssocMaxRtx)
 {
+   setControlOperationTimeout(controlHBInterval, controlHBAssocMaxRtx);
+
    // ====== Write config file ==============================================
    FILE* configFile = nullptr;
    if(configName[0] != 0x00) {
@@ -571,6 +699,7 @@ bool performNetPerfMeterStart(MessageReader*                messageReader,
                            measurementID, controlSocket) << "\n";
       LOG_END
       if(sendControlMessage(controlSocket, &startMsg, sizeof(startMsg)) < 0) {
+         FlowManager::getFlowManager()->removeAllMeasurements(controlSocket);
          return false;
       }
       LOG_TRACE
@@ -578,6 +707,7 @@ bool performNetPerfMeterStart(MessageReader*                messageReader,
       LOG_END
       if(awaitNetPerfMeterAcknowledge(messageReader, controlSocket,
                                       measurementID, 0, 0) == false) {
+         FlowManager::getFlowManager()->removeAllMeasurements(controlSocket);
          return false;
       }
       LOG_TRACE
@@ -670,6 +800,7 @@ bool performNetPerfMeterStop(MessageReader* messageReader,
                         controlSocket) << "\n";
    LOG_END
    if(sendControlMessage(controlSocket, &stopMsg, sizeof(stopMsg)) < 0) {
+      FlowManager::getFlowManager()->removeAllMeasurements(controlSocket);
       return false;
    }
    LOG_TRACE
@@ -677,6 +808,7 @@ bool performNetPerfMeterStop(MessageReader* messageReader,
    LOG_END
    if(awaitNetPerfMeterAcknowledge(messageReader, controlSocket,
                                    measurementID, 0, 0) == false) {
+      FlowManager::getFlowManager()->removeAllMeasurements(controlSocket);
       return false;
    }
 
@@ -767,34 +899,22 @@ bool awaitNetPerfMeterAcknowledge(MessageReader* messageReader,
                                   const uint16_t streamID,
                                   const int      timeout)
 {
-   // ====== Wait until there is something to read or a timeout =============
-   if(!messageReader->hasReadyMessage(controlSocket)) {
-      struct pollfd pfd;
-      pfd.fd      = controlSocket;
-      pfd.events  = POLLIN;
-      pfd.revents = 0;
-      const int result = ext_poll(&pfd, 1, timeout);
-      if(result < 1) {
-         LOG_TRACE
-         stdlog << "<timeout>\n";
-         LOG_END
-         return false;
-      }
-      if((pfd.revents & (POLLERR|POLLNVAL)) || !(pfd.revents & POLLIN)) {
-         LOG_TRACE
-         stdlog << "<no answer>\n";
-         LOG_END
-         return false;
-      }
-   }
-
-   // ====== Read NETPERFMETER_ACKNOWLEDGE message ==========================
+   // ====== Read NETPERFMETER_ACKNOWLEDGE message within timeout ===========
    NetPerfMeterAcknowledgeMessage ackMsg;
-   ssize_t                        received;
-   do {
-      received = messageReader->receiveMessage(controlSocket, &ackMsg, sizeof(ackMsg));
-   } while(received == MRRM_PARTIAL_READ);
-   if(received < (ssize_t)sizeof(ackMsg)) {
+   const ssize_t received =
+      receiveControlMessageWithTimeout(messageReader, controlSocket,
+                                       &ackMsg, sizeof(ackMsg), timeout);
+   if((received < 0) && (errno == ETIMEDOUT)) {
+      const std::string peerStr = messageReader->formatSocketEndpoint(controlSocket);
+      LOG_WARNING
+      // TRANSLATORS: Warning when waiting for NETPERFMETER_ACKNOWLEDGE times out on the control channel. Placeholders: {} 1: timeout in ms, 2: protocol name, 3: socket descriptor, 4: remote endpoint.
+      stdlog << formatText(gettext("Timeout ({} ms) waiting for NETPERFMETER_ACKNOWLEDGE on {} socket {} from {}!"),
+                           (timeout >= 0) ? timeout : gControlTimeoutMs,
+                           getProtocolName(messageReader->getSocketProtocol(controlSocket)),
+                           controlSocket, peerStr) << "\n";
+      LOG_END
+   }
+   if(received < static_cast<ssize_t>(sizeof(ackMsg))) {
       return false;
    }
    if(ackMsg.Header.Type != NETPERFMETER_ACKNOWLEDGE) {

@@ -2661,6 +2661,205 @@ case "${SCENARIO}" in
         CLIENT_PID=""
         ;;
 
+    # 12. Active control-channel stall recovery: dropped STOP ACK, partial ACK TLV, or truncated RESULTS download
+    control_stop_ack_blackhole_timeout|control_partial_ack_timeout|control_truncated_results_download_timeout)
+        "${NETPERFMETER}" "${PORT}" -control-over-tcp -no-control-over-sctp -no-control-over-quic \
+            >"${TMP_DIR}/server.log" 2>&1 &
+        SERVER_PID=$!
+
+        if ! wait_for_listener "${ADDRESS}" "${CONTROL_PORT}" "tcp" 5; then
+            exit 1
+        fi
+        if ! wait_for_listener "${ADDRESS}" "${PORT}" "tcp" 5; then
+            exit 1
+        fi
+
+        PROXY_BASE_PORT=$((PORT + 4))
+        PROXY_CTRL_PORT=$((PROXY_BASE_PORT + 1))
+
+        perl -MIO::Socket::IP -MIO::Select -e '
+            use strict;
+            use warnings;
+
+            my ($host, $fault_mode, $data_lport, $data_tport, $ctrl_lport, $ctrl_tport) = @ARGV;
+
+            my $ctrl_srv = IO::Socket::IP->new(
+                LocalHost => $host, LocalPort => $ctrl_lport,
+                Proto => "tcp", Listen => 5, ReuseAddr => 1
+            ) or die "ctrl listen: $!";
+            my $data_srv = IO::Socket::IP->new(
+                LocalHost => $host, LocalPort => $data_lport,
+                Proto => "tcp", Listen => 5, ReuseAddr => 1
+            ) or die "data listen: $!";
+
+            $ctrl_srv->blocking(0);
+            $data_srv->blocking(0);
+
+            my $sel = IO::Select->new($ctrl_srv, $data_srv);
+            my (%peer, %is_cli_ctrl, %is_srv_ctrl, %cli_buf, %srv_buf, %srv_seen_stop, @stalled_open);
+
+            while (1) {
+                for my $fh ($sel->can_read(0.05)) {
+                    if ($fh == $ctrl_srv || $fh == $data_srv) {
+                        my $is_c = ($fh == $ctrl_srv) ? 1 : 0;
+                        my $cli = $fh->accept();
+                        next unless $cli;
+                        my $dst = IO::Socket::IP->new(
+                            PeerHost => $host,
+                            PeerPort => ($is_c ? $ctrl_tport : $data_tport),
+                            Proto    => "tcp"
+                        );
+                        if (!$dst) { close($cli); next; }
+                        my ($k, $dk) = (fileno($cli), fileno($dst));
+                        $cli->blocking(0);
+                        $dst->blocking(0);
+                        $peer{$k}  = [$cli, $dst, $dk];
+                        $peer{$dk} = [$dst, $cli, $k];
+                        if ($is_c) {
+                            $is_cli_ctrl{$k}  = 1;
+                            $is_srv_ctrl{$dk} = 1;
+                            $cli_buf{$k}      = "";
+                            $srv_buf{$dk}     = "";
+                        }
+                        $sel->add($cli, $dst);
+                    }
+                    else {
+                        my $k = fileno($fh);
+                        next unless defined($k) && exists($peer{$k});
+                        my ($src_s, $dst_s, $dk) = @{$peer{$k}};
+                        my $buf = "";
+                        my $n = sysread($src_s, $buf, 65536);
+                        if (!defined($n) || $n <= 0) {
+                            $sel->remove($src_s, $dst_s);
+                            delete $peer{$k}; delete $peer{$dk};
+                            delete $is_cli_ctrl{$k}; delete $is_srv_ctrl{$k};
+                            delete $is_cli_ctrl{$dk}; delete $is_srv_ctrl{$dk};
+                            delete $cli_buf{$k}; delete $srv_buf{$k};
+                            delete $srv_seen_stop{$k}; delete $srv_seen_stop{$dk};
+                            close($src_s); close($dst_s);
+                            next;
+                        }
+
+                        if ($is_cli_ctrl{$k}) {
+                            $cli_buf{$k} .= $buf;
+                            my $saw_stop = 0;
+                            while (length($cli_buf{$k}) >= 4) {
+                                my ($mtype, $mflags, $mlen) = unpack("CCn", substr($cli_buf{$k}, 0, 4));
+                                last if $mlen < 4 || length($cli_buf{$k}) < $mlen;
+                                substr($cli_buf{$k}, 0, $mlen, "");
+                                if ($mtype == 0x07) { # NETPERFMETER_STOP
+                                    $saw_stop = 1;
+                                }
+                            }
+                            if ($saw_stop && $fault_mode eq "control_stop_ack_blackhole_timeout") {
+                                # Drop STOP and hold client TCP control socket open without FIN/RST
+                                $sel->remove($src_s, $dst_s);
+                                delete $peer{$k}; delete $peer{$dk};
+                                push @stalled_open, $src_s;
+                                close($dst_s);
+                                next;
+                            }
+                            if ($saw_stop) {
+                                $srv_seen_stop{$dk} = 1;
+                            }
+                        }
+                        elsif ($is_srv_ctrl{$k} && $srv_seen_stop{$k}) {
+                            $srv_buf{$k} .= $buf;
+                            if ($fault_mode eq "control_partial_ack_timeout") {
+                                next if length($srv_buf{$k}) < 8;
+                                # Forward only 8 of 24 bytes of NETPERFMETER_ACKNOWLEDGE, then stall
+                                my $partial = substr($srv_buf{$k}, 0, 8);
+                                syswrite($dst_s, $partial, length($partial));
+                                $sel->remove($src_s, $dst_s);
+                                delete $peer{$k}; delete $peer{$dk};
+                                push @stalled_open, $dst_s;
+                                close($src_s);
+                                next;
+                            }
+                            elsif ($fault_mode eq "control_truncated_results_download_timeout") {
+                                next if length($srv_buf{$k}) < 24;
+                                # Forward 24-byte STOP ACK + 1 non-EOF RESULTS chunk (20B)
+                                # + 8 of 20 bytes of a second RESULTS chunk, then stall
+                                my $ack         = substr($srv_buf{$k}, 0, 24);
+                                my $chunk1      = pack("CCn", 0x08, 0x00, 20) . "0123456789ABCDEF";
+                                my $chunk2_half = pack("CCn", 0x08, 0x01, 20) . "0123";
+                                my $out         = $ack . $chunk1 . $chunk2_half;
+                                syswrite($dst_s, $out, length($out));
+                                $sel->remove($src_s, $dst_s);
+                                delete $peer{$k}; delete $peer{$dk};
+                                push @stalled_open, $dst_s;
+                                close($src_s);
+                                next;
+                            }
+                        }
+
+                        my $off = 0;
+                        while ($off < length($buf)) {
+                            my $w = syswrite($dst_s, $buf, length($buf) - $off, $off);
+                            last unless defined $w;
+                            $off += $w;
+                        }
+                    }
+                }
+            }
+        ' "${ADDRESS}" "${SCENARIO}" "${PROXY_BASE_PORT}" "${PORT}" "${PROXY_CTRL_PORT}" "${CONTROL_PORT}" \
+            >"${TMP_DIR}/relay.log" 2>&1 &
+        RELAY_PID=$!
+
+        if ! wait_for_listener "${ADDRESS}" "${PROXY_CTRL_PORT}" "tcp" 5; then
+            exit 1
+        fi
+
+        # Control timeout = 1000ms * 2 = 2000ms -> client must time out and exit cleanly in ~3s
+        "${NETPERFMETER}" "${TARGET}:${PROXY_BASE_PORT}" -control-over-tcp \
+            --control-hbinterval 1000 --control-hbassocmaxrtx 2 \
+            -runtime=1 \
+            -scalar="${TMP_DIR}/out.sca" \
+            -vector="${TMP_DIR}/out.vec" \
+            -tcp const10:const500:const10:const500 \
+            >"${TMP_DIR}/client.log" 2>&1 &
+        CLIENT_PID=$!
+
+        _waited=0
+        while kill -0 "${CLIENT_PID}" 2>/dev/null; do
+            if [ "${_waited}" -ge 8 ]; then
+                echo "FAIL: Active client stalled in ${SCENARIO} instead of timing out!" >&2
+                cat "${TMP_DIR}/client.log" >&2
+                kill -9 "${CLIENT_PID}" 2>/dev/null || true
+                wait "${CLIENT_PID}" 2>/dev/null || true
+                CLIENT_PID=""
+                exit 1
+            fi
+            sleep 1
+            _waited=$((_waited + 1))
+        done
+
+        CLIENT_RC=0
+        wait "${CLIENT_PID}" || CLIENT_RC=$?
+        CLIENT_PID=""
+        check_clean_client_failure "${CLIENT_RC}"
+
+        if ! perl -ne '$ok = 1 if /Timeout \(2000 ms\) waiting for NETPERFMETER_/; END { exit($ok ? 0 : 1) }' "${TMP_DIR}/client.log"; then
+            echo "FAIL: Expected 2000 ms control timeout warning in client.log:" >&2
+            cat "${TMP_DIR}/client.log" >&2
+            exit 1
+        fi
+
+        # Verify passive server remained healthy and serves a follow-up session
+        "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp \
+            -runtime=1 -scalar="${TMP_DIR}/ok.sca" \
+            -tcp const10:const500:const10:const500 \
+            >"${TMP_DIR}/client2.log" 2>&1
+
+        if [ ! -s "${TMP_DIR}/ok-passive.sca" ]; then
+            echo "FAIL: Passive server failed follow-up session after ${SCENARIO}." >&2
+            cat "${TMP_DIR}/client2.log" >&2
+            exit 1
+        fi
+
+        stop_and_check_server
+        ;;
+
     *)
         echo "FAIL: Unknown scenario '${SCENARIO}'" >&2
         exit 1

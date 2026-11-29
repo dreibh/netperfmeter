@@ -217,6 +217,14 @@ ADD_NETPERFMETER_EDGE_CASE_TEST(edge_passive_download_stalled_sendbuf_cleanup
 ADD_NETPERFMETER_EDGE_CASE_TEST(edge_passive_premature_remove_flow_tcp
    127.0.0.1 passive_premature_remove_flow_tcp)
 
+# Active control-channel timeout recovery: blackholed STOP ACK, partial ACK TLV, and truncated RESULTS download
+ADD_NETPERFMETER_EDGE_CASE_TEST(edge_control_stop_ack_blackhole_timeout
+   127.0.0.1 control_stop_ack_blackhole_timeout)
+ADD_NETPERFMETER_EDGE_CASE_TEST(edge_control_partial_ack_timeout
+   127.0.0.1 control_partial_ack_timeout)
+ADD_NETPERFMETER_EDGE_CASE_TEST(edge_control_truncated_results_download_timeout
+   127.0.0.1 control_truncated_results_download_timeout)
+
 IF (HAVE_SCTP_FOR_TESTS)
    ADD_NETPERFMETER_EDGE_CASE_TEST(edge_control_heartbeat_timeout
       127.0.0.1 control_heartbeat_timeout)
