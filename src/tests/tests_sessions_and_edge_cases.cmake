@@ -217,6 +217,10 @@ ADD_NETPERFMETER_EDGE_CASE_TEST(edge_passive_download_stalled_sendbuf_cleanup
 ADD_NETPERFMETER_EDGE_CASE_TEST(edge_passive_premature_remove_flow_tcp
    127.0.0.1 passive_premature_remove_flow_tcp)
 
+# Passive uploadOutputFile() must not freeze mainLoop() when a downloading client stalls
+ADD_NETPERFMETER_EDGE_CASE_TEST(edge_passive_upload_results_stalled_client
+   127.0.0.1 passive_upload_results_stalled_client)
+
 # Active control-channel timeout recovery: blackholed STOP ACK, partial ACK TLV, and truncated RESULTS download
 ADD_NETPERFMETER_EDGE_CASE_TEST(edge_control_stop_ack_blackhole_timeout
    127.0.0.1 control_stop_ack_blackhole_timeout)
@@ -257,6 +261,10 @@ IF (HAVE_QUIC_FOR_TESTS)
    # Multi-stream QUIC saturated sender blocked in quic_sendmsg() when data path blackholes
    ADD_NETPERFMETER_EDGE_CASE_TEST(edge_multistream_quic_stalled_sendbuf_disconnect
       127.0.0.1 multistream_quic_stalled_sendbuf_disconnect)
+
+   # Half-open QUIC handshake (Initial forwarded, Finished dropped) must not stall mainLoop()
+   ADD_NETPERFMETER_EDGE_CASE_TEST(edge_passive_quic_half_open_handshake_nonblocking
+      127.0.0.1 passive_quic_half_open_handshake_nonblocking)
 ENDIF()
 
 IF (HAVE_SCTP_FOR_TESTS AND HAVE_QUIC_FOR_TESTS)

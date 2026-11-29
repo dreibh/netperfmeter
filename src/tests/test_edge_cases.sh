@@ -49,20 +49,22 @@ esac
 TMP_DIR=$(mktemp -d 2>/dev/null || mktemp -d -t 'npm_edge_test')
 SERVER_PID=""
 CLIENT_PID=""
+CLIENT2_PID=""
 RELAY_PID=""
 
 cleanup_processes() {
-    for _pid in ${CLIENT_PID} ${RELAY_PID} ${SERVER_PID}; do
+    for _pid in ${CLIENT_PID} ${CLIENT2_PID} ${RELAY_PID} ${SERVER_PID}; do
         if [ -n "${_pid}" ] && kill -0 "${_pid}" 2>/dev/null; then
             kill -TERM "${_pid}" 2>/dev/null || true
         fi
     done
-    for _pid in ${CLIENT_PID} ${RELAY_PID} ${SERVER_PID}; do
+    for _pid in ${CLIENT_PID} ${CLIENT2_PID} ${RELAY_PID} ${SERVER_PID}; do
         if [ -n "${_pid}" ]; then
             wait "${_pid}" 2>/dev/null || true
         fi
     done
     CLIENT_PID=""
+    CLIENT2_PID=""
     RELAY_PID=""
     SERVER_PID=""
     if [ -n "${TMP_DIR}" ] && [ -d "${TMP_DIR}" ]; then
@@ -2856,6 +2858,318 @@ case "${SCENARIO}" in
             cat "${TMP_DIR}/client2.log" >&2
             exit 1
         fi
+
+        stop_and_check_server
+        ;;
+
+
+    # 13. Passive uploadOutputFile() must not freeze mainLoop() when a downloading client stalls
+    passive_upload_results_stalled_client)
+        "${NETPERFMETER}" "${PORT}" -control-over-tcp -no-control-over-sctp -no-control-over-quic \
+            --control-hbinterval 1000 --control-hbassocmaxrtx 2 \
+            >"${TMP_DIR}/server.log" 2>&1 &
+        SERVER_PID=$!
+
+        if ! wait_for_listener "${ADDRESS}" "${CONTROL_PORT}" "tcp" 5; then
+            exit 1
+        fi
+        if ! wait_for_listener "${ADDRESS}" "${PORT}" "tcp" 5; then
+            exit 1
+        fi
+
+        PROXY_BASE_PORT=$((PORT + 4))
+        PROXY_CTRL_PORT=$((PROXY_BASE_PORT + 1))
+
+        # Relay TCP control & data until Client 1 sends NETPERFMETER_REMOVE_FLOW (0x03)
+        # to download the multi-MB per-flow vector file; set SO_RCVBUF=4096 BEFORE connect()
+        # on the server-facing control socket ($dst) and stop reading from $dst once
+        # REMOVE_FLOW is forwarded so the server's send buffer fills inside uploadOutputFile().
+        perl -MIO::Socket::IP -MIO::Select -MSocket=AF_INET,AF_INET6,SOCK_STREAM,SOL_SOCKET,SO_RCVBUF,sockaddr_in,sockaddr_in6,inet_aton,inet_pton -e '
+            use strict;
+            use warnings;
+
+            my ($host, $data_lport, $data_tport, $ctrl_lport, $ctrl_tport, $stalled_flag) = @ARGV;
+            my $is_v6 = ($host =~ /:/);
+
+            my $ctrl_srv = IO::Socket::IP->new(
+                LocalHost => $host, LocalPort => $ctrl_lport,
+                Proto => "tcp", Listen => 5, ReuseAddr => 1
+            ) or die "ctrl listen: $!";
+            my $data_srv = IO::Socket::IP->new(
+                LocalHost => $host, LocalPort => $data_lport,
+                Proto => "tcp", Listen => 5, ReuseAddr => 1
+            ) or die "data listen: $!";
+
+            $ctrl_srv->blocking(0);
+            $data_srv->blocking(0);
+
+            my $sel = IO::Select->new($ctrl_srv, $data_srv);
+            my (%peer, %is_cli_ctrl, %cli_buf, @stalled_open);
+
+            while (1) {
+                for my $fh ($sel->can_read(0.05)) {
+                    if ($fh == $ctrl_srv || $fh == $data_srv) {
+                        my $is_c = ($fh == $ctrl_srv) ? 1 : 0;
+                        my $cli = $fh->accept();
+                        next unless $cli;
+                        my $dst;
+                        if ($is_c) {
+                            # Set SO_RCVBUF=4096 BEFORE connect() so SYN advertises tiny rwnd!
+                            my $fam = $is_v6 ? AF_INET6 : AF_INET;
+                            socket($dst, $fam, SOCK_STREAM, 0) or do { close($cli); next; };
+                            setsockopt($dst, SOL_SOCKET, SO_RCVBUF, pack("i", 4096));
+                            my $saddr = $is_v6 ? sockaddr_in6($ctrl_tport, inet_pton(AF_INET6, $host))
+                                               : sockaddr_in($ctrl_tport, inet_aton($host));
+                            if (!connect($dst, $saddr)) {
+                                close($cli); close($dst); next;
+                            }
+                        } else {
+                            $dst = IO::Socket::IP->new(
+                                PeerHost => $host, PeerPort => $data_tport, Proto => "tcp"
+                            );
+                            if (!$dst) { close($cli); next; }
+                        }
+                        my ($k, $dk) = (fileno($cli), fileno($dst));
+                        $cli->blocking(0);
+                        $dst->blocking(0);
+                        $peer{$k}        = [$cli, $dst, $dk];
+                        $peer{$dk}       = [$dst, $cli, $k];
+                        if ($is_c) {
+                            $is_cli_ctrl{$k} = 1;
+                            $cli_buf{$k}     = "";
+                        }
+                        $sel->add($cli, $dst);
+                    }
+                    else {
+                        my $k = fileno($fh);
+                        next unless defined($k) && exists($peer{$k});
+                        my ($src_s, $dst_s, $dk) = @{$peer{$k}};
+                        my $buf = "";
+                        my $n = sysread($src_s, $buf, 65536);
+                        if (!defined($n) || $n <= 0) {
+                            $sel->remove($src_s, $dst_s);
+                            delete $peer{$k}; delete $peer{$dk};
+                            delete $is_cli_ctrl{$k}; delete $is_cli_ctrl{$dk};
+                            delete $cli_buf{$k}; delete $cli_buf{$dk};
+                            close($src_s); close($dst_s);
+                            next;
+                        }
+
+                        my $saw_remove_flow = 0;
+                        if ($is_cli_ctrl{$k}) {
+                            $cli_buf{$k} .= $buf;
+                            while (length($cli_buf{$k}) >= 4) {
+                                my ($mtype, $mflags, $mlen) = unpack("CCn", substr($cli_buf{$k}, 0, 4));
+                                last if $mlen < 4 || length($cli_buf{$k}) < $mlen;
+                                substr($cli_buf{$k}, 0, $mlen, "");
+                                if ($mtype == 0x03) { # NETPERFMETER_REMOVE_FLOW
+                                    $saw_remove_flow = 1;
+                                }
+                            }
+                        }
+
+                        my $off = 0;
+                        while ($off < length($buf)) {
+                            my $w = syswrite($dst_s, $buf, length($buf) - $off, $off);
+                            last unless defined $w;
+                            $off += $w;
+                        }
+
+                        if ($saw_remove_flow) {
+                            # Stop reading from server control socket ($dst_s) so rwnd hits 0
+                            # and server uploadOutputFile() fills SO_SNDBUF on per-flow .vec!
+                            $sel->remove($src_s, $dst_s);
+                            delete $peer{$k}; delete $peer{$dk};
+                            delete $is_cli_ctrl{$k}; delete $cli_buf{$k};
+                            push @stalled_open, $src_s, $dst_s;
+                            if (open(my $sf, ">", $stalled_flag)) { print $sf "1\n"; close($sf); }
+                        }
+                    }
+                }
+            }
+        ' "${ADDRESS}" "${PROXY_BASE_PORT}" "${PORT}" "${PROXY_CTRL_PORT}" "${CONTROL_PORT}" "${TMP_DIR}/upload_stalled.flag" \
+            >"${TMP_DIR}/relay.log" 2>&1 &
+        RELAY_PID=$!
+
+        if ! wait_for_listener "${ADDRESS}" "${PROXY_CTRL_PORT}" "tcp" 5; then
+            exit 1
+        fi
+
+        # Saturated small-frame TCP run generates >10 MB of plain per-flow .vec lines in 1s,
+        # overflowing Linux loopback SO_SNDBUF (~1-4 MB) during REMOVE_FLOW uploadOutputFile()!
+        "${NETPERFMETER}" "${TARGET}:${PROXY_BASE_PORT}" -control-over-tcp \
+            --control-hbinterval 1000 --control-hbassocmaxrtx 4 \
+            -runtime=1 \
+            -scalar="${TMP_DIR}/c1.sca" \
+            -vector="${TMP_DIR}/c1.vec" \
+            -tcp const0:const48:const0:const0 \
+            >"${TMP_DIR}/client1.log" 2>&1 &
+        CLIENT_PID=$!
+
+        _w=0
+        while [ ! -f "${TMP_DIR}/upload_stalled.flag" ] && [ "${_w}" -lt 50 ]; do
+            perl -e 'select(undef, undef, undef, 0.1);'
+            _w=$((_w + 1))
+        done
+        if [ ! -f "${TMP_DIR}/upload_stalled.flag" ]; then
+            echo "FAIL: Client 1 did not reach NETPERFMETER_REMOVE_FLOW within 5s." >&2
+            cat "${TMP_DIR}/client1.log" >&2
+            exit 1
+        fi
+        perl -e 'select(undef, undef, undef, 0.2);'
+
+        # Client 2 connects directly while Client 1's vector upload is stalled;
+        # on an unpatched server, mainLoop() is blocked inside ext_send() and Client 2 hangs!
+        "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp \
+            -runtime=1 -scalar="${TMP_DIR}/c2.sca" \
+            -tcp const10:const500:const10:const500 \
+            >"${TMP_DIR}/client2.log" 2>&1 &
+        CLIENT2_PID=$!
+
+        _c2_wait=0
+        while kill -0 "${CLIENT2_PID}" 2>/dev/null; do
+            if [ "${_c2_wait}" -ge 6 ]; then
+                echo "FAIL: Passive mainLoop() stalled during result upload to a stalled client!" >&2
+                cat "${TMP_DIR}/server.log" >&2
+                kill -9 "${CLIENT2_PID}" 2>/dev/null || true
+                wait "${CLIENT2_PID}" 2>/dev/null || true
+                CLIENT2_PID=""
+                exit 1
+            fi
+            sleep 1
+            _c2_wait=$((_c2_wait + 1))
+        done
+
+        CLIENT2_RC=0
+        wait "${CLIENT2_PID}" || CLIENT2_RC=$?
+        CLIENT2_PID=""
+        if [ "${CLIENT2_RC}" -ne 0 ] || [ ! -s "${TMP_DIR}/c2-passive.sca" ]; then
+            echo "FAIL: Concurrent Client 2 failed while Client 1 upload was stalled (rc=${CLIENT2_RC})." >&2
+            cat "${TMP_DIR}/client2.log" >&2
+            exit 1
+        fi
+
+        kill -9 "${CLIENT_PID}" 2>/dev/null || true
+        wait "${CLIENT_PID}" 2>/dev/null || true
+        CLIENT_PID=""
+
+        stop_and_check_server
+        ;;
+
+    # 14. Half-open QUIC handshake (valid Initial forwarded, Finished dropped) must not stall mainLoop()
+    passive_quic_half_open_handshake_nonblocking)
+        generate_ca_and_certs "qho"
+
+        # Use --control-hbinterval 0 so max_idle_timeout=0 (matching passive QUIC data sockets);
+        # without a bounded handshake timeout, quicServerHandshake() blocks mainLoop() indefinitely!
+        "${NETPERFMETER}" "${PORT}" -control-over-tcp -no-control-over-sctp -control-over-quic \
+            --control-hbinterval 0 \
+            --tls-key "${TMP_DIR}/qho_srv.key" \
+            --tls-cert "${TMP_DIR}/qho_srv.crt" \
+            --tls-ca "${TMP_DIR}/qho_ca.crt" \
+            >"${TMP_DIR}/server.log" 2>&1 &
+        SERVER_PID=$!
+
+        if ! wait_for_listener "${ADDRESS}" "${CONTROL_PORT}" "quic" 5; then
+            exit 1
+        fi
+
+        PROXY_BASE_PORT=$((PORT + 4))
+        PROXY_CTRL_PORT=$((PROXY_BASE_PORT + 1))
+
+        # UDP relay forwards ONLY the first UDP datagram (valid QUIC Initial + ClientHello)
+        # from Client 1 to the server's QUIC control port, then blackholes all packets
+        # while keeping sockets open so the server enters quicServerHandshake(newSD) and stalls!
+        perl -MIO::Socket::IP -e '
+            use strict;
+            use warnings;
+
+            my ($host, $lport, $tport, $ready_file, $fwd_file) = @ARGV;
+            my $srv = IO::Socket::IP->new(
+                LocalHost => $host, LocalPort => $lport, Proto => "udp", ReuseAddr => 1
+            ) or die "udp listen: $!";
+            my $up = IO::Socket::IP->new(
+                PeerHost => $host, PeerPort => $tport, Proto => "udp"
+            ) or die "udp upstream: $!";
+
+            if (open(my $rf, ">", $ready_file)) { print $rf "1\n"; close($rf); }
+
+            my $buf = "";
+            my $sender = recv($srv, $buf, 65536, 0);
+            if (defined $sender) {
+                send($up, $buf, 0);
+                if (open(my $ff, ">", $fwd_file)) { print $ff "1\n"; close($ff); }
+            }
+            # Blackhole all subsequent packets without closing sockets (no ICMP unreachable)
+            sleep 30;
+        ' "${ADDRESS}" "${PROXY_CTRL_PORT}" "${CONTROL_PORT}" "${TMP_DIR}/qho_ready.flag" "${TMP_DIR}/qho_fwd.flag" \
+            >"${TMP_DIR}/relay.log" 2>&1 &
+        RELAY_PID=$!
+
+        _w=0
+        while [ ! -f "${TMP_DIR}/qho_ready.flag" ] && [ "${_w}" -lt 50 ]; do
+            perl -e 'select(undef, undef, undef, 0.1);'
+            _w=$((_w + 1))
+        done
+
+        # Client 1 sends a real QUIC Initial (ClientHello) via the one-packet UDP relay
+        "${NETPERFMETER}" "${TARGET}:${PROXY_BASE_PORT}" -control-over-quic \
+            --control-hbinterval 5000 --control-hbassocmaxrtx 1 \
+            --tls-hostname localhost \
+            --tls-ca "${TMP_DIR}/qho_ca.crt" \
+            --tls-key "${TMP_DIR}/qho_cli.key" \
+            --tls-cert "${TMP_DIR}/qho_cli.crt" \
+            -runtime=1 -quic const10:const500:const10:const500 \
+            >"${TMP_DIR}/client1.log" 2>&1 &
+        CLIENT_PID=$!
+
+        _w=0
+        while [ ! -f "${TMP_DIR}/qho_fwd.flag" ] && [ "${_w}" -lt 50 ]; do
+            perl -e 'select(undef, undef, undef, 0.1);'
+            _w=$((_w + 1))
+        done
+        perl -e 'select(undef, undef, undef, 0.2);'
+
+        # Client 2 connects directly while the server is inside quicServerHandshake() for Client 1;
+        # if quicServerHandshake() blocks mainLoop() > 8s, Client 2 stalls and fails!
+        "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-quic \
+            --control-hbinterval 5000 --control-hbassocmaxrtx 2 \
+            --tls-hostname localhost \
+            --tls-ca "${TMP_DIR}/qho_ca.crt" \
+            --tls-key "${TMP_DIR}/qho_cli.key" \
+            --tls-cert "${TMP_DIR}/qho_cli.crt" \
+            -runtime=1 -scalar="${TMP_DIR}/qho.sca" \
+            -quic const10:const500:const10:const500 \
+            >"${TMP_DIR}/client2.log" 2>&1 &
+        CLIENT2_PID=$!
+
+        _c2_wait=0
+        while kill -0 "${CLIENT2_PID}" 2>/dev/null; do
+            if [ "${_c2_wait}" -ge 8 ]; then
+                echo "FAIL: Passive mainLoop() stalled inside half-open quicServerHandshake()!" >&2
+                cat "${TMP_DIR}/server.log" >&2
+                cat "${TMP_DIR}/client2.log" >&2
+                kill -9 "${CLIENT2_PID}" 2>/dev/null || true
+                wait "${CLIENT2_PID}" 2>/dev/null || true
+                CLIENT2_PID=""
+                exit 1
+            fi
+            sleep 1
+            _c2_wait=$((_c2_wait + 1))
+        done
+
+        CLIENT2_RC=0
+        wait "${CLIENT2_PID}" || CLIENT2_RC=$?
+        CLIENT2_PID=""
+        if [ "${CLIENT2_RC}" -ne 0 ] || [ ! -s "${TMP_DIR}/qho-passive.sca" ]; then
+            echo "FAIL: Concurrent QUIC Client 2 failed during half-open QUIC handshake (rc=${CLIENT2_RC})." >&2
+            cat "${TMP_DIR}/client2.log" >&2
+            exit 1
+        fi
+
+        kill -9 "${CLIENT_PID}" 2>/dev/null || true
+        wait "${CLIENT_PID}" 2>/dev/null || true
+        CLIENT_PID=""
 
         stop_and_check_server
         ;;
