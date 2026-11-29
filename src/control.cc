@@ -40,6 +40,7 @@
 #include <cmath>
 #include <cstdint>
 #include <cstring>
+#include <fcntl.h>
 #include <format>
 
 
@@ -75,6 +76,45 @@ void setControlOperationTimeout(const unsigned int hbIntervalMs,
 }
 
 
+#if defined(__NetBSD__) || defined(__APPLE__)
+// NetBSD and macOS ignore MSG_DONTWAIT on send(), although the flag is defined.
+// Temporarily set O_NONBLOCK instead.
+struct ScopedNonBlockingSocket
+{
+   int  sd{-1};
+   int  savedFlags{0};
+   bool modified{false};
+
+   explicit ScopedNonBlockingSocket(const int socketFD)
+      : sd(socketFD)
+   {
+      if(sd >= 0) {
+         const int flags = fcntl(sd, F_GETFL, 0);
+         if((flags >= 0) && ((flags & O_NONBLOCK) == 0)) {
+            if(fcntl(sd, F_SETFL, flags | O_NONBLOCK) == 0) {
+               savedFlags = flags;
+               modified   = true;
+            }
+         }
+      }
+   }
+
+   ~ScopedNonBlockingSocket()
+   {
+      if(modified) {
+         const int savedErrno = errno;
+         const int rc         = fcntl(sd, F_SETFL, savedFlags);
+         (void)rc;
+         errno = savedErrno;
+      }
+   }
+
+   ScopedNonBlockingSocket(const ScopedNonBlockingSocket&) = delete;
+   ScopedNonBlockingSocket& operator=(const ScopedNonBlockingSocket&) = delete;
+};
+#endif
+
+
 // ###### Read one full control TLV message within a monotonic deadline #####
 static ssize_t receiveControlMessageWithTimeout(MessageReader* messageReader,
                                                 const int      controlSocket,
@@ -82,6 +122,10 @@ static ssize_t receiveControlMessageWithTimeout(MessageReader* messageReader,
                                                 const size_t   bufferSize,
                                                 const int      timeoutMs)
 {
+#if defined(__NetBSD__) || defined(__APPLE__)
+   ScopedNonBlockingSocket nonBlockingGuard(controlSocket);
+#endif
+
    const int      chosenTimeoutMs    = std::max(0, (timeoutMs >= 0) ? timeoutMs : gControlTimeoutMs);
    const uint64_t effectiveTimeoutMs = static_cast<uint64_t>(chosenTimeoutMs);
    const uint64_t deadlineUs =
@@ -166,6 +210,10 @@ static ssize_t sendControlMessage(const int    controlSocket,
                                   const void*  buffer,
                                   const size_t length)
 {
+#if defined(__NetBSD__) || defined(__APPLE__)
+   ScopedNonBlockingSocket nonBlockingGuard(controlSocket);
+#endif
+
    const uint64_t effectiveTimeoutMs =
       static_cast<uint64_t>(std::max(0, gControlTimeoutMs));
    uint64_t deadlineUs =
