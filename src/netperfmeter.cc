@@ -44,6 +44,7 @@ void setControlOperationTimeout(unsigned int hbIntervalMs,
 
 #include <cctype>
 #include <cerrno>
+#include <fcntl.h>
 #include <clocale>
 #include <cmath>
 #include <cstdint>
@@ -1562,6 +1563,27 @@ static void addToPollFDs(pollfd* pollFDs, const int fd, nfds_t& n, int* index = 
 }
 
 
+// ###### Set blocking or non-blocking mode on a socket #####################
+static void setSocketBlockingMode(const int sd, const bool blocking)
+{
+#if !defined(_WIN32)
+   if(sd >= 0) {
+      const int flags = fcntl(sd, F_GETFL, 0);
+      if(flags >= 0) {
+         const int newFlags = blocking ? (flags & ~O_NONBLOCK) : (flags | O_NONBLOCK);
+         if(newFlags != flags) {
+            const int rc = fcntl(sd, F_SETFL, newFlags);
+            (void)rc;
+         }
+      }
+   }
+#else
+   (void)sd;
+   (void)blocking;
+#endif
+}
+
+
 // ###### Main loop #########################################################
 static bool mainLoop(const bool     isActiveMode,
                      const uint64_t stopAt)
@@ -1654,6 +1676,7 @@ static bool mainLoop(const bool     isActiveMode,
                memset(&peerAddr, 0, sizeof(peerAddr));
                const int newSD = ext_accept(gControlSocket, &peerAddr.sa, &peerAddrLen);
                if(newSD >= 0) {
+                  setSocketBlockingMode(newSD, true);
                   const std::string peerStr =
                      resolvePeerAddress(newSD, (peerAddrLen > 0) ? &peerAddr.sa : nullptr);
                   LOG_TRACE
@@ -1681,7 +1704,7 @@ static bool mainLoop(const bool     isActiveMode,
                   gMessageReader.registerSocket(IPPROTO_SCTP, newSD, true, 65535,
                                                 (peerAddrLen > 0) ? &peerAddr : nullptr);
                }
-               else {
+               else if((errno != EAGAIN) && (errno != EWOULDBLOCK) && (errno != EINTR) && (errno != ECONNABORTED)) {
                   LOG_ERROR
                   // TRANSLATORS: Error message when accept() fails on SCTP control socket. Placeholders: {} 1: listening socket fd, 2: strerror() message.
                   stdlog << formatText(gettext("Accept on SCTP control socket {} failed: {}!"), gControlSocket, strerror(errno)) << "\n";
@@ -1695,6 +1718,7 @@ static bool mainLoop(const bool     isActiveMode,
                memset(&peerAddr, 0, sizeof(peerAddr));
                const int newSD = ext_accept(gControlSocketTCP, &peerAddr.sa, &peerAddrLen);
                if(newSD >= 0) {
+                  setSocketBlockingMode(newSD, true);
                   const std::string peerStr =
                      resolvePeerAddress(newSD, (peerAddrLen > 0) ? &peerAddr.sa : nullptr);
                   LOG_TRACE
@@ -1725,7 +1749,7 @@ static bool mainLoop(const bool     isActiveMode,
                      ext_close(newSD);
                   }
                }
-               else {
+               else if((errno != EAGAIN) && (errno != EWOULDBLOCK) && (errno != EINTR) && (errno != ECONNABORTED)) {
                   LOG_ERROR
                   // TRANSLATORS: Error message when accept() fails on TCP control socket. Placeholders: {} 1: listening socket fd, 2: strerror() message.
                   stdlog << formatText(gettext("Accept on TCP control socket {} failed: {}!"), gControlSocketTCP, strerror(errno)) << "\n";
@@ -1740,6 +1764,7 @@ static bool mainLoop(const bool     isActiveMode,
                memset(&peerAddr, 0, sizeof(peerAddr));
                const int newSD = ext_accept(gControlSocketTCP6, &peerAddr.sa, &peerAddrLen);
                if(newSD >= 0) {
+                  setSocketBlockingMode(newSD, true);
                   const std::string peerStr =
                      resolvePeerAddress(newSD, (peerAddrLen > 0) ? &peerAddr.sa : nullptr);
                   LOG_TRACE
@@ -1770,7 +1795,7 @@ static bool mainLoop(const bool     isActiveMode,
                      ext_close(newSD);
                   }
                }
-               else {
+               else if((errno != EAGAIN) && (errno != EWOULDBLOCK) && (errno != EINTR) && (errno != ECONNABORTED)) {
                   LOG_ERROR
                   // TRANSLATORS: Error message when accept() fails on TCP6 control socket. Placeholders: {} 1: listening socket fd, 2: strerror() message.
                   stdlog << formatText(gettext("Accept on TCP6 control socket {} failed: {}!"), gControlSocketTCP6, strerror(errno)) << "\n";
@@ -1786,6 +1811,7 @@ static bool mainLoop(const bool     isActiveMode,
                memset(&peerAddr, 0, sizeof(peerAddr));
                const int newSD = ext_accept(gControlSocketQUIC, &peerAddr.sa, &peerAddrLen);
                if(newSD >= 0) {
+                  setSocketBlockingMode(newSD, true);
                   const std::string peerStr =
                      resolvePeerAddress(newSD, (peerAddrLen > 0) ? &peerAddr.sa : nullptr);
                   LOG_TRACE
@@ -1834,7 +1860,7 @@ static bool mainLoop(const bool     isActiveMode,
                      ext_close(newSD);
                   }
                }
-               else {
+               else if((errno != EAGAIN) && (errno != EWOULDBLOCK) && (errno != EINTR) && (errno != ECONNABORTED)) {
                   LOG_ERROR
                   // TRANSLATORS: Error message when accept() fails on QUIC control socket. Placeholders: {} 1: listening socket fd, 2: strerror() message.
                   stdlog << formatText(gettext("Accept on QUIC control socket {} failed: {}!"), gControlSocketQUIC, strerror(errno)) << "\n";
@@ -1892,6 +1918,7 @@ static bool mainLoop(const bool     isActiveMode,
          memset(&peerAddr, 0, sizeof(peerAddr));
          const int newSD = ext_accept(gTCPSocket, &peerAddr.sa, &peerAddrLen);
          if(newSD >= 0) {
+            setSocketBlockingMode(newSD, true);
             const std::string peerStr =
                resolvePeerAddress(newSD, (peerAddrLen > 0) ? &peerAddr.sa : nullptr);
             LOG_TRACE
@@ -1910,6 +1937,7 @@ static bool mainLoop(const bool     isActiveMode,
          memset(&peerAddr, 0, sizeof(peerAddr));
          const int newSD = ext_accept(gTCP6Socket, &peerAddr.sa, &peerAddrLen);
          if(newSD >= 0) {
+            setSocketBlockingMode(newSD, true);
             const std::string peerStr =
                resolvePeerAddress(newSD, (peerAddrLen > 0) ? &peerAddr.sa : nullptr);
             LOG_TRACE
@@ -1929,6 +1957,7 @@ static bool mainLoop(const bool     isActiveMode,
          memset(&peerAddr, 0, sizeof(peerAddr));
          const int newSD = ext_accept(gMPTCPSocket, &peerAddr.sa, &peerAddrLen);
          if(newSD >= 0) {
+            setSocketBlockingMode(newSD, true);
             const std::string peerStr =
                resolvePeerAddress(newSD, (peerAddrLen > 0) ? &peerAddr.sa : nullptr);
             LOG_TRACE
@@ -1960,6 +1989,7 @@ static bool mainLoop(const bool     isActiveMode,
          memset(&peerAddr, 0, sizeof(peerAddr));
          const int newSD = ext_accept(gSCTPSocket, &peerAddr.sa, &peerAddrLen);
          if(newSD >= 0) {
+            setSocketBlockingMode(newSD, true);
             const std::string peerStr =
                resolvePeerAddress(newSD, (peerAddrLen > 0) ? &peerAddr.sa : nullptr);
             LOG_TRACE
@@ -1979,6 +2009,7 @@ static bool mainLoop(const bool     isActiveMode,
          memset(&peerAddr, 0, sizeof(peerAddr));
          const int newSD = ext_accept(gDCCPSocket, &peerAddr.sa, &peerAddrLen);
          if(newSD >= 0) {
+            setSocketBlockingMode(newSD, true);
             const std::string peerStr =
                resolvePeerAddress(newSD, (peerAddrLen > 0) ? &peerAddr.sa : nullptr);
             LOG_TRACE
@@ -1998,6 +2029,7 @@ static bool mainLoop(const bool     isActiveMode,
          memset(&peerAddr, 0, sizeof(peerAddr));
          const int newSD = ext_accept(gQUICSocket, &peerAddr.sa, &peerAddrLen);
          if(newSD >= 0) {
+            setSocketBlockingMode(newSD, true);
             const std::string peerStr =
                resolvePeerAddress(newSD, (peerAddrLen > 0) ? &peerAddr.sa : nullptr);
             LOG_TRACE
@@ -2064,6 +2096,7 @@ static void passiveMode(const uint16_t localPort)
 {
    // ====== Print global parameters ========================================
    printGlobalParameters();
+   setControlOperationTimeout(gControlHBInterval, gControlHBAssocMaxRtx);
 
    // ====== Test for problems ==============================================
    sockaddr_union testAddress;
@@ -2688,6 +2721,32 @@ static void passiveMode(const uint16_t localPort)
    }
    LOG_END
 
+
+   // ====== Ensure passive listening sockets are non-blocking ==============
+   setSocketBlockingMode(gControlSocket, false);
+   setSocketBlockingMode(gControlSocketTCP, false);
+#if defined(__OpenBSD__)
+   setSocketBlockingMode(gControlSocketTCP6, false);
+#endif
+#if defined(HAVE_QUIC)
+   setSocketBlockingMode(gControlSocketQUIC, false);
+#endif
+   setSocketBlockingMode(gTCPSocket, false);
+#if defined(__OpenBSD__)
+   setSocketBlockingMode(gTCP6Socket, false);
+#endif
+#if defined(HAVE_MPTCP)
+   setSocketBlockingMode(gMPTCPSocket, false);
+#endif
+#if defined(HAVE_SCTP)
+   setSocketBlockingMode(gSCTPSocket, false);
+#endif
+#if defined(HAVE_DCCP)
+   setSocketBlockingMode(gDCCPSocket, false);
+#endif
+#if defined(HAVE_QUIC)
+   setSocketBlockingMode(gQUICSocket, false);
+#endif
 
    // ====== Main loop ======================================================
    signal(SIGPIPE, SIG_IGN);

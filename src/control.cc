@@ -161,17 +161,84 @@ static ssize_t receiveControlMessageWithTimeout(MessageReader* messageReader,
 }
 
 
-// ###### Send message over control socket (TCP, MPTCP, SCTP, or QUIC) ######
+// ###### Send full control message within gControlTimeoutMs ################
 static ssize_t sendControlMessage(const int    controlSocket,
                                   const void*  buffer,
                                   const size_t length)
 {
+   const uint64_t effectiveTimeoutMs =
+      static_cast<uint64_t>(std::max(0, gControlTimeoutMs));
+   uint64_t deadlineUs =
+      getMonotonicMicroTime().value + (effectiveTimeoutMs * UINT64_C(1000));
+
+   const auto* ptr       = static_cast<const char*>(buffer);
+   size_t      totalSent = 0;
+   while(totalSent < length) {
+      ssize_t sent;
 #if defined(HAVE_QUIC)
-   if(quicIsControlSocket(controlSocket)) {
-      return quicSendControlMessage(controlSocket, buffer, length);
-   }
+      if(quicIsControlSocket(controlSocket)) {
+         sent = quicSendControlMessage(controlSocket,
+                                       ptr + totalSent,
+                                       length - totalSent);
+      }
+      else
 #endif
-   return ext_send(controlSocket, buffer, length, 0);
+      {
+#if defined(MSG_DONTWAIT)
+         const int sendFlags = MSG_DONTWAIT;
+#else
+         const int sendFlags = 0;
+#endif
+         sent = ext_send(controlSocket,
+                         ptr + totalSent,
+                         length - totalSent,
+                         sendFlags);
+      }
+
+      if(sent > 0) {
+         totalSent += static_cast<size_t>(sent);
+         deadlineUs = getMonotonicMicroTime().value + (effectiveTimeoutMs * UINT64_C(1000));
+         continue;
+      }
+      if(sent < 0) {
+         if(errno == EINTR) {
+            continue;
+         }
+         if((errno == EAGAIN) || (errno == EWOULDBLOCK)) {
+            const uint64_t nowUs = getMonotonicMicroTime().value;
+            if(nowUs >= deadlineUs) {
+               errno = ETIMEDOUT;
+               return -1;
+            }
+            const int remainingMs = static_cast<int>(
+               std::min<uint64_t>(((deadlineUs - nowUs) + UINT64_C(999)) / UINT64_C(1000),
+                                  static_cast<uint64_t>(INT_MAX)));
+            struct pollfd pfd;
+            pfd.fd      = controlSocket;
+            pfd.events  = POLLOUT;
+            pfd.revents = 0;
+            const int pr = ext_poll(&pfd, 1, remainingMs);
+            if(pr == 0) {
+               errno = ETIMEDOUT;
+               return -1;
+            }
+            if(pr < 0) {
+               if(errno == EINTR) {
+                  continue;
+               }
+               return -1;
+            }
+            if((pfd.revents & POLLNVAL) ||
+               ((pfd.revents & (POLLERR|POLLHUP)) && !(pfd.revents & POLLOUT))) {
+               errno = ECONNRESET;
+               return -1;
+            }
+            continue;
+         }
+      }
+      return -1;
+   }
+   return static_cast<ssize_t>(totalSent);
 }
 
 
@@ -953,7 +1020,8 @@ bool awaitNetPerfMeterAcknowledge(MessageReader* messageReader,
 
 
 // ###### Upload file #######################################################
-static bool uploadOutputFile(const int         controlSocket,
+static bool uploadOutputFile(MessageReader*    messageReader,
+                             const int         controlSocket,
                              const OutputFile& outputFile)
 {
    char                 messageBuffer[sizeof(NetPerfMeterResults) +
@@ -989,11 +1057,21 @@ static bool uploadOutputFile(const int         controlSocket,
 
       // ====== Transmit chunk ==============================================
       if(sendControlMessage(controlSocket, resultsMsg, sizeof(NetPerfMeterResults) + bytes) < 0) {
+         const int savedErrno = errno;
+         if(savedErrno == ETIMEDOUT) {
+            const std::string peerStr = messageReader->formatSocketEndpoint(controlSocket);
+            LOG_WARNING
+            // TRANSLATORS: Warning when uploading measurement results times out on a stalled control socket. Placeholders: {} 1: timeout in ms, 2: socket descriptor, 3: remote endpoint.
+            stdlog << formatText(gettext("Timeout ({} ms) uploading results on socket {} to {}!"),
+                                 gControlTimeoutMs, controlSocket, peerStr) << "\n";
+            LOG_END
+         }
          LOG_ERROR
          // TRANSLATORS: Error message when uploading measurement results fails. Placeholders: {} 1: socket descriptor, 2: strerror() message.
          stdlog << formatText(gettext("Unable to upload results on socket {}: {}!"),
-                              controlSocket, strerror(errno)) << "\n";
+                              controlSocket, strerror(savedErrno)) << "\n";
          LOG_END
+         errno   = savedErrno;
          success = false;
          break;
       }
@@ -1001,10 +1079,11 @@ static bool uploadOutputFile(const int         controlSocket,
 
    // ====== Check results ==================================================
    if(!success) {
+      const int savedErrno = errno;
       LOG_WARNING
       // TRANSLATORS: Warning message when uploading results fails. Placeholders: {} 1: socket descriptor, 2: strerror() message.
       stdlog << formatText(gettext("Unable to upload results on socket {} (errno={})!"),
-                           controlSocket, strerror(errno)) << "\n";
+                           controlSocket, strerror(savedErrno)) << "\n";
       LOG_END
       ext_shutdown(controlSocket, SHUT_RDWR);
    }
@@ -1016,8 +1095,9 @@ static bool uploadOutputFile(const int         controlSocket,
 
 
 // ###### Upload per-flow statistics file ###################################
-static bool uploadResults(const int controlSocket,
-                          Flow*     flow)
+static bool uploadResults(MessageReader* messageReader,
+                          const int      controlSocket,
+                          Flow*          flow)
 {
    bool success = false;
    try {
@@ -1043,7 +1123,7 @@ static bool uploadResults(const int controlSocket,
                    NETPERFMETER_STATUS_OKAY);
       if(success) {
          if(flow->getVectorFile().exists()) {
-            success = uploadOutputFile(controlSocket, flow->getVectorFile());
+            success = uploadOutputFile(messageReader, controlSocket, flow->getVectorFile());
          }
       }
    }
@@ -1254,13 +1334,14 @@ static bool handleNetPerfMeterRemoveFlow(MessageReader*                       me
       }
       catch(...) {
       }
+      bool uploadOkay = true;
       if(flow->getVectorFile().exists()) {
-         uploadResults(controlSocket, flow);
+         uploadOkay = uploadResults(messageReader, controlSocket, flow);
       }
 
       delete flow;
+      return uploadOkay;
    }
-   return true;
 }
 
 
@@ -1400,18 +1481,19 @@ static bool handleNetPerfMeterStop(MessageReader*                 messageReader,
                                                    NETPERFMETER_STATUS_ERROR);
 
    // ====== Upload results =================================================
+   bool uploadOkay = true;
    if(measurement) {
       if(success) {
          if(measurement->getVectorFile().exists()) {
-            uploadOutputFile(controlSocket, measurement->getVectorFile());
+            uploadOkay = uploadOutputFile(messageReader, controlSocket, measurement->getVectorFile());
          }
-         if(measurement->getScalarFile().exists()) {
-            uploadOutputFile(controlSocket, measurement->getScalarFile());
+         if(uploadOkay && measurement->getScalarFile().exists()) {
+            uploadOkay = uploadOutputFile(messageReader, controlSocket, measurement->getScalarFile());
          }
       }
       delete measurement;
    }
-   return true;
+   return uploadOkay;
 }
 
 

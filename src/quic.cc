@@ -34,12 +34,17 @@
 #include "loglevel.h"
 
 #include <algorithm>
+#include <cerrno>
+#include <chrono>
+#include <condition_variable>
 #include <cstdint>
 #include <cstring>
 #include <iostream>
 #include <map>
 #include <memory>
 #include <mutex>
+#include <sys/time.h>
+#include <thread>
 #include <type_traits>
 
 
@@ -71,6 +76,83 @@ struct SessionDeleter
 
 using CredentialsPtr = std::unique_ptr<std::remove_pointer_t<gnutls_certificate_credentials_t>, CredentialsDeleter>;
 using SessionPtr     = std::unique_ptr<std::remove_pointer_t<gnutls_session_t>, SessionDeleter>;
+
+const char* safeGnutlsStrerror(const int error) noexcept
+{
+   const char* msg = gnutls_strerror(error);
+   return (msg != nullptr) ? msg : "(unknown TLS error)";
+}
+
+struct ScopedQuicHandshakeTimeouts
+{
+   int                     sd{-1};
+   timeval                 prevRcv{};
+   timeval                 prevSnd{};
+   bool                    hadRcv{false};
+   bool                    hadSnd{false};
+   std::mutex              watchdogMutex;
+   std::condition_variable watchdogCV;
+   bool                    finished{false};
+   std::thread             watchdogThread;
+
+   ScopedQuicHandshakeTimeouts(const int socketFD, const unsigned int timeoutMs)
+      : sd(socketFD)
+   {
+#if defined(SO_RCVTIMEO) && defined(SO_SNDTIMEO)
+      if(sd >= 0) {
+         socklen_t rcvLen = sizeof(prevRcv);
+         if(ext_getsockopt(sd, SOL_SOCKET, SO_RCVTIMEO, &prevRcv, &rcvLen) == 0) {
+            hadRcv = true;
+         }
+         socklen_t sndLen = sizeof(prevSnd);
+         if(ext_getsockopt(sd, SOL_SOCKET, SO_SNDTIMEO, &prevSnd, &sndLen) == 0) {
+            hadSnd = true;
+         }
+         timeval tv{};
+         tv.tv_sec  = static_cast<decltype(tv.tv_sec)>(timeoutMs / 1000U);
+         tv.tv_usec = static_cast<decltype(tv.tv_usec)>((timeoutMs % 1000U) * 1000U);
+         ext_setsockopt(sd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
+         ext_setsockopt(sd, SOL_SOCKET, SO_SNDTIMEO, &tv, sizeof(tv));
+      }
+#endif
+      if((sd >= 0) && (timeoutMs > 0U)) {
+         const unsigned int hardDeadlineMs = timeoutMs + 250U;
+         watchdogThread = std::thread([this, hardDeadlineMs]() {
+            std::unique_lock<std::mutex> lock(watchdogMutex);
+            if(!watchdogCV.wait_for(lock,
+                                    std::chrono::milliseconds(hardDeadlineMs),
+                                    [this]() { return finished; })) {
+               ext_shutdown(sd, SHUT_RDWR);
+            }
+         });
+      }
+   }
+
+   ~ScopedQuicHandshakeTimeouts()
+   {
+      {
+         std::lock_guard<std::mutex> lock(watchdogMutex);
+         finished = true;
+      }
+      watchdogCV.notify_all();
+      if(watchdogThread.joinable()) {
+         watchdogThread.join();
+      }
+#if defined(SO_RCVTIMEO) && defined(SO_SNDTIMEO)
+      if(sd >= 0) {
+         if(hadRcv) {
+            ext_setsockopt(sd, SOL_SOCKET, SO_RCVTIMEO, &prevRcv, sizeof(prevRcv));
+         }
+         if(hadSnd) {
+            ext_setsockopt(sd, SOL_SOCKET, SO_SNDTIMEO, &prevSnd, sizeof(prevSnd));
+         }
+      }
+#endif
+   }
+
+   ScopedQuicHandshakeTimeouts(const ScopedQuicHandshakeTimeouts&) = delete;
+   ScopedQuicHandshakeTimeouts& operator=(const ScopedQuicHandshakeTimeouts&) = delete;
+};
 
 
 void logQuicConnectionClose(const int sd, const bool toStdErr)
@@ -117,7 +199,7 @@ int quicServerHandshake(const int sd, const QuicTlsConfig& config)
    if(error < 0) {
       LOG_ERROR
       // TRANSLATORS: Error message when TLS setup fails. {} is the GnuTLS error string.
-      stdlog << formatText(gettext("TLS setup failed: {}"), gnutls_strerror(error)) << "\n";
+      stdlog << formatText(gettext("TLS setup failed: {}"), safeGnutlsStrerror(error)) << "\n";
       LOG_END
       return error;
    }
@@ -143,7 +225,7 @@ int quicServerHandshake(const int sd, const QuicTlsConfig& config)
       LOG_ERROR
       // TRANSLATORS: Error message when TLS server certificate/key fails to load. Placeholders: {} 1: cert path, 2: key path, 3: GnuTLS error string.
       stdlog << formatText(gettext("Loading server certificate from {} and key from {} failed: {}"),
-                           config.certFile, config.keyFile, gnutls_strerror(error)) << "\n";
+                           config.certFile, config.keyFile, safeGnutlsStrerror(error)) << "\n";
       LOG_END
       return error;
    }
@@ -157,7 +239,7 @@ int quicServerHandshake(const int sd, const QuicTlsConfig& config)
    if(error < 0) {
       LOG_ERROR
       // TRANSLATORS: Error message when TLS setup fails. {} is the GnuTLS error string.
-      stdlog << formatText(gettext("TLS setup failed: {}"), gnutls_strerror(error)) << "\n";
+      stdlog << formatText(gettext("TLS setup failed: {}"), safeGnutlsStrerror(error)) << "\n";
       LOG_END
       return error;
    }
@@ -186,6 +268,8 @@ int quicServerHandshake(const int sd, const QuicTlsConfig& config)
    }
    if(error == 0) {
       gnutls_transport_set_int(session.get(), sd);
+      gnutls_handshake_set_timeout(session.get(), 2500U);
+      ScopedQuicHandshakeTimeouts ioTimeouts(sd, 2500U);
       error = quic_handshake(session.get());
    }
    if((error == 0) && (config.alpn != nullptr)) {
@@ -197,7 +281,7 @@ int quicServerHandshake(const int sd, const QuicTlsConfig& config)
    if(error != 0) {
       LOG_ERROR
       // TRANSLATORS: Error message when TLS setup fails. {} is the GnuTLS error string.
-      stdlog << formatText(gettext("TLS setup failed: {}"), gnutls_strerror(error)) << "\n";
+      stdlog << formatText(gettext("TLS setup failed: {}"), safeGnutlsStrerror(error)) << "\n";
       if(error < 0) {
          logQuicConnectionClose(sd, false);
       }
@@ -214,7 +298,7 @@ int quicClientHandshake(const int sd, const QuicTlsConfig& config)
    int error = gnutls_certificate_allocate_credentials(&rawCred);
    if(error < 0) {
       // TRANSLATORS: Error message when TLS setup fails. {} is the GnuTLS error string.
-      std::cerr << formatText(gettext("ERROR: TLS setup failed: {}"), gnutls_strerror(error)) << "\n";
+      std::cerr << formatText(gettext("ERROR: TLS setup failed: {}"), safeGnutlsStrerror(error)) << "\n";
       return error;
    }
    CredentialsPtr credentials(rawCred);
@@ -234,7 +318,7 @@ int quicClientHandshake(const int sd, const QuicTlsConfig& config)
       if(loadedCAs < 0) {
          // TRANSLATORS: Error message when system CA certificates fail to load. {} is the GnuTLS error string.
          std::cerr << formatText(gettext("ERROR: Loading system CA certificates failed: {}"),
-                                 gnutls_strerror(loadedCAs)) << "\n";
+                                 safeGnutlsStrerror(loadedCAs)) << "\n";
          return loadedCAs;
       }
    }
@@ -246,7 +330,7 @@ int quicClientHandshake(const int sd, const QuicTlsConfig& config)
       if(error < 0) {
          // TRANSLATORS: Error message when TLS client certificate/key fails to load. Placeholders: {} 1: cert path, 2: key path, 3: GnuTLS error string.
          std::cerr << formatText(gettext("ERROR: Loading client certificate from {} and key from {} failed: {}"),
-                                 config.certFile, config.keyFile, gnutls_strerror(error)) << "\n";
+                                 config.certFile, config.keyFile, safeGnutlsStrerror(error)) << "\n";
          return error;
       }
    }
@@ -258,7 +342,7 @@ int quicClientHandshake(const int sd, const QuicTlsConfig& config)
                        GNUTLS_NO_END_OF_EARLY_DATA);
    if(error < 0) {
       // TRANSLATORS: Error message when TLS setup fails. {} is the GnuTLS error string.
-      std::cerr << formatText(gettext("ERROR: TLS setup failed: {}"), gnutls_strerror(error)) << "\n";
+      std::cerr << formatText(gettext("ERROR: TLS setup failed: {}"), safeGnutlsStrerror(error)) << "\n";
       return error;
    }
    SessionPtr session(rawSession);
@@ -283,6 +367,8 @@ int quicClientHandshake(const int sd, const QuicTlsConfig& config)
          error = quic_session_set_data(session.get(), config.ticketIn, config.ticketInLength);
       }
       if(error == 0) {
+         gnutls_handshake_set_timeout(session.get(), 10000U);
+         ScopedQuicHandshakeTimeouts ioTimeouts(sd, 10000U);
          error = quic_handshake(session.get());
       }
       if((error == 0) && (config.ticketOut != nullptr) && (config.ticketOutLength != nullptr)) {
@@ -292,7 +378,7 @@ int quicClientHandshake(const int sd, const QuicTlsConfig& config)
 
    if(error != 0) {
       // TRANSLATORS: Error message when TLS setup fails. {} is the GnuTLS error string.
-      std::cerr << formatText(gettext("ERROR: TLS setup failed: {}"), gnutls_strerror(error)) << "\n";
+      std::cerr << formatText(gettext("ERROR: TLS setup failed: {}"), safeGnutlsStrerror(error)) << "\n";
       if(error < 0) {
          logQuicConnectionClose(sd, true);
       }
@@ -327,34 +413,27 @@ bool configureQuicKeepAlive(const int      sd,
                             const uint64_t hbAssocMaxRtx,
                             const bool     setIdleTimeout)
 {
-   const uint64_t effectiveHbMs = (hbIntervalMs == 0) ? 0ULL :
-                                     std::max<uint64_t>(hbIntervalMs, 5000ULL);
-   if((hbIntervalMs > 0) && (hbIntervalMs < 5000ULL)) {
-      LOG_WARNING
-      // TRANSLATORS: Warning when QUIC keep-alive interval is clamped up to 5000 ms (QUIC_MIN_PROBE_TIMEOUT). Placeholders: {} 1: milliseconds, 2: socket fd.
-      stdlog << formatText(gettext("QUIC keep-alive minimum probe interval is 5000 ms; clamping {} ms on socket {}!"),
-                           hbIntervalMs, sd) << "\n";
-      LOG_END
-   }
-
-   bool        configOk         = false;
    quic_config quicConfig;
    socklen_t   quicConfigLength = sizeof(quicConfig);
    std::memset(&quicConfig, 0, sizeof(quicConfig));
-   if(ext_getsockopt(sd, SOL_QUIC, QUIC_SOCKOPT_CONFIG, &quicConfig, &quicConfigLength) == 0) {
-      const uint64_t probeIntervalUs = effectiveHbMs * 1000ULL;
-      quicConfig.keepalive_probe_interval = static_cast<uint32_t>(
-         std::min<uint64_t>(probeIntervalUs, UINT32_MAX));
-      configOk = (ext_setsockopt(sd, SOL_QUIC, QUIC_SOCKOPT_CONFIG, &quicConfig, quicConfigLength) == 0);
+   if(ext_getsockopt(sd, SOL_QUIC, QUIC_SOCKOPT_CONFIG, &quicConfig, &quicConfigLength) < 0) {
+      return false;
+   }
+   const uint64_t probeIntervalUs = hbIntervalMs * 1000ULL;
+   quicConfig.keepalive_probe_interval = static_cast<uint32_t>(
+      std::min<uint64_t>(probeIntervalUs, UINT32_MAX));
+   if(ext_setsockopt(sd, SOL_QUIC, QUIC_SOCKOPT_CONFIG, &quicConfig, quicConfigLength) < 0) {
+      return false;
    }
 
-   bool idleOk = true;
    if(setIdleTimeout) {
-      const uint64_t idleTimeoutMs = (effectiveHbMs == 0) ? 0ULL :
-         (effectiveHbMs * hbAssocMaxRtx);
-      idleOk = configureQuicIdleTimeout(sd, idleTimeoutMs, true);
+      const uint64_t idleTimeoutMs = (hbIntervalMs == 0) ? 0ULL :
+         (hbIntervalMs * hbAssocMaxRtx);
+      if(!configureQuicIdleTimeout(sd, idleTimeoutMs, true)) {
+         return false;
+      }
    }
-   return configOk && idleOk;
+   return true;
 }
 
 
@@ -397,17 +476,31 @@ bool quicIsControlSocket(const int sd)
 // ###### Send control message over QUIC bidirectional stream 0 #############
 ssize_t quicSendControlMessage(const int sd, const void* buffer, const size_t length)
 {
-   uint32_t flags = 0;
+   uint32_t streamFlags = 0;
    {
       std::lock_guard<std::mutex> lock(gQuicControlMutex);
       const auto found = gQuicControlSockets.find(sd);
       if((found != gQuicControlSockets.end()) && found->second) {
-         flags         = MSG_QUIC_STREAM_NEW;
+         streamFlags   = MSG_QUIC_STREAM_NEW;
          found->second = false;
       }
    }
+   uint32_t flags = streamFlags;
+#if defined(MSG_DONTWAIT)
+   flags |= static_cast<uint32_t>(MSG_DONTWAIT);
+#endif
    // Stream ID 0 = client-initiated bidirectional stream ((0 << 2) | 0)
-   return quic_sendmsg(sd, buffer, length, 0, flags);
+   const ssize_t sent = quic_sendmsg(sd, buffer, length, 0, flags);
+   if((sent < 0) && (streamFlags != 0)) {
+      const int savedErrno = errno;
+      std::lock_guard<std::mutex> lock(gQuicControlMutex);
+      const auto found = gQuicControlSockets.find(sd);
+      if(found != gQuicControlSockets.end()) {
+         found->second = true;
+      }
+      errno = savedErrno;
+   }
+   return sent;
 }
 
 #endif
