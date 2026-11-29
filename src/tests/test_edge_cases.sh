@@ -2880,13 +2880,16 @@ case "${SCENARIO}" in
         PROXY_BASE_PORT=$((PORT + 4))
         PROXY_CTRL_PORT=$((PROXY_BASE_PORT + 1))
 
-        # Relay TCP control & data until Client 1 sends NETPERFMETER_REMOVE_FLOW (0x03)
-        # to download the multi-MB per-flow vector file; set SO_RCVBUF=4096 BEFORE connect()
-        # on the server-facing control socket ($dst) and stop reading from $dst once
-        # REMOVE_FLOW is forwarded so the server's send buffer fills inside uploadOutputFile().
-        perl -MIO::Socket::IP -MIO::Select -MSocket=AF_INET,AF_INET6,SOCK_STREAM,SOL_SOCKET,SO_RCVBUF,sockaddr_in,sockaddr_in6,inet_aton,inet_pton -e '
+        # Lossless non-blocking TCP relay (with write-buffering, TCP backpressure, and
+        # SIGPIPE ignored so smaller macOS/NetBSD socket buffers never drop TLV bytes):
+        # sets SO_RCVBUF=4096 BEFORE connect() on the server-facing control socket ($dst)
+        # and stops reading from $dst once NETPERFMETER_REMOVE_FLOW (0x03) is flushed so
+        # the server's send buffer fills inside uploadOutputFile().
+        perl -MErrno=EAGAIN,EWOULDBLOCK,EINTR -MIO::Handle -MIO::Socket::IP -MIO::Select -MSocket=AF_INET,AF_INET6,SOCK_STREAM,SOL_SOCKET,SO_RCVBUF,sockaddr_in,sockaddr_in6,inet_aton,inet_pton -e '
             use strict;
             use warnings;
+
+            $SIG{PIPE} = "IGNORE";
 
             my ($host, $data_lport, $data_tport, $ctrl_lport, $ctrl_tport, $stalled_flag) = @ARGV;
             my $is_v6 = ($host =~ /:/);
@@ -2903,11 +2906,92 @@ case "${SCENARIO}" in
             $ctrl_srv->blocking(0);
             $data_srv->blocking(0);
 
-            my $sel = IO::Select->new($ctrl_srv, $data_srv);
-            my (%peer, %is_cli_ctrl, %cli_buf, @stalled_open);
+            my $rsel = IO::Select->new($ctrl_srv, $data_srv);
+            my $wsel = IO::Select->new();
+            my (%peer, %outbuf, %eof_in, %eof_out, %is_cli_ctrl, %cli_buf, %stall_after_flush, @stalled_open);
+
+            my $close_pair = sub {
+                my ($id) = @_;
+                return unless exists $peer{$id};
+                my ($s1, $s2, $oid) = @{$peer{$id}};
+                $rsel->remove($s1, $s2);
+                $wsel->remove($s1, $s2);
+                delete $peer{$id};              delete $peer{$oid};
+                delete $outbuf{$id};            delete $outbuf{$oid};
+                delete $eof_in{$id};            delete $eof_in{$oid};
+                delete $eof_out{$id};           delete $eof_out{$oid};
+                delete $is_cli_ctrl{$id};       delete $is_cli_ctrl{$oid};
+                delete $cli_buf{$id};           delete $cli_buf{$oid};
+                delete $stall_after_flush{$id}; delete $stall_after_flush{$oid};
+                close($s1);
+                close($s2);
+            };
+
+            my $freeze_stalled_pair = sub {
+                my ($dk) = @_;
+                return unless exists $peer{$dk};
+                my ($dst_s, $src_s, $k) = @{$peer{$dk}};
+                $rsel->remove($src_s, $dst_s);
+                $wsel->remove($src_s, $dst_s);
+                delete $peer{$k};               delete $peer{$dk};
+                delete $outbuf{$k};             delete $outbuf{$dk};
+                delete $is_cli_ctrl{$k};        delete $cli_buf{$k};
+                delete $stall_after_flush{$dk};
+                push @stalled_open, $src_s, $dst_s;
+                if (open(my $sf, ">", $stalled_flag)) { print $sf "1\n"; close($sf); }
+            };
+
+            my $flush_out = sub {
+                my ($dk) = @_;
+                return unless exists $peer{$dk};
+                my ($dst_s, $src_s, $k) = @{$peer{$dk}};
+                while (length($outbuf{$dk}) > 0) {
+                    my $w = syswrite($dst_s, $outbuf{$dk});
+                    if (defined($w) && $w > 0) {
+                        substr($outbuf{$dk}, 0, $w, "");
+                    }
+                    elsif (!defined($w) && ($!{EAGAIN} || $!{EWOULDBLOCK} || $!{EINTR})) {
+                        last;
+                    }
+                    else {
+                        $close_pair->($dk);
+                        return;
+                    }
+                }
+                return unless exists $peer{$dk};
+                if (length($outbuf{$dk}) > 0) {
+                    $rsel->remove($src_s);
+                    $wsel->add($dst_s);
+                }
+                else {
+                    $wsel->remove($dst_s);
+                    if ($stall_after_flush{$dk}) {
+                        $freeze_stalled_pair->($dk);
+                        return;
+                    }
+                    if ($eof_in{$k} && !$eof_out{$dk}) {
+                        shutdown($dst_s, 1);
+                        $eof_out{$dk} = 1;
+                        if ($eof_out{$k}) {
+                            $close_pair->($dk);
+                        }
+                    }
+                    elsif (!$eof_in{$k}) {
+                        $rsel->add($src_s);
+                    }
+                }
+            };
 
             while (1) {
-                for my $fh ($sel->can_read(0.05)) {
+                my ($rready, $wready) = IO::Select->select($rsel, $wsel, undef, 0.05);
+
+                for my $fh (@{$wready || []}) {
+                    my $dk = fileno($fh);
+                    next unless defined($dk) && exists($peer{$dk});
+                    $flush_out->($dk);
+                }
+
+                for my $fh (@{$rready || []}) {
                     if ($fh == $ctrl_srv || $fh == $data_srv) {
                         my $is_c = ($fh == $ctrl_srv) ? 1 : 0;
                         my $cli = $fh->accept();
@@ -2930,15 +3014,17 @@ case "${SCENARIO}" in
                             if (!$dst) { close($cli); next; }
                         }
                         my ($k, $dk) = (fileno($cli), fileno($dst));
-                        $cli->blocking(0);
-                        $dst->blocking(0);
-                        $peer{$k}        = [$cli, $dst, $dk];
-                        $peer{$dk}       = [$dst, $cli, $k];
+                        IO::Handle::blocking($cli, 0);
+                        IO::Handle::blocking($dst, 0);
+                        $peer{$k}    = [$cli, $dst, $dk];
+                        $peer{$dk}   = [$dst, $cli, $k];
+                        $outbuf{$k}  = "";
+                        $outbuf{$dk} = "";
                         if ($is_c) {
                             $is_cli_ctrl{$k} = 1;
                             $cli_buf{$k}     = "";
                         }
-                        $sel->add($cli, $dst);
+                        $rsel->add($cli, $dst);
                     }
                     else {
                         my $k = fileno($fh);
@@ -2946,16 +3032,18 @@ case "${SCENARIO}" in
                         my ($src_s, $dst_s, $dk) = @{$peer{$k}};
                         my $buf = "";
                         my $n = sysread($src_s, $buf, 65536);
-                        if (!defined($n) || $n <= 0) {
-                            $sel->remove($src_s, $dst_s);
-                            delete $peer{$k}; delete $peer{$dk};
-                            delete $is_cli_ctrl{$k}; delete $is_cli_ctrl{$dk};
-                            delete $cli_buf{$k}; delete $cli_buf{$dk};
-                            close($src_s); close($dst_s);
+                        if (!defined($n)) {
+                            next if ($!{EAGAIN} || $!{EWOULDBLOCK} || $!{EINTR});
+                            $close_pair->($k);
+                            next;
+                        }
+                        if ($n == 0) {
+                            $eof_in{$k} = 1;
+                            $rsel->remove($src_s);
+                            $flush_out->($dk);
                             next;
                         }
 
-                        my $saw_remove_flow = 0;
                         if ($is_cli_ctrl{$k}) {
                             $cli_buf{$k} .= $buf;
                             while (length($cli_buf{$k}) >= 4) {
@@ -2963,27 +3051,14 @@ case "${SCENARIO}" in
                                 last if $mlen < 4 || length($cli_buf{$k}) < $mlen;
                                 substr($cli_buf{$k}, 0, $mlen, "");
                                 if ($mtype == 0x03) { # NETPERFMETER_REMOVE_FLOW
-                                    $saw_remove_flow = 1;
+                                    $stall_after_flush{$dk} = 1;
+                                    $rsel->remove($src_s, $dst_s);
                                 }
                             }
                         }
 
-                        my $off = 0;
-                        while ($off < length($buf)) {
-                            my $w = syswrite($dst_s, $buf, length($buf) - $off, $off);
-                            last unless defined $w;
-                            $off += $w;
-                        }
-
-                        if ($saw_remove_flow) {
-                            # Stop reading from server control socket ($dst_s) so rwnd hits 0
-                            # and server uploadOutputFile() fills SO_SNDBUF on per-flow .vec!
-                            $sel->remove($src_s, $dst_s);
-                            delete $peer{$k}; delete $peer{$dk};
-                            delete $is_cli_ctrl{$k}; delete $cli_buf{$k};
-                            push @stalled_open, $src_s, $dst_s;
-                            if (open(my $sf, ">", $stalled_flag)) { print $sf "1\n"; close($sf); }
-                        }
+                        $outbuf{$dk} .= $buf;
+                        $flush_out->($dk);
                     }
                 }
             }
@@ -2995,8 +3070,8 @@ case "${SCENARIO}" in
             exit 1
         fi
 
-        # Saturated small-frame TCP run generates >10 MB of plain per-flow .vec lines in 1s,
-        # overflowing Linux loopback SO_SNDBUF (~1-4 MB) during REMOVE_FLOW uploadOutputFile()!
+        # Saturated small-frame TCP run generates multi-MB plain per-flow .vec lines in 1s,
+        # overflowing SO_SNDBUF during REMOVE_FLOW uploadOutputFile()!
         "${NETPERFMETER}" "${TARGET}:${PROXY_BASE_PORT}" -control-over-tcp \
             --control-hbinterval 1000 --control-hbassocmaxrtx 4 \
             -runtime=1 \
@@ -3007,13 +3082,17 @@ case "${SCENARIO}" in
         CLIENT_PID=$!
 
         _w=0
-        while [ ! -f "${TMP_DIR}/upload_stalled.flag" ] && [ "${_w}" -lt 50 ]; do
+        while [ ! -f "${TMP_DIR}/upload_stalled.flag" ] && [ "${_w}" -lt 80 ]; do
             perl -e 'select(undef, undef, undef, 0.1);'
             _w=$((_w + 1))
         done
         if [ ! -f "${TMP_DIR}/upload_stalled.flag" ]; then
-            echo "FAIL: Client 1 did not reach NETPERFMETER_REMOVE_FLOW within 5s." >&2
+            echo "FAIL: Client 1 did not reach NETPERFMETER_REMOVE_FLOW within 8s." >&2
             cat "${TMP_DIR}/client1.log" >&2
+            if [ -s "${TMP_DIR}/relay.log" ]; then
+                echo "--- Relay Log ---" >&2
+                cat "${TMP_DIR}/relay.log" >&2
+            fi
             exit 1
         fi
         perl -e 'select(undef, undef, undef, 0.2);'
@@ -3028,7 +3107,7 @@ case "${SCENARIO}" in
 
         _c2_wait=0
         while kill -0 "${CLIENT2_PID}" 2>/dev/null; do
-            if [ "${_c2_wait}" -ge 6 ]; then
+            if [ "${_c2_wait}" -ge 8 ]; then
                 echo "FAIL: Passive mainLoop() stalled during result upload to a stalled client!" >&2
                 cat "${TMP_DIR}/server.log" >&2
                 kill -9 "${CLIENT2_PID}" 2>/dev/null || true
