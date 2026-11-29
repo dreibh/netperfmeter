@@ -48,6 +48,7 @@
 #endif
 #include <signal.h>
 #include <sstream>
+#include <sys/time.h>
 #include <thread>
 
 
@@ -355,7 +356,7 @@ void Flow::deactivate(const bool asyncStop)
           break;
       }
 
-      if((SocketDescriptor >= 0) && (!socketStillShared)) {
+      if((SocketDescriptor >= 0) && ((!socketStillShared) || (!asyncStop))) {
          if(TrafficSpec.Protocol == IPPROTO_UDP) {
             // NOTE: There is only one UDP socket. We cannot close it here!
          }
@@ -1170,6 +1171,21 @@ bool Flow::configureSocket(const int             socketDescriptor,
    }
 #if defined(HAVE_SCTP)
    else if(TrafficSpec.Protocol == IPPROTO_SCTP) {
+#if defined(SO_SNDTIMEO)
+      struct timeval sndTimeo;
+      sndTimeo.tv_sec  = 0;
+      sndTimeo.tv_usec = 200000;   // 200 ms: wakes exclusive sctp_wait_for_sndbuf() waiters on ABORT
+      if(ext_setsockopt(socketDescriptor, SOL_SOCKET, SO_SNDTIMEO,
+                        reinterpret_cast<const char*>(&sndTimeo), sizeof(sndTimeo)) < 0) {
+         if((errno != ENOPROTOOPT) && (errno != EOPNOTSUPP)) {
+            LOG_WARNING
+            // TRANSLATORS: Warning message when setsockopt(SO_SNDTIMEO) fails on SCTP socket. Placeholders: {} 1: socket fd, 2: strerror() message.
+            stdlog << formatText(gettext("Unable to configure send timeout (SO_SNDTIMEO option) on SCTP socket {}: {}!"),
+                                 socketDescriptor, strerror(errno)) << "\n";
+            LOG_END
+         }
+      }
+#endif
       if(TrafficSpec.NoDelay) {
          const int noDelayOption = 1;
          if(ext_setsockopt(socketDescriptor, IPPROTO_SCTP, SCTP_NODELAY, reinterpret_cast<const char*>(&noDelayOption), sizeof(noDelayOption)) < 0) {

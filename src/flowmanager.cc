@@ -35,6 +35,7 @@
 #include "tools.h"
 
 #include <chrono>
+#include <cmath>
 #include <cinttypes>
 #include <cstdint>
 #include <cstring>
@@ -96,6 +97,15 @@ FlowManager::~FlowManager()
       WakeupPipe[1] = -1;
    }
 
+   // ====== Clean up flows =================================================
+   for(auto* flow : FlowSet) {
+      flow->setMeasurement(nullptr);
+      flow->deactivate(true);
+   }
+   while(!FlowSet.empty()) {
+      delete FlowSet.back();
+   }
+
    // ====== Clean up measurements ==========================================
    std::map<std::pair<int, uint64_t>, Measurement*>::iterator measurementIterator = MeasurementSet.begin();
    while(measurementIterator != MeasurementSet.end()) {
@@ -104,17 +114,15 @@ FlowManager::~FlowManager()
       delete measurement;
    }
 
-   // ====== Clean up flows =================================================
-   while(!FlowSet.empty()) {
-      delete FlowSet.back();
-   }
-
    // ====== Clean up unidentified sockets ==================================
    std::map<int, UnidentifiedSocket*>::iterator udSocketsIterator = UnidentifiedSockets.begin();
    while(udSocketsIterator != UnidentifiedSockets.end()) {
       UnidentifiedSocket* ud = udSocketsIterator->second;
       udSocketsIterator = UnidentifiedSockets.erase(udSocketsIterator);
       assure(Reader.deregisterSocket(ud->SocketDescriptor) == true);
+      if(ud->Protocol != IPPROTO_UDP) {
+         ext_shutdown(ud->SocketDescriptor, SHUT_RDWR);
+      }
       ext_close(ud->SocketDescriptor);
       delete ud;
    }
@@ -1043,6 +1051,9 @@ void FlowManager::run()
                const bool deregisteredFromReader =
                   Reader.deregisterSocket(ud->SocketDescriptor);
                if(ud->ToBeClosed && deregisteredFromReader) {
+                  if(ud->Protocol != IPPROTO_UDP) {
+                     ext_shutdown(ud->SocketDescriptor, SHUT_RDWR);
+                  }
                   ext_close(ud->SocketDescriptor);
                }
                delete ud;
@@ -1248,6 +1259,9 @@ void FlowManager::run()
                         }
                         assure(deregisteredFromReader);
                         if(deregisteredFromReader) {
+                           if(protocol != IPPROTO_UDP) {
+                              ext_shutdown(brokenSD, SHUT_RDWR);
+                           }
                            ext_close(brokenSD);
                         }
                      }
@@ -1329,6 +1343,9 @@ void FlowManager::run()
                      const bool deregisteredFromReader =
                         Reader.deregisterSocket(ud->SocketDescriptor);
                      if(ud->ToBeClosed && deregisteredFromReader) {
+                        if(ud->Protocol != IPPROTO_UDP) {
+                           ext_shutdown(ud->SocketDescriptor, SHUT_RDWR);
+                        }
                         ext_close(ud->SocketDescriptor);
                      }
                      delete ud;

@@ -1548,6 +1548,1119 @@ case "${SCENARIO}" in
         fi
         ;;
 
+    # 7. Saturated sender blocked in send() when peer sends FIN (rwnd=0) must not hang on teardown
+    tcp_stalled_sendbuf_disconnect)
+        "${NETPERFMETER}" "${PORT}" -control-over-tcp -no-control-over-sctp -no-control-over-quic \
+            >"${TMP_DIR}/server.log" 2>&1 &
+        SERVER_PID=$!
+
+        if ! wait_for_listener "${ADDRESS}" "${CONTROL_PORT}" "tcp" 5; then
+            exit 1
+        fi
+        if ! wait_for_listener "${ADDRESS}" "${PORT}" "tcp" 5; then
+            exit 1
+        fi
+
+        PROXY_BASE_PORT=$((PORT + 4))
+        PROXY_CTRL_PORT=$((PROXY_BASE_PORT + 1))
+
+        # Relay TCP control normally, but on TCP data forward only the 26-byte
+        # NETPERFMETER_IDENTIFY_FLOW message, stop reading so the client's SO_SNDBUF
+        # fills and blocks ext_send(), and 0.6s later send a clean FIN (SHUT_WR)
+        # while keeping both sockets open so the kernel advertises rwnd=0 without RST.
+        perl -MIO::Socket::IP -MIO::Select -MSocket=SOL_SOCKET,SO_RCVBUF -MTime::HiRes=time -e '
+            use strict;
+            use warnings;
+
+            my ($host, $data_lport, $data_tport, $ctrl_lport, $ctrl_tport) = @ARGV;
+
+            my $ctrl_srv = IO::Socket::IP->new(
+                LocalHost => $host, LocalPort => $ctrl_lport,
+                Proto => "tcp", Listen => 5, ReuseAddr => 1
+            ) or die "ctrl listen: $!";
+            my $data_srv = IO::Socket::IP->new(
+                LocalHost => $host, LocalPort => $data_lport,
+                Proto => "tcp", Listen => 5, ReuseAddr => 1
+            ) or die "data listen: $!";
+
+            $ctrl_srv->blocking(0);
+            $data_srv->blocking(0);
+
+            my $sel = IO::Select->new($ctrl_srv, $data_srv);
+            my (%peer, %is_cli_data, %fwd_bytes, @stalled_cli, @stalled_dst);
+            my $send_fin_at;
+
+            while (1) {
+                my @ready = $sel->can_read(0.05);
+                my $now = time();
+
+                if (defined($send_fin_at) && $now >= $send_fin_at) {
+                    for my $s (@stalled_cli) {
+                        shutdown($s, 1); # SHUT_WR -> sends FIN with rwnd=0 (no RST)
+                    }
+                    $send_fin_at = undef;
+                }
+
+                for my $fh (@ready) {
+                    if ($fh == $ctrl_srv || $fh == $data_srv) {
+                        my $is_d = ($fh == $data_srv) ? 1 : 0;
+                        my $cli = $fh->accept();
+                        next unless $cli;
+                        my $k = fileno($cli);
+                        if ($is_d) {
+                            setsockopt($cli, SOL_SOCKET, SO_RCVBUF, pack("i", 4096));
+                        }
+                        my $dst = IO::Socket::IP->new(
+                            PeerHost => $host,
+                            PeerPort => ($is_d ? $data_tport : $ctrl_tport),
+                            Proto    => "tcp"
+                        );
+                        if (!$dst) { close($cli); next; }
+                        my $dk = fileno($dst);
+                        $cli->blocking(0);
+                        $dst->blocking(0);
+                        $peer{$k}  = [$cli, $dst, $dk];
+                        $peer{$dk} = [$dst, $cli, $k];
+                        if ($is_d) {
+                            $is_cli_data{$k} = 1;
+                            $fwd_bytes{$k}   = 0;
+                        }
+                        $sel->add($cli, $dst);
+                    }
+                    else {
+                        my $k = fileno($fh);
+                        next unless defined($k) && exists($peer{$k});
+                        my ($src_s, $dst_s, $dk) = @{$peer{$k}};
+                        my $rem = $is_cli_data{$k} ? (26 - $fwd_bytes{$k}) : 65536;
+                        my $buf = "";
+                        my $n = sysread($src_s, $buf, $rem);
+                        if (!defined($n) || $n <= 0) {
+                            $sel->remove($src_s, $dst_s);
+                            delete $peer{$k}; delete $peer{$dk};
+                            delete $is_cli_data{$k}; delete $is_cli_data{$dk};
+                            delete $fwd_bytes{$k}; delete $fwd_bytes{$dk};
+                            close($src_s); close($dst_s);
+                            next;
+                        }
+                        my $off = 0;
+                        while ($off < length($buf)) {
+                            my $w = syswrite($dst_s, $buf, length($buf) - $off, $off);
+                            last unless defined $w;
+                            $off += $w;
+                        }
+                        if ($is_cli_data{$k}) {
+                            $fwd_bytes{$k} += length($buf);
+                            if ($fwd_bytes{$k} >= 26) {
+                                # Stop reading from client data socket so SO_SNDBUF fills
+                                # and ext_send() blocks; keep both sockets open (no RST).
+                                $sel->remove($src_s, $dst_s);
+                                delete $peer{$k}; delete $peer{$dk};
+                                delete $is_cli_data{$k}; delete $fwd_bytes{$k};
+                                push @stalled_cli, $src_s;
+                                push @stalled_dst, $dst_s;
+                                $send_fin_at = $now + 0.6 unless defined $send_fin_at;
+                            }
+                        }
+                    }
+                }
+            }
+        ' "${ADDRESS}" "${PROXY_BASE_PORT}" "${PORT}" "${PROXY_CTRL_PORT}" "${CONTROL_PORT}" \
+            >"${TMP_DIR}/relay.log" 2>&1 &
+        RELAY_PID=$!
+
+        if ! wait_for_listener "${ADDRESS}" "${PROXY_CTRL_PORT}" "tcp" 5; then
+            exit 1
+        fi
+
+        "${NETPERFMETER}" "${TARGET}:${PROXY_BASE_PORT}" -control-over-tcp \
+            --loglevel=0 -runtime=15 \
+            -scalar="${TMP_DIR}/stalled.sca" \
+            -vector="${TMP_DIR}/stalled.vec" \
+            -tcp const0:const16000:const0:const0:sndbuf=16384:error_on_abort=on \
+            >"${TMP_DIR}/client.log" 2>&1 &
+        CLIENT_PID=$!
+
+        # FIN arrives at ~0.6s and triggers error_on_abort=on Shutdown;
+        # without the fix, client stalls in delete flow before 'Stopped measurement'.
+        _waited=0
+        while [ "${_waited}" -lt 8 ]; do
+            if ! kill -0 "${CLIENT_PID}" 2>/dev/null; then
+                break
+            fi
+            sleep 1
+            _waited=$((_waited + 1))
+        done
+
+        if kill -0 "${CLIENT_PID}" 2>/dev/null; then
+            echo "FAIL: Active client stalled during teardown while sender thread was blocked in send()!" >&2
+            echo "--- Client Log ---" >&2
+            cat "${TMP_DIR}/client.log" >&2
+            echo "--- Server Log ---" >&2
+            cat "${TMP_DIR}/server.log" >&2
+            kill -9 "${CLIENT_PID}" 2>/dev/null || true
+            wait "${CLIENT_PID}" 2>/dev/null || true
+            CLIENT_PID=""
+            exit 1
+        fi
+
+        wait "${CLIENT_PID}" 2>/dev/null || true
+        CLIENT_PID=""
+
+        if ! perl -ne '$ok = 1 if /Stopped measurement/; END { exit($ok ? 0 : 1) }' "${TMP_DIR}/client.log"; then
+            echo "FAIL: Client exited without completing 'Stopped measurement' teardown:" >&2
+            cat "${TMP_DIR}/client.log" >&2
+            exit 1
+        fi
+
+        stop_and_check_server
+        ;;
+
+    # 8. Saturated sender blocked in send() (rwnd=0, no FIN) must stop cleanly on normal -runtime expiration
+    tcp_stalled_sendbuf_runtime_stop)
+        "${NETPERFMETER}" "${PORT}" -control-over-tcp -no-control-over-sctp -no-control-over-quic \
+            >"${TMP_DIR}/server.log" 2>&1 &
+        SERVER_PID=$!
+
+        if ! wait_for_listener "${ADDRESS}" "${CONTROL_PORT}" "tcp" 5; then
+            exit 1
+        fi
+        if ! wait_for_listener "${ADDRESS}" "${PORT}" "tcp" 5; then
+            exit 1
+        fi
+
+        PROXY_BASE_PORT=$((PORT + 4))
+        PROXY_CTRL_PORT=$((PROXY_BASE_PORT + 1))
+
+        # Relay TCP control normally; on TCP data forward only the 26-byte IDENTIFY_FLOW
+        # message and stop reading (keeping both sockets open with rwnd=0 and NO FIN)
+        # so ext_send() stays blocked until normal -runtime=2 expiration calls Flow::deactivate().
+        perl -MIO::Socket::IP -MIO::Select -MSocket=SOL_SOCKET,SO_RCVBUF -e '
+            use strict;
+            use warnings;
+
+            my ($host, $data_lport, $data_tport, $ctrl_lport, $ctrl_tport) = @ARGV;
+
+            my $ctrl_srv = IO::Socket::IP->new(
+                LocalHost => $host, LocalPort => $ctrl_lport,
+                Proto => "tcp", Listen => 5, ReuseAddr => 1
+            ) or die "ctrl listen: $!";
+            my $data_srv = IO::Socket::IP->new(
+                LocalHost => $host, LocalPort => $data_lport,
+                Proto => "tcp", Listen => 5, ReuseAddr => 1
+            ) or die "data listen: $!";
+
+            $ctrl_srv->blocking(0);
+            $data_srv->blocking(0);
+
+            my $sel = IO::Select->new($ctrl_srv, $data_srv);
+            my (%peer, %is_cli_data, %fwd_bytes, @stalled_open);
+
+            while (1) {
+                for my $fh ($sel->can_read(0.1)) {
+                    if ($fh == $ctrl_srv || $fh == $data_srv) {
+                        my $is_d = ($fh == $data_srv) ? 1 : 0;
+                        my $cli = $fh->accept();
+                        next unless $cli;
+                        my $k = fileno($cli);
+                        if ($is_d) {
+                            setsockopt($cli, SOL_SOCKET, SO_RCVBUF, pack("i", 4096));
+                        }
+                        my $dst = IO::Socket::IP->new(
+                            PeerHost => $host,
+                            PeerPort => ($is_d ? $data_tport : $ctrl_tport),
+                            Proto    => "tcp"
+                        );
+                        if (!$dst) { close($cli); next; }
+                        my $dk = fileno($dst);
+                        $cli->blocking(0);
+                        $dst->blocking(0);
+                        $peer{$k}  = [$cli, $dst, $dk];
+                        $peer{$dk} = [$dst, $cli, $k];
+                        if ($is_d) {
+                            $is_cli_data{$k} = 1;
+                            $fwd_bytes{$k}   = 0;
+                            $sel->add($cli);
+                        } else {
+                            $sel->add($cli, $dst);
+                        }
+                    }
+                    else {
+                        my $k = fileno($fh);
+                        next unless defined($k) && exists($peer{$k});
+                        my ($src_s, $dst_s, $dk) = @{$peer{$k}};
+                        my $rem = $is_cli_data{$k} ? (26 - $fwd_bytes{$k}) : 65536;
+                        my $buf = "";
+                        my $n = sysread($src_s, $buf, $rem);
+                        if (!defined($n) || $n <= 0) {
+                            $sel->remove($src_s, $dst_s);
+                            delete $peer{$k}; delete $peer{$dk};
+                            delete $is_cli_data{$k}; delete $fwd_bytes{$k};
+                            close($src_s); close($dst_s);
+                            next;
+                        }
+                        my $off = 0;
+                        while ($off < length($buf)) {
+                            my $w = syswrite($dst_s, $buf, length($buf) - $off, $off);
+                            last unless defined $w;
+                            $off += $w;
+                        }
+                        if ($is_cli_data{$k}) {
+                            $fwd_bytes{$k} += length($buf);
+                            if ($fwd_bytes{$k} >= 26) {
+                                $sel->remove($src_s);
+                                delete $peer{$k}; delete $peer{$dk};
+                                delete $is_cli_data{$k}; delete $fwd_bytes{$k};
+                                push @stalled_open, $src_s, $dst_s;
+                            }
+                        }
+                    }
+                }
+            }
+        ' "${ADDRESS}" "${PROXY_BASE_PORT}" "${PORT}" "${PROXY_CTRL_PORT}" "${CONTROL_PORT}" \
+            >"${TMP_DIR}/relay.log" 2>&1 &
+        RELAY_PID=$!
+
+        if ! wait_for_listener "${ADDRESS}" "${PROXY_CTRL_PORT}" "tcp" 5; then
+            exit 1
+        fi
+
+        "${NETPERFMETER}" "${TARGET}:${PROXY_BASE_PORT}" -control-over-tcp \
+            --loglevel=0 -runtime=2 \
+            -scalar="${TMP_DIR}/rtstop.sca" \
+            -vector="${TMP_DIR}/rtstop.vec" \
+            -tcp const0:const16000:const0:const0:sndbuf=16384 \
+            >"${TMP_DIR}/client.log" 2>&1 &
+        CLIENT_PID=$!
+
+        _waited=0
+        while [ "${_waited}" -lt 8 ]; do
+            if ! kill -0 "${CLIENT_PID}" 2>/dev/null; then
+                break
+            fi
+            sleep 1
+            _waited=$((_waited + 1))
+        done
+
+        if kill -0 "${CLIENT_PID}" 2>/dev/null; then
+            echo "FAIL: Active client stalled at -runtime expiration with full send buffer!" >&2
+            cat "${TMP_DIR}/client.log" >&2
+            kill -9 "${CLIENT_PID}" 2>/dev/null || true
+            wait "${CLIENT_PID}" 2>/dev/null || true
+            CLIENT_PID=""
+            exit 1
+        fi
+
+        CLIENT_RC=0
+        wait "${CLIENT_PID}" || CLIENT_RC=$?
+        CLIENT_PID=""
+
+        if [ "${CLIENT_RC}" -ne 0 ]; then
+            echo "FAIL: Active client exited with code ${CLIENT_RC} on stalled sendbuf runtime stop." >&2
+            cat "${TMP_DIR}/client.log" >&2
+            exit 1
+        fi
+        if [ ! -s "${TMP_DIR}/rtstop-active.sca" ] || [ ! -s "${TMP_DIR}/rtstop-passive.sca" ]; then
+            echo "FAIL: Scalar files missing after stalled sendbuf runtime stop." >&2
+            exit 1
+        fi
+
+        stop_and_check_server
+        ;;
+
+    # 9. Passive saturated download sender blocked in send() (rwnd=0) under normal STOP and client SIGKILL
+    passive_download_stalled_sendbuf_cleanup)
+        "${NETPERFMETER}" "${PORT}" -control-over-tcp -no-control-over-sctp -no-control-over-quic \
+            >"${TMP_DIR}/server.log" 2>&1 &
+        SERVER_PID=$!
+
+        if ! wait_for_listener "${ADDRESS}" "${CONTROL_PORT}" "tcp" 5; then
+            exit 1
+        fi
+        if ! wait_for_listener "${ADDRESS}" "${PORT}" "tcp" 5; then
+            exit 1
+        fi
+
+        PROXY_BASE_PORT=$((PORT + 4))
+        PROXY_CTRL_PORT=$((PROXY_BASE_PORT + 1))
+
+        # Forward 26-byte IDENTIFY_FLOW from client to server, but never read from
+        # the server-facing data socket ($dst, SO_RCVBUF=4096) so the passive server's
+        # saturated download Flow thread parks inside blocking ext_send().
+        perl -MIO::Socket::IP -MIO::Select -MSocket=SOL_SOCKET,SO_RCVBUF -e '
+            use strict;
+            use warnings;
+
+            my ($host, $data_lport, $data_tport, $ctrl_lport, $ctrl_tport) = @ARGV;
+
+            my $ctrl_srv = IO::Socket::IP->new(
+                LocalHost => $host, LocalPort => $ctrl_lport,
+                Proto => "tcp", Listen => 5, ReuseAddr => 1
+            ) or die "ctrl listen: $!";
+            my $data_srv = IO::Socket::IP->new(
+                LocalHost => $host, LocalPort => $data_lport,
+                Proto => "tcp", Listen => 5, ReuseAddr => 1
+            ) or die "data listen: $!";
+
+            $ctrl_srv->blocking(0);
+            $data_srv->blocking(0);
+
+            my $sel = IO::Select->new($ctrl_srv, $data_srv);
+            my (%peer, %is_cli_data, %fwd_bytes, @stalled_open);
+
+            while (1) {
+                for my $fh ($sel->can_read(0.1)) {
+                    if ($fh == $ctrl_srv || $fh == $data_srv) {
+                        my $is_d = ($fh == $data_srv) ? 1 : 0;
+                        my $cli = $fh->accept();
+                        next unless $cli;
+                        my $k = fileno($cli);
+                        my $dst = IO::Socket::IP->new(
+                            PeerHost => $host,
+                            PeerPort => ($is_d ? $data_tport : $ctrl_tport),
+                            Proto    => "tcp"
+                        );
+                        if (!$dst) { close($cli); next; }
+                        if ($is_d) {
+                            setsockopt($dst, SOL_SOCKET, SO_RCVBUF, pack("i", 4096));
+                        }
+                        my $dk = fileno($dst);
+                        $cli->blocking(0);
+                        $dst->blocking(0);
+                        $peer{$k}  = [$cli, $dst, $dk];
+                        $peer{$dk} = [$dst, $cli, $k];
+                        if ($is_d) {
+                            $is_cli_data{$k} = 1;
+                            $fwd_bytes{$k}   = 0;
+                            $sel->add($cli); # Never read server->client download data
+                        } else {
+                            $sel->add($cli, $dst);
+                        }
+                    }
+                    else {
+                        my $k = fileno($fh);
+                        next unless defined($k) && exists($peer{$k});
+                        my ($src_s, $dst_s, $dk) = @{$peer{$k}};
+                        my $rem = $is_cli_data{$k} ? (26 - $fwd_bytes{$k}) : 65536;
+                        my $buf = "";
+                        my $n = sysread($src_s, $buf, $rem);
+                        if (!defined($n) || $n <= 0) {
+                            $sel->remove($src_s, $dst_s);
+                            delete $peer{$k}; delete $peer{$dk};
+                            delete $is_cli_data{$k}; delete $fwd_bytes{$k};
+                            close($src_s); close($dst_s);
+                            next;
+                        }
+                        my $off = 0;
+                        while ($off < length($buf)) {
+                            my $w = syswrite($dst_s, $buf, length($buf) - $off, $off);
+                            last unless defined $w;
+                            $off += $w;
+                        }
+                        if ($is_cli_data{$k}) {
+                            $fwd_bytes{$k} += length($buf);
+                            if ($fwd_bytes{$k} >= 26) {
+                                $sel->remove($src_s);
+                                delete $peer{$k}; delete $peer{$dk};
+                                delete $is_cli_data{$k}; delete $fwd_bytes{$k};
+                                push @stalled_open, $src_s, $dst_s;
+                            }
+                        }
+                    }
+                }
+            }
+        ' "${ADDRESS}" "${PROXY_BASE_PORT}" "${PORT}" "${PROXY_CTRL_PORT}" "${CONTROL_PORT}" \
+            >"${TMP_DIR}/relay.log" 2>&1 &
+        RELAY_PID=$!
+
+        if ! wait_for_listener "${ADDRESS}" "${PROXY_CTRL_PORT}" "tcp" 5; then
+            exit 1
+        fi
+
+        # Part A: Normal -runtime=2 STOP + REMOVE_FLOW while passive server is blocked in ext_send()
+        "${NETPERFMETER}" "${TARGET}:${PROXY_BASE_PORT}" -control-over-tcp \
+            -runtime=2 -scalar="${TMP_DIR}/dl1.sca" \
+            -tcp const0:const0:const0:const16000:sndbuf=16384 \
+            >"${TMP_DIR}/client1.log" 2>&1 &
+        CLIENT_PID=$!
+
+        _waited=0
+        while [ "${_waited}" -lt 8 ]; do
+            if ! kill -0 "${CLIENT_PID}" 2>/dev/null; then
+                break
+            fi
+            sleep 1
+            _waited=$((_waited + 1))
+        done
+
+        if kill -0 "${CLIENT_PID}" 2>/dev/null; then
+            echo "FAIL: Passive server stalled during STOP/REMOVE_FLOW with full download send buffer!" >&2
+            cat "${TMP_DIR}/client1.log" >&2
+            cat "${TMP_DIR}/server.log" >&2
+            kill -9 "${CLIENT_PID}" 2>/dev/null || true
+            wait "${CLIENT_PID}" 2>/dev/null || true
+            CLIENT_PID=""
+            exit 1
+        fi
+
+        CLIENT_RC=0
+        wait "${CLIENT_PID}" || CLIENT_RC=$?
+        CLIENT_PID=""
+        if [ "${CLIENT_RC}" -ne 0 ] || [ ! -s "${TMP_DIR}/dl1-passive.sca" ]; then
+            echo "FAIL: Client 1 failed during stalled passive download teardown (rc=${CLIENT_RC})." >&2
+            cat "${TMP_DIR}/client1.log" >&2
+            exit 1
+        fi
+
+        # Part B: Abrupt client SIGKILL while passive server is blocked in ext_send()
+        "${NETPERFMETER}" "${TARGET}:${PROXY_BASE_PORT}" -control-over-tcp \
+            -runtime=15 \
+            -tcp const0:const0:const0:const16000:sndbuf=16384 \
+            >"${TMP_DIR}/client2.log" 2>&1 &
+        CLIENT_PID=$!
+
+        _waited=0
+        while [ "${_waited}" -lt 5 ]; do
+            if [ -s "${TMP_DIR}/client2.log" ] && grep -q "Starting measurement" "${TMP_DIR}/client2.log"; then
+                break
+            fi
+            sleep 1
+            _waited=$((_waited + 1))
+        done
+        sleep 1
+
+        kill -9 "${CLIENT_PID}" 2>/dev/null || true
+        wait "${CLIENT_PID}" 2>/dev/null || true
+        CLIENT_PID=""
+        sleep 1
+
+        # Part C: Verify passive server did not hang in removeAllMeasurements()
+        "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp \
+            -runtime=1 -scalar="${TMP_DIR}/dl3.sca" \
+            -tcp const10:const500:const10:const500 \
+            >"${TMP_DIR}/client3.log" 2>&1
+
+        if [ ! -s "${TMP_DIR}/dl3-passive.sca" ]; then
+            echo "FAIL: Server failed follow-up measurement after stalled download SIGKILL." >&2
+            cat "${TMP_DIR}/client3.log" >&2
+            exit 1
+        fi
+
+        stop_and_check_server
+        ;;
+
+    # 10a. Multi-stream SCTP saturated sender blocked in sctp_send() when association aborts mid-run
+    multistream_sctp_stalled_sendbuf_disconnect)
+        "${NETPERFMETER}" "${PORT}" -control-over-tcp -no-control-over-sctp -no-control-over-quic \
+            >"${TMP_DIR}/server.log" 2>&1 &
+        SERVER_PID=$!
+
+        if ! wait_for_listener "${ADDRESS}" "${CONTROL_PORT}" "tcp" 5; then
+            exit 1
+        fi
+        if ! wait_for_listener "${ADDRESS}" "${PORT}" "sctp" 5; then
+            exit 1
+        fi
+
+        PROXY_BASE_PORT=$((PORT + 4))
+        PROXY_CTRL_PORT=$((PROXY_BASE_PORT + 1))
+
+        # Relay TCP control normally; on 3-stream SCTP data forward the 3x26-byte
+        # IDENTIFY_FLOW messages (78 B), stop reading so all 3 saturated stream
+        # threads block in sctp_send(), then abort the client SCTP association at +0.6s.
+        perl -MIO::Socket::IP -MIO::Select -MSocket=AF_INET,SOCK_STREAM,SOL_SOCKET,SO_REUSEADDR,SO_RCVBUF,SO_LINGER,sockaddr_in,inet_aton -MTime::HiRes=time -e '
+            use strict;
+            use warnings;
+
+            my ($host, $data_lport, $data_tport, $ctrl_lport, $ctrl_tport) = @ARGV;
+            my $proto_sctp = 132; # IPPROTO_SCTP
+
+            my $ctrl_srv = IO::Socket::IP->new(
+                LocalHost => $host, LocalPort => $ctrl_lport,
+                Proto => "tcp", Listen => 5, ReuseAddr => 1
+            ) or die "ctrl listen: $!";
+            $ctrl_srv->blocking(0);
+
+            socket(my $sctp_srv, AF_INET, SOCK_STREAM, $proto_sctp) or die "sctp socket: $!";
+            setsockopt($sctp_srv, SOL_SOCKET, SO_REUSEADDR, pack("i", 1));
+            bind($sctp_srv, sockaddr_in($data_lport, inet_aton($host))) or die "sctp bind: $!";
+            listen($sctp_srv, 5) or die "sctp listen: $!";
+            $sctp_srv->blocking(0);
+
+            my $sel = IO::Select->new($ctrl_srv, $sctp_srv);
+            my (%peer, %is_cli_sctp, %fwd_bytes, @stalled_cli, @stalled_dst);
+            my $abort_at;
+
+            while (1) {
+                my @ready = $sel->can_read(0.05);
+                my $now = time();
+
+                if (defined($abort_at) && $now >= $abort_at) {
+                    for my $s (@stalled_cli) {
+                        setsockopt($s, SOL_SOCKET, SO_LINGER, pack("ii", 1, 0));
+                        close($s);
+                    }
+                    @stalled_cli = ();
+                    $abort_at = undef;
+                }
+
+                for my $fh (@ready) {
+                    if ($fh == $ctrl_srv) {
+                        my $cli = $ctrl_srv->accept();
+                        next unless $cli;
+                        my $dst = IO::Socket::IP->new(
+                            PeerHost => $host, PeerPort => $ctrl_tport, Proto => "tcp"
+                        );
+                        if (!$dst) { close($cli); next; }
+                        my ($k, $dk) = (fileno($cli), fileno($dst));
+                        $cli->blocking(0);
+                        $dst->blocking(0);
+                        $peer{$k}  = [$cli, $dst, $dk];
+                        $peer{$dk} = [$dst, $cli, $k];
+                        $sel->add($cli, $dst);
+                    }
+                    elsif ($fh == $sctp_srv) {
+                        my $cli;
+                        next unless accept($cli, $sctp_srv);
+                        setsockopt($cli, SOL_SOCKET, SO_RCVBUF, pack("i", 4096));
+                        socket(my $dst, AF_INET, SOCK_STREAM, $proto_sctp) or do { close($cli); next; };
+                        if (!connect($dst, sockaddr_in($data_tport, inet_aton($host)))) {
+                            close($cli); close($dst); next;
+                        }
+                        my ($k, $dk) = (fileno($cli), fileno($dst));
+                        $cli->blocking(0);
+                        $dst->blocking(0);
+                        $peer{$k}        = [$cli, $dst, $dk];
+                        $peer{$dk}       = [$dst, $cli, $k];
+                        $is_cli_sctp{$k} = 1;
+                        $fwd_bytes{$k}   = 0;
+                        $sel->add($cli);
+                    }
+                    else {
+                        my $k = fileno($fh);
+                        next unless defined($k) && exists($peer{$k});
+                        my ($src_s, $dst_s, $dk) = @{$peer{$k}};
+                        my $read_len = $is_cli_sctp{$k} ? 26 : 65536;
+                        my $buf = "";
+                        my $n = sysread($src_s, $buf, $read_len);
+                        if (!defined($n) || $n <= 0) {
+                            $sel->remove($src_s, $dst_s);
+                            delete $peer{$k}; delete $peer{$dk};
+                            delete $is_cli_sctp{$k}; delete $fwd_bytes{$k};
+                            close($src_s); close($dst_s);
+                            next;
+                        }
+                        my $off = 0;
+                        while ($off < length($buf)) {
+                            my $w = syswrite($dst_s, $buf, length($buf) - $off, $off);
+                            last unless defined $w;
+                            $off += $w;
+                        }
+                        if ($is_cli_sctp{$k}) {
+                            $fwd_bytes{$k} += length($buf);
+                            if ($fwd_bytes{$k} >= 78) {
+                                # All 3 stream IDENTIFY_FLOW messages forwarded: stop reading
+                                $sel->remove($src_s);
+                                delete $peer{$k}; delete $peer{$dk};
+                                delete $is_cli_sctp{$k}; delete $fwd_bytes{$k};
+                                push @stalled_cli, $src_s;
+                                push @stalled_dst, $dst_s;
+                                $abort_at = $now + 0.6 unless defined $abort_at;
+                            }
+                        }
+                    }
+                }
+            }
+        ' "${ADDRESS}" "${PROXY_BASE_PORT}" "${PORT}" "${PROXY_CTRL_PORT}" "${CONTROL_PORT}" \
+            >"${TMP_DIR}/relay.log" 2>&1 &
+        RELAY_PID=$!
+
+        if ! wait_for_listener "${ADDRESS}" "${PROXY_CTRL_PORT}" "tcp" 5; then
+            exit 1
+        fi
+
+        "${NETPERFMETER}" "${TARGET}:${PROXY_BASE_PORT}" -control-over-tcp \
+            --loglevel=0 -runtime=15 \
+            -scalar="${TMP_DIR}/sctp_stalled.sca" \
+            -vector="${TMP_DIR}/sctp_stalled.vec" \
+            -sctp const0:const16000:const0:const0:sndbuf=16384:error_on_abort=on \
+                  const0:const16000:const0:const0:sndbuf=16384:error_on_abort=on \
+                  const0:const16000:const0:const0:sndbuf=16384:error_on_abort=on \
+            >"${TMP_DIR}/client.log" 2>&1 &
+        CLIENT_PID=$!
+
+        _waited=0
+        while [ "${_waited}" -lt 8 ]; do
+            if ! kill -0 "${CLIENT_PID}" 2>/dev/null; then
+                break
+            fi
+            sleep 1
+            _waited=$((_waited + 1))
+        done
+
+        if kill -0 "${CLIENT_PID}" 2>/dev/null; then
+            echo "FAIL: Active 3-stream SCTP client stalled during teardown while blocked in sctp_send()!" >&2
+            cat "${TMP_DIR}/client.log" >&2
+            cat "${TMP_DIR}/server.log" >&2
+            kill -9 "${CLIENT_PID}" 2>/dev/null || true
+            wait "${CLIENT_PID}" 2>/dev/null || true
+            CLIENT_PID=""
+            exit 1
+        fi
+
+        wait "${CLIENT_PID}" 2>/dev/null || true
+        CLIENT_PID=""
+
+        if ! perl -ne '$ok = 1 if /Stopped measurement/; END { exit($ok ? 0 : 1) }' "${TMP_DIR}/client.log"; then
+            echo "FAIL: 3-stream SCTP client exited without completing 'Stopped measurement' teardown:" >&2
+            cat "${TMP_DIR}/client.log" >&2
+            exit 1
+        fi
+
+        stop_and_check_server
+        ;;
+
+    # 10b. Multi-stream QUIC saturated sender blocked in quic_sendmsg() when data path blackholes
+    multistream_quic_stalled_sendbuf_disconnect)
+        generate_ca_and_certs "qstall"
+
+        "${NETPERFMETER}" "${PORT}" -control-over-tcp -no-control-over-sctp -no-control-over-quic \
+            --tls-key "${TMP_DIR}/qstall_srv.key" \
+            --tls-cert "${TMP_DIR}/qstall_srv.crt" \
+            --tls-ca "${TMP_DIR}/qstall_ca.crt" \
+            >"${TMP_DIR}/server.log" 2>&1 &
+        SERVER_PID=$!
+
+        if ! wait_for_listener "${ADDRESS}" "${CONTROL_PORT}" "tcp" 5; then
+            exit 1
+        fi
+
+        PROXY_BASE_PORT=$((PORT + 4))
+        PROXY_QUIC_PORT=$((PROXY_BASE_PORT - 1))
+        PROXY_CTRL_PORT=$((PROXY_BASE_PORT + 1))
+        SERVER_QUIC_PORT=$((PORT - 1))
+
+        # Relay TCP control throughout; forward QUIC UDP packets for 0.8s (handshake +
+        # 3-stream IDENTIFY_FLOW + initial burst), then blackhole UDP so all 3 saturated
+        # QUIC streams block in quic_sendmsg() until the 5s QUIC idle timeout fires.
+        perl -MIO::Socket::IP -MIO::Select -MTime::HiRes=time -e '
+            use strict;
+            use warnings;
+
+            my ($host, $q_lport, $q_tport, $c_lport, $c_tport) = @ARGV;
+
+            my $ctrl_srv = IO::Socket::IP->new(
+                LocalHost => $host, LocalPort => $c_lport,
+                Proto => "tcp", Listen => 5, ReuseAddr => 1
+            ) or die "tcp listen: $!";
+            my $quic_listen = IO::Socket::IP->new(
+                LocalHost => $host, LocalPort => $q_lport,
+                Proto => "udp", ReuseAddr => 1
+            ) or die "udp quic listen: $!";
+
+            $ctrl_srv->blocking(0);
+            $quic_listen->blocking(0);
+
+            my $sel = IO::Select->new($ctrl_srv, $quic_listen);
+            my (%tcp_peer, %cli_to_up, %up_to_cli);
+            my $blackhole_at;
+
+            while (1) {
+                my @ready = $sel->can_read(0.05);
+                my $now = time();
+                my $blackhole = (defined($blackhole_at) && $now >= $blackhole_at) ? 1 : 0;
+
+                for my $fh (@ready) {
+                    if ($fh == $ctrl_srv) {
+                        my $cli = $ctrl_srv->accept();
+                        next unless $cli;
+                        my $dst = IO::Socket::IP->new(
+                            PeerHost => $host, PeerPort => $c_tport, Proto => "tcp"
+                        );
+                        if (!$dst) { close($cli); next; }
+                        my ($k, $dk) = (fileno($cli), fileno($dst));
+                        $cli->blocking(0);
+                        $dst->blocking(0);
+                        $tcp_peer{$k}  = [$cli, $dst, $dk];
+                        $tcp_peer{$dk} = [$dst, $cli, $k];
+                        $sel->add($cli, $dst);
+                    }
+                    elsif ($fh == $quic_listen) {
+                        my $buf = "";
+                        my $sender = recv($quic_listen, $buf, 65536, 0);
+                        next unless defined($sender) && !$blackhole;
+                        my $up = $cli_to_up{$sender};
+                        if (!$up) {
+                            $up = IO::Socket::IP->new(
+                                PeerHost => $host, PeerPort => $q_tport, Proto => "udp"
+                            ) or next;
+                            $up->blocking(0);
+                            $cli_to_up{$sender}        = $up;
+                            $up_to_cli{fileno($up)}    = [$up, $sender];
+                            $sel->add($up);
+                            $blackhole_at = $now + 0.8 unless defined $blackhole_at;
+                        }
+                        send($up, $buf, 0);
+                    }
+                    else {
+                        my $k = fileno($fh);
+                        next unless defined($k);
+                        if (exists $tcp_peer{$k}) {
+                            my ($src_s, $dst_s, $dk) = @{$tcp_peer{$k}};
+                            my $buf = "";
+                            my $n = sysread($src_s, $buf, 65536);
+                            if (!defined($n) || $n <= 0) {
+                                $sel->remove($src_s, $dst_s);
+                                delete $tcp_peer{$k}; delete $tcp_peer{$dk};
+                                close($src_s); close($dst_s);
+                                next;
+                            }
+                            my $off = 0;
+                            while ($off < length($buf)) {
+                                my $w = syswrite($dst_s, $buf, length($buf) - $off, $off);
+                                last unless defined $w;
+                                $off += $w;
+                            }
+                        }
+                        elsif (exists $up_to_cli{$k}) {
+                            my ($up_s, $cli_addr) = @{$up_to_cli{$k}};
+                            my $buf = "";
+                            my $s = recv($up_s, $buf, 65536, 0);
+                            next unless defined($s) && !$blackhole;
+                            send($quic_listen, $buf, 0, $cli_addr);
+                        }
+                    }
+                }
+            }
+        ' "${ADDRESS}" "${PROXY_QUIC_PORT}" "${SERVER_QUIC_PORT}" "${PROXY_CTRL_PORT}" "${CONTROL_PORT}" \
+            >"${TMP_DIR}/relay.log" 2>&1 &
+        RELAY_PID=$!
+
+        if ! wait_for_listener "${ADDRESS}" "${PROXY_CTRL_PORT}" "tcp" 5; then
+            exit 1
+        fi
+
+        "${NETPERFMETER}" "${TARGET}:${PROXY_BASE_PORT}" -control-over-tcp \
+            --loglevel=0 \
+            --tls-hostname localhost \
+            --tls-ca "${TMP_DIR}/qstall_ca.crt" \
+            --tls-key "${TMP_DIR}/qstall_cli.key" \
+            --tls-cert "${TMP_DIR}/qstall_cli.crt" \
+            -runtime=20 \
+            -scalar="${TMP_DIR}/quic_stalled.sca" \
+            -vector="${TMP_DIR}/quic_stalled.vec" \
+            -quic const0:const16000:const0:const0:sndbuf=16384:hbinterval=5000:hbassocmaxrtx=1:error_on_abort=on \
+                  const0:const16000:const0:const0:sndbuf=16384:hbinterval=5000:hbassocmaxrtx=1:error_on_abort=on \
+                  const0:const16000:const0:const0:sndbuf=16384:hbinterval=5000:hbassocmaxrtx=1:error_on_abort=on \
+            >"${TMP_DIR}/client.log" 2>&1 &
+        CLIENT_PID=$!
+
+        _waited=0
+        while [ "${_waited}" -lt 14 ]; do
+            if ! kill -0 "${CLIENT_PID}" 2>/dev/null; then
+                break
+            fi
+            sleep 1
+            _waited=$((_waited + 1))
+        done
+
+        if kill -0 "${CLIENT_PID}" 2>/dev/null; then
+            echo "FAIL: Active 3-stream QUIC client stalled during teardown while blocked in quic_sendmsg()!" >&2
+            cat "${TMP_DIR}/client.log" >&2
+            cat "${TMP_DIR}/server.log" >&2
+            kill -9 "${CLIENT_PID}" 2>/dev/null || true
+            wait "${CLIENT_PID}" 2>/dev/null || true
+            CLIENT_PID=""
+            exit 1
+        fi
+
+        wait "${CLIENT_PID}" 2>/dev/null || true
+        CLIENT_PID=""
+
+        if ! perl -ne '$ok = 1 if /Stopped measurement/; END { exit($ok ? 0 : 1) }' "${TMP_DIR}/client.log"; then
+            echo "FAIL: 3-stream QUIC client exited without completing 'Stopped measurement' teardown:" >&2
+            cat "${TMP_DIR}/client.log" >&2
+            exit 1
+        fi
+
+        stop_and_check_server
+        ;;
+
+    # 11. Premature NETPERFMETER_REMOVE_FLOW (before STOP) & server SIGINT while download sendbuf is stalled
+    passive_premature_remove_flow_tcp|passive_premature_remove_flow_multistream_sctp)
+        "${NETPERFMETER}" "${PORT}" -control-over-tcp -no-control-over-sctp -no-control-over-quic \
+            >"${TMP_DIR}/server.log" 2>&1 &
+        SERVER_PID=$!
+
+        if ! wait_for_listener "${ADDRESS}" "${CONTROL_PORT}" "tcp" 5; then
+            exit 1
+        fi
+
+        if [ "${SCENARIO}" = "passive_premature_remove_flow_multistream_sctp" ]; then
+            DATA_MODE="sctp"
+            ID_TARGET_BYTES=52
+            if ! wait_for_listener "${ADDRESS}" "${PORT}" "sctp" 5; then
+                exit 1
+            fi
+        else
+            DATA_MODE="tcp"
+            ID_TARGET_BYTES=26
+            if ! wait_for_listener "${ADDRESS}" "${PORT}" "tcp" 5; then
+                exit 1
+            fi
+        fi
+
+        PROXY_BASE_PORT=$((PORT + 4))
+        PROXY_CTRL_PORT=$((PROXY_BASE_PORT + 1))
+
+        # Capture MeasurementID from IDENTIFY_FLOW on the data socket, stall server->client
+        # download (SO_RCVBUF=4096, never read), and 0.6s after NETPERFMETER_START inject a
+        # premature 18-byte NETPERFMETER_REMOVE_FLOW for FlowID=0, StreamID=0 without STOP.
+        perl -MIO::Socket::IP -MIO::Select -MSocket=AF_INET,SOCK_STREAM,SOL_SOCKET,SO_REUSEADDR,SO_RCVBUF,sockaddr_in,inet_aton -MTime::HiRes=time -e '
+            use strict;
+            use warnings;
+
+            my ($host, $mode, $id_need, $data_lport, $data_tport, $ctrl_lport, $ctrl_tport, $injected_file) = @ARGV;
+            my $proto_sctp = 132;
+
+            my $ctrl_srv = IO::Socket::IP->new(
+                LocalHost => $host, LocalPort => $ctrl_lport,
+                Proto => "tcp", Listen => 5, ReuseAddr => 1
+            ) or die "ctrl listen: $!";
+            $ctrl_srv->blocking(0);
+
+            my $data_srv;
+            if ($mode eq "sctp") {
+                socket($data_srv, AF_INET, SOCK_STREAM, $proto_sctp) or die "sctp socket: $!";
+                setsockopt($data_srv, SOL_SOCKET, SO_REUSEADDR, pack("i", 1));
+                bind($data_srv, sockaddr_in($data_lport, inet_aton($host))) or die "sctp bind: $!";
+                listen($data_srv, 5) or die "sctp listen: $!";
+                $data_srv->blocking(0);
+            } else {
+                $data_srv = IO::Socket::IP->new(
+                    LocalHost => $host, LocalPort => $data_lport,
+                    Proto => "tcp", Listen => 5, ReuseAddr => 1
+                ) or die "tcp data listen: $!";
+                $data_srv->blocking(0);
+            }
+
+            my $sel = IO::Select->new($ctrl_srv, $data_srv);
+            my (%peer, %is_cli_ctrl, %is_srv_ctrl, %is_cli_data, %ctrl_rx_buf, %fwd_bytes, @stalled_open);
+            my ($active_meas_id, $inject_at, $inject_srv_sock, $swallow_ack_bytes);
+
+            while (1) {
+                my @ready = $sel->can_read(0.05);
+                my $now = time();
+
+                if (defined($inject_at) && $now >= $inject_at && defined($active_meas_id) && $inject_srv_sock) {
+                    my $pkt = pack("CCnN", 0x03, 0x00, 18, 0) . $active_meas_id . pack("n", 0);
+                    syswrite($inject_srv_sock, $pkt, 18);
+                    $swallow_ack_bytes = 24;
+                    $inject_at = undef;
+                    if (open(my $f, ">", $injected_file)) { print $f "injected\n"; close($f); }
+                }
+
+                for my $fh (@ready) {
+                    if ($fh == $ctrl_srv) {
+                        my $cli = $ctrl_srv->accept();
+                        next unless $cli;
+                        my $dst = IO::Socket::IP->new(
+                            PeerHost => $host, PeerPort => $ctrl_tport, Proto => "tcp"
+                        );
+                        if (!$dst) { close($cli); next; }
+                        my ($k, $dk) = (fileno($cli), fileno($dst));
+                        $cli->blocking(0);
+                        $dst->blocking(0);
+                        $peer{$k}         = [$cli, $dst, $dk];
+                        $peer{$dk}        = [$dst, $cli, $k];
+                        $is_cli_ctrl{$k}  = 1;
+                        $is_srv_ctrl{$dk} = 1;
+                        $ctrl_rx_buf{$k}  = "";
+                        $sel->add($cli, $dst);
+                    }
+                    elsif ($fh == $data_srv) {
+                        my ($cli, $dst);
+                        if ($mode eq "sctp") {
+                            next unless accept($cli, $data_srv);
+                            socket($dst, AF_INET, SOCK_STREAM, $proto_sctp) or do { close($cli); next; };
+                            if (!connect($dst, sockaddr_in($data_tport, inet_aton($host)))) {
+                                close($cli); close($dst); next;
+                            }
+                        } else {
+                            $cli = $data_srv->accept();
+                            next unless $cli;
+                            $dst = IO::Socket::IP->new(
+                                PeerHost => $host, PeerPort => $data_tport, Proto => "tcp"
+                            );
+                            if (!$dst) { close($cli); next; }
+                        }
+                        setsockopt($dst, SOL_SOCKET, SO_RCVBUF, pack("i", 4096));
+                        my ($k, $dk) = (fileno($cli), fileno($dst));
+                        $cli->blocking(0);
+                        $dst->blocking(0);
+                        $peer{$k}        = [$cli, $dst, $dk];
+                        $peer{$dk}       = [$dst, $cli, $k];
+                        $is_cli_data{$k} = 1;
+                        $fwd_bytes{$k}   = 0;
+                        $sel->add($cli);
+                    }
+                    else {
+                        my $k = fileno($fh);
+                        next unless defined($k) && exists($peer{$k});
+                        my ($src_s, $dst_s, $dk) = @{$peer{$k}};
+                        my $read_len = $is_cli_data{$k} ? 26 : 65536;
+                        my $buf = "";
+                        my $n = sysread($src_s, $buf, $read_len);
+                        if (!defined($n) || $n <= 0) {
+                            $sel->remove($src_s, $dst_s);
+                            delete $peer{$k}; delete $peer{$dk};
+                            delete $is_cli_ctrl{$k}; delete $is_srv_ctrl{$k};
+                            delete $is_cli_ctrl{$dk}; delete $is_srv_ctrl{$dk};
+                            delete $is_cli_data{$k}; delete $fwd_bytes{$k};
+                            close($src_s); close($dst_s);
+                            next;
+                        }
+
+                        if ($is_srv_ctrl{$k} && defined($swallow_ack_bytes) && $swallow_ack_bytes > 0) {
+                            if (length($buf) <= $swallow_ack_bytes) {
+                                $swallow_ack_bytes -= length($buf);
+                                next;
+                            } else {
+                                $buf = substr($buf, $swallow_ack_bytes);
+                                $swallow_ack_bytes = 0;
+                            }
+                        }
+
+                        if ($is_cli_ctrl{$k}) {
+                            $ctrl_rx_buf{$k} .= $buf;
+                            while (length($ctrl_rx_buf{$k}) >= 4) {
+                                my ($mtype, $mflags, $mlen) = unpack("CCn", substr($ctrl_rx_buf{$k}, 0, 4));
+                                last if $mlen < 4 || length($ctrl_rx_buf{$k}) < $mlen;
+                                substr($ctrl_rx_buf{$k}, 0, $mlen, "");
+                                if ($mtype == 6 && !defined($inject_at)) {
+                                    $inject_srv_sock = $dst_s;
+                                    $inject_at       = $now + 0.6;
+                                }
+                            }
+                        }
+
+                        my $off = 0;
+                        while ($off < length($buf)) {
+                            my $w = syswrite($dst_s, $buf, length($buf) - $off, $off);
+                            last unless defined $w;
+                            $off += $w;
+                        }
+
+                        if ($is_cli_data{$k}) {
+                            if ($fwd_bytes{$k} == 0 && length($buf) >= 24) {
+                                $active_meas_id = substr($buf, 16, 8);
+                            }
+                            $fwd_bytes{$k} += length($buf);
+                            if ($fwd_bytes{$k} >= $id_need) {
+                                $sel->remove($src_s);
+                                delete $peer{$k}; delete $peer{$dk};
+                                delete $is_cli_data{$k}; delete $fwd_bytes{$k};
+                                push @stalled_open, $src_s, $dst_s;
+                            }
+                        }
+                    }
+                }
+            }
+        ' "${ADDRESS}" "${DATA_MODE}" "${ID_TARGET_BYTES}" "${PROXY_BASE_PORT}" "${PORT}" "${PROXY_CTRL_PORT}" "${CONTROL_PORT}" "${TMP_DIR}/injected.flag" \
+            >"${TMP_DIR}/relay.log" 2>&1 &
+        RELAY_PID=$!
+
+        if ! wait_for_listener "${ADDRESS}" "${PROXY_CTRL_PORT}" "tcp" 5; then
+            exit 1
+        fi
+
+        if [ "${DATA_MODE}" = "sctp" ]; then
+            "${NETPERFMETER}" "${TARGET}:${PROXY_BASE_PORT}" -control-over-tcp \
+                -runtime=20 \
+                -sctp const0:const0:const0:const16000:sndbuf=16384:error_on_abort=off \
+                      const0:const0:const0:const16000:sndbuf=16384:error_on_abort=off \
+                >"${TMP_DIR}/client1.log" 2>&1 &
+        else
+            "${NETPERFMETER}" "${TARGET}:${PROXY_BASE_PORT}" -control-over-tcp \
+                -runtime=20 \
+                -tcp const0:const0:const0:const16000:sndbuf=16384:error_on_abort=off \
+                >"${TMP_DIR}/client1.log" 2>&1 &
+        fi
+        CLIENT_PID=$!
+
+        _w=0
+        while [ ! -f "${TMP_DIR}/injected.flag" ] && [ "${_w}" -lt 50 ]; do
+            perl -e 'select(undef, undef, undef, 0.1);'
+            _w=$((_w + 1))
+        done
+        if [ ! -f "${TMP_DIR}/injected.flag" ]; then
+            echo "FAIL: Relay did not inject premature REMOVE_FLOW within 5s." >&2
+            cat "${TMP_DIR}/client1.log" >&2
+            exit 1
+        fi
+        sleep 1
+
+        # Verify passive server did NOT deadlock on premature REMOVE_FLOW by running a concurrent direct client
+        "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp \
+            -runtime=1 -scalar="${TMP_DIR}/concurrent_ok.sca" \
+            -tcp const10:const500:const10:const500 \
+            >"${TMP_DIR}/client2.log" 2>&1 &
+        CLIENT2_PID=$!
+
+        _c2_wait=0
+        while [ "${_c2_wait}" -lt 6 ]; do
+            if ! kill -0 "${CLIENT2_PID}" 2>/dev/null; then
+                break
+            fi
+            sleep 1
+            _c2_wait=$((_c2_wait + 1))
+        done
+        if kill -0 "${CLIENT2_PID}" 2>/dev/null; then
+            echo "FAIL: Passive server deadlocked in mainLoop() after premature REMOVE_FLOW!" >&2
+            cat "${TMP_DIR}/server.log" >&2
+            kill -9 "${CLIENT2_PID}" 2>/dev/null || true
+            wait "${CLIENT2_PID}" 2>/dev/null || true
+            exit 1
+        fi
+        wait "${CLIENT2_PID}" 2>/dev/null || true
+
+        if [ ! -s "${TMP_DIR}/concurrent_ok-passive.sca" ]; then
+            echo "FAIL: Server failed concurrent client run after premature REMOVE_FLOW." >&2
+            cat "${TMP_DIR}/client2.log" >&2
+            exit 1
+        fi
+
+        if ! perl -ne '$ok = 1 if /NETPERFMETER_REMOVE_FLOW received while measurement is still running/; END { exit($ok ? 0 : 1) }' "${TMP_DIR}/server.log"; then
+            echo "FAIL: Expected premature REMOVE_FLOW warning in server.log:" >&2
+            cat "${TMP_DIR}/server.log" >&2
+            exit 1
+        fi
+
+        # Send SIGINT to passive server WHILE Client 1's stalled download (incl. 2-stream SCTP)
+        # is still active & blocked in send(), exercising FlowManager::~FlowManager() exit teardown
+        kill -INT "${SERVER_PID}" 2>/dev/null || true
+        _srv_wait=0
+        while [ "${_srv_wait}" -lt 6 ]; do
+            if ! kill -0 "${SERVER_PID}" 2>/dev/null; then
+                break
+            fi
+            sleep 1
+            _srv_wait=$((_srv_wait + 1))
+        done
+        if kill -0 "${SERVER_PID}" 2>/dev/null; then
+            echo "FAIL: Passive server deadlocked in FlowManager::~FlowManager() on SIGINT while download sendbuf was full!" >&2
+            cat "${TMP_DIR}/server.log" >&2
+            kill -9 "${SERVER_PID}" 2>/dev/null || true
+            wait "${SERVER_PID}" 2>/dev/null || true
+            SERVER_PID=""
+            exit 1
+        fi
+        stop_and_check_server
+
+        kill -9 "${CLIENT_PID}" 2>/dev/null || true
+        wait "${CLIENT_PID}" 2>/dev/null || true
+        CLIENT_PID=""
+        ;;
+
     *)
         echo "FAIL: Unknown scenario '${SCENARIO}'" >&2
         exit 1

@@ -275,9 +275,23 @@ static ssize_t sendNetPerfMeterData(Flow*                    flow,
             sinfo.sinfo_flags |= SCTP_UNORDERED;
          }
       }
-      sent = sctp_send(sd,
-                       outputBuffer, bytesToSend,
-                       &sinfo, 0);
+      bool keepTrying = false;
+      do {
+         sent       = sctp_send(sd,
+                                outputBuffer, bytesToSend,
+                                &sinfo, 0);
+         keepTrying = false;
+         if((sent < 0) &&
+            ((errno == EAGAIN) || (errno == EWOULDBLOCK) || (errno == EINTR))) {
+            const int savedErrno = errno;
+            flow->lock();
+            keepTrying = (!flow->isStopping()) &&
+                         (flow->getOutputStatus() == Flow::On) &&
+                         (flow->getSocketDescriptor() == sd);
+            flow->unlock();
+            errno = savedErrno;
+         }
+      } while(keepTrying);
    }
 #endif
 #if defined(HAVE_QUIC)

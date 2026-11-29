@@ -201,6 +201,22 @@ ADD_NETPERFMETER_EDGE_CASE_TEST(edge_port_scan_peer_logging_ipv4
 ADD_NETPERFMETER_EDGE_CASE_TEST(edge_port_scan_peer_logging_ipv6
    ::1 port_scan_peer_logging)
 
+# Saturated sender blocked in send() when peer half-closes (FIN, rwnd=0) must not hang in delete flow
+ADD_NETPERFMETER_EDGE_CASE_TEST(edge_tcp_stalled_sendbuf_disconnect
+   127.0.0.1 tcp_stalled_sendbuf_disconnect)
+
+# Saturated sender blocked in send() (rwnd=0, no FIN) must stop cleanly on normal -runtime expiration
+ADD_NETPERFMETER_EDGE_CASE_TEST(edge_tcp_stalled_sendbuf_runtime_stop
+   127.0.0.1 tcp_stalled_sendbuf_runtime_stop)
+
+# Passive saturated download sender blocked in send() (rwnd=0) under normal STOP and client SIGKILL
+ADD_NETPERFMETER_EDGE_CASE_TEST(edge_passive_download_stalled_sendbuf_cleanup
+   127.0.0.1 passive_download_stalled_sendbuf_cleanup)
+
+# Premature NETPERFMETER_REMOVE_FLOW (before STOP) & SIGINT while download sendbuf is stalled
+ADD_NETPERFMETER_EDGE_CASE_TEST(edge_passive_premature_remove_flow_tcp
+   127.0.0.1 passive_premature_remove_flow_tcp)
+
 IF (HAVE_SCTP_FOR_TESTS)
    ADD_NETPERFMETER_EDGE_CASE_TEST(edge_control_heartbeat_timeout
       127.0.0.1 control_heartbeat_timeout)
@@ -208,6 +224,14 @@ IF (HAVE_SCTP_FOR_TESTS)
    # Mid-measurement 3-stream SCTP data EOF while control stays open (verifies all streams stop polling)
    ADD_NETPERFMETER_EDGE_CASE_TEST(edge_multistream_sctp_data_eof_no_spin
       127.0.0.1 multistream_sctp_data_eof_no_spin)
+
+   # Multi-stream SCTP saturated sender blocked in sctp_send() when association aborts mid-run
+   ADD_NETPERFMETER_EDGE_CASE_TEST(edge_multistream_sctp_stalled_sendbuf_disconnect
+      127.0.0.1 multistream_sctp_stalled_sendbuf_disconnect)
+
+   # Premature REMOVE_FLOW & server SIGINT while 2-stream SCTP download is blocked in sctp_send()
+   ADD_NETPERFMETER_EDGE_CASE_TEST(edge_passive_premature_remove_flow_multistream_sctp
+      127.0.0.1 passive_premature_remove_flow_multistream_sctp)
 ENDIF()
 
 IF (HAVE_QUIC_FOR_TESTS)
@@ -221,6 +245,10 @@ IF (HAVE_QUIC_FOR_TESTS)
    # Mid-measurement 3-stream QUIC data blackhole timeout while TCP control stays open (no poll spin)
    ADD_NETPERFMETER_EDGE_CASE_TEST(edge_multistream_quic_data_eof_no_spin
       127.0.0.1 multistream_quic_data_eof_no_spin)
+
+   # Multi-stream QUIC saturated sender blocked in quic_sendmsg() when data path blackholes
+   ADD_NETPERFMETER_EDGE_CASE_TEST(edge_multistream_quic_stalled_sendbuf_disconnect
+      127.0.0.1 multistream_quic_stalled_sendbuf_disconnect)
 ENDIF()
 
 IF (HAVE_SCTP_FOR_TESTS AND HAVE_QUIC_FOR_TESTS)

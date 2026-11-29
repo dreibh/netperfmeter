@@ -1096,11 +1096,23 @@ static bool handleNetPerfMeterRemoveFlow(MessageReader*                       me
    const uint32_t flowID        = be32toh(removeFlowMsg->FlowID);
    const uint16_t streamID      = be16toh(removeFlowMsg->StreamID);
    Flow* flow = FlowManager::getFlowManager()->findFlow(measurementID, flowID, streamID);
-   if(flow == nullptr) {
+   if((flow == nullptr) || (flow->getControlSocketDescriptor() != controlSocket)) {
       LOG_WARNING
       // TRANSLATORS: Warning message when REMOVE_FLOW references a non-existent flow. Placeholder: {} is socket descriptor.
       stdlog << formatText(gettext("NETPERFMETER_REMOVE_FLOW tried to remove not-existing flow on socket {}!"),
                            controlSocket) << "\n";
+      LOG_END
+      return(sendNetPerfMeterAcknowledge(controlSocket,
+                                         measurementID, flowID, streamID,
+                                         NETPERFMETER_STATUS_ERROR));
+   }
+   else if(flow->getMeasurement() != nullptr) {
+      const std::string peerStr = messageReader->formatSocketEndpoint(controlSocket);
+      LOG_WARNING
+      // TRANSLATORS: Warning when REMOVE_FLOW arrives before STOP while measurement is still active. Placeholders: {} 1: protocol name, 2: socket descriptor, 3: remote endpoint.
+      stdlog << formatText(gettext("NETPERFMETER_REMOVE_FLOW received while measurement is still running on {} socket {} from {}!"),
+                           getProtocolName(messageReader->getSocketProtocol(controlSocket)),
+                           controlSocket, peerStr) << "\n";
       LOG_END
       return(sendNetPerfMeterAcknowledge(controlSocket,
                                          measurementID, flowID, streamID,
