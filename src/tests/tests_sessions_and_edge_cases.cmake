@@ -221,6 +221,10 @@ ADD_NETPERFMETER_EDGE_CASE_TEST(edge_passive_premature_remove_flow_tcp
 ADD_NETPERFMETER_EDGE_CASE_TEST(edge_passive_upload_results_stalled_client
    127.0.0.1 passive_upload_results_stalled_client)
 
+# Active CLI flow-spec & multi-stream mismatch checks must fail BEFORE opening control connections
+ADD_NETPERFMETER_EDGE_CASE_TEST(edge_active_flowspec_validated_before_connect
+   127.0.0.1 active_flowspec_validated_before_connect)
+
 # Active control-channel timeout recovery: blackholed STOP ACK, partial ACK TLV, and truncated RESULTS download
 ADD_NETPERFMETER_EDGE_CASE_TEST(edge_control_stop_ack_blackhole_timeout
    127.0.0.1 control_stop_ack_blackhole_timeout)
@@ -268,7 +272,7 @@ IF (HAVE_QUIC_FOR_TESTS)
 ENDIF()
 
 IF (HAVE_SCTP_FOR_TESTS AND HAVE_QUIC_FOR_TESTS)
-   # NorNet regression: 3 multi-stream SCTP associations + QUIC control killed mid-run under --loglevel 4
+   # NorNet regression: 3 multi-stream SCTP associations + QUIC control killed mid-run under --loglevel 1
    ADD_NETPERFMETER_EDGE_CASE_TEST(edge_nornet_quic_ctrl_sctp_multistream_abort
       127.0.0.1 nornet_quic_ctrl_sctp_multistream_abort)
 ENDIF()
@@ -303,3 +307,28 @@ IF (HAVE_QUIC_FOR_TESTS)
    ADD_NETPERFMETER_EDGE_CASE_TEST(edge_quic_tls_hostname_mismatch
       127.0.0.1 quic_tls_hostname_mismatch)
 ENDIF()
+
+
+#############################################################################
+#### CLI MULTI-STREAM MISMATCH TEST HARDENING                            ####
+#############################################################################
+
+# Ensure standalone fail_* multi-stream mismatch tests pass ONLY when the
+# actual parameter-mismatch diagnostic is printed (not on 'Connection refused!')
+FOREACH(_mismatch_entry
+        "fail_sctp_multistream_tc_mismatch|ERROR: Different Traffic Class settings"
+        "fail_sctp_multistream_fl_mismatch|ERROR: Different Flow Label settings"
+        "fail_sctp_multistream_hb_mismatch|ERROR: Different heartbeat/keep-alive settings"
+        "fail_quic_multistream_tc_mismatch|ERROR: Different Traffic Class settings"
+        "fail_quic_multistream_fl_mismatch|ERROR: Different Flow Label settings"
+        "fail_quic_multistream_hb_mismatch|ERROR: Different heartbeat/keep-alive settings")
+   STRING(REPLACE "|" ";" _parts "${_mismatch_entry}")
+   LIST(GET _parts 0 _test_name)
+   LIST(GET _parts 1 _expected_regex)
+   IF (TEST ${_test_name})
+      SET_TESTS_PROPERTIES(${_test_name} PROPERTIES
+         WILL_FAIL FALSE
+         PASS_REGULAR_EXPRESSION "${_expected_regex}"
+         FAIL_REGULAR_EXPRESSION "Unable to establish control association;FATAL ERROR;terminate called;SIGABRT;Segmentation fault;assure")
+   ENDIF()
+ENDFOREACH()

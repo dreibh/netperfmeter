@@ -57,6 +57,8 @@ void setControlOperationTimeout(unsigned int hbIntervalMs,
 #include <netinet/in.h>
 #include <netinet/tcp.h>
 #include <poll.h>
+#include <set>
+#include <utility>
 #include <signal.h>
 #include <sstream>
 #include <sys/stat.h>
@@ -162,6 +164,14 @@ struct AssocSpec
    std::vector<const char*> Flows;
 };
 static std::vector<AssocSpec> gAssocSpecs;
+
+struct ParsedFlowSpec
+{
+   uint32_t        FlowID;
+   uint16_t        StreamID;
+   FlowTrafficSpec TrafficSpec;
+};
+static std::vector<std::vector<ParsedFlowSpec>> gParsedAssocSpecs;
 
 // This is the MessageReader for the Control messages only!
 // (The Data messages are handled by the Flow Manager)
@@ -1179,123 +1189,167 @@ static const char* parseTrafficSpecOption(const char*      parameters,
 }
 
 
-// ###### Create Flow for new flow ##########################################
-static Flow* createFlow(Flow*                  previousFlow,
-                        const char*            parameters,
-                        const uint64_t         measurementID,
-                        const int              initialProtocol,
-                        const sockaddr_union&  remoteAddress)
+// ###### Parse and validate all active-mode flow specifications ############
+static void parseAndValidateFlowSpecs()
 {
-   // ====== Get flow ID and stream ID ======================================
-   static uint32_t flowID   = 0; // will be increased with each successfull call
-   uint16_t        streamID = (previousFlow != nullptr) ? previousFlow->getStreamID() + 1 : 0;
+   gParsedAssocSpecs.clear();
+   gParsedAssocSpecs.reserve(static_cast<size_t>(gFlowCount) * gAssocSpecs.size());
 
-   // ====== Get FlowTrafficSpec ============================================
-   FlowTrafficSpec trafficSpec;
-   trafficSpec.Protocol = initialProtocol;
+   uint32_t                                nextFlowID = 0;
+   std::set<std::pair<uint32_t, uint16_t>> usedFlowStreamIDs;
+
+   for(int f = 0; f < gFlowCount; f++) {
+      for(const AssocSpec& assocSpec : gAssocSpecs) {
+         std::vector<ParsedFlowSpec> parsedStreams;
+         parsedStreams.reserve(assocSpec.Flows.size());
+         uint16_t streamID = 0;
+
+         for(const char* rawParameters : assocSpec.Flows) {
+            uint32_t        flowID     = nextFlowID;
+            const char*     parameters = rawParameters;
+            FlowTrafficSpec trafficSpec;
+            trafficSpec.Protocol = assocSpec.Protocol;
 #if defined(HAVE_MPTCP)
-   if(trafficSpec.Protocol == IPPROTO_MPTCP) {
-      trafficSpec.CMT = NPAF_LikeMPTCP;
-   }
+            if(trafficSpec.Protocol == IPPROTO_MPTCP) {
+               trafficSpec.CMT = NPAF_LikeMPTCP;
+            }
 #endif
 
-   if(strncmp(parameters, "default", 7) == 0) {
-      trafficSpec.OutboundFrameRateRng = RANDOM_CONSTANT;
-      trafficSpec.OutboundFrameRate[0] = 0.0;
-      switch(trafficSpec.Protocol) {
-         case IPPROTO_TCP:
+            if(strncmp(parameters, "default", 7) == 0) {
+               trafficSpec.OutboundFrameRateRng = RANDOM_CONSTANT;
+               trafficSpec.OutboundFrameRate[0] = 0.0;
+               switch(trafficSpec.Protocol) {
+                  case IPPROTO_TCP:
 #if defined(HAVE_MPTCP)
-         case IPPROTO_MPTCP:
+                  case IPPROTO_MPTCP:
 #endif
-            trafficSpec.OutboundFrameSize[0] = 1500 - 40 - 20;
-          break;
-         case IPPROTO_UDP:
-            trafficSpec.OutboundFrameSize[0] = 1500 - 40 - 8;
-            trafficSpec.OutboundFrameRate[0] = 25;
-          break;
+                     trafficSpec.OutboundFrameSize[0] = 1500 - 40 - 20;
+                   break;
+                  case IPPROTO_UDP:
+                     trafficSpec.OutboundFrameSize[0] = 1500 - 40 - 8;
+                     trafficSpec.OutboundFrameRate[0] = 25;
+                   break;
 #if defined(HAVE_DCCP)
-         case IPPROTO_DCCP:
-            trafficSpec.OutboundFrameSize[0] = 1500 - 40 - 40;   // 1420B for IPv6 via 1500B MTU!
-            trafficSpec.OutboundFrameRate[0] = 25;
-          break;
+                  case IPPROTO_DCCP:
+                     trafficSpec.OutboundFrameSize[0] = 1500 - 40 - 40;   // 1420B for IPv6 via 1500B MTU!
+                     trafficSpec.OutboundFrameRate[0] = 25;
+                   break;
 #endif
 #if defined(HAVE_QUIC)
-         case IPPROTO_QUIC:
-            trafficSpec.OutboundFrameSize[0] = 1400;   // Some reasonable default
-          break;
+                  case IPPROTO_QUIC:
+                     trafficSpec.OutboundFrameSize[0] = 1400;   // Some reasonable default
+                   break;
 #endif
-         default:
-            trafficSpec.OutboundFrameSize[0] = 1500 - 40 - 12 - 16;
-          break;
-      }
-      parameters = (char*)&parameters[7];
-      if(parameters[0] != 0x00) {
-         parameters++;
-         while( (parameters = parseTrafficSpecOption(parameters, trafficSpec, flowID)) ) { }
-      }
-   }
-   else {
-      parameters = parseNextEntry(parameters, (double*)&trafficSpec.OutboundFrameRate, &trafficSpec.OutboundFrameRateRng);
-      if(parameters) {
-         parameters = parseNextEntry(parameters, (double*)&trafficSpec.OutboundFrameSize, &trafficSpec.OutboundFrameSizeRng);
-         if(parameters) {
-            parameters = parseNextEntry(parameters, (double*)&trafficSpec.InboundFrameRate, &trafficSpec.InboundFrameRateRng);
-            if(parameters) {
-               parameters = parseNextEntry(parameters, (double*)&trafficSpec.InboundFrameSize, &trafficSpec.InboundFrameSizeRng);
-               if(parameters) {
+                  default:
+                     trafficSpec.OutboundFrameSize[0] = 1500 - 40 - 12 - 16;
+                   break;
+               }
+               parameters = &parameters[7];
+               if(parameters[0] == ':') {
+                  parameters++;
                   while( (parameters = parseTrafficSpecOption(parameters, trafficSpec, flowID)) ) { }
                }
+               else if(parameters[0] != 0x00) {
+                  // TRANSLATORS: Error message when parsing a numerical or random distribution specification fails. {} is the input string.
+                  std::cerr << formatText(gettext("ERROR: Invalid parameters {}!"), rawParameters) << "\n";
+                  finishLogging();
+                  exit(1);
+               }
             }
-         }
-      }
-   }
-   if(trafficSpec.Description == "") {
-      // TRANSLATORS: Default flow description label. {} is the flow index.
-      trafficSpec.Description = formatText(gettext("Flow {}"), flowID);
-   }
+            else {
+               parameters = parseNextEntry(parameters, (double*)&trafficSpec.OutboundFrameRate, &trafficSpec.OutboundFrameRateRng);
+               if(parameters) {
+                  parameters = parseNextEntry(parameters, (double*)&trafficSpec.OutboundFrameSize, &trafficSpec.OutboundFrameSizeRng);
+                  if(parameters) {
+                     parameters = parseNextEntry(parameters, (double*)&trafficSpec.InboundFrameRate, &trafficSpec.InboundFrameRateRng);
+                     if(parameters) {
+                        parameters = parseNextEntry(parameters, (double*)&trafficSpec.InboundFrameSize, &trafficSpec.InboundFrameSizeRng);
+                        if(parameters) {
+                           while( (parameters = parseTrafficSpecOption(parameters, trafficSpec, flowID)) ) { }
+                        }
+                     }
+                  }
+               }
+            }
+            if(trafficSpec.Description == "") {
+               // TRANSLATORS: Default flow description label. {} is the flow index.
+               trafficSpec.Description = formatText(gettext("Flow {}"), flowID);
+            }
 
-   // ------ Use TCP or MPTCP? ----------------------------------------------
+            // ------ Use TCP or MPTCP? -------------------------------------
 #if defined(HAVE_MPTCP)
-   if( (trafficSpec.Protocol == IPPROTO_TCP) && (trafficSpec.CMT == NPAF_LikeMPTCP) ) {
-      trafficSpec.Protocol = IPPROTO_MPTCP;
-   }
-   if( (trafficSpec.Protocol == IPPROTO_MPTCP) && (trafficSpec.CMT != NPAF_LikeMPTCP) ) {
-      // TRANSLATORS: Error message when CMT option is incompatible with MPTCP. {} is the numeric CMT value.
-      std::cerr << formatText(gettext("ERROR: Invalid \"cmt\" setting ({}) for MPTCP!"),
-                              static_cast<unsigned int>(trafficSpec.CMT)) << "\n";
-      exit(1);
-   }
+            if( (trafficSpec.Protocol == IPPROTO_TCP) && (trafficSpec.CMT == NPAF_LikeMPTCP) ) {
+               trafficSpec.Protocol = IPPROTO_MPTCP;
+            }
+            if( (trafficSpec.Protocol == IPPROTO_MPTCP) && (trafficSpec.CMT != NPAF_LikeMPTCP) ) {
+               // TRANSLATORS: Error message when CMT option is incompatible with MPTCP. {} is the numeric CMT value.
+               std::cerr << formatText(gettext("ERROR: Invalid \"cmt\" setting ({}) for MPTCP!"),
+                                       static_cast<unsigned int>(trafficSpec.CMT)) << "\n";
+               finishLogging();
+               exit(1);
+            }
 #endif
-   // -----------------------------------------------------------------------
+            // --------------------------------------------------------------
 
-   // ====== Check consistency on multi-stream sockets (SCTP, QUIC) =========
-   if(previousFlow != nullptr) {
-      const FlowTrafficSpec& prevSpec = previousFlow->getTrafficSpec();
-      if(trafficSpec.TrafficClass != prevSpec.TrafficClass) {
-         // TRANSLATORS: Error when flows sharing the same SCTP/QUIC socket specify different Traffic Class settings. Placeholders: {} 1: new TC, 2: previous TC, 3: protocol name.
-         std::cerr << formatText(gettext("ERROR: Different Traffic Class settings ({} vs. {}) on flows sharing the same {} socket!"),
-                                 formatTrafficClass(trafficSpec.TrafficClass),
-                                 formatTrafficClass(prevSpec.TrafficClass),
-                                 getProtocolName(trafficSpec.Protocol)) << "\n";
-         exit(1);
-      }
-      if(trafficSpec.FlowLabel != prevSpec.FlowLabel) {
-         // TRANSLATORS: Error when flows sharing the same SCTP/QUIC socket specify different IPv6 Flow Label settings. Placeholders: {} 1: new label, 2: previous label, 3: protocol name.
-         std::cerr << formatText(gettext("ERROR: Different Flow Label settings ({} vs. {}) on flows sharing the same {} socket!"),
-                                 formatFlowLabel(trafficSpec.FlowLabel),
-                                 formatFlowLabel(prevSpec.FlowLabel),
-                                 getProtocolName(trafficSpec.Protocol)) << "\n";
-         exit(1);
-      }
-      if((trafficSpec.HBInterval != prevSpec.HBInterval) ||
-         (trafficSpec.HBPathMaxRtx != prevSpec.HBPathMaxRtx) ||
-         (trafficSpec.HBAssocMaxRtx != prevSpec.HBAssocMaxRtx)) {
-         // TRANSLATORS: Error when flows sharing the same SCTP/QUIC socket specify different heartbeat settings. Placeholder: {} is protocol name.
-         std::cerr << formatText(gettext("ERROR: Different heartbeat/keep-alive settings on flows sharing the same {} socket!"),
-                                 getProtocolName(trafficSpec.Protocol)) << "\n";
-         exit(1);
+            // ====== Check consistency on multi-stream sockets (SCTP, QUIC)
+            if(!parsedStreams.empty()) {
+               const FlowTrafficSpec& prevSpec = parsedStreams.back().TrafficSpec;
+               if(trafficSpec.TrafficClass != prevSpec.TrafficClass) {
+                  // TRANSLATORS: Error when flows sharing the same SCTP/QUIC socket specify different Traffic Class settings. Placeholders: {} 1: new TC, 2: previous TC, 3: protocol name.
+                  std::cerr << formatText(gettext("ERROR: Different Traffic Class settings ({} vs. {}) on flows sharing the same {} socket!"),
+                                          formatTrafficClass(trafficSpec.TrafficClass),
+                                          formatTrafficClass(prevSpec.TrafficClass),
+                                          getProtocolName(trafficSpec.Protocol)) << "\n";
+                  finishLogging();
+                  exit(1);
+               }
+               if(trafficSpec.FlowLabel != prevSpec.FlowLabel) {
+                  // TRANSLATORS: Error when flows sharing the same SCTP/QUIC socket specify different IPv6 Flow Label settings. Placeholders: {} 1: new label, 2: previous label, 3: protocol name.
+                  std::cerr << formatText(gettext("ERROR: Different Flow Label settings ({} vs. {}) on flows sharing the same {} socket!"),
+                                          formatFlowLabel(trafficSpec.FlowLabel),
+                                          formatFlowLabel(prevSpec.FlowLabel),
+                                          getProtocolName(trafficSpec.Protocol)) << "\n";
+                  finishLogging();
+                  exit(1);
+               }
+               if((trafficSpec.HBInterval != prevSpec.HBInterval) ||
+                  (trafficSpec.HBPathMaxRtx != prevSpec.HBPathMaxRtx) ||
+                  (trafficSpec.HBAssocMaxRtx != prevSpec.HBAssocMaxRtx)) {
+                  // TRANSLATORS: Error when flows sharing the same SCTP/QUIC socket specify different heartbeat settings. Placeholder: {} is protocol name.
+                  std::cerr << formatText(gettext("ERROR: Different heartbeat/keep-alive settings on flows sharing the same {} socket!"),
+                                          getProtocolName(trafficSpec.Protocol)) << "\n";
+                  finishLogging();
+                  exit(1);
+               }
+            }
+
+            if(!usedFlowStreamIDs.emplace(flowID, streamID).second) {
+               // TRANSLATORS: Error message when a flow ID is duplicated. {} is the duplicate flow ID.
+               std::cerr << formatText(gettext("ERROR: Flow ID {} is used twice. Ensure correct id=<ID> parameters!"), flowID) << "\n";
+               finishLogging();
+               exit(1);
+            }
+
+            parsedStreams.push_back(ParsedFlowSpec{flowID, streamID, std::move(trafficSpec)});
+            nextFlowID = flowID + 1;
+            streamID++;
+         }
+
+         gParsedAssocSpecs.push_back(std::move(parsedStreams));
       }
    }
+}
+
+
+// ###### Create Flow for new flow ##########################################
+static Flow* createFlow(Flow*                 previousFlow,
+                        const ParsedFlowSpec& parsedFlow,
+                        const uint64_t        measurementID,
+                        const sockaddr_union& remoteAddress)
+{
+   const uint32_t         flowID      = parsedFlow.FlowID;
+   const uint16_t         streamID    = parsedFlow.StreamID;
+   const FlowTrafficSpec& trafficSpec = parsedFlow.TrafficSpec;
 
    // ====== Create new flow ================================================
    if(FlowManager::getFlowManager()->findFlow(measurementID, flowID, streamID) != nullptr) {
@@ -1495,7 +1549,6 @@ static Flow* createFlow(Flow*                  previousFlow,
    // ====== Update flow with socket descriptor =============================
    flow->setSocketDescriptor(socketDescriptor, originalSocketDescriptor);
 
-   flowID++;
    return flow;
 }
 
@@ -3031,29 +3084,21 @@ static void activeMode(const char* remoteEndpoint)
 
    // ====== Handle command-line parameters =================================
 
-   // ------ Handle other parameters ----------------------------------------
-   for(int f = 0; f <gFlowCount; f++) {
-      for(std::vector<AssocSpec>::const_iterator assocSpecIterator = gAssocSpecs.begin();
-         assocSpecIterator != gAssocSpecs.end(); assocSpecIterator++) {
-         const AssocSpec& assocSpec = *assocSpecIterator;
-         Flow* lastFlow = nullptr;
-         for(std::vector<const char*>::const_iterator flowIterator = assocSpec.Flows.begin();
-            flowIterator != assocSpec.Flows.end(); flowIterator++) {
-            const char* flowSpec = *flowIterator;
-            lastFlow = createFlow(lastFlow, flowSpec, measurementID,
-                                  assocSpec.Protocol, remoteAddress);
-            if(!performNetPerfMeterAddFlow(&gMessageReader, gControlSocket, lastFlow, gVectorFileFormat)) {
-               FlowManager::getFlowManager()->removeAllMeasurements(gControlSocket);
-               LOG_FATAL
-               // TRANSLATORS: Fatal error when sending ADD_FLOW command to passive peer over control channel.
-               stdlog << gettext("ERROR: Unable to add flow to remote node!") << "\n";
-               LOG_END_FATAL
-            }
-            LOG_TRACE
-            stdlog << "<okay; sd=" << gControlSocket << ">\n";
-            LOG_END
+   // ------ Create and register pre-validated flows ------------------------
+   for(const std::vector<ParsedFlowSpec>& parsedStreams : gParsedAssocSpecs) {
+      Flow* lastFlow = nullptr;
+      for(const ParsedFlowSpec& parsedFlow : parsedStreams) {
+         lastFlow = createFlow(lastFlow, parsedFlow, measurementID, remoteAddress);
+         if(!performNetPerfMeterAddFlow(&gMessageReader, gControlSocket, lastFlow, gVectorFileFormat)) {
+            FlowManager::getFlowManager()->removeAllMeasurements(gControlSocket);
+            LOG_FATAL
+            // TRANSLATORS: Fatal error when sending ADD_FLOW command to passive peer over control channel.
+            stdlog << gettext("ERROR: Unable to add flow to remote node!") << "\n";
+            LOG_END_FATAL
          }
-         lastFlow = nullptr;
+         LOG_TRACE
+         stdlog << "<okay; sd=" << gControlSocket << ">\n";
+         LOG_END
       }
    }
 
@@ -3182,10 +3227,13 @@ int main(int argc, char** argv)
    const unsigned int localPort     = (strchr(argv[optind], ':') == nullptr) ?
                                          atol(argv[optind]) : 0;
    const bool         inPassiveMode = (localPort >= 1) && (localPort < 65535);
-   if( (!inPassiveMode) && (gAssocSpecs.size() < 1) ) {
-      // TRANSLATORS: Error message when running in active mode without specifying any flows.
-      std::cerr << gettext("ERROR: No flows specified!") << "\n";
-      return 1;
+   if(!inPassiveMode) {
+      if(gAssocSpecs.size() < 1) {
+         // TRANSLATORS: Error message when running in active mode without specifying any flows.
+         std::cerr << gettext("ERROR: No flows specified!") << "\n";
+         return 1;
+      }
+      parseAndValidateFlowSpecs();
    }
 
    // ====== Start logging ==================================================

@@ -3253,6 +3253,87 @@ case "${SCENARIO}" in
         stop_and_check_server
         ;;
 
+
+    # 15. Active CLI flow-specification & multi-stream mismatch validation must fail BEFORE opening control connections
+    active_flowspec_validated_before_connect)
+        # Listen on CONTROL_PORT and write ctrl_touched.flag if any client attempts to connect
+        perl -MIO::Socket::IP -e '
+            use strict;
+            use warnings;
+            my ($host, $port, $ready_file, $touched_file) = @ARGV;
+            my $srv = IO::Socket::IP->new(
+                LocalHost => $host, LocalPort => $port,
+                Proto => "tcp", Listen => 5, ReuseAddr => 1, GetAddrInfoFlags => 0
+            ) or die "ctrl listen: $!";
+            if (open(my $rf, ">", $ready_file)) { print $rf "1\n"; close($rf); }
+            my $cli = $srv->accept();
+            if ($cli) {
+                if (open(my $tf, ">", $touched_file)) { print $tf "1\n"; close($tf); }
+                close($cli);
+            }
+        ' "${ADDRESS}" "${CONTROL_PORT}" "${TMP_DIR}/ctrl_ready.flag" "${TMP_DIR}/ctrl_touched.flag" \
+            >"${TMP_DIR}/relay.log" 2>&1 &
+        RELAY_PID=$!
+
+        _w=0
+        while [ ! -f "${TMP_DIR}/ctrl_ready.flag" ] && [ "${_w}" -lt 50 ]; do
+            perl -e 'select(undef, undef, undef, 0.1);'
+            _w=$((_w + 1))
+        done
+        if [ ! -f "${TMP_DIR}/ctrl_ready.flag" ]; then
+            echo "FAIL: Test control listener failed to start on ${ADDRESS}:${CONTROL_PORT}." >&2
+            cat "${TMP_DIR}/relay.log" >&2
+            exit 1
+        fi
+
+        run_expect_early_cli_error() {
+            _desc="$1"
+            _regex="$2"
+            shift 2
+            _rc=0
+            "$@" >"${TMP_DIR}/client.log" 2>&1 || _rc=$?
+            check_clean_client_failure "${_rc}"
+            if [ -f "${TMP_DIR}/ctrl_touched.flag" ]; then
+                echo "FAIL: Active client connected to control port before rejecting ${_desc}!" >&2
+                cat "${TMP_DIR}/client.log" >&2
+                exit 1
+            fi
+            if ! perl -ne 'BEGIN { $rx = shift @ARGV; $ok = 0 } $ok = 1 if /$rx/; END { exit($ok ? 0 : 1) }' "${_regex}" "${TMP_DIR}/client.log"; then
+                echo "FAIL: Expected '${_regex}' for ${_desc}, got:" >&2
+                cat "${TMP_DIR}/client.log" >&2
+                exit 1
+            fi
+        }
+
+        # 15a. Duplicate Flow ID across two TCP flows
+        run_expect_early_cli_error "duplicate Flow ID" \
+            "ERROR: Flow ID 7 is used twice" \
+            "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp \
+            -tcp default:id=7 -tcp default:id=7
+
+        # 15b. Valid first flow + invalid option on second flow
+        run_expect_early_cli_error "invalid option on second flow" \
+            'ERROR: Bad probability for "ordered" option' \
+            "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp \
+            -tcp default -tcp default:ordered=2.5
+
+        # 15c. Multi-stream SCTP Traffic Class / Flow Label / Heartbeat mismatches
+        run_expect_early_cli_error "SCTP multi-stream tc mismatch" \
+            "ERROR: Different Traffic Class settings" \
+            "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp \
+            -sctp default:tc=EF default:tc=AF21
+
+        run_expect_early_cli_error "SCTP multi-stream fl mismatch" \
+            "ERROR: Different Flow Label settings" \
+            "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp \
+            -sctp default:fl=0x12345 default:fl=auto
+
+        run_expect_early_cli_error "SCTP multi-stream hbinterval mismatch" \
+            "ERROR: Different heartbeat/keep-alive settings" \
+            "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp \
+            -sctp default:hbinterval=5000 default:hbinterval=10000
+        ;;
+
     *)
         echo "FAIL: Unknown scenario '${SCENARIO}'" >&2
         exit 1
