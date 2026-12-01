@@ -290,9 +290,9 @@ bool MessageReader::registerSocket(const int             protocol,
    else {
       if(mustBeNew) {
          LOG_FATAL
-         // TRANSLATORS: Fatal error when attempting to register an already existing socket. Placeholder: {} is socket descriptor.
-         stdlog << formatText(gettext("Socket {} should be new, but MessageReader already has a state!"),
-                              sd) << "\n";
+         // TRANSLATORS: Fatal error when attempting to register an already existing socket. Placeholders: {} 1: protocol name, 2: socket descriptor.
+         stdlog << formatText(gettext("{} socket {} should be new, but MessageReader already has a state!"),
+                              getProtocolName(protocol), sd) << "\n";
          abort();
          LOG_END_FATAL
       }

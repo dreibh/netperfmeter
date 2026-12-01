@@ -258,17 +258,18 @@ class Flow : public Thread
    Defragmenter       MyDefragmenter;
 };
 
-bool setTrafficClass(int sd, uint8_t trafficClass, bool isMPTCP = false);
+bool setTrafficClass(int sd, int protocol, uint8_t trafficClass);
 bool setFlowLabel(int                     sd,
+                  int                     protocol,
                   const struct sockaddr*  peerAddress,
                   const FlowLabelSetting& flowLabel,
                   bool                    isAcceptedConnection,
                   bool&                   leaseAcquired,
                   struct in6_addr&        leaseAddr,
                   uint32_t&               leaseValue);
-void releaseFlowLabel(int sd, const struct in6_addr& leaseAddr, uint32_t leaseValue);
+void releaseFlowLabel(int sd, const struct in6_addr& leaseAddr, const uint32_t leaseValue);
 bool configureTCPKeepAlive(int                            sd,
-                           bool                           isMPTCP,
+                           int                            protocol,
                            const std::optional<uint32_t>& hbInterval,
                            const std::optional<uint32_t>& hbPathMaxRtx);
 #if defined(HAVE_SCTP)

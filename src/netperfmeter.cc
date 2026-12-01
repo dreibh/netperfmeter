@@ -1407,8 +1407,9 @@ static Flow* createFlow(Flow*                 previousFlow,
       originalSocketDescriptor = false;
       socketDescriptor         = previousFlow->getSocketDescriptor();
       LOG_INFO
-      // TRANSLATORS: Log message after socket connection. Placeholders: {} 1: flow ID, 2: socket descriptor number.
-      stdlog << formatText(gettext("Flow #{}: connected socket {}"), flow->getFlowID(), socketDescriptor) << "\n";
+      // TRANSLATORS: Log message after socket connection. Placeholders: {} 1: flow ID, 2: protocol name, 3: socket descriptor number.
+      stdlog << formatText(gettext("Flow #{}: connected {} socket {}"),
+                           flow->getFlowID(), getProtocolName(trafficSpec.Protocol), socketDescriptor) << "\n";
       LOG_END
    }
    else {
@@ -1554,22 +1555,20 @@ static Flow* createFlow(Flow*                 previousFlow,
 
 
 // ###### Configure TCP/MPTCP control socket options ########################
-static bool configureTCPControlSocket(const int sd, const bool isMPTCP = false)
+static bool configureTCPControlSocket(const int sd, const int protocol)
 {
-   (void)isMPTCP;
-
    const int noDelayOption = 1;
    if(ext_setsockopt(sd, IPPROTO_TCP, TCP_NODELAY,
                      reinterpret_cast<const char*>(&noDelayOption), sizeof(noDelayOption)) < 0) {
       LOG_ERROR
-      // TRANSLATORS: Error disabling Nagle algorithm on TCP control socket. Placeholders: {} 1: socket fd, 2: strerror() message.
-      stdlog << formatText(gettext("Unable to set TCP_NODELAY on TCP control socket {}: {}!"),
-                           sd, strerror(errno)) << "\n";
+      // TRANSLATORS: Error disabling Nagle algorithm on control socket. Placeholders: {} 1: protocol name, 2: socket fd, 3: strerror() message.
+      stdlog << formatText(gettext("Unable to set TCP_NODELAY on {} control socket {}: {}!"),
+                           getProtocolName(protocol), sd, strerror(errno)) << "\n";
       LOG_END
       return false;
    }
 
-   return configureTCPKeepAlive(sd, isMPTCP,
+   return configureTCPKeepAlive(sd, protocol,
                                 std::optional<uint32_t>(gControlHBInterval),
                                 std::optional<uint32_t>(gControlHBPathMaxRtx));
 }
@@ -1577,21 +1576,22 @@ static bool configureTCPControlSocket(const int sd, const bool isMPTCP = false)
 
 // ###### Apply control Traffic Class / Flow Label to socket ################
 static bool applyControlQoS(const int             sd,
+                            const int             protocol,
                             const sockaddr_union* peerAddress,
                             const bool            isAcceptedConnection,
                             bool&                 leaseAcquired,
                             struct in6_addr&      leaseAddr,
-                            uint32_t&             leaseValue,
-                            const bool            isMPTCP = false)
+                            uint32_t&             leaseValue)
 {
    leaseAcquired = false;
    if(gControlTrafficClass.has_value()) {
-      if(!setTrafficClass(sd, *gControlTrafficClass, isMPTCP)) {
+      if(!setTrafficClass(sd, protocol, *gControlTrafficClass)) {
          return false;
       }
    }
    if(gControlFlowLabel.isSet()) {
       setFlowLabel(sd,
+                   protocol,
                    (peerAddress != nullptr) ? &peerAddress->sa : nullptr,
                    gControlFlowLabel,
                    isAcceptedConnection,
@@ -1734,7 +1734,7 @@ static bool mainLoop(const bool     isActiveMode,
                      resolvePeerAddress(newSD, (peerAddrLen > 0) ? &peerAddr.sa : nullptr);
                   LOG_TRACE
                   // TRANSLATORS: Log message on incoming SCTP control connection. Placeholders: {} 1: listening socket fd, 2: accepted socket fd, 3: remote endpoint.
-                  stdlog << formatText(gettext("Accept on SCTP control socket {} -> new control connection {} from {}"),
+                  stdlog << formatText(gettext("Accept on SCTP control socket {} -> new SCTP control connection {} from {}"),
                                        gControlSocket, newSD, peerStr) << "\n";
                   LOG_END
 #if defined(HAVE_SCTP)
@@ -1753,7 +1753,7 @@ static bool mainLoop(const bool     isActiveMode,
                   bool            dummyLease = false;
                   struct in6_addr dummyAddr  = {};
                   uint32_t        dummyVal   = 0;
-                  applyControlQoS(newSD, (peerAddrLen > 0) ? &peerAddr : nullptr, true, dummyLease, dummyAddr, dummyVal);
+                  applyControlQoS(newSD, IPPROTO_SCTP, (peerAddrLen > 0) ? &peerAddr : nullptr, true, dummyLease, dummyAddr, dummyVal);
                   gMessageReader.registerSocket(IPPROTO_SCTP, newSD, true, 65535,
                                                 (peerAddrLen > 0) ? &peerAddr : nullptr);
                }
@@ -1766,8 +1766,14 @@ static bool mainLoop(const bool     isActiveMode,
             }
             else if( (isActiveMode == false) &&
                      (fds[controlID].fd == gControlSocketTCP) ) {
+               const int ctrlProto =
+#if defined(HAVE_MPTCP)
+                  gPassiveControlMPTCP ? IPPROTO_MPTCP :
+#endif
+                  IPPROTO_TCP;
+               const char*    ctrlProtoName = getProtocolName(ctrlProto);
                sockaddr_union peerAddr;
-               socklen_t      peerAddrLen = sizeof(peerAddr);
+               socklen_t      peerAddrLen   = sizeof(peerAddr);
                memset(&peerAddr, 0, sizeof(peerAddr));
                const int newSD = ext_accept(gControlSocketTCP, &peerAddr.sa, &peerAddrLen);
                if(newSD >= 0) {
@@ -1775,26 +1781,15 @@ static bool mainLoop(const bool     isActiveMode,
                   const std::string peerStr =
                      resolvePeerAddress(newSD, (peerAddrLen > 0) ? &peerAddr.sa : nullptr);
                   LOG_TRACE
-                  // TRANSLATORS: Log message on incoming TCP control connection. Placeholders: {} 1: listening socket fd, 2: accepted socket fd, 3: remote endpoint.
-                  stdlog << formatText(gettext("Accept on TCP control socket {} -> new control connection {} from {}"),
-                                       gControlSocketTCP, newSD, peerStr) << "\n";
+                  // TRANSLATORS: Log message on incoming TCP/MPTCP control connection. Placeholders: {} 1: protocol name, 2: listening socket fd, 3: protocol name, 4: accepted socket fd, 5: remote endpoint.
+                  stdlog << formatText(gettext("Accept on {} control socket {} -> new {} control connection {} from {}"),
+                                       ctrlProtoName, gControlSocketTCP, ctrlProtoName, newSD, peerStr) << "\n";
                   LOG_END
                   bool            dummyLease = false;
                   struct in6_addr dummyAddr  = {};
                   uint32_t        dummyVal   = 0;
-                  const bool isMPTCPControl =
-#if defined(HAVE_MPTCP)
-                     static_cast<bool>(gPassiveControlMPTCP);
-#else
-                     false;
-#endif
-                  const int ctrlProto =
-#if defined(HAVE_MPTCP)
-                     isMPTCPControl ? IPPROTO_MPTCP :
-#endif
-                     IPPROTO_TCP;
-                  if(applyControlQoS(newSD, (peerAddrLen > 0) ? &peerAddr : nullptr, true, dummyLease, dummyAddr, dummyVal, isMPTCPControl) &&
-                     configureTCPControlSocket(newSD, isMPTCPControl)) {
+                  if(applyControlQoS(newSD, ctrlProto, (peerAddrLen > 0) ? &peerAddr : nullptr, true, dummyLease, dummyAddr, dummyVal) &&
+                     configureTCPControlSocket(newSD, ctrlProto)) {
                      gMessageReader.registerSocket(ctrlProto, newSD, true, 65535,
                                                    (peerAddrLen > 0) ? &peerAddr : nullptr);
                   }
@@ -1804,14 +1799,20 @@ static bool mainLoop(const bool     isActiveMode,
                }
                else if((errno != EAGAIN) && (errno != EWOULDBLOCK) && (errno != EINTR) && (errno != ECONNABORTED)) {
                   LOG_ERROR
-                  // TRANSLATORS: Error message when accept() fails on TCP control socket. Placeholders: {} 1: listening socket fd, 2: strerror() message.
-                  stdlog << formatText(gettext("Accept on TCP control socket {} failed: {}!"), gControlSocketTCP, strerror(errno)) << "\n";
+                  // TRANSLATORS: Error message when accept() fails on TCP/MPTCP control socket. Placeholders: {} 1: protocol name, 2: listening socket fd, 3: strerror() message.
+                  stdlog << formatText(gettext("Accept on {} control socket {} failed: {}!"),
+                                       ctrlProtoName, gControlSocketTCP, strerror(errno)) << "\n";
                   LOG_END
                }
             }
 #if defined(__OpenBSD__)
             else if( (isActiveMode == false) &&
                      (fds[controlID].fd == gControlSocketTCP6) ) {
+               const int ctrlProto =
+#if defined(HAVE_MPTCP)
+                  gPassiveControlMPTCP ? IPPROTO_MPTCP :
+#endif
+                  IPPROTO_TCP;
                sockaddr_union peerAddr;
                socklen_t      peerAddrLen = sizeof(peerAddr);
                memset(&peerAddr, 0, sizeof(peerAddr));
@@ -1822,25 +1823,14 @@ static bool mainLoop(const bool     isActiveMode,
                      resolvePeerAddress(newSD, (peerAddrLen > 0) ? &peerAddr.sa : nullptr);
                   LOG_TRACE
                   // TRANSLATORS: Log message on incoming TCP6 control connection. Placeholders: {} 1: listening socket fd, 2: accepted socket fd, 3: remote endpoint.
-                  stdlog << formatText(gettext("Accept on TCP6 control socket {} -> new control connection {} from {}"),
+                  stdlog << formatText(gettext("Accept on TCP6 control socket {} -> new TCP6 control connection {} from {}"),
                                        gControlSocketTCP6, newSD, peerStr) << "\n";
                   LOG_END
                   bool            dummyLease = false;
                   struct in6_addr dummyAddr  = {};
                   uint32_t        dummyVal   = 0;
-                  const bool isMPTCPControl =
-#if defined(HAVE_MPTCP)
-                     static_cast<bool>(gPassiveControlMPTCP);
-#else
-                     false;
-#endif
-                  const int ctrlProto =
-#if defined(HAVE_MPTCP)
-                     isMPTCPControl ? IPPROTO_MPTCP :
-#endif
-                     IPPROTO_TCP;
-                  if(applyControlQoS(newSD, (peerAddrLen > 0) ? &peerAddr : nullptr, true, dummyLease, dummyAddr, dummyVal, isMPTCPControl) &&
-                     configureTCPControlSocket(newSD, isMPTCPControl)) {
+                  if(applyControlQoS(newSD, ctrlProto, (peerAddrLen > 0) ? &peerAddr : nullptr, true, dummyLease, dummyAddr, dummyVal) &&
+                     configureTCPControlSocket(newSD, ctrlProto)) {
                      gMessageReader.registerSocket(ctrlProto, newSD, true, 65535,
                                                    (peerAddrLen > 0) ? &peerAddr : nullptr);
                   }
@@ -1869,7 +1859,7 @@ static bool mainLoop(const bool     isActiveMode,
                      resolvePeerAddress(newSD, (peerAddrLen > 0) ? &peerAddr.sa : nullptr);
                   LOG_TRACE
                   // TRANSLATORS: Log message on incoming QUIC control connection. Placeholders: {} 1: listening socket fd, 2: accepted socket fd, 3: remote endpoint.
-                  stdlog << formatText(gettext("Accept on QUIC control socket {} -> new control connection {} from {}"),
+                  stdlog << formatText(gettext("Accept on QUIC control socket {} -> new QUIC control connection {} from {}"),
                                        gControlSocketQUIC, newSD, peerStr) << "\n";
                   LOG_END
 
@@ -1889,7 +1879,7 @@ static bool mainLoop(const bool     isActiveMode,
                      bool            dummyLease = false;
                      struct in6_addr dummyAddr  = {};
                      uint32_t        dummyVal   = 0;
-                     applyControlQoS(newSD, (peerAddrLen > 0) ? &peerAddr : nullptr, true, dummyLease, dummyAddr, dummyVal);
+                     applyControlQoS(newSD, IPPROTO_QUIC, (peerAddrLen > 0) ? &peerAddr : nullptr, true, dummyLease, dummyAddr, dummyVal);
                      configureQuicControlSocket(newSD, gControlHBInterval, gControlHBAssocMaxRtx);
                      if(quicServerHandshake(newSD, tlsConfig) == 0) {
                         quicRegisterControlSocket(newSD, false);
@@ -2188,7 +2178,7 @@ static void passiveMode(const uint16_t localPort)
          }
 
          if(gControlTrafficClass.has_value()) {
-            setTrafficClass(gControlSocket, *gControlTrafficClass);
+            setTrafficClass(gControlSocket, IPPROTO_SCTP, *gControlTrafficClass);
          }
 
          // ------ Set default peer parameters ---------------------------------
@@ -2251,6 +2241,11 @@ static void passiveMode(const uint16_t localPort)
 
    // ====== Initialize TCP/MPTCP control socket ============================
    if(gPassiveControlTCP) {
+      const int tcpControlProto =
+#if defined(HAVE_MPTCP)
+         (gPassiveControlMPTCP) ? IPPROTO_MPTCP :
+#endif
+         IPPROTO_TCP;
       gControlSocketTCP = createAndBindSocket(
 #if defined(__OpenBSD__)
                                               (gLocalControlAddresses > 0) ? gLocalControlAddressArray[0].sa.sa_family : AF_INET,
@@ -2258,41 +2253,29 @@ static void passiveMode(const uint16_t localPort)
                                               AF_UNSPEC,
 #endif
                                               SOCK_STREAM,
-#if defined(HAVE_MPTCP)
-                                              (gPassiveControlMPTCP) ? IPPROTO_MPTCP : IPPROTO_TCP,
-#else
-                                              IPPROTO_TCP,
-#endif
+                                              tcpControlProto,
                                               localPort + 1,
                                               gLocalControlAddresses,
                                               (const sockaddr_union*)&gLocalControlAddressArray,
                                               true, gBindV6Only);
       if(gControlSocketTCP < 0) {
          LOG_FATAL
-         // TRANSLATORS: Fatal error when binding TCP control socket. Placeholders: {} 1: port number, 2: strerror() message.
-         stdlog << formatText(gettext("Unable to create and bind TCP control socket on port {}: {}!"),
-                              localPort + 1, strerror(errno)) << "\n";
+         // TRANSLATORS: Fatal error when binding TCP/MPTCP control socket. Placeholders: {} 1: protocol name, 2: port number, 3: strerror() message.
+         stdlog << formatText(gettext("Unable to create and bind {} control socket on port {}: {}!"),
+                              getProtocolName(tcpControlProto), localPort + 1, strerror(errno)) << "\n";
          LOG_END_FATAL
       }
 
       if(gControlTrafficClass.has_value()) {
-         setTrafficClass(gControlSocketTCP, *gControlTrafficClass
-#if defined(HAVE_MPTCP)
-                         , static_cast<bool>(gPassiveControlMPTCP)
-#endif
-                        );
+         setTrafficClass(gControlSocketTCP, tcpControlProto, *gControlTrafficClass);
       }
-      gMessageReader.registerSocket(IPPROTO_TCP, gControlSocketTCP);
+      gMessageReader.registerSocket(tcpControlProto, gControlSocketTCP);
 
 #if defined(__OpenBSD__)
       if(gLocalControlAddresses == 0) {
          gControlSocketTCP6 = createAndBindSocket(AF_INET6,
                                                   SOCK_STREAM,
-#if defined(HAVE_MPTCP)
-                                                  (gPassiveControlMPTCP) ? IPPROTO_MPTCP : IPPROTO_TCP,
-#else
-                                                  IPPROTO_TCP,
-#endif
+                                                  tcpControlProto,
                                                   localPort + 1,
                                                   gLocalControlAddresses,
                                                   (const sockaddr_union*)&gLocalControlAddressArray,
@@ -2305,13 +2288,9 @@ static void passiveMode(const uint16_t localPort)
             LOG_END_FATAL
          }
          if(gControlTrafficClass.has_value()) {
-            setTrafficClass(gControlSocketTCP6, *gControlTrafficClass
-#if defined(HAVE_MPTCP)
-                            , static_cast<bool>(gPassiveControlMPTCP)
-#endif
-                           );
+            setTrafficClass(gControlSocketTCP6, tcpControlProto, *gControlTrafficClass);
          }
-         gMessageReader.registerSocket(IPPROTO_TCP, gControlSocketTCP6);
+         gMessageReader.registerSocket(tcpControlProto, gControlSocketTCP6);
       }
 #endif
    }
@@ -2335,7 +2314,7 @@ static void passiveMode(const uint16_t localPort)
                LOG_END_FATAL
             }
             if(gControlTrafficClass.has_value()) {
-               setTrafficClass(gControlSocketQUIC, *gControlTrafficClass);
+               setTrafficClass(gControlSocketQUIC, IPPROTO_QUIC, *gControlTrafficClass);
             }
             configureQuicControlSocket(gControlSocketQUIC, gControlHBInterval, gControlHBAssocMaxRtx);
             if(ext_listen(gControlSocketQUIC, 100) < 0) {
@@ -2407,7 +2386,7 @@ static void passiveMode(const uint16_t localPort)
                            localPort, strerror(errno)) << "\n";
       LOG_END_FATAL
    }
-   if(setBufferSizes(gTCPSocket, gSndBufSize, gRcvBufSize) == false) {
+   if(setBufferSizes(gTCPSocket, IPPROTO_TCP, gSndBufSize, gRcvBufSize) == false) {
       LOG_FATAL
       // TRANSLATORS: Error setting socket buffer sizes (SO_SNDBUF/SO_RCVBUF). Placeholders: {} 1: socket descriptor, 2: strerror() message.
       stdlog << formatText(gettext("Unable to configure buffer sizes on TCP socket {}: {}!"),
@@ -2427,7 +2406,7 @@ static void passiveMode(const uint16_t localPort)
                               localPort, strerror(errno)) << "\n";
          LOG_END_FATAL
       }
-      if(setBufferSizes(gTCP6Socket, gSndBufSize, gRcvBufSize) == false) {
+      if(setBufferSizes(gTCP6Socket, IPPROTO_TCP, gSndBufSize, gRcvBufSize) == false) {
          LOG_FATAL
          // TRANSLATORS: Error setting IPv6 TCP socket buffer sizes. Placeholders: {} 1: socket descriptor, 2: strerror() message.
          stdlog << formatText(gettext("Unable to configure buffer sizes on TCP6 socket {}: {}!"),
@@ -2451,7 +2430,7 @@ static void passiveMode(const uint16_t localPort)
       LOG_END
    }
    else {
-      if(setBufferSizes(gMPTCPSocket, gSndBufSize, gRcvBufSize) == false) {
+      if(setBufferSizes(gMPTCPSocket, IPPROTO_MPTCP, gSndBufSize, gRcvBufSize) == false) {
          LOG_FATAL
          // TRANSLATORS: Error setting MPTCP socket buffer sizes. Placeholders: {} 1: socket descriptor, 2: strerror() message.
          stdlog << formatText(gettext("Unable to configure buffer sizes on MPTCP socket {}: {}!"),
@@ -2522,7 +2501,7 @@ static void passiveMode(const uint16_t localPort)
                               static_cast<unsigned int>(be32toh(service[0])), gDCCPSocket, strerror(errno)) << "\n";
          LOG_END_FATAL
       }
-      if(setBufferSizes(gDCCPSocket, gSndBufSize, gRcvBufSize) == false) {
+      if(setBufferSizes(gDCCPSocket, IPPROTO_DCCP, gSndBufSize, gRcvBufSize) == false) {
          LOG_FATAL
          // TRANSLATORS: Error setting DCCP socket buffer sizes. Placeholders: {} 1: socket descriptor, 2: strerror() message.
          stdlog << formatText(gettext("Unable to configure buffer sizes on DCCP socket {}: {}!"),
@@ -2562,7 +2541,7 @@ static void passiveMode(const uint16_t localPort)
                                  gQUICSocket, strerror(errno)) << "\n";
             LOG_END_FATAL
          }
-         if(setBufferSizes(gQUICSocket, gSndBufSize, gRcvBufSize) == false) {
+         if(setBufferSizes(gQUICSocket, IPPROTO_QUIC, gSndBufSize, gRcvBufSize) == false) {
             LOG_FATAL
             // TRANSLATORS: Error setting QUIC socket buffer sizes. Placeholders: {} 1: socket descriptor, 2: strerror() message.
             stdlog << formatText(gettext("Unable to configure buffer sizes on QUIC socket {}: {}!"),
@@ -2635,7 +2614,7 @@ static void passiveMode(const uint16_t localPort)
       }
 
       // ------ Set SCTP buffer sizes ---------------------------------------
-      if(setBufferSizes(gSCTPSocket, gSndBufSize, gRcvBufSize) == false) {
+      if(setBufferSizes(gSCTPSocket, IPPROTO_SCTP, gSndBufSize, gRcvBufSize) == false) {
          LOG_FATAL
          // TRANSLATORS: Error setting SCTP socket buffer sizes. Placeholders: {} 1: socket descriptor, 2: strerror() message.
          stdlog << formatText(gettext("Unable to configure buffer sizes on SCTP socket {}: {}!"),
@@ -2956,9 +2935,9 @@ static void activeMode(const char* remoteEndpoint)
                                         false, gBindV6Only);
    if(gControlSocket < 0) {
       LOG_FATAL
-      // TRANSLATORS: Fatal error when creating active control socket. {} is strerror() message.
-      stdlog << formatText(gettext("Unable to create and bind control socket: {}!"),
-                       strerror(errno)) << "\n";
+      // TRANSLATORS: Fatal error when creating active control socket. Placeholders: {} 1: protocol name, 2: strerror() message.
+      stdlog << formatText(gettext("Unable to create and bind {} control socket: {}!"),
+                           controlProtocol, strerror(errno)) << "\n";
       if( (gActiveControlProtocol == IPPROTO_SCTP) && (errno == EPROTONOSUPPORT) ) {
          // TRANSLATORS: Hint suggesting TCP control channel when SCTP kernel support is unavailable.
          stdlog << gettext("SCTP is not available => Try -y|--control-over-tcp for control over TCP!") << "\n";
@@ -2988,12 +2967,8 @@ static void activeMode(const char* remoteEndpoint)
       configureQuicControlSocket(gControlSocket, gControlHBInterval, gControlHBAssocMaxRtx);
    }
 #endif
-   if(!applyControlQoS(gControlSocket, &controlAddress, false,
-                       gControlHasFlowLabel, gControlFlowLabelAddr, gControlFlowLabelValue
-#if defined(HAVE_MPTCP)
-                       , (gActiveControlProtocol == IPPROTO_MPTCP)
-#endif
-                      )) {
+   if(!applyControlQoS(gControlSocket, gActiveControlProtocol, &controlAddress, false,
+                       gControlHasFlowLabel, gControlFlowLabelAddr, gControlFlowLabelValue)) {
       ext_close(gControlSocket);
       finishLogging();
       std::exit(1);
@@ -3005,9 +2980,9 @@ static void activeMode(const char* remoteEndpoint)
    }
    if(ext_connect(gControlSocket, &controlAddress.sa, getSocklen(&controlAddress.sa)) < 0) {
       LOG_FATAL
-      // TRANSLATORS: Fatal error when connecting to remote control endpoint. {} is strerror() message.
-      stdlog << formatText(gettext("Unable to establish control association: {}!"),
-                       strerror(errno)) << "\n";
+      // TRANSLATORS: Fatal error when connecting to remote control endpoint. Placeholders: {} 1: protocol name, 2: strerror() message.
+      stdlog << formatText(gettext("Unable to establish {} control association: {}!"),
+                           controlProtocol, strerror(errno)) << "\n";
       if(gActiveControlProtocol == IPPROTO_SCTP) {
          // TRANSLATORS: Troubleshooting suggestion for SCTP connection failures behind NAT/firewalls.
          stdlog << gettext("Note: Try -y|--control-over-tcp for control over TCP in case of NAT traversal or restrictive firewalls!") << "\n";
@@ -3064,11 +3039,7 @@ static void activeMode(const char* remoteEndpoint)
        (gActiveControlProtocol == IPPROTO_MPTCP)
 #endif
      ) {
-      if(!configureTCPControlSocket(gControlSocket
-#if defined(HAVE_MPTCP)
-                                    , (gActiveControlProtocol == IPPROTO_MPTCP)
-#endif
-                                   )) {
+      if(!configureTCPControlSocket(gControlSocket, gActiveControlProtocol)) {
          ext_close(gControlSocket);
          finishLogging();
          std::exit(1);

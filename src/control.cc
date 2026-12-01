@@ -42,6 +42,7 @@
 #include <cstring>
 #include <fcntl.h>
 #include <format>
+#include <sys/time.h>
 
 
 // ##########################################################################
@@ -318,6 +319,7 @@ static bool downloadOutputFile(MessageReader* messageReader,
                                const int      controlSocket,
                                const char*    fileName)
 {
+   const char*          ctrlProto  = getProtocolName(messageReader->getSocketProtocol(controlSocket));
    char                 messageBuffer[sizeof(NetPerfMeterResults) +
                                       NETPERFMETER_RESULTS_MAX_DATA_LENGTH];
    NetPerfMeterResults* resultsMsg = (NetPerfMeterResults*)&messageBuffer;
@@ -341,9 +343,10 @@ static bool downloadOutputFile(MessageReader* messageReader,
          const size_t bytes = be16toh(resultsMsg->Header.Length);
          if(resultsMsg->Header.Type != NETPERFMETER_RESULTS) {
             LOG_ERROR
-            // TRANSLATORS: Error message when an unexpected message type is received. Placeholders: {:02x} 1: hex message type, {} 2: socket descriptor.
-            stdlog << formatText(gettext("Received unexpected message type ${:02x} on socket {}!"),
-                                 static_cast<unsigned int>(resultsMsg->Header.Type), controlSocket) << "\n";
+            // TRANSLATORS: Error message when an unexpected message type is received. Placeholders: {:02x} 1: hex message type, {} 2: protocol name, 3: socket descriptor.
+            stdlog << formatText(gettext("Received unexpected message type ${:02x} on {} socket {}!"),
+                                 static_cast<unsigned int>(resultsMsg->Header.Type),
+                                 ctrlProto, controlSocket) << "\n";
             LOG_END
             fclose(fh);
             return false;
@@ -370,9 +373,9 @@ static bool downloadOutputFile(MessageReader* messageReader,
          }
          else {
             LOG_WARNING
-            // TRANSLATORS: Warning message when empty results are received for a file. Placeholders: {} 1: file name, 2: socket descriptor.
-            stdlog << formatText(gettext("No results received for file {} from socket {}!"),
-                                 fileName, controlSocket) << "\n";
+            // TRANSLATORS: Warning message when empty results are received for a file. Placeholders: {} 1: file name, 2: protocol name, 3: socket descriptor.
+            stdlog << formatText(gettext("No results received for file {} from {} socket {}!"),
+                                 fileName, ctrlProto, controlSocket) << "\n";
             LOG_END
          }
 
@@ -397,14 +400,13 @@ static bool downloadOutputFile(MessageReader* messageReader,
          // TRANSLATORS: Warning when downloading measurement results times out on the control channel. Placeholders: {} 1: timeout in ms, 2: file path, 3: protocol name, 4: socket descriptor, 5: remote endpoint.
          stdlog << formatText(gettext("Timeout ({} ms) waiting for NETPERFMETER_RESULTS [{}] on {} socket {} from {}!"),
                               gControlTimeoutMs, fileName,
-                              getProtocolName(messageReader->getSocketProtocol(controlSocket)),
-                              controlSocket, peerStr) << "\n";
+                              ctrlProto, controlSocket, peerStr) << "\n";
          LOG_END
       }
       LOG_ERROR
-      // TRANSLATORS: Error message when downloading results from a socket fails. Placeholders: {} 1: socket descriptor, 2: strerror() message.
-      stdlog << formatText(gettext("Unable to download results from socket {} (errno={})!"),
-                           controlSocket, strerror(savedErrno)) << "\n";
+      // TRANSLATORS: Error message when downloading results from a socket fails. Placeholders: {} 1: protocol name, 2: socket descriptor, 3: strerror() message.
+      stdlog << formatText(gettext("Unable to download results from {} socket {} (errno={})!"),
+                           ctrlProto, controlSocket, strerror(savedErrno)) << "\n";
       LOG_END
    }
    fclose(fh);
@@ -445,9 +447,11 @@ static bool downloadResults(MessageReader*     messageReader,
          std::format("-{:08x}-{:04x}", flow->getFlowID(), flow->getStreamID()));
 
    LOG_INFO
-   // TRANSLATORS: Log message when beginning download of flow results. Placeholders: {} 1: file path, 2: socket descriptor.
-   stdlog << formatText(gettext("Downloading results [{}] from socket {}"),
-                        outputName, controlSocket) << "\n";
+   // TRANSLATORS: Log message when beginning download of flow results. Placeholders: {} 1: file path, 2: protocol name, 3: socket descriptor.
+   stdlog << formatText(gettext("Downloading results [{}] from {} socket {}"),
+                        outputName,
+                        getProtocolName(messageReader->getSocketProtocol(controlSocket)),
+                        controlSocket) << "\n";
    LOG_END
    bool success = awaitNetPerfMeterAcknowledge(messageReader, controlSocket,
                                                flow->getMeasurementID(),
@@ -573,14 +577,15 @@ bool performNetPerfMeterAddFlow(MessageReader*   messageReader,
    addFlowMsg->HBPathMaxRtx  = htobe32(spec.HBPathMaxRtx.value_or(0));
    addFlowMsg->HBAssocMaxRtx = htobe32(spec.HBAssocMaxRtx.value_or(0));
 
+   const char* ctrlProto = getProtocolName(messageReader->getSocketProtocol(controlSocket));
    LOG_TRACE
    stdlog << std::format("<R1 sd={}>\n", controlSocket);
    LOG_END
    if(sendControlMessage(controlSocket, addFlowMsg, addFlowMsgSize) <= 0) {
       LOG_ERROR
-      // TRANSLATORS: Error message when transmitting a message on a socket fails. Placeholders: {} 1: socket descriptor, 2: strerror() message.
-      stdlog << formatText(gettext("Sending message failed on socket {}: {}!"),
-                           controlSocket, strerror(errno)) << "\n";
+      // TRANSLATORS: Error message when transmitting a message on a socket fails. Placeholders: {} 1: protocol name, 2: socket descriptor, 3: strerror() message.
+      stdlog << formatText(gettext("Sending message failed on {} socket {}: {}!"),
+                           ctrlProto, controlSocket, strerror(errno)) << "\n";
       LOG_END
       return false;
    }
@@ -593,9 +598,9 @@ bool performNetPerfMeterAddFlow(MessageReader*   messageReader,
                                    flow->getMeasurementID(),
                                    flow->getFlowID(), flow->getStreamID()) == false) {
       LOG_ERROR
-      // TRANSLATORS: Error message when receiving a message on a socket fails. Placeholders: {} 1: socket descriptor, 2: strerror() message.
-      stdlog << formatText(gettext("Receiving message failed on socket {}: {}!"),
-                           controlSocket, strerror(errno)) << "\n";
+      // TRANSLATORS: Error message when receiving a message on a socket fails. Placeholders: {} 1: protocol name, 2: socket descriptor, 3: strerror() message.
+      stdlog << formatText(gettext("Receiving message failed on {} socket {}: {}!"),
+                           ctrlProto, controlSocket, strerror(errno)) << "\n";
       LOG_END
       return false;
    }
@@ -802,10 +807,13 @@ bool performNetPerfMeterStart(MessageReader*                messageReader,
    }
 
    // ====== Start flows ====================================================
-   const bool success = FlowManager::getFlowManager()->beginMeasurement(
-                           controlSocket, measurementID, getMonotonicMicroTime().value,
-                           vectorNamePattern, vectorFileFormat,
-                           scalarNamePattern, scalarFileFormat);
+   const int   ctrlProtocol = messageReader->getSocketProtocol(controlSocket);
+   const char* ctrlProto    = getProtocolName(ctrlProtocol);
+   const bool  success      = FlowManager::getFlowManager()->beginMeasurement(
+                                 controlSocket, ctrlProtocol,
+                                 measurementID, getMonotonicMicroTime().value,
+                                 vectorNamePattern, vectorFileFormat,
+                                 scalarNamePattern, scalarFileFormat);
    if(success) {
       // ====== Tell passive node to start measurement ======================
       NetPerfMeterStartMessage startMsg;
@@ -832,9 +840,9 @@ bool performNetPerfMeterStart(MessageReader*                messageReader,
       }
 
       LOG_INFO
-      // TRANSLATORS: Status message when starting a measurement. Placeholders: {:x} 1: measurement ID (hex), {} 2: socket descriptor.
-      stdlog << formatText(gettext("Starting measurement ${:x} on socket {} ..."),
-                           measurementID, controlSocket) << "\n";
+      // TRANSLATORS: Status message when starting a measurement. Placeholders: {:x} 1: measurement ID (hex), {} 2: protocol name, 3: socket descriptor.
+      stdlog << formatText(gettext("Starting measurement ${:x} on {} socket {} ..."),
+                           measurementID, ctrlProto, controlSocket) << "\n";
       LOG_END
       if(sendControlMessage(controlSocket, &startMsg, sizeof(startMsg)) < 0) {
          FlowManager::getFlowManager()->removeAllMeasurements(controlSocket);
@@ -932,10 +940,13 @@ bool performNetPerfMeterStop(MessageReader* messageReader,
    stopMsg.Padding       = 0x00000000;
    stopMsg.MeasurementID = htobe64(measurementID);
 
+   const int   ctrlProtocol = messageReader->getSocketProtocol(controlSocket);
+   const char* ctrlProto    = getProtocolName(ctrlProtocol);
+
    LOG_INFO
-   // TRANSLATORS: Status message when stopping a measurement. Placeholder: {} is socket descriptor.
-   stdlog << formatText(gettext("Stopping measurement on socket {} ..."),
-                        controlSocket) << "\n";
+   // TRANSLATORS: Status message when stopping a measurement. Placeholders: {} 1: protocol name, 2: socket descriptor.
+   stdlog << formatText(gettext("Stopping measurement on {} socket {} ..."),
+                        ctrlProto, controlSocket) << "\n";
    LOG_END
    if(sendControlMessage(controlSocket, &stopMsg, sizeof(stopMsg)) < 0) {
       FlowManager::getFlowManager()->removeAllMeasurements(controlSocket);
@@ -956,9 +967,9 @@ bool performNetPerfMeterStop(MessageReader* messageReader,
          measurement->getVectorNamePattern(), "passive");
 
       LOG_INFO
-      // TRANSLATORS: Status message when downloading vector results. Placeholders: {} 1: file path, 2: socket descriptor.
-      stdlog << formatText(gettext("Downloading vector results [{}] from socket {}"),
-                           vectorName, controlSocket) << "\n";
+      // TRANSLATORS: Status message when downloading vector results. Placeholders: {} 1: file path, 2: protocol name, 3: socket descriptor.
+      stdlog << formatText(gettext("Downloading vector results [{}] from {} socket {}"),
+                           vectorName, ctrlProto, controlSocket) << "\n";
       LOG_END
       if(downloadOutputFile(messageReader, controlSocket, vectorName.c_str()) == false) {
          FlowManager::getFlowManager()->removeAllMeasurements(controlSocket);
@@ -974,9 +985,9 @@ bool performNetPerfMeterStop(MessageReader* messageReader,
       const std::string scalarName = Flow::getNodeOutputName(
          measurement->getScalarNamePattern(), "passive");
       LOG_INFO
-      // TRANSLATORS: Status message when downloading scalar results. Placeholders: {} 1: file path, 2: socket descriptor.
-      stdlog << formatText(gettext("Downloading scalar results [{}] from socket {}"),
-                           scalarName, controlSocket) << "\n";
+      // TRANSLATORS: Status message when downloading scalar results. Placeholders: {} 1: file path, 2: protocol name, 3: socket descriptor.
+      stdlog << formatText(gettext("Downloading scalar results [{}] from {} socket {}"),
+                           scalarName, ctrlProto, controlSocket) << "\n";
       LOG_END
       if(downloadOutputFile(messageReader, controlSocket, scalarName.c_str()) == false) {
          FlowManager::getFlowManager()->removeAllMeasurements(controlSocket);
@@ -1019,7 +1030,7 @@ bool performNetPerfMeterStop(MessageReader* messageReader,
       iterator++;
    }
 
-   FlowManager::getFlowManager()->finishMeasurement(controlSocket, measurementID);
+   FlowManager::getFlowManager()->finishMeasurement(controlSocket, measurementID, ctrlProtocol);
 
    FlowManager::getFlowManager()->unlock();
 
@@ -1038,6 +1049,7 @@ bool awaitNetPerfMeterAcknowledge(MessageReader* messageReader,
                                   const int      timeout)
 {
    // ====== Read NETPERFMETER_ACKNOWLEDGE message within timeout ===========
+   const char*                    ctrlProto = getProtocolName(messageReader->getSocketProtocol(controlSocket));
    NetPerfMeterAcknowledgeMessage ackMsg;
    const ssize_t received =
       receiveControlMessageWithTimeout(messageReader, controlSocket,
@@ -1048,8 +1060,7 @@ bool awaitNetPerfMeterAcknowledge(MessageReader* messageReader,
       // TRANSLATORS: Warning when waiting for NETPERFMETER_ACKNOWLEDGE times out on the control channel. Placeholders: {} 1: timeout in ms, 2: protocol name, 3: socket descriptor, 4: remote endpoint.
       stdlog << formatText(gettext("Timeout ({} ms) waiting for NETPERFMETER_ACKNOWLEDGE on {} socket {} from {}!"),
                            (timeout >= 0) ? timeout : gControlTimeoutMs,
-                           getProtocolName(messageReader->getSocketProtocol(controlSocket)),
-                           controlSocket, peerStr) << "\n";
+                           ctrlProto, controlSocket, peerStr) << "\n";
       LOG_END
    }
    if(received < static_cast<ssize_t>(sizeof(ackMsg))) {
@@ -1057,9 +1068,10 @@ bool awaitNetPerfMeterAcknowledge(MessageReader* messageReader,
    }
    if(ackMsg.Header.Type != NETPERFMETER_ACKNOWLEDGE) {
       LOG_WARNING
-      // TRANSLATORS: Warning message when unexpected message type is received instead of ACK. Placeholders: {:02x} 1: hex message type, {} 2: socket descriptor.
-      stdlog << formatText(gettext("Received message type ${:02x} instead of NETPERFMETER_ACKNOWLEDGE on socket {}!"),
-                           static_cast<unsigned int>(ackMsg.Header.Type), controlSocket) << "\n";
+      // TRANSLATORS: Warning message when unexpected message type is received instead of ACK. Placeholders: {:02x} 1: hex message type, {} 2: protocol name, 3: socket descriptor.
+      stdlog << formatText(gettext("Received message type ${:02x} instead of NETPERFMETER_ACKNOWLEDGE on {} socket {}!"),
+                           static_cast<unsigned int>(ackMsg.Header.Type),
+                           ctrlProto, controlSocket) << "\n";
       LOG_END
       return false;
    }
@@ -1069,9 +1081,9 @@ bool awaitNetPerfMeterAcknowledge(MessageReader* messageReader,
        (be32toh(ackMsg.FlowID) != flowID) ||
        (be16toh(ackMsg.StreamID) != streamID) ) {
       LOG_WARNING
-      // TRANSLATORS: Warning message when ACK parameters do not match the expected flow/stream. Placeholder: {} is socket descriptor.
-      stdlog << formatText(gettext("Received NETPERFMETER_ACKNOWLEDGE for wrong measurement/flow/stream on socket {}!"),
-                           controlSocket) << "\n";
+      // TRANSLATORS: Warning message when ACK parameters do not match the expected flow/stream. Placeholders: {} 1: protocol name, 2: socket descriptor.
+      stdlog << formatText(gettext("Received NETPERFMETER_ACKNOWLEDGE for wrong measurement/flow/stream on {} socket {}!"),
+                           ctrlProto, controlSocket) << "\n";
       LOG_END
       return false;
    }
@@ -1095,6 +1107,7 @@ static bool uploadOutputFile(MessageReader*    messageReader,
                              const int         controlSocket,
                              const OutputFile& outputFile)
 {
+   const char*          ctrlProto  = getProtocolName(messageReader->getSocketProtocol(controlSocket));
    char                 messageBuffer[sizeof(NetPerfMeterResults) +
                                       NETPERFMETER_RESULTS_MAX_DATA_LENGTH];
    NetPerfMeterResults* resultsMsg = (NetPerfMeterResults*)&messageBuffer;
@@ -1104,8 +1117,9 @@ static bool uploadOutputFile(MessageReader*    messageReader,
 
    // ====== Transmission loop ==============================================
    LOG_DEBUG
-   // TRANSLATORS: Log message when uploading measurement results. Placeholder: {} is socket descriptor.
-   stdlog << formatText(gettext("Uploading results on socket {} ..."), controlSocket) << "\n";
+   // TRANSLATORS: Log message when uploading measurement results. Placeholders: {} 1: protocol name, 2: socket descriptor.
+   stdlog << formatText(gettext("Uploading results on {} socket {} ..."),
+                        ctrlProto, controlSocket) << "\n";
    LOG_END
 
    bool success = true;
@@ -1132,15 +1146,15 @@ static bool uploadOutputFile(MessageReader*    messageReader,
          if(savedErrno == ETIMEDOUT) {
             const std::string peerStr = messageReader->formatSocketEndpoint(controlSocket);
             LOG_WARNING
-            // TRANSLATORS: Warning when uploading measurement results times out on a stalled control socket. Placeholders: {} 1: timeout in ms, 2: socket descriptor, 3: remote endpoint.
-            stdlog << formatText(gettext("Timeout ({} ms) uploading results on socket {} to {}!"),
-                                 gControlTimeoutMs, controlSocket, peerStr) << "\n";
+            // TRANSLATORS: Warning when uploading measurement results times out on a stalled control socket. Placeholders: {} 1: timeout in ms, 2: protocol name, 3: socket descriptor, 4: remote endpoint.
+            stdlog << formatText(gettext("Timeout ({} ms) uploading results on {} socket {} to {}!"),
+                                 gControlTimeoutMs, ctrlProto, controlSocket, peerStr) << "\n";
             LOG_END
          }
          LOG_ERROR
-         // TRANSLATORS: Error message when uploading measurement results fails. Placeholders: {} 1: socket descriptor, 2: strerror() message.
-         stdlog << formatText(gettext("Unable to upload results on socket {}: {}!"),
-                              controlSocket, strerror(savedErrno)) << "\n";
+         // TRANSLATORS: Error message when uploading measurement results fails. Placeholders: {} 1: protocol name, 2: socket descriptor, 3: strerror() message.
+         stdlog << formatText(gettext("Unable to upload results on {} socket {}: {}!"),
+                              ctrlProto, controlSocket, strerror(savedErrno)) << "\n";
          LOG_END
          errno   = savedErrno;
          success = false;
@@ -1152,9 +1166,9 @@ static bool uploadOutputFile(MessageReader*    messageReader,
    if(!success) {
       const int savedErrno = errno;
       LOG_WARNING
-      // TRANSLATORS: Warning message when uploading results fails. Placeholders: {} 1: socket descriptor, 2: strerror() message.
-      stdlog << formatText(gettext("Unable to upload results on socket {} (errno={})!"),
-                           controlSocket, strerror(savedErrno)) << "\n";
+      // TRANSLATORS: Warning message when uploading results fails. Placeholders: {} 1: protocol name, 2: socket descriptor, 3: strerror() message.
+      stdlog << formatText(gettext("Unable to upload results on {} socket {} (errno={})!"),
+                           ctrlProto, controlSocket, strerror(savedErrno)) << "\n";
       LOG_END
       ext_shutdown(controlSocket, SHUT_RDWR);
    }
@@ -1250,9 +1264,9 @@ static bool handleNetPerfMeterAddFlow(MessageReader*                    messageR
    description[sizeof(addFlowMsg->Description)] = 0x00;
    if(FlowManager::getFlowManager()->findFlow(measurementID, flowID, streamID)) {
       LOG_WARNING
-      // TRANSLATORS: Warning message when ADD_FLOW tries to add a flow that already exists. Placeholder: {} is socket descriptor.
-      stdlog << formatText(gettext("NETPERFMETER_ADD_FLOW tried to add already-existing flow on socket {}!"),
-                           controlSocket) << "\n";
+      // TRANSLATORS: Warning message when ADD_FLOW tries to add a flow that already exists. Placeholders: {} 1: protocol name, 2: socket descriptor.
+      stdlog << formatText(gettext("NETPERFMETER_ADD_FLOW tried to add already-existing flow on {} socket {}!"),
+                           ctrlProto, controlSocket) << "\n";
       LOG_END
       return(sendNetPerfMeterAcknowledge(controlSocket,
                                          measurementID, flowID, streamID,
@@ -1352,13 +1366,13 @@ static bool handleNetPerfMeterRemoveFlow(MessageReader*                       me
                                          const NetPerfMeterRemoveFlowMessage* removeFlowMsg,
                                          const size_t                         received)
 {
+   const char* ctrlProto = getProtocolName(messageReader->getSocketProtocol(controlSocket));
    if(received < sizeof(NetPerfMeterRemoveFlowMessage)) {
       const std::string peerStr = messageReader->formatSocketEndpoint(controlSocket);
       LOG_WARNING
       // TRANSLATORS: Warning message when incoming REMOVE_FLOW control message is too short. Placeholders: {} 1: protocol name, 2: socket descriptor, 3: remote endpoint.
       stdlog << formatText(gettext("Received malformed NETPERFMETER_REMOVE_FLOW control message on {} socket {} from {}!"),
-                           getProtocolName(messageReader->getSocketProtocol(controlSocket)),
-                           controlSocket, peerStr) << "\n";
+                           ctrlProto, controlSocket, peerStr) << "\n";
       LOG_END
       ext_shutdown(controlSocket, SHUT_RDWR);
       return false;
@@ -1369,9 +1383,9 @@ static bool handleNetPerfMeterRemoveFlow(MessageReader*                       me
    Flow* flow = FlowManager::getFlowManager()->findFlow(measurementID, flowID, streamID);
    if((flow == nullptr) || (flow->getControlSocketDescriptor() != controlSocket)) {
       LOG_WARNING
-      // TRANSLATORS: Warning message when REMOVE_FLOW references a non-existent flow. Placeholder: {} is socket descriptor.
-      stdlog << formatText(gettext("NETPERFMETER_REMOVE_FLOW tried to remove not-existing flow on socket {}!"),
-                           controlSocket) << "\n";
+      // TRANSLATORS: Warning message when REMOVE_FLOW references a non-existent flow. Placeholders: {} 1: protocol name, 2: socket descriptor.
+      stdlog << formatText(gettext("NETPERFMETER_REMOVE_FLOW tried to remove not-existing flow on {} socket {}!"),
+                           ctrlProto, controlSocket) << "\n";
       LOG_END
       return(sendNetPerfMeterAcknowledge(controlSocket,
                                          measurementID, flowID, streamID,
@@ -1382,8 +1396,7 @@ static bool handleNetPerfMeterRemoveFlow(MessageReader*                       me
       LOG_WARNING
       // TRANSLATORS: Warning when REMOVE_FLOW arrives before STOP while measurement is still active. Placeholders: {} 1: protocol name, 2: socket descriptor, 3: remote endpoint.
       stdlog << formatText(gettext("NETPERFMETER_REMOVE_FLOW received while measurement is still running on {} socket {} from {}!"),
-                           getProtocolName(messageReader->getSocketProtocol(controlSocket)),
-                           controlSocket, peerStr) << "\n";
+                           ctrlProto, controlSocket, peerStr) << "\n";
       LOG_END
       return(sendNetPerfMeterAcknowledge(controlSocket,
                                          measurementID, flowID, streamID,
@@ -1422,22 +1435,23 @@ static bool handleNetPerfMeterStart(MessageReader*                  messageReade
                                     const NetPerfMeterStartMessage* startMsg,
                                     const size_t                    received)
 {
+   const int   ctrlProtocol = messageReader->getSocketProtocol(controlSocket);
+   const char* ctrlProto    = getProtocolName(ctrlProtocol);
    if(received < sizeof(NetPerfMeterStartMessage)) {
       const std::string peerStr = messageReader->formatSocketEndpoint(controlSocket);
       LOG_WARNING
       // TRANSLATORS: Warning message when incoming START control message is too short. Placeholders: {} 1: protocol name, 2: socket descriptor, 3: remote endpoint.
       stdlog << formatText(gettext("Received malformed NETPERFMETER_START control message on {} socket {} from {}!"),
-                           getProtocolName(messageReader->getSocketProtocol(controlSocket)),
-                           controlSocket, peerStr) << "\n";
+                           ctrlProto, controlSocket, peerStr) << "\n";
       LOG_END
       ext_shutdown(controlSocket, SHUT_RDWR);
       return false;
    }
    const uint64_t measurementID = be64toh(startMsg->MeasurementID);
    LOG_INFO
-   // TRANSLATORS: Status message when remote peer requests measurement start. Placeholders: {:x} 1: measurement ID (hex), {} 2: socket descriptor.
-   stdlog << formatText(gettext("Starting measurement ${:x} on socket {} ..."),
-                        measurementID, controlSocket) << "\n";
+   // TRANSLATORS: Status message when remote peer requests measurement start. Placeholders: {:x} 1: measurement ID (hex), {} 2: protocol name, 3: socket descriptor.
+   stdlog << formatText(gettext("Starting measurement ${:x} on {} socket {} ..."),
+                        measurementID, ctrlProto, controlSocket) << "\n";
    LOG_END
 
    // ====== Determine scalar format ======
@@ -1470,7 +1484,8 @@ static bool handleNetPerfMeterStart(MessageReader*                  messageReade
 
    const uint64_t nowMonotonic = getMonotonicMicroTime().value;
    bool success = FlowManager::getFlowManager()->beginMeasurement(
-      controlSocket, measurementID, nowMonotonic,
+      controlSocket, ctrlProtocol,
+      measurementID, nowMonotonic,
       nullptr, vectorFileFormat,
       nullptr, scalarFileFormat);
 
@@ -1487,22 +1502,23 @@ static bool handleNetPerfMeterStop(MessageReader*                 messageReader,
                                    const NetPerfMeterStopMessage* stopMsg,
                                    const size_t                   received)
 {
+   const int   ctrlProtocol = messageReader->getSocketProtocol(controlSocket);
+   const char* ctrlProto    = getProtocolName(ctrlProtocol);
    if(received < sizeof(NetPerfMeterStopMessage)) {
       const std::string peerStr = messageReader->formatSocketEndpoint(controlSocket);
       LOG_WARNING
       // TRANSLATORS: Warning message when incoming STOP control message is too short. Placeholders: {} 1: protocol name, 2: socket descriptor, 3: remote endpoint.
       stdlog << formatText(gettext("Received malformed NETPERFMETER_STOP control message on {} socket {} from {}!"),
-                           getProtocolName(messageReader->getSocketProtocol(controlSocket)),
-                           controlSocket, peerStr) << "\n";
+                           ctrlProto, controlSocket, peerStr) << "\n";
       LOG_END
       ext_shutdown(controlSocket, SHUT_RDWR);
       return false;
    }
    const uint64_t measurementID = be64toh(stopMsg->MeasurementID);
    LOG_INFO
-   // TRANSLATORS: Status message when remote peer requests measurement stop. Placeholders: {:x} 1: measurement ID (hex), {} 2: socket descriptor.
-   stdlog << formatText(gettext("Stopping measurement ${:x} on socket {} ..."),
-                        measurementID, controlSocket) << "\n";
+   // TRANSLATORS: Status message when remote peer requests measurement stop. Placeholders: {:x} 1: measurement ID (hex), {} 2: protocol name, 3: socket descriptor.
+   stdlog << formatText(gettext("Stopping measurement ${:x} on {} socket {} ..."),
+                        measurementID, ctrlProto, controlSocket) << "\n";
    LOG_END
 
    // ====== Stop flows =====================================================
@@ -1512,7 +1528,7 @@ static bool handleNetPerfMeterStop(MessageReader*                 messageReader,
    Measurement* measurement =
       FlowManager::getFlowManager()->findMeasurement(controlSocket, measurementID);
    if(measurement != nullptr) {
-      FlowManager::getFlowManager()->finishMeasurement(controlSocket, measurementID);
+      FlowManager::getFlowManager()->finishMeasurement(controlSocket, measurementID, ctrlProtocol);
       measurement->lock();
       measurement->writeScalarStatistics(getMonotonicMicroTime().value);
       try {

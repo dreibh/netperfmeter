@@ -39,6 +39,7 @@ Measurement::Measurement()
 {
    MeasurementID           = 0;
    ControlSocketDescriptor = -1;
+   ControlProtocol         = 0;
    FirstTransmission       = 0;
    LastTransmission        = 0;
    FirstReception          = 0;
@@ -66,6 +67,7 @@ Measurement::~Measurement()
 // ###### Initialize measurement ############################################
 void Measurement::initialize([[maybe_unused]] const uint64_t now,
                              const int                       controlSocketDescriptor,
+                             const int                       controlProtocol,
                              const uint64_t                  measurementID,
                              const char*                     vectorNamePattern,
                              const FileFormat                vectorFileFormat,
@@ -73,6 +75,7 @@ void Measurement::initialize([[maybe_unused]] const uint64_t now,
                              const FileFormat                scalarFileFormat)
 {
    ControlSocketDescriptor = controlSocketDescriptor;
+   ControlProtocol         = controlProtocol;
    MeasurementID           = measurementID;
    FirstStatisticsEvent    = 0;
    LastStatisticsEvent     = 0;

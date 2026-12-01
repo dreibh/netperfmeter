@@ -96,10 +96,6 @@ IF (HAVE_QUIC_FOR_TESTS)
    # Staggered overlapping clients over QUIC
    ADD_NETPERFMETER_MULTI_CLIENT_TEST(session_cleanup_staggered_overlap_quic
       127.0.0.1 staggered_overlap_quic)
-
-   # Multi-MB vector result upload over QUIC control Stream 0 (>64 KiB MAX_STREAM_DATA window)
-   ADD_NETPERFMETER_EDGE_CASE_TEST(edge_quic_ctrl_large_results_upload
-      127.0.0.1 quic_ctrl_large_results_upload)
 ENDIF()
 
 # 9. Quad-protocol concurrent stress: 4 clients (QUIC + SCTP + TCP + UDP)
@@ -273,6 +269,10 @@ IF (HAVE_QUIC_FOR_TESTS)
    # Half-open QUIC handshake (Initial forwarded, Finished dropped) must not stall mainLoop()
    ADD_NETPERFMETER_EDGE_CASE_TEST(edge_passive_quic_half_open_handshake_nonblocking
       127.0.0.1 passive_quic_half_open_handshake_nonblocking)
+
+   # Multi-chunk result upload over QUIC control Stream 0 (>256 KiB MAX_STREAM_DATA window)
+   ADD_NETPERFMETER_EDGE_CASE_TEST(edge_quic_ctrl_large_results_upload
+      127.0.0.1 quic_ctrl_large_results_upload)
 ENDIF()
 
 IF (HAVE_SCTP_FOR_TESTS AND HAVE_QUIC_FOR_TESTS)
@@ -333,6 +333,6 @@ FOREACH(_mismatch_entry
       SET_TESTS_PROPERTIES(${_test_name} PROPERTIES
          WILL_FAIL FALSE
          PASS_REGULAR_EXPRESSION "${_expected_regex}"
-         FAIL_REGULAR_EXPRESSION "Unable to establish control association;FATAL ERROR;terminate called;SIGABRT;Segmentation fault;assure")
+         FAIL_REGULAR_EXPRESSION "Unable to establish .*control association;FATAL ERROR;terminate called;SIGABRT;Segmentation fault;assure")
    ENDIF()
 ENDFOREACH()

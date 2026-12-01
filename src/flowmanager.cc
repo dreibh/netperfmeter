@@ -323,6 +323,7 @@ bool FlowManager::endOfInputForSocket(const int socketDescriptor,
 
 // ###### Begin measurement #################################################
 bool FlowManager::beginMeasurement(const int        controlSocket,
+                                   const int        controlProtocol,
                                    const uint64_t   measurementID,
                                    const uint64_t   nowMonotonic,
                                    const char*      vectorNamePattern,
@@ -338,7 +339,8 @@ bool FlowManager::beginMeasurement(const int        controlSocket,
    if(measurement != nullptr) {
       try {
          // 1. Initialize measurement-wide scalar and vector files
-         measurement->initialize(nowMonotonic, controlSocket, measurementID,
+         measurement->initialize(nowMonotonic, controlSocket, controlProtocol,
+                                 measurementID,
                                  vectorNamePattern, vectorFileFormat,
                                  scalarNamePattern, scalarFileFormat);
 
@@ -401,9 +403,9 @@ bool FlowManager::beginMeasurement(const int        controlSocket,
 
    if(success) {
       LOG_INFO
-      // TRANSLATORS: Status message when preparing measurement. Placeholders: {:x} 1: measurement ID (hex), {} 2: socket descriptor.
-      stdlog << formatText(gettext("Prepared measurement ${:x} on socket {}:"),
-                           measurementID, controlSocket)
+      // TRANSLATORS: Status message when preparing measurement. Placeholders: {:x} 1: measurement ID (hex), {} 2: protocol name, 3: socket descriptor.
+      stdlog << formatText(gettext("Prepared measurement ${:x} on {} socket {}:"),
+                           measurementID, getProtocolName(controlProtocol), controlSocket)
              << "\n" << ss.str();
       LOG_END
    }
@@ -413,13 +415,18 @@ bool FlowManager::beginMeasurement(const int        controlSocket,
 
 // ###### Finish measurement ################################################
 void FlowManager::finishMeasurement(const int      controlSocket,
-                                    const uint64_t measurementID)
+                                    const uint64_t measurementID,
+                                    const int      controlProtocol)
 {
    CPULoadStats.update();
 
+   int effectiveProtocol = controlProtocol;
    lock();
    Measurement* measurement = findMeasurement(controlSocket, measurementID);
    if(measurement != nullptr) {
+      if(measurement->ControlProtocol != 0) {
+         effectiveProtocol = measurement->ControlProtocol;
+      }
       if(measurement->NextStatisticsEvent != ~0ULL) {
          const MonotonicMicroTime nowMonotonic = getMonotonicMicroTime();
          // 1. Write the final vector statistics while flows are still in FlowSet:
@@ -431,9 +438,9 @@ void FlowManager::finishMeasurement(const int      controlSocket,
    unlock();
 
    LOG_INFO
-   // TRANSLATORS: Status message when finishing measurement. Placeholders: {:x} 1: measurement ID (hex), {} 2: socket descriptor.
-   stdlog << formatText(gettext("Stopped measurement ${:x} on socket {}"),
-                        measurementID, controlSocket) << "\n";
+   // TRANSLATORS: Status message when finishing measurement. Placeholders: {:x} 1: measurement ID (hex), {} 2: protocol name, 3: socket descriptor.
+   stdlog << formatText(gettext("Stopped measurement ${:x} on {} socket {}"),
+                        measurementID, getProtocolName(effectiveProtocol), controlSocket) << "\n";
    LOG_END
 }
 
@@ -1368,14 +1375,15 @@ void FlowManager::run()
 
 
 // ###### Configure send and receive buffer sizes ###########################
-bool setBufferSizes(int sd, const int sndBufSize, const int rcvBufSize)
+bool setBufferSizes(int sd, const int protocol, const int sndBufSize, const int rcvBufSize)
 {
+   const char* protoName = getProtocolName(protocol);
    if(sndBufSize > 0) {
       if(ext_setsockopt(sd, SOL_SOCKET, SO_SNDBUF, &sndBufSize, sizeof(sndBufSize)) < 0) {
          LOG_ERROR
-         // TRANSLATORS: Error message when setsockopt(SO_SNDBUF) fails. Placeholders: {} 1: requested buffer size, 2: socket descriptor, 3: strerror() message.
-         stdlog << formatText(gettext("Unable to configure send buffer size {} (SO_SNDBUF option) on socket {}: {}!"),
-                              sndBufSize, sd, strerror(errno)) << "\n";
+         // TRANSLATORS: Error message when setsockopt(SO_SNDBUF) fails. Placeholders: {} 1: requested buffer size, 2: protocol name, 3: socket descriptor, 4: strerror() message.
+         stdlog << formatText(gettext("Unable to configure send buffer size {} (SO_SNDBUF option) on {} socket {}: {}!"),
+                              sndBufSize, protoName, sd, strerror(errno)) << "\n";
          LOG_END
          return false;
       }
@@ -1383,17 +1391,17 @@ bool setBufferSizes(int sd, const int sndBufSize, const int rcvBufSize)
       socklen_t newBufferSizeLength = sizeof(newBufferSize);
       if(ext_getsockopt(sd, SOL_SOCKET, SO_SNDBUF, &newBufferSize, &newBufferSizeLength) < 0) {
          LOG_ERROR
-         // TRANSLATORS: Error message when getsockopt(SO_SNDBUF) fails. Placeholders: {} 1: socket descriptor, 2: strerror() message.
-         stdlog << formatText(gettext("Unable to obtain send buffer size (SO_SNDBUF option) on socket {}: {}!"),
-                              sd, strerror(errno)) << "\n";
+         // TRANSLATORS: Error message when getsockopt(SO_SNDBUF) fails. Placeholders: {} 1: protocol name, 2: socket descriptor, 3: strerror() message.
+         stdlog << formatText(gettext("Unable to obtain send buffer size (SO_SNDBUF option) on {} socket {}: {}!"),
+                              protoName, sd, strerror(errno)) << "\n";
          LOG_END
          return false;
       }
       if(newBufferSize < sndBufSize) {
          LOG_ERROR
-         // TRANSLATORS: Error message when actual buffer size is less than configured. Placeholders: {} 1: actual size, 2: requested size, 3: socket descriptor.
-         stdlog << formatText(gettext("Actual send buffer size {} < configured send buffer size {} on socket {}!"),
-                              newBufferSize, sndBufSize, sd) << "\n";
+         // TRANSLATORS: Error message when actual buffer size is less than configured. Placeholders: {} 1: actual size, 2: requested size, 3: protocol name, 4: socket descriptor.
+         stdlog << formatText(gettext("Actual send buffer size {} < configured send buffer size {} on {} socket {}!"),
+                              newBufferSize, sndBufSize, protoName, sd) << "\n";
          LOG_END
          return false;
       }
@@ -1402,9 +1410,9 @@ bool setBufferSizes(int sd, const int sndBufSize, const int rcvBufSize)
    if(rcvBufSize > 0) {
       if(ext_setsockopt(sd, SOL_SOCKET, SO_RCVBUF, &rcvBufSize, sizeof(rcvBufSize)) < 0) {
          LOG_ERROR
-         // TRANSLATORS: Error message when setsockopt(SO_RCVBUF) fails. Placeholders: {} 1: requested buffer size, 2: socket descriptor, 3: strerror() message.
-         stdlog << formatText(gettext("Unable to configure receive buffer size {} (SO_RCVBUF option) on socket {}: {}!"),
-                              rcvBufSize, sd, strerror(errno)) << "\n";
+         // TRANSLATORS: Error message when setsockopt(SO_RCVBUF) fails. Placeholders: {} 1: requested buffer size, 2: protocol name, 3: socket descriptor, 4: strerror() message.
+         stdlog << formatText(gettext("Unable to configure receive buffer size {} (SO_RCVBUF option) on {} socket {}: {}!"),
+                              rcvBufSize, protoName, sd, strerror(errno)) << "\n";
          LOG_END
          return false;
       }
@@ -1412,17 +1420,17 @@ bool setBufferSizes(int sd, const int sndBufSize, const int rcvBufSize)
       socklen_t newBufferSizeLength = sizeof(newBufferSize);
       if(ext_getsockopt(sd, SOL_SOCKET, SO_RCVBUF, &newBufferSize, &newBufferSizeLength) < 0) {
          LOG_ERROR
-         // TRANSLATORS: Error message when getsockopt(SO_RCVBUF) fails. Placeholders: {} 1: socket descriptor, 2: strerror() message.
-         stdlog << formatText(gettext("Unable to obtain receive buffer size (SO_RCVBUF option) on socket {}: {}!"),
-                              sd, strerror(errno)) << "\n";
+         // TRANSLATORS: Error message when getsockopt(SO_RCVBUF) fails. Placeholders: {} 1: protocol name, 2: socket descriptor, 3: strerror() message.
+         stdlog << formatText(gettext("Unable to obtain receive buffer size (SO_RCVBUF option) on {} socket {}: {}!"),
+                              protoName, sd, strerror(errno)) << "\n";
          LOG_END
          return false;
       }
       if(newBufferSize < rcvBufSize) {
          LOG_ERROR
-         // TRANSLATORS: Error message when actual buffer size is less than configured. Placeholders: {} 1: actual size, 2: requested size, 3: socket descriptor.
-         stdlog << formatText(gettext("Actual receive buffer size {} < configured receive buffer size {} on socket {}!"),
-                              newBufferSize, rcvBufSize, sd) << "\n";
+         // TRANSLATORS: Error message when actual buffer size is less than configured. Placeholders: {} 1: actual size, 2: requested size, 3: protocol name, 4: socket descriptor.
+         stdlog << formatText(gettext("Actual receive buffer size {} < configured receive buffer size {} on {} socket {}!"),
+                              newBufferSize, rcvBufSize, protoName, sd) << "\n";
          LOG_END
          return false;
       }
@@ -1448,9 +1456,9 @@ int createAndBindSocket(const int             family,
       int reuse = 1;
       if(ext_setsockopt(sd, SOL_SOCKET, SO_REUSEADDR, &reuse, sizeof(reuse)) < 0) {
          LOG_WARNING
-         // TRANSLATORS: Warning message when setsockopt(SO_REUSEADDR) fails. Placeholders: {} 1: socket descriptor, 2: strerror() message.
-         stdlog << formatText(gettext("Unable to configure socket reuse (SO_REUSEADDR option) on socket {}: {}!"),
-                              sd, strerror(errno)) << "\n";
+         // TRANSLATORS: Warning message when setsockopt(SO_REUSEADDR) fails. Placeholders: {} 1: protocol name, 2: socket descriptor, 3: strerror() message.
+         stdlog << formatText(gettext("Unable to configure socket reuse (SO_REUSEADDR option) on {} socket {}: {}!"),
+                              getProtocolName(protocol), sd, strerror(errno)) << "\n";
          LOG_END
       }
 

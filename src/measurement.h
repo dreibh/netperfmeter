@@ -75,6 +75,7 @@ class Measurement : public Mutex
 
    void initialize(const uint64_t   now,
                    const int        controlSocketDescriptor,
+                   const int        controlProtocol,
                    const uint64_t   measurementID,
                    const char*      vectorNamePattern,
                    const FileFormat vectorFileFormat,
@@ -91,6 +92,7 @@ class Measurement : public Mutex
    // ====== Private Data ===================================================
    private:
    int         ControlSocketDescriptor { -1 };
+   int         ControlProtocol         { 0 };
    uint64_t    MeasurementID           { 0 };
    uint64_t    StatisticsInterval      { 1000000ULL };
    uint64_t    FirstStatisticsEvent    { 0 };

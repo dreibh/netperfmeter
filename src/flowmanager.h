@@ -92,6 +92,7 @@ class FlowManager : public Thread
                         bool&                  isAlreadyInitialised);
 
    bool beginMeasurement(const int        controlSocket,
+                         const int        controlProtocol,
                          const uint64_t   measurementID,
                          const uint64_t   nowMonotonic,
                          const char*      vectorNamePattern,
@@ -99,7 +100,8 @@ class FlowManager : public Thread
                          const char*      scalarNamePattern,
                          const FileFormat scalarFileFormat);
    void finishMeasurement(const int      controlSocket,
-                          const uint64_t measurementID);
+                          const uint64_t measurementID,
+                          const int      controlProtocol = 0);
 
    void writeScalarStatistics(const uint64_t measurementID,
                               const uint64_t nowMonotonic,
@@ -185,6 +187,6 @@ int createAndBindSocket(const int             family,
                         const sockaddr_union* localAddressArray,
                         const bool            listenMode,
                         const bool            bindV6Only);
-bool setBufferSizes(int sd, const int sndBufSize, const int rcvBufSize);
+bool setBufferSizes(int sd, const int protocol, const int sndBufSize, const int rcvBufSize);
 
 #endif // FLOWMANAGER_H

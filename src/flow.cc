@@ -570,17 +570,24 @@ void Flow::run()
 
 
 // ###### Set IP_TOS / IPV6_TCLASS on socket ################################
-bool setTrafficClass(const int sd, const uint8_t trafficClass, const bool isMPTCP)
+bool setTrafficClass(const int sd, const int protocol, const uint8_t trafficClass)
 {
+   const char* protoName = getProtocolName(protocol);
+   const bool  isMPTCP   =
+#if defined(HAVE_MPTCP)
+      (protocol == IPPROTO_MPTCP);
+#else
+      false;
+#endif
    (void)isMPTCP;
    sockaddr_union localAddr;
    socklen_t      localAddrLen = sizeof(localAddr);
    memset(&localAddr, 0, sizeof(localAddr));
    if(ext_getsockname(sd, &localAddr.sa, &localAddrLen) < 0) {
       LOG_ERROR
-      // TRANSLATORS: Error message when getsockname() fails while setting Traffic Class. Placeholders: {} 1: socket fd, 2: strerror() message.
-      stdlog << formatText(gettext("Unable to determine address family of socket {}: {}!"),
-                           sd, strerror(errno)) << "\n";
+      // TRANSLATORS: Error message when getsockname() fails while setting Traffic Class. Placeholders: {} 1: protocol name, 2: socket fd, 3: strerror() message.
+      stdlog << formatText(gettext("Unable to determine address family of {} socket {}: {}!"),
+                           protoName, sd, strerror(errno)) << "\n";
       LOG_END
       return false;
    }
@@ -600,9 +607,9 @@ bool setTrafficClass(const int sd, const uint8_t trafficClass, const bool isMPTC
             }
             if(isIPv4Mapped) {
                LOG_WARNING
-               // TRANSLATORS: Warning when setting Traffic Class on an IPv4-mapped IPv6 socket fails. Placeholders: {:02x} 1: hex TC value, {} 2: socket fd, 3: strerror() message.
-               stdlog << formatText(gettext("Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on socket {}: {}!"),
-                                    static_cast<unsigned int>(tc), sd, strerror(errno)) << "\n";
+               // TRANSLATORS: Warning when setting Traffic Class on an IPv4-mapped IPv6 socket fails. Placeholders: {:02x} 1: hex TC value, {} 2: protocol name, 3: socket fd, 4: strerror() message.
+               stdlog << formatText(gettext("Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on {} socket {}: {}!"),
+                                    static_cast<unsigned int>(tc), protoName, sd, strerror(errno)) << "\n";
                LOG_END
                return true;
             }
@@ -614,24 +621,24 @@ bool setTrafficClass(const int sd, const uint8_t trafficClass, const bool isMPTC
          }
          if(isMPTCP && ((savedErrno == ENOENT) || (savedErrno == ENOPROTOOPT) || (savedErrno == EOPNOTSUPP))) {
             LOG_WARNING
-            // TRANSLATORS: Warning when setsockopt(IP_TOS) is unsupported on MPTCP socket. Placeholders: {:02x} 1: hex TC value, {} 2: socket fd, 3: strerror() message.
-            stdlog << formatText(gettext("Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on MPTCP socket {}: {}!"),
-                                 static_cast<unsigned int>(tc), sd, strerror(savedErrno)) << "\n";
+            // TRANSLATORS: Warning when setsockopt(IP_TOS) is unsupported on socket. Placeholders: {:02x} 1: hex TC value, {} 2: protocol name, 3: socket fd, 4: strerror() message.
+            stdlog << formatText(gettext("Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on {} socket {}: {}!"),
+                                 static_cast<unsigned int>(tc), protoName, sd, strerror(savedErrno)) << "\n";
             LOG_END
             return true;
          }
          if(savedErrno == EOPNOTSUPP) {
             LOG_WARNING
-            // TRANSLATORS: Warning when setsockopt(IP_TOS) is unsupported on socket. Placeholders: {:02x} 1: hex TC value, {} 2: socket fd, 3: strerror() message.
-            stdlog << formatText(gettext("Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on socket {}: {}!"),
-                                 static_cast<unsigned int>(tc), sd, strerror(savedErrno)) << "\n";
+            // TRANSLATORS: Warning when setsockopt(IP_TOS) is unsupported on socket. Placeholders: {:02x} 1: hex TC value, {} 2: protocol name, 3: socket fd, 4: strerror() message.
+            stdlog << formatText(gettext("Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on {} socket {}: {}!"),
+                                 static_cast<unsigned int>(tc), protoName, sd, strerror(savedErrno)) << "\n";
             LOG_END
             return true;
          }
          LOG_ERROR
-         // TRANSLATORS: Error message when setsockopt(IP_TOS) fails. Placeholders: {:02x} 1: hex TC value, {} 2: socket fd, 3: strerror() message.
-         stdlog << formatText(gettext("Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on socket {}: {}!"),
-                              static_cast<unsigned int>(tc), sd, strerror(savedErrno)) << "\n";
+         // TRANSLATORS: Error message when setsockopt(IP_TOS) fails. Placeholders: {:02x} 1: hex TC value, {} 2: protocol name, 3: socket fd, 4: strerror() message.
+         stdlog << formatText(gettext("Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on {} socket {}: {}!"),
+                              static_cast<unsigned int>(tc), protoName, sd, strerror(savedErrno)) << "\n";
          LOG_END
          return false;
       }
@@ -647,23 +654,23 @@ bool setTrafficClass(const int sd, const uint8_t trafficClass, const bool isMPTC
       if(ext_setsockopt(sd, IPPROTO_IPV6, IPV6_TCLASS, &tc, sizeof(tc)) < 0) {
          if(isMPTCP && ((errno == ENOENT) || (errno == ENOPROTOOPT) || (errno == EOPNOTSUPP))) {
             LOG_WARNING
-            // TRANSLATORS: Warning when setsockopt(IPV6_TCLASS) is unsupported on MPTCP socket. Placeholders: {:02x} 1: hex TC value, {} 2: socket fd, 3: strerror() message.
-            stdlog << formatText(gettext("Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on MPTCP socket {}: {}!"),
-                                 static_cast<unsigned int>(tc), sd, strerror(errno)) << "\n";
+            // TRANSLATORS: Warning when setsockopt(IPV6_TCLASS) is unsupported on socket. Placeholders: {:02x} 1: hex TC value, {} 2: protocol name, 3: socket fd, 4: strerror() message.
+            stdlog << formatText(gettext("Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on {} socket {}: {}!"),
+                                 static_cast<unsigned int>(tc), protoName, sd, strerror(errno)) << "\n";
             LOG_END
          }
          else if(errno == EOPNOTSUPP) {
             LOG_WARNING
-            // TRANSLATORS: Warning when setsockopt(IPV6_TCLASS) is unsupported on socket. Placeholders: {:02x} 1: hex TC value, {} 2: socket fd, 3: strerror() message.
-            stdlog << formatText(gettext("Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on socket {}: {}!"),
-                                 static_cast<unsigned int>(tc), sd, strerror(errno)) << "\n";
+            // TRANSLATORS: Warning when setsockopt(IPV6_TCLASS) is unsupported on socket. Placeholders: {:02x} 1: hex TC value, {} 2: protocol name, 3: socket fd, 4: strerror() message.
+            stdlog << formatText(gettext("Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on {} socket {}: {}!"),
+                                 static_cast<unsigned int>(tc), protoName, sd, strerror(errno)) << "\n";
             LOG_END
          }
          else {
             LOG_ERROR
-            // TRANSLATORS: Error message when setsockopt(IPV6_TCLASS) fails. Placeholders: {:02x} 1: hex TC value, {} 2: socket fd, 3: strerror() message.
-            stdlog << formatText(gettext("Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on socket {}: {}!"),
-                                 static_cast<unsigned int>(tc), sd, strerror(errno)) << "\n";
+            // TRANSLATORS: Error message when setsockopt(IPV6_TCLASS) fails. Placeholders: {:02x} 1: hex TC value, {} 2: protocol name, 3: socket fd, 4: strerror() message.
+            stdlog << formatText(gettext("Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on {} socket {}: {}!"),
+                                 static_cast<unsigned int>(tc), protoName, sd, strerror(errno)) << "\n";
             LOG_END
             return false;
          }
@@ -683,9 +690,9 @@ bool setTrafficClass(const int sd, const uint8_t trafficClass, const bool isMPTC
          if(ext_setsockopt(sd, IPPROTO_IP, IP_TOS, &tc, sizeof(tc)) < 0) {
             if((errno != ENOPROTOOPT) && (errno != EINVAL) && (errno != EAFNOSUPPORT) && (errno != EOPNOTSUPP)) {
                LOG_WARNING
-               // TRANSLATORS: Warning when setting IP_TOS on a dual-stack IPv6 socket fails. Placeholders: {:02x} 1: hex TC value, {} 2: socket fd, 3: strerror() message.
-               stdlog << formatText(gettext("Unable to configure IPv4 Traffic Class 0x{:02x} (IP_TOS option) on dual-stack socket {}: {}!"),
-                                    static_cast<unsigned int>(tc), sd, strerror(errno)) << "\n";
+               // TRANSLATORS: Warning when setting IP_TOS on a dual-stack IPv6 socket fails. Placeholders: {:02x} 1: hex TC value, {} 2: protocol name, 3: socket fd, 4: strerror() message.
+               stdlog << formatText(gettext("Unable to configure IPv4 Traffic Class 0x{:02x} (IP_TOS option) on dual-stack {} socket {}: {}!"),
+                                    static_cast<unsigned int>(tc), protoName, sd, strerror(errno)) << "\n";
                LOG_END
             }
          }
@@ -698,6 +705,7 @@ bool setTrafficClass(const int sd, const uint8_t trafficClass, const bool isMPTC
 
 // ###### Configure IPv6 Flow Label on socket ###############################
 bool setFlowLabel(const int               sd,
+                  const int               protocol,
                   const struct sockaddr*  peerAddress,
                   const FlowLabelSetting& flowLabel,
                   const bool              isAcceptedConnection,
@@ -710,14 +718,16 @@ bool setFlowLabel(const int               sd,
       return true;
    }
 
+   const char*    protoName    = getProtocolName(protocol);
    sockaddr_union localAddr;
    socklen_t      localAddrLen = sizeof(localAddr);
    memset(&localAddr, 0, sizeof(localAddr));
    if((ext_getsockname(sd, &localAddr.sa, &localAddrLen) < 0) ||
       (localAddr.sa.sa_family != AF_INET6)) {
       LOG_WARNING
-      // TRANSLATORS: Warning when IPv6 Flow Label is requested on a non-IPv6 socket. Placeholder: {} is socket fd.
-      stdlog << formatText(gettext("IPv6 Flow Label ignored on non-IPv6 socket {}!"), sd) << "\n";
+      // TRANSLATORS: Warning when IPv6 Flow Label is requested on a non-IPv6 socket. Placeholders: {} 1: protocol name, 2: socket fd.
+      stdlog << formatText(gettext("IPv6 Flow Label ignored on non-IPv6 {} socket {}!"),
+                           protoName, sd) << "\n";
       LOG_END
       return true;
    }
@@ -725,8 +735,9 @@ bool setFlowLabel(const int               sd,
       ((peerAddress->sa_family != AF_INET6) ||
        IN6_IS_ADDR_V4MAPPED(&reinterpret_cast<const struct sockaddr_in6*>(peerAddress)->sin6_addr))) {
       LOG_WARNING
-      // TRANSLATORS: Warning when IPv6 Flow Label is requested for an IPv4 or IPv4-mapped peer. Placeholder: {} is socket fd.
-      stdlog << formatText(gettext("IPv6 Flow Label ignored for IPv4 peer on socket {}!"), sd) << "\n";
+      // TRANSLATORS: Warning when IPv6 Flow Label is requested for an IPv4 or IPv4-mapped peer. Placeholders: {} 1: protocol name, 2: socket fd.
+      stdlog << formatText(gettext("IPv6 Flow Label ignored for IPv4 peer on {} socket {}!"),
+                           protoName, sd) << "\n";
       LOG_END
       return true;
    }
@@ -737,9 +748,9 @@ bool setFlowLabel(const int               sd,
       const int enable = 1;
       if(ext_setsockopt(sd, IPPROTO_IPV6, IPV6_AUTOFLOWLABEL, &enable, sizeof(enable)) < 0) {
          LOG_WARNING
-         // TRANSLATORS: Warning when enabling IPV6_AUTOFLOWLABEL fails. Placeholders: {} 1: socket fd, 2: strerror() message.
-         stdlog << formatText(gettext("Unable to enable IPV6_AUTOFLOWLABEL on socket {}: {}!"),
-                              sd, strerror(errno)) << "\n";
+         // TRANSLATORS: Warning when enabling IPV6_AUTOFLOWLABEL fails. Placeholders: {} 1: protocol name, 2: socket fd, 3: strerror() message.
+         stdlog << formatText(gettext("Unable to enable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"),
+                              protoName, sd, strerror(errno)) << "\n";
          LOG_END
       }
 #else
@@ -762,9 +773,9 @@ bool setFlowLabel(const int               sd,
          freq.flr_share  = IPV6_FL_S_ANY;
          if(ext_setsockopt(sd, IPPROTO_IPV6, IPV6_FLOWLABEL_MGR, &freq, sizeof(freq)) < 0) {
             LOG_WARNING
-            // TRANSLATORS: Warning when enabling IPv6 Flow Label reflection fails. Placeholders: {} 1: socket fd, 2: strerror() message.
-            stdlog << formatText(gettext("Unable to enable IPv6 Flow Label reflection on socket {}: {}!"),
-                                 sd, strerror(errno)) << "\n";
+            // TRANSLATORS: Warning when enabling IPv6 Flow Label reflection fails. Placeholders: {} 1: protocol name, 2: socket fd, 3: strerror() message.
+            stdlog << formatText(gettext("Unable to enable IPv6 Flow Label reflection on {} socket {}: {}!"),
+                                 protoName, sd, strerror(errno)) << "\n";
             LOG_END
          }
          else {
@@ -787,9 +798,9 @@ bool setFlowLabel(const int               sd,
       const int disable = 0;
       if(ext_setsockopt(sd, IPPROTO_IPV6, IPV6_AUTOFLOWLABEL, &disable, sizeof(disable)) < 0) {
          LOG_WARNING
-         // TRANSLATORS: Warning when disabling IPV6_AUTOFLOWLABEL fails. Placeholders: {} 1: socket fd, 2: strerror() message.
-         stdlog << formatText(gettext("Unable to disable IPV6_AUTOFLOWLABEL on socket {}: {}!"),
-                              sd, strerror(errno)) << "\n";
+         // TRANSLATORS: Warning when disabling IPV6_AUTOFLOWLABEL fails. Placeholders: {} 1: protocol name, 2: socket fd, 3: strerror() message.
+         stdlog << formatText(gettext("Unable to disable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"),
+                              protoName, sd, strerror(errno)) << "\n";
          LOG_END
       }
 #endif
@@ -800,9 +811,9 @@ bool setFlowLabel(const int               sd,
       // On Linux, post-accept() connection-oriented sockets cannot set a custom
       // sin6_flowinfo (passive UDP uses sendmsg() with isAcceptedConnection = false).
       LOG_WARNING
-      // TRANSLATORS: Warning when a custom IPv6 Flow Label cannot be applied to an accepted connection socket. Placeholders: {:05x} 1: hex label, {} 2: socket fd.
-      stdlog << formatText(gettext("Custom IPv6 Flow Label 0x{:05x} cannot be applied to accepted connection socket {} on this OS!"),
-                           flowLabel.Label & 0x000fffffU, sd) << "\n";
+      // TRANSLATORS: Warning when a custom IPv6 Flow Label cannot be applied to an accepted connection socket. Placeholders: {:05x} 1: hex label, {} 2: protocol name, 3: socket fd.
+      stdlog << formatText(gettext("Custom IPv6 Flow Label 0x{:05x} cannot be applied to accepted {} socket {} on this OS!"),
+                           flowLabel.Label & 0x000fffffU, protoName, sd) << "\n";
       LOG_END
       return true;
    }
@@ -814,9 +825,9 @@ bool setFlowLabel(const int               sd,
    const int enableSend = 1;
    if(ext_setsockopt(sd, IPPROTO_IPV6, IPV6_FLOWINFO_SEND, &enableSend, sizeof(enableSend)) < 0) {
       LOG_WARNING
-      // TRANSLATORS: Warning when enabling IPV6_FLOWINFO_SEND fails. Placeholders: {} 1: socket fd, 2: strerror() message.
-      stdlog << formatText(gettext("Unable to enable IPV6_FLOWINFO_SEND on socket {}: {}!"),
-                           sd, strerror(errno)) << "\n";
+      // TRANSLATORS: Warning when enabling IPV6_FLOWINFO_SEND fails. Placeholders: {} 1: protocol name, 2: socket fd, 3: strerror() message.
+      stdlog << formatText(gettext("Unable to enable IPV6_FLOWINFO_SEND on {} socket {}: {}!"),
+                           protoName, sd, strerror(errno)) << "\n";
       LOG_END
       return true;
    }
@@ -830,9 +841,9 @@ bool setFlowLabel(const int               sd,
    freq.flr_share  = IPV6_FL_S_ANY;
    if(ext_setsockopt(sd, IPPROTO_IPV6, IPV6_FLOWLABEL_MGR, &freq, sizeof(freq)) < 0) {
       LOG_WARNING
-      // TRANSLATORS: Warning when acquiring an IPv6 Flow Label via IPV6_FLOWLABEL_MGR fails. Placeholders: {:05x} 1: hex label, {} 2: socket fd, 3: strerror() message.
-      stdlog << formatText(gettext("Unable to acquire IPv6 Flow Label 0x{:05x} (IPV6_FLOWLABEL_MGR) on socket {}: {}!"),
-                           flowLabel.Label & 0x000fffffU, sd, strerror(errno)) << "\n";
+      // TRANSLATORS: Warning when acquiring an IPv6 Flow Label via IPV6_FLOWLABEL_MGR fails. Placeholders: {:05x} 1: hex label, {} 2: protocol name, 3: socket fd, 4: strerror() message.
+      stdlog << formatText(gettext("Unable to acquire IPv6 Flow Label 0x{:05x} (IPV6_FLOWLABEL_MGR) on {} socket {}: {}!"),
+                           flowLabel.Label & 0x000fffffU, protoName, sd, strerror(errno)) << "\n";
       LOG_END
       return true;
    }
@@ -844,8 +855,9 @@ bool setFlowLabel(const int               sd,
    (void)leaseAddr;
    (void)leaseValue;
    LOG_WARNING
-   // TRANSLATORS: Warning when IPv6 Flow Label configuration is unsupported on the OS. Placeholder: {} is socket fd.
-   stdlog << formatText(gettext("IPv6 Flow Label configuration is not supported on this platform (socket {})!"), sd) << "\n";
+   // TRANSLATORS: Warning when IPv6 Flow Label configuration is unsupported on the OS. Placeholders: {} 1: protocol name, 2: socket fd.
+   stdlog << formatText(gettext("IPv6 Flow Label configuration is not supported on this platform ({} socket {})!"),
+                        protoName, sd) << "\n";
    LOG_END
 #endif
    return true;
@@ -872,23 +884,31 @@ void releaseFlowLabel(const int sd, const struct in6_addr& leaseAddr, const uint
 
 // ###### Configure TCP / MPTCP keep-alive options ##########################
 bool configureTCPKeepAlive(const int                      sd,
-                           const bool                     isMPTCP,
+                           const int                      protocol,
                            const std::optional<uint32_t>& hbInterval,
                            const std::optional<uint32_t>& hbPathMaxRtx)
 {
-   (void)isMPTCP;
    if(!hbInterval.has_value() && !hbPathMaxRtx.has_value()) {
       return true;
    }
+
+   const char* protoName = getProtocolName(protocol);
+   const bool  isMPTCP   =
+#if defined(HAVE_MPTCP)
+      (protocol == IPPROTO_MPTCP);
+#else
+      false;
+#endif
+   (void)isMPTCP;
 
    if(hbInterval.has_value() && (*hbInterval == 0)) {
       const int keepAliveOption = 0;
       if(ext_setsockopt(sd, SOL_SOCKET, SO_KEEPALIVE,
                         reinterpret_cast<const char*>(&keepAliveOption), sizeof(keepAliveOption)) < 0) {
          LOG_ERROR
-         // TRANSLATORS: Error disabling SO_KEEPALIVE on TCP socket. Placeholders: {} 1: socket fd, 2: strerror() message.
-         stdlog << formatText(gettext("Unable to disable SO_KEEPALIVE on TCP socket {}: {}!"),
-                              sd, strerror(errno)) << "\n";
+         // TRANSLATORS: Error disabling SO_KEEPALIVE on socket. Placeholders: {} 1: protocol name, 2: socket fd, 3: strerror() message.
+         stdlog << formatText(gettext("Unable to disable SO_KEEPALIVE on {} socket {}: {}!"),
+                              protoName, sd, strerror(errno)) << "\n";
          LOG_END
          return false;
       }
@@ -899,9 +919,9 @@ bool configureTCPKeepAlive(const int                      sd,
    if(ext_setsockopt(sd, SOL_SOCKET, SO_KEEPALIVE,
                      reinterpret_cast<const char*>(&keepAliveOption), sizeof(keepAliveOption)) < 0) {
       LOG_ERROR
-      // TRANSLATORS: Error enabling SO_KEEPALIVE on TCP socket. Placeholders: {} 1: socket fd, 2: strerror() message.
-      stdlog << formatText(gettext("Unable to set SO_KEEPALIVE on TCP socket {}: {}!"),
-                           sd, strerror(errno)) << "\n";
+      // TRANSLATORS: Error enabling SO_KEEPALIVE on socket. Placeholders: {} 1: protocol name, 2: socket fd, 3: strerror() message.
+      stdlog << formatText(gettext("Unable to set SO_KEEPALIVE on {} socket {}: {}!"),
+                           protoName, sd, strerror(errno)) << "\n";
       LOG_END
       return false;
    }
@@ -910,9 +930,9 @@ bool configureTCPKeepAlive(const int                      sd,
 #if (defined(TCP_KEEPIDLE) || (defined(__APPLE__) && defined(TCP_KEEPALIVE)) || defined(TCP_KEEPINTVL)) && !defined(__GNU__)
       if((*hbInterval < 1000) || ((*hbInterval % 1000) != 0)) {
          LOG_WARNING
-         // TRANSLATORS: Warning when TCP keep-alive interval in milliseconds is rounded to seconds. Placeholders: {} 1: milliseconds, 2: socket fd.
-         stdlog << formatText(gettext("TCP keep-alive uses whole seconds; rounding {} ms on socket {}!"),
-                              *hbInterval, sd) << "\n";
+         // TRANSLATORS: Warning when TCP keep-alive interval in milliseconds is rounded to seconds. Placeholders: {} 1: milliseconds, 2: protocol name, 3: socket fd.
+         stdlog << formatText(gettext("TCP keep-alive uses whole seconds; rounding {} ms on {} socket {}!"),
+                              *hbInterval, protoName, sd) << "\n";
          LOG_END
       }
       const int intervalSec = std::max(1, static_cast<int>(*hbInterval / 1000));
@@ -921,33 +941,33 @@ bool configureTCPKeepAlive(const int                      sd,
                         reinterpret_cast<const char*>(&intervalSec), sizeof(intervalSec)) < 0) {
          if((!isMPTCP) || ((errno != ENOENT) && (errno != ENOPROTOOPT) && (errno != EOPNOTSUPP))) {
             LOG_ERROR
-            // TRANSLATORS: Error setting TCP keepalive idle time. Placeholders: {} 1: socket fd, 2: strerror() message.
-            stdlog << formatText(gettext("Unable to set TCP_KEEPIDLE on TCP socket {}: {}!"),
-                                 sd, strerror(errno)) << "\n";
+            // TRANSLATORS: Error setting TCP keepalive idle time. Placeholders: {} 1: protocol name, 2: socket fd, 3: strerror() message.
+            stdlog << formatText(gettext("Unable to set TCP_KEEPIDLE on {} socket {}: {}!"),
+                                 protoName, sd, strerror(errno)) << "\n";
             LOG_END
             return false;
          }
          LOG_WARNING
-         // TRANSLATORS: Warning setting TCP keepalive idle time on MPTCP socket. Placeholders: {} 1: socket fd, 2: strerror() message.
-         stdlog << formatText(gettext("Unable to set TCP_KEEPIDLE on MPTCP socket {}: {}!"),
-                              sd, strerror(errno)) << "\n";
+         // TRANSLATORS: Warning setting TCP keepalive idle time on socket. Placeholders: {} 1: protocol name, 2: socket fd, 3: strerror() message.
+         stdlog << formatText(gettext("Unable to set TCP_KEEPIDLE on {} socket {}: {}!"),
+                              protoName, sd, strerror(errno)) << "\n";
          LOG_END
       }
 #elif defined(__APPLE__) && defined(TCP_KEEPALIVE)
       if(ext_setsockopt(sd, IPPROTO_TCP, TCP_KEEPALIVE,
                         reinterpret_cast<const char*>(&intervalSec), sizeof(intervalSec)) < 0) {
          LOG_ERROR
-         // TRANSLATORS: Error setting TCP keepalive idle time on macOS. Placeholders: {} 1: socket fd, 2: strerror() message.
-         stdlog << formatText(gettext("Unable to set TCP_KEEPALIVE on TCP socket {}: {}!"),
-                              sd, strerror(errno)) << "\n";
+         // TRANSLATORS: Error setting TCP keepalive idle time on macOS. Placeholders: {} 1: protocol name, 2: socket fd, 3: strerror() message.
+         stdlog << formatText(gettext("Unable to set TCP_KEEPALIVE on {} socket {}: {}!"),
+                              protoName, sd, strerror(errno)) << "\n";
          LOG_END
          return false;
       }
 #else
       LOG_DEBUG
-      // TRANSLATORS: Debug note when per-socket TCP keep-alive idle time option is not supported by the OS. Placeholder: {} is socket fd.
-      stdlog << formatText(gettext("TCP_KEEPIDLE option is not supported on this platform (socket {}); using system default."),
-                           sd) << "\n";
+      // TRANSLATORS: Debug note when per-socket TCP keep-alive idle time option is not supported by the OS. Placeholders: {} 1: protocol name, 2: socket fd.
+      stdlog << formatText(gettext("TCP_KEEPIDLE option is not supported on this platform ({} socket {}); using system default."),
+                           protoName, sd) << "\n";
       LOG_END
 #endif
 #if defined(TCP_KEEPINTVL)
@@ -955,30 +975,30 @@ bool configureTCPKeepAlive(const int                      sd,
                         reinterpret_cast<const char*>(&intervalSec), sizeof(intervalSec)) < 0) {
          if((!isMPTCP) || ((errno != ENOENT) && (errno != ENOPROTOOPT) && (errno != EOPNOTSUPP))) {
             LOG_ERROR
-            // TRANSLATORS: Error setting TCP keepalive probe interval. Placeholders: {} 1: socket fd, 2: strerror() message.
-            stdlog << formatText(gettext("Unable to set TCP_KEEPINTVL on TCP socket {}: {}!"),
-                                 sd, strerror(errno)) << "\n";
+            // TRANSLATORS: Error setting TCP keepalive probe interval. Placeholders: {} 1: protocol name, 2: socket fd, 3: strerror() message.
+            stdlog << formatText(gettext("Unable to set TCP_KEEPINTVL on {} socket {}: {}!"),
+                                 protoName, sd, strerror(errno)) << "\n";
             LOG_END
             return false;
          }
          LOG_WARNING
-         // TRANSLATORS: Warning setting TCP keepalive probe interval on MPTCP socket. Placeholders: {} 1: socket fd, 2: strerror() message.
-         stdlog << formatText(gettext("Unable to set TCP_KEEPINTVL on MPTCP socket {}: {}!"),
-                              sd, strerror(errno)) << "\n";
+         // TRANSLATORS: Warning setting TCP keepalive probe interval on socket. Placeholders: {} 1: protocol name, 2: socket fd, 3: strerror() message.
+         stdlog << formatText(gettext("Unable to set TCP_KEEPINTVL on {} socket {}: {}!"),
+                              protoName, sd, strerror(errno)) << "\n";
          LOG_END
       }
 #else
       LOG_DEBUG
-      // TRANSLATORS: Debug note when per-socket TCP keep-alive probe interval option is not supported by the OS. Placeholder: {} is socket fd.
-      stdlog << formatText(gettext("TCP_KEEPINTVL option is not supported on this platform (socket {}); using system default."),
-                           sd) << "\n";
+      // TRANSLATORS: Debug note when per-socket TCP keep-alive probe interval option is not supported by the OS. Placeholders: {} 1: protocol name, 2: socket fd.
+      stdlog << formatText(gettext("TCP_KEEPINTVL option is not supported on this platform ({} socket {}); using system default."),
+                           protoName, sd) << "\n";
       LOG_END
 #endif
 #else
       LOG_DEBUG
-      // TRANSLATORS: Debug note when per-socket TCP keep-alive interval options are not supported by the OS. Placeholder: {} is socket fd.
-      stdlog << formatText(gettext("TCP_KEEPIDLE/TCP_KEEPINTVL options are not supported on this platform (socket {}); using system defaults."),
-                           sd) << "\n";
+      // TRANSLATORS: Debug note when per-socket TCP keep-alive interval options are not supported by the OS. Placeholders: {} 1: protocol name, 2: socket fd.
+      stdlog << formatText(gettext("TCP_KEEPIDLE/TCP_KEEPINTVL options are not supported on this platform ({} socket {}); using system defaults."),
+                           protoName, sd) << "\n";
       LOG_END
 #endif
    }
@@ -990,23 +1010,23 @@ bool configureTCPKeepAlive(const int                      sd,
                         reinterpret_cast<const char*>(&keepCountOption), sizeof(keepCountOption)) < 0) {
          if((!isMPTCP) || ((errno != ENOENT) && (errno != ENOPROTOOPT) && (errno != EOPNOTSUPP))) {
             LOG_ERROR
-            // TRANSLATORS: Error setting TCP keepalive probe count. Placeholders: {} 1: socket fd, 2: strerror() message.
-            stdlog << formatText(gettext("Unable to set TCP_KEEPCNT on TCP socket {}: {}!"),
-                                 sd, strerror(errno)) << "\n";
+            // TRANSLATORS: Error setting TCP keepalive probe count. Placeholders: {} 1: protocol name, 2: socket fd, 3: strerror() message.
+            stdlog << formatText(gettext("Unable to set TCP_KEEPCNT on {} socket {}: {}!"),
+                                 protoName, sd, strerror(errno)) << "\n";
             LOG_END
             return false;
          }
          LOG_WARNING
-         // TRANSLATORS: Warning setting TCP keepalive probe count on MPTCP socket. Placeholders: {} 1: socket fd, 2: strerror() message.
-         stdlog << formatText(gettext("Unable to set TCP_KEEPCNT on MPTCP socket {}: {}!"),
-                              sd, strerror(errno)) << "\n";
+         // TRANSLATORS: Warning setting TCP keepalive probe count on socket. Placeholders: {} 1: protocol name, 2: socket fd, 3: strerror() message.
+         stdlog << formatText(gettext("Unable to set TCP_KEEPCNT on {} socket {}: {}!"),
+                              protoName, sd, strerror(errno)) << "\n";
          LOG_END
       }
 #else
       LOG_DEBUG
-      // TRANSLATORS: Debug note when per-socket TCP keep-alive probe count option is not supported by the OS. Placeholder: {} is socket fd.
-      stdlog << formatText(gettext("TCP_KEEPCNT option is not supported on this platform (socket {}); using system default."),
-                           sd) << "\n";
+      // TRANSLATORS: Debug note when per-socket TCP keep-alive probe count option is not supported by the OS. Placeholders: {} 1: protocol name, 2: socket fd.
+      stdlog << formatText(gettext("TCP_KEEPCNT option is not supported on this platform ({} socket {}); using system default."),
+                           protoName, sd) << "\n";
       LOG_END
 #endif
    }
@@ -1106,20 +1126,15 @@ bool Flow::configureSocket(const int             socketDescriptor,
                            const sockaddr_union* remoteAddress)
 {
    if(!setBufferSizes(socketDescriptor,
+                      TrafficSpec.Protocol,
                       static_cast<int>(TrafficSpec.SndBufferSize),
                       static_cast<int>(TrafficSpec.RcvBufferSize))) {
       return false;
    }
 
    const bool isPassiveUDP = (TrafficSpec.Protocol == IPPROTO_UDP) && isAcceptedIncomingFlow();
-   const bool isMPTCPSocket =
-#if defined(HAVE_MPTCP)
-      (TrafficSpec.Protocol == IPPROTO_MPTCP);
-#else
-      false;
-#endif
    if(TrafficSpec.TrafficClass.has_value() && (!isPassiveUDP)) {
-      if(!setTrafficClass(socketDescriptor, *TrafficSpec.TrafficClass, isMPTCPSocket)) {
+      if(!setTrafficClass(socketDescriptor, TrafficSpec.Protocol, *TrafficSpec.TrafficClass)) {
          return false;
       }
    }
@@ -1127,6 +1142,7 @@ bool Flow::configureSocket(const int             socketDescriptor,
       const sockaddr_union* peerAddr = (remoteAddress != nullptr) ? remoteAddress :
                                        (RemoteAddressIsValid ? &RemoteAddress : nullptr);
       setFlowLabel(socketDescriptor,
+                   TrafficSpec.Protocol,
                    (peerAddr != nullptr) ? &peerAddr->sa : nullptr,
                    TrafficSpec.FlowLabel,
                    isAcceptedIncomingFlow() && (!isPassiveUDP),
@@ -1137,12 +1153,13 @@ bool Flow::configureSocket(const int             socketDescriptor,
 #else
    if(TrafficSpec.Protocol == IPPROTO_TCP) {
 #endif
-      const int noDelayOption = (TrafficSpec.NoDelay == true) ? 1 : 0;
+      const char* protoName     = getProtocolName(TrafficSpec.Protocol);
+      const int   noDelayOption = (TrafficSpec.NoDelay == true) ? 1 : 0;
       if(ext_setsockopt(socketDescriptor, IPPROTO_TCP, TCP_NODELAY, reinterpret_cast<const char*>(&noDelayOption), sizeof(noDelayOption)) < 0) {
          LOG_ERROR
-         // TRANSLATORS: Error message when setsockopt(TCP_NODELAY) fails. Placeholders: {} 1: socket fd, 2: strerror() message.
-         stdlog << formatText(gettext("Unable to configure Nagle algorithm (TCP_NODELAY option) on TCP socket {}: {}!"),
-                              socketDescriptor, strerror(errno)) << "\n";
+         // TRANSLATORS: Error message when setsockopt(TCP_NODELAY) fails. Placeholders: {} 1: protocol name, 2: socket fd, 3: strerror() message.
+         stdlog << formatText(gettext("Unable to configure Nagle algorithm (TCP_NODELAY option) on {} socket {}: {}!"),
+                              protoName, socketDescriptor, strerror(errno)) << "\n";
          LOG_END
          return false;
       }
@@ -1152,37 +1169,31 @@ bool Flow::configureSocket(const int             socketDescriptor,
 #if defined(TCP_CONGESTION)
          if(ext_setsockopt(socketDescriptor, IPPROTO_TCP, TCP_CONGESTION, congestionControl, strlen(congestionControl)) < 0) {
             LOG_ERROR
-            // TRANSLATORS: Error message when setsockopt(TCP_CONGESTION) fails. Placeholders: {} 1: congestion control algorithm name, 2: socket fd, 3: strerror() message.
-            stdlog << formatText(gettext("Unable to configure congestion control {} (TCP_CONGESTION option) on TCP socket {}: {}!"),
-                                 congestionControl, socketDescriptor, strerror(errno)) << "\n";
+            // TRANSLATORS: Error message when setsockopt(TCP_CONGESTION) fails. Placeholders: {} 1: congestion control algorithm name, 2: protocol name, 3: socket fd, 4: strerror() message.
+            stdlog << formatText(gettext("Unable to configure congestion control {} (TCP_CONGESTION option) on {} socket {}: {}!"),
+                                 congestionControl, protoName, socketDescriptor, strerror(errno)) << "\n";
             LOG_END
             return false;
          }
 #else
          LOG_ERROR
-         // TRANSLATORS: Error message when congestion control configuration is unsupported on TCP socket. Placeholders: {} 1: congestion control algorithm name, 2: socket fd.
-         stdlog << formatText(gettext("Congestion control configuration to {} is not supported by TCP socket {}!"),
-                              congestionControl, socketDescriptor) << "\n";
+         // TRANSLATORS: Error message when congestion control configuration is unsupported on socket. Placeholders: {} 1: congestion control algorithm name, 2: protocol name, 3: socket fd.
+         stdlog << formatText(gettext("Congestion control configuration to {} is not supported by {} socket {}!"),
+                              congestionControl, protoName, socketDescriptor) << "\n";
          LOG_END
          return false;
 #endif
       }
 
-      const bool isMPTCP =
-#if defined(HAVE_MPTCP)
-         (TrafficSpec.Protocol == IPPROTO_MPTCP);
-#else
-         false;
-#endif
-      if(!configureTCPKeepAlive(socketDescriptor, isMPTCP,
+      if(!configureTCPKeepAlive(socketDescriptor, TrafficSpec.Protocol,
                                 TrafficSpec.HBInterval, TrafficSpec.HBPathMaxRtx)) {
          return false;
       }
       if(TrafficSpec.HBAssocMaxRtx.has_value()) {
          LOG_WARNING
-         // TRANSLATORS: Warning when hbassocmaxrtx is set on TCP/MPTCP where only path keep-alive count applies. Placeholder: {} is socket fd.
-         stdlog << formatText(gettext("hbassocmaxrtx is not applicable to TCP/MPTCP socket {}!"),
-                              socketDescriptor) << "\n";
+         // TRANSLATORS: Warning when hbassocmaxrtx is set on TCP/MPTCP where only path keep-alive count applies. Placeholders: {} 1: protocol name, 2: socket fd.
+         stdlog << formatText(gettext("hbassocmaxrtx is not applicable to {} socket {}!"),
+                              protoName, socketDescriptor) << "\n";
          LOG_END
       }
    }
@@ -1286,7 +1297,7 @@ bool Flow::configureSocket(const int             socketDescriptor,
       else {
          LOG_ERROR
          // TRANSLATORS: Error message when invalid congestion control algorithm is requested for QUIC. Placeholders: {} 1: congestion control name, 2: socket fd.
-         stdlog << formatText(gettext("Invalid congestion control {} for QUIC requested on socket {}!"),
+         stdlog << formatText(gettext("Invalid congestion control {} for QUIC requested on QUIC socket {}!"),
                               congestionControl, socketDescriptor) << "\n";
          LOG_END
          return false;
@@ -1298,7 +1309,7 @@ bool Flow::configureSocket(const int             socketDescriptor,
       if((rawHbIntervalMs > 0) && (rawHbIntervalMs < 5000ULL)) {
          LOG_WARNING
          // TRANSLATORS: Warning when QUIC keep-alive interval is clamped up to 5000 ms (QUIC_MIN_PROBE_TIMEOUT). Placeholders: {} 1: milliseconds, 2: socket fd.
-         stdlog << formatText(gettext("QUIC keep-alive minimum probe interval is 5000 ms; clamping {} ms on socket {}!"),
+         stdlog << formatText(gettext("QUIC keep-alive minimum probe interval is 5000 ms; clamping {} ms on QUIC socket {}!"),
                               rawHbIntervalMs, socketDescriptor) << "\n";
          LOG_END
       }
