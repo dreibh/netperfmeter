@@ -96,6 +96,10 @@ IF (HAVE_QUIC_FOR_TESTS)
    # Staggered overlapping clients over QUIC
    ADD_NETPERFMETER_MULTI_CLIENT_TEST(session_cleanup_staggered_overlap_quic
       127.0.0.1 staggered_overlap_quic)
+
+   # Multi-MB vector result upload over QUIC control Stream 0 (>64 KiB MAX_STREAM_DATA window)
+   ADD_NETPERFMETER_EDGE_CASE_TEST(edge_quic_ctrl_large_results_upload
+      127.0.0.1 quic_ctrl_large_results_upload)
 ENDIF()
 
 # 9. Quad-protocol concurrent stress: 4 clients (QUIC + SCTP + TCP + UDP)

@@ -485,12 +485,12 @@ ssize_t quicSendControlMessage(const int sd, const void* buffer, const size_t le
          found->second = false;
       }
    }
-   uint32_t flags = streamFlags;
-#if defined(MSG_DONTWAIT)
-   flags |= static_cast<uint32_t>(MSG_DONTWAIT);
-#endif
-   // Stream ID 0 = client-initiated bidirectional stream ((0 << 2) | 0)
-   const ssize_t sent = quic_sendmsg(sd, buffer, length, 0, flags);
+   // Stream ID 0 = client-initiated bidirectional stream ((0 << 2) | 0).
+   // Do NOT pass MSG_DONTWAIT: Linux kernel QUIC returns ENOSPC on non-blocking
+   // sendmsg() when Stream 0 reaches max_stream_data (~64 KiB). Blocking mode
+   // sleeps in the kernel waitqueue until MAX_STREAM_DATA arrives, bounded by
+   // SO_SNDTIMEO configured in sendControlMessage().
+   const ssize_t sent = quic_sendmsg(sd, buffer, length, 0, streamFlags);
    if((sent < 0) && (streamFlags != 0)) {
       const int savedErrno = errno;
       std::lock_guard<std::mutex> lock(gQuicControlMutex);

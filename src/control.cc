@@ -210,8 +210,14 @@ static ssize_t sendControlMessage(const int    controlSocket,
                                   const void*  buffer,
                                   const size_t length)
 {
+   const bool isQuicControl =
+#if defined(HAVE_QUIC)
+      quicIsControlSocket(controlSocket);
+#else
+      false;
+#endif
 #if defined(__NetBSD__) || defined(__APPLE__)
-   ScopedNonBlockingSocket nonBlockingGuard(controlSocket);
+   ScopedNonBlockingSocket nonBlockingGuard(isQuicControl ? -1 : controlSocket);
 #endif
 
    const uint64_t effectiveTimeoutMs =
@@ -224,7 +230,21 @@ static ssize_t sendControlMessage(const int    controlSocket,
    while(totalSent < length) {
       ssize_t sent;
 #if defined(HAVE_QUIC)
-      if(quicIsControlSocket(controlSocket)) {
+      if(isQuicControl) {
+         const uint64_t nowUs = getMonotonicMicroTime().value;
+         if(nowUs >= deadlineUs) {
+            errno = ETIMEDOUT;
+            return -1;
+         }
+#if defined(SO_SNDTIMEO)
+         const uint64_t remMs =
+            std::max<uint64_t>(UINT64_C(1),
+                               ((deadlineUs - nowUs) + UINT64_C(999)) / UINT64_C(1000));
+         timeval tv{};
+         tv.tv_sec  = static_cast<decltype(tv.tv_sec)>(remMs / UINT64_C(1000));
+         tv.tv_usec = static_cast<decltype(tv.tv_usec)>((remMs % UINT64_C(1000)) * UINT64_C(1000));
+         ext_setsockopt(controlSocket, SOL_SOCKET, SO_SNDTIMEO, &tv, sizeof(tv));
+#endif
          sent = quicSendControlMessage(controlSocket,
                                        ptr + totalSent,
                                        length - totalSent);
@@ -252,8 +272,10 @@ static ssize_t sendControlMessage(const int    controlSocket,
          if(errno == EINTR) {
             continue;
          }
-         if((errno == EAGAIN) || (errno == EWOULDBLOCK)) {
-            const uint64_t nowUs = getMonotonicMicroTime().value;
+         if((errno == EAGAIN) || (errno == EWOULDBLOCK) ||
+            (isQuicControl && (errno == ENOSPC))) {
+            const bool     streamFlowBlocked = isQuicControl && (errno == ENOSPC);
+            const uint64_t nowUs             = getMonotonicMicroTime().value;
             if(nowUs >= deadlineUs) {
                errno = ETIMEDOUT;
                return -1;
@@ -263,10 +285,11 @@ static ssize_t sendControlMessage(const int    controlSocket,
                                   static_cast<uint64_t>(INT_MAX)));
             struct pollfd pfd;
             pfd.fd      = controlSocket;
-            pfd.events  = POLLOUT;
+            pfd.events  = streamFlowBlocked ? 0 : POLLOUT;
             pfd.revents = 0;
-            const int pr = ext_poll(&pfd, 1, remainingMs);
-            if(pr == 0) {
+            const int pr = ext_poll(&pfd, 1,
+                                    streamFlowBlocked ? std::min(remainingMs, 5) : remainingMs);
+            if((pr == 0) && (!streamFlowBlocked)) {
                errno = ETIMEDOUT;
                return -1;
             }

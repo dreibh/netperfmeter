@@ -3334,6 +3334,248 @@ case "${SCENARIO}" in
             -sctp default:hbinterval=5000 default:hbinterval=10000
         ;;
 
+    # 16. Multi-chunk result upload over QUIC control Stream 0 exceeding 256 KiB initial MAX_STREAM_DATA
+    quic_ctrl_large_results_upload)
+        generate_ca_and_certs "qlrg"
+
+        "${NETPERFMETER}" "${PORT}" -no-control-over-tcp -no-control-over-sctp -control-over-quic \
+            --tls-key "${TMP_DIR}/qlrg_srv.key" \
+            --tls-cert "${TMP_DIR}/qlrg_srv.crt" \
+            --tls-ca "${TMP_DIR}/qlrg_ca.crt" \
+            >"${TMP_DIR}/server.log" 2>&1 &
+        SERVER_PID=$!
+
+        if ! wait_for_listener "${ADDRESS}" "${CONTROL_PORT}" "quic" 5; then
+            exit 1
+        fi
+        if ! wait_for_listener "${ADDRESS}" "${PORT}" "tcp" 5; then
+            exit 1
+        fi
+
+        PROXY_BASE_PORT=$((PORT + 4))
+        PROXY_CTRL_PORT=$((PROXY_BASE_PORT + 1))
+
+        # Add a 30 ms Client->Server delay on QUIC control UDP packets (matching a real
+        # WAN RTT) while forwarding TCP data directly: without this delay, loopback
+        # (~15 us RTT) lets the client return MAX_STREAM_DATA before uploadOutputFile()
+        # fills lxin/quic's 256 KiB initial max_stream_data_bidi_local window (~0.8 ms).
+        perl -MErrno=EAGAIN,EWOULDBLOCK,EINTR -MIO::Handle -MIO::Select -MIO::Socket::IP -MTime::HiRes=time -e '
+            use strict;
+            use warnings;
+
+            $SIG{PIPE} = "IGNORE";
+
+            my ($host, $tcp_lport, $tcp_tport, $udp_lport, $udp_tport, $delay_sec, $ready_file) = @ARGV;
+
+            my $tcp_srv = IO::Socket::IP->new(
+                LocalHost => $host, LocalPort => $tcp_lport,
+                Proto => "tcp", Listen => 5, ReuseAddr => 1, GetAddrInfoFlags => 0
+            ) or die "tcp listen: $!";
+            my $udp_srv = IO::Socket::IP->new(
+                LocalHost => $host, LocalPort => $udp_lport,
+                Proto => "udp", ReuseAddr => 1, GetAddrInfoFlags => 0
+            ) or die "udp listen: $!";
+
+            IO::Handle::blocking($tcp_srv, 0);
+            IO::Handle::blocking($udp_srv, 0);
+
+            if (open(my $rf, ">", $ready_file)) { print $rf "1\n"; close($rf); }
+
+            my $rsel = IO::Select->new($tcp_srv, $udp_srv);
+            my $wsel = IO::Select->new();
+            my (%peer, %outbuf, %eof_in, %eof_out);
+            my (%cli_to_up, %up_to_cli, @c2s_queue);
+
+            my $close_pair = sub {
+                my ($id) = @_;
+                return unless exists $peer{$id};
+                my ($s1, $s2, $oid) = @{$peer{$id}};
+                $rsel->remove($s1, $s2);
+                $wsel->remove($s1, $s2);
+                delete $peer{$id};    delete $peer{$oid};
+                delete $outbuf{$id};  delete $outbuf{$oid};
+                delete $eof_in{$id};  delete $eof_in{$oid};
+                delete $eof_out{$id}; delete $eof_out{$oid};
+                close($s1);
+                close($s2);
+            };
+
+            my $flush_out = sub {
+                my ($dk) = @_;
+                return unless exists $peer{$dk};
+                my ($dst_s, $src_s, $k) = @{$peer{$dk}};
+                while (length($outbuf{$dk}) > 0) {
+                    my $w = syswrite($dst_s, $outbuf{$dk});
+                    if (defined($w) && $w > 0) {
+                        substr($outbuf{$dk}, 0, $w, "");
+                    }
+                    elsif (!defined($w) && ($!{EAGAIN} || $!{EWOULDBLOCK} || $!{EINTR})) {
+                        last;
+                    }
+                    else {
+                        $close_pair->($dk);
+                        return;
+                    }
+                }
+                return unless exists $peer{$dk};
+                if (length($outbuf{$dk}) > 0) {
+                    $rsel->remove($src_s);
+                    $wsel->add($dst_s);
+                }
+                else {
+                    $wsel->remove($dst_s);
+                    if ($eof_in{$k} && !$eof_out{$dk}) {
+                        shutdown($dst_s, 1);
+                        $eof_out{$dk} = 1;
+                        if ($eof_out{$k}) {
+                            $close_pair->($dk);
+                        }
+                    }
+                    elsif (!$eof_in{$k}) {
+                        $rsel->add($src_s);
+                    }
+                }
+            };
+
+            while (1) {
+                my $now = time();
+                my $timeout = 0.05;
+                if (@c2s_queue) {
+                    my $rem = $c2s_queue[0][0] - $now;
+                    $timeout = ($rem <= 0) ? 0 : (($rem < $timeout) ? $rem : $timeout);
+                }
+
+                my ($rready, $wready) = IO::Select->select($rsel, $wsel, undef, $timeout);
+                $now = time();
+
+                while (@c2s_queue && $c2s_queue[0][0] <= $now) {
+                    my ($due, $up_s, $pkt) = @{shift @c2s_queue};
+                    send($up_s, $pkt, 0);
+                }
+
+                for my $fh (@{$wready || []}) {
+                    my $dk = fileno($fh);
+                    next unless defined($dk) && exists($peer{$dk});
+                    $flush_out->($dk);
+                }
+
+                for my $fh (@{$rready || []}) {
+                    if ($fh == $udp_srv) {
+                        my $buf = "";
+                        my $sender = recv($udp_srv, $buf, 65536, 0);
+                        next unless defined $sender;
+                        my $up = $cli_to_up{$sender};
+                        if (!$up) {
+                            $up = IO::Socket::IP->new(
+                                PeerHost => $host, PeerPort => $udp_tport,
+                                Proto => "udp", GetAddrInfoFlags => 0
+                            ) or next;
+                            IO::Handle::blocking($up, 0);
+                            $cli_to_up{$sender}     = $up;
+                            $up_to_cli{fileno($up)} = [$up, $sender];
+                            $rsel->add($up);
+                        }
+                        push @c2s_queue, [time() + $delay_sec, $up, $buf];
+                    }
+                    elsif (defined(fileno($fh)) && exists($up_to_cli{fileno($fh)})) {
+                        my ($up_s, $cli_addr) = @{$up_to_cli{fileno($fh)}};
+                        my $buf = "";
+                        my $s = recv($up_s, $buf, 65536, 0);
+                        next unless defined $s;
+                        send($udp_srv, $buf, 0, $cli_addr);
+                    }
+                    elsif ($fh == $tcp_srv) {
+                        my $cli = $tcp_srv->accept();
+                        next unless $cli;
+                        my $dst = IO::Socket::IP->new(
+                            PeerHost => $host, PeerPort => $tcp_tport,
+                            Proto => "tcp", GetAddrInfoFlags => 0
+                        );
+                        if (!$dst) { close($cli); next; }
+                        my ($k, $dk) = (fileno($cli), fileno($dst));
+                        IO::Handle::blocking($cli, 0);
+                        IO::Handle::blocking($dst, 0);
+                        $peer{$k}    = [$cli, $dst, $dk];
+                        $peer{$dk}   = [$dst, $cli, $k];
+                        $outbuf{$k}  = "";
+                        $outbuf{$dk} = "";
+                        $rsel->add($cli, $dst);
+                    }
+                    else {
+                        my $k = fileno($fh);
+                        next unless defined($k) && exists($peer{$k});
+                        my ($src_s, $dst_s, $dk) = @{$peer{$k}};
+                        my $buf = "";
+                        my $n = sysread($src_s, $buf, 65536);
+                        if (!defined($n)) {
+                            next if ($!{EAGAIN} || $!{EWOULDBLOCK} || $!{EINTR});
+                            $close_pair->($k);
+                            next;
+                        }
+                        if ($n == 0) {
+                            $eof_in{$k} = 1;
+                            $rsel->remove($src_s);
+                            $flush_out->($dk);
+                            next;
+                        }
+                        $outbuf{$dk} .= $buf;
+                        $flush_out->($dk);
+                    }
+                }
+            }
+        ' "${ADDRESS}" "${PROXY_BASE_PORT}" "${PORT}" "${PROXY_CTRL_PORT}" "${CONTROL_PORT}" "0.030" "${TMP_DIR}/qlrg_proxy.ready" \
+            >"${TMP_DIR}/relay.log" 2>&1 &
+        RELAY_PID=$!
+
+        _w=0
+        while [ ! -f "${TMP_DIR}/qlrg_proxy.ready" ] && [ "${_w}" -lt 50 ]; do
+            perl -e 'select(undef, undef, undef, 0.1);'
+            _w=$((_w + 1))
+        done
+        if [ ! -f "${TMP_DIR}/qlrg_proxy.ready" ]; then
+            echo "FAIL: QUIC delay relay did not start within 5s." >&2
+            cat "${TMP_DIR}/relay.log" >&2
+            exit 1
+        fi
+
+        # ~12,000 frames/s for 1s produces ~950 KiB (>3.5x the 256 KiB initial
+        # max_stream_data_bidi_local window) without excessive multi-MB upload time
+        CLIENT_RC=0
+        "${NETPERFMETER}" "${TARGET}:${PROXY_BASE_PORT}" -control-over-quic \
+            --tls-hostname localhost \
+            --tls-ca "${TMP_DIR}/qlrg_ca.crt" \
+            --tls-key "${TMP_DIR}/qlrg_cli.key" \
+            --tls-cert "${TMP_DIR}/qlrg_cli.crt" \
+            -runtime=1 \
+            -scalar="${TMP_DIR}/qlrg.sca" \
+            -vector="${TMP_DIR}/qlrg.vec" \
+            -tcp const12000:const48:const0:const0 \
+            >"${TMP_DIR}/client.log" 2>&1 || CLIENT_RC=$?
+
+        if [ "${CLIENT_RC}" -ne 0 ]; then
+            echo "FAIL: Active client failed downloading >256 KiB results over QUIC control (rc=${CLIENT_RC}):" >&2
+            cat "${TMP_DIR}/client.log" >&2
+            echo "--- Server Log ---" >&2
+            cat "${TMP_DIR}/server.log" >&2
+            exit 1
+        fi
+
+        FLOW_VEC="${TMP_DIR}/qlrg-passive-00000000-0000.vec"
+        if [ ! -s "${FLOW_VEC}" ]; then
+            echo "FAIL: Missing downloaded passive flow vector file over QUIC control:" >&2
+            cat "${TMP_DIR}/client.log" >&2
+            cat "${TMP_DIR}/server.log" >&2
+            exit 1
+        fi
+        VEC_BYTES=$(wc -c <"${FLOW_VEC}" | tr -d ' ')
+        if [ "${VEC_BYTES}" -le 262144 ]; then
+            echo "FAIL: Expected >262144 bytes (>256 KiB) to exceed QUIC initial max_stream_data_bidi_local, got ${VEC_BYTES}." >&2
+            exit 1
+        fi
+
+        stop_and_check_server
+        ;;
+
     *)
         echo "FAIL: Unknown scenario '${SCENARIO}'" >&2
         exit 1
