@@ -762,7 +762,7 @@ case "${SCENARIO}" in
         CLIENT1_PID=""
         ;;
 
-    # 23. Sequential 3-flow UDP reuse with distinct per-flow Traffic Class (and IPv6 Flow Labels)
+    # 23. Sequential 3-flow UDP reuse across IPv4 and IPv6
     sequential_multiflow_udp_qos)
         case "${ADDRESS}" in
             *:*)
