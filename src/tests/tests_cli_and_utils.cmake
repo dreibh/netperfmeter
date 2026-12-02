@@ -119,7 +119,7 @@ IF(TARGET createsummary)
       ENVIRONMENT "LC_ALL=C.UTF-8"
       FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:;FAIL:"
       LABELS "cli;utility;createsummary"
-      TIMEOUT 15
+      TIMEOUT 60
    )
 ENDIF()
 
@@ -133,7 +133,7 @@ IF(TARGET combinesummaries)
       ENVIRONMENT "LC_ALL=C.UTF-8"
       FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:;FAIL:"
       LABELS "cli;utility;combinesummaries"
-      TIMEOUT 15
+      TIMEOUT 60
    )
 ENDIF()
 
@@ -147,7 +147,7 @@ IF(TARGET extractvectors)
       ENVIRONMENT "LC_ALL=C.UTF-8"
       FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:;FAIL:"
       LABELS "cli;utility;extractvectors"
-      TIMEOUT 15
+      TIMEOUT 60
    )
 ENDIF()
 

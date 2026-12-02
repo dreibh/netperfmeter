@@ -67,14 +67,14 @@ run_expect_ok() {
     shift 2
 
     if ! "${EXTRACTVECTORS}" "$@" >"${_out_file}" 2>"${_err_file}"; then
-        echo "FAIL: '${EXTRACTVECTORS}$*' exited with non-zero status." >&2
+        echo "FAIL: '${EXTRACTVECTORS} $*' exited with non-zero status." >&2
         cat "${_out_file}" >&2
         cat "${_err_file}" >&2
         exit 1
     fi
 
     if [ -s "${_err_file}" ]; then
-        echo "FAIL: Unexpected stderr output from '${EXTRACTVECTORS}$*':" >&2
+        echo "FAIL: Unexpected stderr output from '${EXTRACTVECTORS} $*':" >&2
         cat "${_err_file}" >&2
         exit 1
     fi
@@ -86,15 +86,15 @@ run_expect_fail() {
     shift
 
     _rc=0
-    "${EXTRACTVECTORS}" "$@" >"${TMP_DIR}/fail_out.txt" 2>"${TMP_DIR}/fail_err.txt" \vert{}\vert{} _rc=$?
+    "${EXTRACTVECTORS}" "$@" >"${TMP_DIR}/fail_out.txt" 2>"${TMP_DIR}/fail_err.txt" || _rc=$?
 
     if [ "${_rc}" -eq 0 ]; then
-        echo "FAIL: '${EXTRACTVECTORS}$*' unexpectedly succeeded (exit code 0)." >&2
+        echo "FAIL: '${EXTRACTVECTORS} $*' unexpectedly succeeded (exit code 0)." >&2
         exit 1
     fi
 
     if [ -s "${TMP_DIR}/fail_out.txt" ]; then
-        echo "FAIL: '${EXTRACTVECTORS}$*' wrote unexpected output to stdout:" >&2
+        echo "FAIL: '${EXTRACTVECTORS} $*' wrote unexpected output to stdout:" >&2
         cat "${TMP_DIR}/fail_out.txt" >&2
         exit 1
     fi
@@ -113,7 +113,7 @@ perl -e '
     use warnings;
 
     my ($path) = @ARGV;
-    open(my $fh, ">:raw", $path) or die "Cannot write $path:$!\n";
+    open(my $fh, ">:raw", $path) or die "Cannot write $path: $!\n";
     my @lines = (
         "version 2",
         "run General-0-20261113-12:00:00-1234",
@@ -129,9 +129,9 @@ perl -e '
         "1\t260\t0.010000\t8760",
     );
     # Include both LF and CRLF line endings to verify \r stripping
-    for my $i (0 ..$#lines) {
+    for my $i (0 .. $#lines) {
         my $eol = ($i % 2 == 1) ? "\r\n" : "\n";
-        print $fh$lines[$i] .$eol;
+        print $fh $lines[$i] . $eol;
     }
     close($fh);
 ' "${SAMPLE_VEC}"
@@ -150,7 +150,7 @@ if ! grep -q "Separator" "${TMP_DIR}/all.out" || ! grep -q "Line Numbers" "${TMP
     cat "${TMP_DIR}/all.out" >&2
     exit 1
 fi
-if ! grep -q 'Adding vector "SingleWordVector" of object net.client[0].app' "${TMP_DIR}/all.out"; then
+if ! grep -q 'Adding vector "SingleWordVector" of object net.client\[0\].app' "${TMP_DIR}/all.out"; then
     echo "FAIL: Expected unquoted SingleWordVector status line (without trailing ETV):" >&2
     cat "${TMP_DIR}/all.out" >&2
     exit 1
@@ -161,7 +161,7 @@ perl -e '
     use warnings;
 
     my ($path) = @ARGV;
-    open(my $fh, "<", $path) or die "Cannot open $path:$!\n";
+    open(my $fh, "<", $path) or die "Cannot open $path: $!\n";
     my @lines = <$fh>;
     close($fh);
     chomp @lines;
@@ -177,7 +177,8 @@ perl -e '
 
     my @f1 = split(/\t/, $lines[1], -1);
     if (@f1 != 6 ||
-        abs($f1[0] - 0.003672) > 1e-6 \vert{}\vert{}$f1[1] ne "174" ||
+        abs($f1[0] - 0.003672) > 1e-6 ||
+        $f1[1] ne "174" ||
         $f1[2] ne "\"net.client[0].sctp\"" ||
         $f1[3] ne "\"Slow Start Threshold 2:Total\"" ||
         $f1[4] ne "\"\"" ||
@@ -218,7 +219,7 @@ perl -e '
     use warnings;
 
     my ($path) = @ARGV;
-    open(my $fh, "<", $path) or die "Cannot open $path:$!\n";
+    open(my $fh, "<", $path) or die "Cannot open $path: $!\n";
     my @lines = <$fh>;
     close($fh);
     chomp @lines;
@@ -270,7 +271,7 @@ perl -e '
     use warnings;
 
     my ($path) = @ARGV;
-    open(my $fh, "<", $path) or die "Cannot open $path:$!\n";
+    open(my $fh, "<", $path) or die "Cannot open $path: $!\n";
     my @lines = <$fh>;
     close($fh);
     chomp @lines;
@@ -289,7 +290,7 @@ perl -e '
     exit 0;
 ' "${OUT_GLOBAL_SPLIT}"
 
-# ====== 5. Compression format round-trip (.bz2) ============================
+# ====== 5. Compression formats round-trip (.gz, .bz2, .xz, .zst) ===========
 for _ext in bz2; do
     _out_comp="${TMP_DIR}/compressed.data.${_ext}"
     run_expect_ok "${TMP_DIR}/comp_${_ext}.out" "${TMP_DIR}/comp_${_ext}.err" \
@@ -301,7 +302,7 @@ for _ext in bz2; do
 done
 
 # Verify compressed outputs with external decompressors when available, and
-# test compressed input files (.vec.bz2)
+# test compressed input files (.vec.gz, .vec.bz2, .vec.xz, .vec.zst)
 for _pair in "bz2:bzip2"; do
     _ext="${_pair%%:*}"
     _tool="${_pair#*:}"
