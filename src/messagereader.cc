@@ -287,8 +287,9 @@ bool MessageReader::registerSocket(const int             protocol,
    else {
       if(mustBeNew) {
          LOG_FATAL
-         stdlog << format("Socket %d should be new, but MessageReader already has a state!",
-                          sd) << "\n";
+         stdlog << format("%s socket %d should be new, but MessageReader already has a state!",
+                          getProtocolName(protocol), sd) << "\n";
+         gStdLog->flush();
          abort();
          LOG_END_FATAL
       }

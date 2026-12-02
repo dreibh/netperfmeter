@@ -32,6 +32,8 @@
 #include "tools.h"
 #include "transfer.h"
 
+#include <cerrno>
+#include <cmath>
 #include <cstring>
 
 
@@ -84,7 +86,7 @@ static ssize_t sendNetPerfMeterData(Flow*                    flow,
                                     size_t                   bytesToSend)
 {
    flow->lock();
-   const int sd = flow->getSocketDescriptor();
+   int sd = flow->getSocketDescriptor();
    flow->unlock();
    if(sd < 0) {
       return -1;
@@ -123,82 +125,140 @@ static ssize_t sendNetPerfMeterData(Flow*                    flow,
                flow->isAcceptedIncomingFlow());
 
    // ====== Send NETPERFMETER_DATA message =================================
-   ssize_t sent;
-   if( (flow->getTrafficSpec().Protocol == IPPROTO_TCP)
+   const int  protocol = flow->getTrafficSpec().Protocol;
+   const bool isStream =
+      (protocol == IPPROTO_TCP)
 #if defined(HAVE_MPTCP)
-       || (flow->getTrafficSpec().Protocol == IPPROTO_MPTCP)
-#endif
-     ) {
-      int flags = 0;
-#if defined(MSG_MORE)
-      if(!isFrameEnd) {
-         flags |= MSG_MORE;   // Accumulate chunks belonging to the frame
-      }
-#endif
-      sent = ext_send(sd, outputBuffer, bytesToSend, flags);
-   }
-   else if(flow->getTrafficSpec().Protocol == IPPROTO_UDP) {
-      if(flow->isRemoteAddressValid()) {
-         sent = ext_sendto(sd,
-                           (char*)&outputBuffer, bytesToSend, 0,
-                           flow->getRemoteAddress(),
-                           getSocklen(flow->getRemoteAddress()));
-      }
-      else {
-         sent = ext_send(sd,
-                         (char*)&outputBuffer, bytesToSend, 0);
-      }
-   }
-#if defined(HAVE_SCTP)
-   else if(flow->getTrafficSpec().Protocol == IPPROTO_SCTP) {
-      sctp_sndrcvinfo sinfo;
-      memset(&sinfo, 0, sizeof(sinfo));
-      sinfo.sinfo_stream   = flow->getStreamID();
-      sinfo.sinfo_ppid     = htobe32(PPID_NETPERFMETER_DATA);
-      if(flow->getTrafficSpec().ReliableMode < 1.0) {
-         const bool sendUnreliable = (randomDouble() > flow->getTrafficSpec().ReliableMode);
-         if(sendUnreliable) {
-            if(flow->getTrafficSpec().RetransmissionTrialsInMS) {
-               sinfo.sinfo_timetolive = flow->getTrafficSpec().RetransmissionTrials;
-               sinfo.sinfo_flags |= SCTP_PR_SCTP_TTL;
-            }
-            else {
-#if defined(SCTP_PR_SCTP_RTX)
-               sinfo.sinfo_timetolive = flow->getTrafficSpec().RetransmissionTrials;
-               sinfo.sinfo_flags |= SCTP_PR_SCTP_RTX;
-#else
-               static bool warnedPrSctpRtxUnsupported = false;
-               if(!warnedPrSctpRtxUnsupported) {
-                  warnedPrSctpRtxUnsupported = true;
-                  LOG_WARNING
-                  stdlog << "SCTP option SCTP_PR_SCTP_RTX is not supported on this platform; sending reliably!\n";
-                  LOG_END
-               }
-#endif
-            }
-         }
-      }
-      if(flow->getTrafficSpec().OrderedMode < 1.0) {
-         const bool sendUnordered = (randomDouble() > flow->getTrafficSpec().OrderedMode);
-         if(sendUnordered) {
-            sinfo.sinfo_flags |= SCTP_UNORDERED;
-         }
-      }
-      sent = sctp_send(sd,
-                       (char*)&outputBuffer, bytesToSend,
-                       &sinfo, 0);
-   }
+      || (protocol == IPPROTO_MPTCP)
 #endif
 #if defined(HAVE_QUIC)
-   else if(flow->getTrafficSpec().Protocol == IPPROTO_QUIC) {
-      // Both active and passive sides use the client-initiated bidirectional
-      // stream created by NETPERFMETER_IDENTIFY_FLOW ((StreamID << 2) | 0).
-      const int64_t sid = (int64_t)flow->getStreamID() << 2;
-      sent = quic_sendmsg(sd, (char*)&outputBuffer, bytesToSend, sid, 0);
-   }
+      || (protocol == IPPROTO_QUIC)
 #endif
-   else {
-      sent = ext_send(sd, (char*)&outputBuffer, bytesToSend, 0);
+      ;
+
+   ssize_t sent      = -1;
+   size_t  totalSent = 0;
+   bool    isRetry   = false;
+   for(;;) {
+      if(isRetry) {
+         flow->lock();
+         sd = flow->getSocketDescriptor();
+         const bool canRetry = (!flow->isStopping()) &&
+                               ((totalSent > 0) || (flow->getOutputStatus() == Flow::On)) &&
+                               (sd >= 0);
+         flow->unlock();
+         if(!canRetry) {
+            errno = EAGAIN;
+            return -1;
+         }
+         if(totalSent == 0) {
+            dataMsg->TimeStamp = htobe64(getMicroTime());
+         }
+      }
+
+      if( (protocol == IPPROTO_TCP)
+#if defined(HAVE_MPTCP)
+          || (protocol == IPPROTO_MPTCP)
+#endif
+        ) {
+         int flags = 0;
+#if defined(MSG_MORE)
+         if(!isFrameEnd) {
+            flags |= MSG_MORE;   // Accumulate chunks belonging to the frame
+         }
+#endif
+         sent = ext_send(sd, outputBuffer + totalSent, bytesToSend - totalSent, flags);
+      }
+      else if(protocol == IPPROTO_UDP) {
+         if(flow->isRemoteAddressValid()) {
+            sent = ext_sendto(sd,
+                              (char*)&outputBuffer, bytesToSend, 0,
+                              flow->getRemoteAddress(),
+                              getSocklen(flow->getRemoteAddress()));
+         }
+         else {
+            sent = ext_send(sd,
+                            (char*)&outputBuffer, bytesToSend, 0);
+         }
+      }
+#if defined(HAVE_SCTP)
+      else if(protocol == IPPROTO_SCTP) {
+         sctp_sndrcvinfo sinfo;
+         memset(&sinfo, 0, sizeof(sinfo));
+         sinfo.sinfo_stream   = flow->getStreamID();
+         sinfo.sinfo_ppid     = htobe32(PPID_NETPERFMETER_DATA);
+         if(flow->getTrafficSpec().ReliableMode < 1.0) {
+            const bool sendUnreliable = (randomDouble() > flow->getTrafficSpec().ReliableMode);
+            if(sendUnreliable) {
+               if(flow->getTrafficSpec().RetransmissionTrialsInMS) {
+                  sinfo.sinfo_timetolive = flow->getTrafficSpec().RetransmissionTrials;
+                  sinfo.sinfo_flags |= SCTP_PR_SCTP_TTL;
+               }
+               else {
+#if defined(SCTP_PR_SCTP_RTX)
+                  sinfo.sinfo_timetolive = flow->getTrafficSpec().RetransmissionTrials;
+                  sinfo.sinfo_flags |= SCTP_PR_SCTP_RTX;
+#else
+                  static bool warnedPrSctpRtxUnsupported = false;
+                  if(!warnedPrSctpRtxUnsupported) {
+                     warnedPrSctpRtxUnsupported = true;
+                     LOG_WARNING
+                     stdlog << "SCTP option SCTP_PR_SCTP_RTX is not supported on this platform; sending reliably!\n";
+                     LOG_END
+                  }
+#endif
+               }
+            }
+         }
+         if(flow->getTrafficSpec().OrderedMode < 1.0) {
+            const bool sendUnordered = (randomDouble() > flow->getTrafficSpec().OrderedMode);
+            if(sendUnordered) {
+               sinfo.sinfo_flags |= SCTP_UNORDERED;
+            }
+         }
+         sent = sctp_send(sd,
+                          (char*)&outputBuffer, bytesToSend,
+                          &sinfo, 0);
+      }
+#endif
+#if defined(HAVE_QUIC)
+      else if(protocol == IPPROTO_QUIC) {
+         // Both active and passive sides use the client-initiated bidirectional
+         // stream created by NETPERFMETER_IDENTIFY_FLOW ((StreamID << 2) | 0).
+         const int64_t sid = (int64_t)flow->getStreamID() << 2;
+         sent = quic_sendmsg(sd, (char*)&outputBuffer + totalSent, bytesToSend - totalSent, sid, 0);
+      }
+#endif
+      else {
+         sent = ext_send(sd, (char*)&outputBuffer, bytesToSend, 0);
+      }
+
+      if(isStream && (sent > 0)) {
+         totalSent += (size_t)sent;
+         if(totalSent < bytesToSend) {
+            isRetry = true;
+            continue;
+         }
+         sent = (ssize_t)totalSent;
+         break;
+      }
+      if(isStream && (sent == 0)) {
+         errno = ECONNRESET;
+         sent  = -1;
+         break;
+      }
+      if((sent < 0) &&
+         (protocol != IPPROTO_UDP) &&
+         ((errno == EINTR) || (errno == EAGAIN) || (errno == EWOULDBLOCK))) {
+#if defined(HAVE_DCCP)
+         if((protocol == IPPROTO_DCCP) && (errno != EINTR)) {
+            ext_poll(nullptr, 0, 1);
+         }
+#endif
+         isRetry = true;
+         continue;
+      }
+      break;
    }
 
    // ====== Check, whether flow has been aborted unintentionally ===========
@@ -231,7 +291,7 @@ static ssize_t sendNetPerfMeterData(Flow*                    flow,
 
 
 // ###### Transmit data frame ###############################################
-bool transmitFrame(Flow*                   flow,
+bool transmitFrame(Flow*                    flow,
                    const unsigned long long now)
 {
    // ====== Obtain length of data to send ==================================

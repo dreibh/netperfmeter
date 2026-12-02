@@ -48,6 +48,9 @@ class Measurement : public Mutex
    uint64_t getMeasurementID() const {
       return MeasurementID;
    }
+   int getControlProtocol() const {
+      return ControlProtocol;
+   }
    const std::string& getVectorNamePattern() const {
       return VectorNamePattern;
    }
@@ -66,6 +69,7 @@ class Measurement : public Mutex
 
    bool initialize(const unsigned long long now,
                    const int                controlSocketDescriptor,
+                   const int                controlProtocol,
                    const uint64_t           measurementID,
                    const char*              vectorNamePattern,
                    const OutputFileFormat   vectorFileFormat,
@@ -82,6 +86,7 @@ class Measurement : public Mutex
    // ====== Private Data ===================================================
    private:
    int                ControlSocketDescriptor;
+   int                ControlProtocol;
    uint64_t           MeasurementID;
    unsigned long long StatisticsInterval;
    unsigned long long FirstStatisticsEvent;

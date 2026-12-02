@@ -92,6 +92,16 @@ FlowManager::~FlowManager()
       WakeupPipe[1] = -1;
    }
 
+   // ====== Clean up flows =================================================
+   for(std::vector<Flow*>::iterator it = FlowSet.begin(); it != FlowSet.end(); ++it) {
+      Flow* flow = *it;
+      flow->setMeasurement(nullptr);
+      flow->deactivate(true);
+   }
+   while(!FlowSet.empty()) {
+      delete FlowSet.back();
+   }
+
    // ====== Clean up measurements ==========================================
    std::map<std::pair<int, uint64_t>, Measurement*>::iterator measurementIterator = MeasurementSet.begin();
    while(measurementIterator != MeasurementSet.end()) {
@@ -100,17 +110,15 @@ FlowManager::~FlowManager()
       delete measurement;
    }
 
-   // ====== Clean up flows =================================================
-   while(!FlowSet.empty()) {
-      delete FlowSet.back();
-   }
-
    // ====== Clean up unidentified sockets ==================================
    std::map<int, UnidentifiedSocket*>::iterator udSocketsIterator = UnidentifiedSockets.begin();
    while(udSocketsIterator != UnidentifiedSockets.end()) {
       UnidentifiedSocket* ud = udSocketsIterator->second;
       udSocketsIterator = UnidentifiedSockets.erase(udSocketsIterator);
       assure(Reader.deregisterSocket(ud->SocketDescriptor) == true);
+      if(ud->Protocol != IPPROTO_UDP) {
+         ext_shutdown(ud->SocketDescriptor, SHUT_RDWR);
+      }
       ext_close(ud->SocketDescriptor);
       delete ud;
    }
@@ -312,6 +320,7 @@ bool FlowManager::endOfInputForSocket(const int socketDescriptor,
 
 // ###### Begin measurement #################################################
 bool FlowManager::beginMeasurement(const int                controlSocket,
+                                   const int                controlProtocol,
                                    const uint64_t           measurementID,
                                    const unsigned long long now,
                                    const char*              vectorNamePattern,
@@ -321,11 +330,12 @@ bool FlowManager::beginMeasurement(const int                controlSocket,
 {
    std::stringstream ss;
    bool              success = false;
+   const char*       ctrlProtoName = getProtocolName(controlProtocol);
 
    lock();
    Measurement* measurement = new Measurement;
    if(measurement != nullptr) {
-      if(measurement->initialize(now, controlSocket, measurementID,
+      if(measurement->initialize(now, controlSocket, controlProtocol, measurementID,
                                  vectorNamePattern, vectorFileFormat,
                                  scalarNamePattern, scalarFileFormat)) {
          success = true;
@@ -346,8 +356,8 @@ bool FlowManager::beginMeasurement(const int                controlSocket,
                }
                else {
                   LOG_WARNING
-                  stdlog << format("Flow associated with Measurement $%llx on socket %d is already owned by another measurement!",
-                                   measurementID, controlSocket) << "\n";
+                  stdlog << format("Flow associated with Measurement $%llx on %s control socket %d is already owned by another measurement!",
+                                   measurementID, ctrlProtoName, controlSocket) << "\n";
                   LOG_END
                }
             }
@@ -363,8 +373,8 @@ bool FlowManager::beginMeasurement(const int                controlSocket,
 
    if(success) {
       LOG_INFO
-      stdlog << format("Prepared measurement $%llx on socket %d:",
-                       measurementID, controlSocket)
+      stdlog << format("Prepared measurement $%llx on %s control socket %d:",
+                       measurementID, ctrlProtoName, controlSocket)
              << "\n" << ss.str();
       LOG_END
    }
@@ -374,13 +384,18 @@ bool FlowManager::beginMeasurement(const int                controlSocket,
 
 // ###### Finish measurement ################################################
 void FlowManager::finishMeasurement(const int      controlSocket,
-                                    const uint64_t measurementID)
+                                    const uint64_t measurementID,
+                                    const int      controlProtocol)
 {
    CPULoadStats.update();
 
+   int effectiveProtocol = controlProtocol;
    lock();
    Measurement* measurement = findMeasurement(controlSocket, measurementID);
    if(measurement != nullptr) {
+      if(effectiveProtocol <= 0) {
+         effectiveProtocol = measurement->ControlProtocol;
+      }
       if(measurement->NextStatisticsEvent != ~0ULL) {
          const unsigned long long now = getMicroTime();
          // 1. Write the final vector statistics while flows are still in FlowSet:
@@ -392,8 +407,8 @@ void FlowManager::finishMeasurement(const int      controlSocket,
    unlock();
 
    LOG_INFO
-   stdlog << format("Stopped measurement $%llx on socket %d\n",
-                    measurementID, controlSocket);
+   stdlog << format("Stopped measurement $%llx on %s control socket %d\n",
+                    measurementID, getProtocolName(effectiveProtocol), controlSocket);
    LOG_END
 }
 
@@ -990,6 +1005,9 @@ void FlowManager::run()
                const bool deregisteredFromReader =
                   Reader.deregisterSocket(ud->SocketDescriptor);
                if(ud->ToBeClosed && deregisteredFromReader) {
+                  if(ud->Protocol != IPPROTO_UDP) {
+                     ext_shutdown(ud->SocketDescriptor, SHUT_RDWR);
+                  }
                   ext_close(ud->SocketDescriptor);
                }
                delete ud;
@@ -1183,6 +1201,9 @@ void FlowManager::run()
                         }
                         assure(deregisteredFromReader);
                         if(deregisteredFromReader) {
+                           if(protocol != IPPROTO_UDP) {
+                              ext_shutdown(brokenSD, SHUT_RDWR);
+                           }
                            ext_close(brokenSD);
                         }
                      }
@@ -1262,6 +1283,9 @@ void FlowManager::run()
                      const bool deregisteredFromReader =
                         Reader.deregisterSocket(ud->SocketDescriptor);
                      if(ud->ToBeClosed && deregisteredFromReader) {
+                        if(ud->Protocol != IPPROTO_UDP) {
+                           ext_shutdown(ud->SocketDescriptor, SHUT_RDWR);
+                        }
                         ext_close(ud->SocketDescriptor);
                      }
                      delete ud;
@@ -1284,13 +1308,15 @@ void FlowManager::run()
 
 
 // ###### Configure send and receive buffer sizes ###########################
-bool setBufferSizes(int sd, const int sndBufSize, const int rcvBufSize)
+bool setBufferSizes(int sd, const int protocol, const int sndBufSize, const int rcvBufSize)
 {
+   const char* protoName = getProtocolName(protocol);
+
    if(sndBufSize > 0) {
       if(ext_setsockopt(sd, SOL_SOCKET, SO_SNDBUF, &sndBufSize, sizeof(sndBufSize)) < 0) {
          LOG_ERROR
-         stdlog << format("Unable to configure send buffer size %d (SO_SNDBUF option) on socket %d: %s!",
-                          sndBufSize, sd, strerror(errno)) << "\n";
+         stdlog << format("Unable to configure send buffer size %d (SO_SNDBUF option) on %s socket %d: %s!",
+                          sndBufSize, protoName, sd, strerror(errno)) << "\n";
          LOG_END
          return false;
       }
@@ -1298,15 +1324,15 @@ bool setBufferSizes(int sd, const int sndBufSize, const int rcvBufSize)
       socklen_t newBufferSizeLength = sizeof(newBufferSize);
       if(ext_getsockopt(sd, SOL_SOCKET, SO_SNDBUF, &newBufferSize, &newBufferSizeLength) < 0) {
          LOG_ERROR
-         stdlog << format("Unable to obtain send buffer size (SO_SNDBUF option) on socket %d: %s!",
-                          sd, strerror(errno)) << "\n";
+         stdlog << format("Unable to obtain send buffer size (SO_SNDBUF option) on %s socket %d: %s!",
+                          protoName, sd, strerror(errno)) << "\n";
          LOG_END
          return false;
       }
       if(newBufferSize < sndBufSize) {
          LOG_ERROR
-         stdlog << format("Actual send buffer size %d < configured send buffer size %d on socket %d!",
-                          newBufferSize, sndBufSize, sd) << "\n";
+         stdlog << format("Actual send buffer size %d < configured send buffer size %d on %s socket %d!",
+                          newBufferSize, sndBufSize, protoName, sd) << "\n";
          LOG_END
          return false;
       }
@@ -1315,8 +1341,8 @@ bool setBufferSizes(int sd, const int sndBufSize, const int rcvBufSize)
    if(rcvBufSize > 0) {
       if(ext_setsockopt(sd, SOL_SOCKET, SO_RCVBUF, &rcvBufSize, sizeof(rcvBufSize)) < 0) {
          LOG_ERROR
-         stdlog << format("Unable to configure receive buffer size %d (SO_RCVBUF option) on socket %d: %s!",
-                          rcvBufSize, sd, strerror(errno)) << "\n";
+         stdlog << format("Unable to configure receive buffer size %d (SO_RCVBUF option) on %s socket %d: %s!",
+                          rcvBufSize, protoName, sd, strerror(errno)) << "\n";
          LOG_END
          return false;
       }
@@ -1324,15 +1350,15 @@ bool setBufferSizes(int sd, const int sndBufSize, const int rcvBufSize)
       socklen_t newBufferSizeLength = sizeof(newBufferSize);
       if(ext_getsockopt(sd, SOL_SOCKET, SO_RCVBUF, &newBufferSize, &newBufferSizeLength) < 0) {
          LOG_ERROR
-         stdlog << format("Unable to obtain receive buffer size (SO_RCVBUF option) on socket %d: %s!",
-                          sd, strerror(errno)) << "\n";
+         stdlog << format("Unable to obtain receive buffer size (SO_RCVBUF option) on %s socket %d: %s!",
+                          protoName, sd, strerror(errno)) << "\n";
          LOG_END
          return false;
       }
       if(newBufferSize < rcvBufSize) {
          LOG_ERROR
-         stdlog << format("Actual receive buffer size %d < configured receive buffer size %d on socket %d!",
-                          newBufferSize, rcvBufSize, sd) << "\n";
+         stdlog << format("Actual receive buffer size %d < configured receive buffer size %d on %s socket %d!",
+                          newBufferSize, rcvBufSize, protoName, sd) << "\n";
          LOG_END
          return false;
       }
@@ -1358,8 +1384,8 @@ int createAndBindSocket(const int             family,
       int reuse = 1;
       if(ext_setsockopt(sd, SOL_SOCKET, SO_REUSEADDR, &reuse, sizeof(reuse)) < 0) {
          LOG_WARNING
-         stdlog << format("Unable to configure socket reuse (SO_REUSEADDR option) on socket %d: %s!",
-                          sd, strerror(errno)) << "\n";
+         stdlog << format("Unable to configure socket reuse (SO_REUSEADDR option) on %s socket %d: %s!",
+                          getProtocolName(protocol), sd, strerror(errno)) << "\n";
          LOG_END
       }
 
