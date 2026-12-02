@@ -14,7 +14,7 @@
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
-
+ *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
@@ -28,18 +28,22 @@
  */
 
 #include "flowtrafficspec.h"
+#include "tools.h"
+
+#include <sstream>
+#include <string_view>
 
 
-// ###### Constructor #######################################################
-FlowTrafficSpec::FlowTrafficSpec()
+// ###### Format configuration entry as string ##############################
+static std::string formatEntry(const double* valueArray, const uint8_t rng)
 {
-   reset();
-}
-
-
-// ###### Destructor ########################################################
-FlowTrafficSpec::~FlowTrafficSpec()
-{
+   std::ostringstream oss;
+   FlowTrafficSpec::showEntry(oss, valueArray, rng);
+   std::string result = oss.str();
+   while(!result.empty() && result.back() == ' ') {
+      result.pop_back();
+   }
+   return result;
 }
 
 
@@ -48,166 +52,219 @@ void FlowTrafficSpec::showEntry(std::ostream& os,
                                 const double* valueArray,
                                 const uint8_t rng)
 {
-   char str[256];
-
    switch(rng) {
       case RANDOM_CONSTANT:
-         snprintf((char*)&str, sizeof(str), "%1.6lf (constant)",
-                  valueArray[0]);
-       break;
+         // TRANSLATORS: Random distribution parameter: constant value. Placeholder: {:1.6f} is constant value.
+         os << formatText(gettext("{:1.6f} (constant)"), valueArray[0]) << " ";
+         break;
       case RANDOM_EXPONENTIAL:
-         snprintf((char*)&str, sizeof(str), "mean=%1.6lf (neg. exp.)",
-                  valueArray[0]);
-       break;
+         // TRANSLATORS: Random distribution parameter: negative exponential distribution. Placeholder: {:1.6f} is mean value.
+         os << formatText(gettext("mean={:1.6f} (neg. exp.)"), valueArray[0]) << " ";
+         break;
       case RANDOM_UNIFORM:
-         snprintf((char*)&str, sizeof(str), "internal=[%1.6lf, %1.3lf) (uniform)",
-                  valueArray[0], valueArray[1]);
-       break;
+         // TRANSLATORS: Random distribution parameter: uniform distribution interval. Placeholders: {:1.6f} 1: lower bound, {:1.3f} 2: upper bound.
+         os << formatText(gettext("interval=[{:1.6f}, {:1.3f}) (uniform)"), valueArray[0], valueArray[1]) << " ";
+         break;
       case RANDOM_PARETO:
-         snprintf((char*)&str, sizeof(str), "location=%1.6lf, shape=%1.6lf (pareto)",
-                  valueArray[0], valueArray[1]);
-       break;
+         // TRANSLATORS: Random distribution parameter: Pareto distribution. Placeholders: {:1.6f} 1: location parameter, {:1.6f} 2: shape parameter.
+         os << formatText(gettext("location={:1.6f}, shape={:1.6f} (pareto)"), valueArray[0], valueArray[1]) << " ";
+         break;
       case RANDOM_NORMAL:
-         snprintf((char*)&str, sizeof(str), "mean=%1.6lf, stddev=%1.6lf (normal)",
-                  valueArray[0], valueArray[1]);
-       break;
+         // TRANSLATORS: Random distribution parameter: normal distribution. Placeholders: {:1.6f} 1: mean value, {:1.6f} 2: standard deviation.
+         os << formatText(gettext("mean={:1.6f}, stddev={:1.6f} (normal)"), valueArray[0], valueArray[1]) << " ";
+         break;
       case RANDOM_TRUNCATED_NORMAL:
-         snprintf((char*)&str, sizeof(str), "mean=%1.6lf, stddev=%1.6lf (truncated normal)",
-                  valueArray[0], valueArray[1]);
-       break;
+         // TRANSLATORS: Random distribution parameter: truncated normal distribution. Placeholders: {:1.6f} 1: mean value, {:1.6f} 2: standard deviation.
+         os << formatText(gettext("mean={:1.6f}, stddev={:1.6f} (truncated normal)"), valueArray[0], valueArray[1]) << " ";
+         break;
       default:
-         snprintf((char*)&str, sizeof(str), "unknown?!");
-       break;
+         // TRANSLATORS: Fallback text when an unknown random distribution is specified.
+         os << gettext("unknown?!") << " ";
+         break;
+   }
+}
+
+
+// ###### Print FlowTrafficSpec into PropertyFormatter ######################
+void FlowTrafficSpec::print(PropertyFormatter& formatter, const size_t level) const
+{
+   // TRANSLATORS: Socket receive buffer size label.
+   formatter.add(level, gettext("Receive Buffer Size"), std::to_string(RcvBufferSize));
+   // TRANSLATORS: Socket send buffer size label.
+   formatter.add(level, gettext("Send Buffer Size"), std::to_string(SndBufferSize));
+   // TRANSLATORS: Maximum message size in bytes label.
+   formatter.add(level, gettext("Max. Message Size"), std::to_string(MaxMsgSize));
+   // TRANSLATORS: Defragmentation timeout label.
+   formatter.add(level, gettext("Defragment Timeout"),
+                 // TRANSLATORS: Defragmentation timeout value in milliseconds. Placeholder: {} is duration in ms.
+                 formatText(gettext("{} ms"), DefragmentTimeout / 1000ULL));
+   // TRANSLATORS: Outbound frame transmission rate label.
+   formatter.add(level, gettext("Outbound Frame Rate"),
+                 formatEntry(static_cast<const double*>(OutboundFrameRate), OutboundFrameRateRng));
+   // TRANSLATORS: Outbound frame size label.
+   formatter.add(level, gettext("Outbound Frame Size"),
+                 formatEntry(static_cast<const double*>(OutboundFrameSize), OutboundFrameSizeRng));
+   // TRANSLATORS: Inbound frame rate label.
+   formatter.add(level, gettext("Inbound Frame Rate"),
+                 formatEntry(static_cast<const double*>(InboundFrameRate), InboundFrameRateRng));
+   // TRANSLATORS: Inbound frame size label.
+   formatter.add(level, gettext("Inbound Frame Size"),
+                 formatEntry(static_cast<const double*>(InboundFrameSize), InboundFrameSizeRng));
+
+   if(Protocol == IPPROTO_SCTP) {
+      // TRANSLATORS: SCTP ordered delivery mode percentage label.
+      formatter.add(level, gettext("Ordered Mode"),
+                    // TRANSLATORS: Percentage value format. Placeholder: {:1.3f} is percentage value.
+                    formatText(gettext("{:1.3f}%"), 100.0 * OrderedMode));
+      // TRANSLATORS: SCTP reliable delivery mode percentage label.
+      formatter.add(level, gettext("Reliable Mode"),
+                    // TRANSLATORS: Percentage value format. Placeholder: {:1.3f} is percentage value.
+                    formatText(gettext("{:1.3f}%"), 100.0 * ReliableMode));
+
+      std::string rtxValue;
+      if((RetransmissionTrialsInMS) && (RetransmissionTrials == static_cast<uint32_t>(-1))) {
+         // TRANSLATORS: Indicator for unlimited retransmissions.
+         rtxValue = gettext("unlimited");
+      }
+      else if(RetransmissionTrialsInMS) {
+         // TRANSLATORS: SCTP retransmission timeout in milliseconds. Placeholder: {} is duration in ms.
+         rtxValue = formatText(gettext("{} ms"), RetransmissionTrials);
+      }
+      else {
+         // TRANSLATORS: SCTP retransmission attempt count. Placeholder: {} is trial count.
+         rtxValue = formatText(gettext("{} trials"), RetransmissionTrials);
+      }
+      // TRANSLATORS: Parameter label for SCTP retransmissions.
+      formatter.add(level, gettext("Retransmissions"), std::move(rtxValue));
    }
 
-   os << str << " ";
+   if(!OnOffEvents.empty()) {
+      // TRANSLATORS: Label for on/off traffic patterns.
+      formatter.add(level, gettext("On/Off"), "");
+      bool start = true;
+      for(const auto& event : OnOffEvents) {
+         formatter.add(level + 1,
+                       start ?
+                          // TRANSLATORS: On-period label for on/off traffic pattern.
+                          gettext("🟢on") :
+                          // TRANSLATORS: Off-period label for on/off traffic pattern.
+                          gettext("🔴off"),
+                       formatEntry(static_cast<const double*>(event.ValueArray), event.RandNumGen));
+         start = !start;
+      }
+   }
+   else {
+      // TRANSLATORS: Label for on/off traffic patterns.
+      formatter.add(level, gettext("On/Off"), "{ *0 }");
+   }
+   // TRANSLATORS: Parameter label for repeating on/off traffic pattern.
+   formatter.add(level, gettext("Repeat On/Off"), RepeatOnOff ? gettext("yes") : gettext("no"));
+   // TRANSLATORS: Error on abort configuration parameter label.
+   formatter.add(level, gettext("Error on Abort"), ErrorOnAbort ? gettext("yes") : gettext("no"));
+
+   if((Protocol == IPPROTO_SCTP) || (Protocol == IPPROTO_TCP)
+#if defined(HAVE_MPTCP)
+      || (Protocol == IPPROTO_MPTCP)
+#endif
+     ) {
+      // TRANSLATORS: TCP/SCTP Nagle algorithm status (No Delay) label.
+      formatter.add(level, gettext("No Delay"), NoDelay ? gettext("yes") : gettext("no"));
+   }
+   if((Protocol == IPPROTO_TCP)
+#if defined(HAVE_MPTCP)
+      || (Protocol == IPPROTO_MPTCP)
+#endif
+#if defined(HAVE_QUIC)
+      || (Protocol == IPPROTO_QUIC)
+#endif
+     ) {
+      // TRANSLATORS: Congestion control algorithm label.
+      formatter.add(level, gettext("Congestion Control"), CongestionControl);
+   }
+   if(Protocol == IPPROTO_SCTP) {
+      std::string cmtMode;
+      switch(CMT) {
+         case NPAF_PRIMARY_PATH:
+            // TRANSLATORS: CMT disabled mode description.
+            cmtMode = gettext("(off)");
+            break;
+         case NPAF_CMT:
+            cmtMode = "(CMT)";
+            break;
+         case NPAF_CMTRPv1:
+            cmtMode = "(CMT/RPv1)";
+            break;
+         case NPAF_CMTRPv2:
+            cmtMode = "(CMT/RPv2)";
+            break;
+         case NPAF_LikeMPTCP:
+            cmtMode = "(MPTCP)";
+            break;
+         default:
+            cmtMode = "";
+            break;
+      }
+      // TRANSLATORS: Concurrent Multipath Transfer setting label.
+      formatter.add(level, gettext("CMT"),
+                    cmtMode.empty()
+                       ? /* TRANSLATORS: Numeric identifier prefix (e.g. "#1"). Placeholder: {} is the numeric ID. */
+                         formatText(gettext("#{}"), static_cast<unsigned int>(CMT))
+                       : /* TRANSLATORS: Numeric identifier prefix with mode name (e.g. "#1 (CMT)"). Placeholders: {} 1: numeric ID, 2: mode description. */
+                         formatText(gettext("#{} {}"), static_cast<unsigned int>(CMT), cmtMode));
+   }
+#if defined(HAVE_DCCP)
+   if(Protocol == IPPROTO_DCCP) {
+      // TRANSLATORS: DCCP Congestion Control ID setting label.
+      formatter.add(level, gettext("CCID"),
+                    // TRANSLATORS: Numeric identifier prefix (e.g. "#1"). Placeholder: {} is the numeric ID.
+                    formatText(gettext("#{}"), static_cast<unsigned int>(CCID)));
+   }
+#endif
+   // TRANSLATORS: IP Traffic Class / Type of Service (DSCP) setting label.
+   formatter.add(level, gettext("Traffic Class"), formatTrafficClass(TrafficClass));
+   // TRANSLATORS: IPv6 Flow Label setting label.
+   formatter.add(level, gettext("Flow Label"), formatFlowLabel(FlowLabel));
+
+   if(HBInterval.has_value() || HBPathMaxRtx.has_value() || HBAssocMaxRtx.has_value()) {
+      std::string hbIntervalStr;
+      if(!HBInterval.has_value()) {
+         // TRANSLATORS: Value label indicating OS/protocol default setting.
+         hbIntervalStr = gettext("default");
+      }
+      else if(*HBInterval == 0) {
+         // TRANSLATORS: Value label indicating a feature is explicitly disabled.
+         hbIntervalStr = gettext("disabled");
+      }
+      else {
+         // TRANSLATORS: Heartbeat interval value in milliseconds. Placeholder: {} is duration in ms.
+         hbIntervalStr = formatText(gettext("{} ms"), *HBInterval);
+      }
+      const std::string hbPathStr =
+         HBPathMaxRtx.has_value() ? std::to_string(*HBPathMaxRtx) : std::string(gettext("default"));
+      const std::string hbAssocStr =
+         HBAssocMaxRtx.has_value() ? std::to_string(*HBAssocMaxRtx) : std::string(gettext("default"));
+      // TRANSLATORS: Parameter label for per-flow heartbeat / keep-alive settings.
+      formatter.add(level, gettext("Heartbeats"),
+                    // TRANSLATORS: Heartbeat parameters summary. Placeholders: {} 1: path max retransmissions, 2: association max retransmissions, 3: interval.
+                    formatText(gettext("{} per path / {} per association / {}"),
+                               hbPathStr, hbAssocStr, hbIntervalStr));
+   }
 }
 
 
 // ###### Print FlowTrafficSpec #############################################
 void FlowTrafficSpec::print(std::ostream& os) const
 {
-   os << " - Receive Buffer Size: " << RcvBufferSize << "\n";
-   os << " - Send Buffer Size:    " << SndBufferSize << "\n";
-   os << " - Max. Message Size:   " << MaxMsgSize << "\n";
-   os << " - Defragment Timeout:  " << DefragmentTimeout / 1000 << "ms\n";
-   os << " - Outbound Frame Rate: ";
-   showEntry(os, (const double*)&OutboundFrameRate, OutboundFrameRateRng);
-   os << "\n - Outbound Frame Size: ";
-   showEntry(os, (const double*)&OutboundFrameSize, OutboundFrameSizeRng);
-   os << "\n - Inbound Frame Rate:  ";
-   showEntry(os, (const double*)&InboundFrameRate, InboundFrameRateRng);
-   os << "\n - Inbound Frame Size:  ";
-   showEntry(os, (const double*)&InboundFrameSize, InboundFrameSizeRng);
-   os << "\n";
-   if(Protocol == IPPROTO_SCTP) {
-      char ordered[32];
-      char reliable[32];
-      snprintf((char*)&ordered, sizeof(ordered), "%1.3f%%", 100.0 * OrderedMode);
-      snprintf((char*)&reliable, sizeof(reliable), "%1.3f%%", 100.0 * ReliableMode);
-      os << " - Ordered Mode:        " << ordered  << "\n";
-      os << " - Reliable Mode:       " << reliable << "\n";
-      os << " - Retransmissions:     ";
-      if( (RetransmissionTrialsInMS) && (RetransmissionTrials == ~((uint32_t)0)) ) {
-         os << "unlimited";
-      }
-      else {
-         os << RetransmissionTrials
-            << (RetransmissionTrialsInMS ? "ms" : " trials");
-      }
-      os << "\n";
-   }
-
-   os << " - On/Off:              { ";
-   if(OnOffEvents.size() > 0) {
-      bool start = true;
-      for(std::vector<OnOffEvent>::const_iterator iterator = OnOffEvents.begin();
-          iterator != OnOffEvents.end();iterator++) {
-         os << "\n" << "         " << ((start == true) ? "🟢on:  " : "🔴off: ");
-         showEntry(os, (const double*)&(*iterator).ValueArray, (*iterator).RandNumGen);
-         start = !start;
-      }
-   }
-   else {
-      os << "*0 ";
-   }
-   os << "}\n"
-      << " - Repeat On/Off:       " << ((RepeatOnOff == true) ? "yes" : "no") << "\n";
-
-   os << " - Error on Abort:      "
-      << ((ErrorOnAbort == true) ? "yes" : "no") << "\n";
-   if( (Protocol == IPPROTO_SCTP) || (Protocol == IPPROTO_TCP)
-#if defined(HAVE_MPTCP)
-       || (Protocol == IPPROTO_MPTCP)
-#endif
-     ) {
-      os << " - No Delay:            "
-         << ((NoDelay == true) ? "yes" : "no") << "\n";
-   }
-   if( (Protocol == IPPROTO_TCP)
-#if defined(HAVE_MPTCP)
-       || (Protocol == IPPROTO_MPTCP)
-#endif
-     ) {
-      os << " - Congestion Control:  " << CongestionControl << "\n";
-   }
-   if(Protocol == IPPROTO_SCTP) {
-      os << " - CMT:                 #" << (unsigned int)CMT << " ";
-      switch(CMT) {
-         case NPAF_PRIMARY_PATH:
-            os << "(off)";
-         break;
-         case NPAF_CMT:
-            os << "(CMT)";
-         break;
-         case NPAF_CMTRPv1:
-            os << "(CMT/RPv1)";
-         break;
-         case NPAF_CMTRPv2:
-            os << "(CMT/RPv2)";
-         break;
-         case NPAF_LikeMPTCP:
-            os << "(MPTCP)";
-         break;
-      }
-      os << "\n";
-   }
-#if defined(HAVE_DCCP)
-   if(Protocol == IPPROTO_DCCP) {
-      os << " - CCID:                #" << (unsigned int)CCID << "\n";
-   }
-#endif
+   // TRANSLATORS: Text direction: LTR (Left-to-Right) or RTL (Right-to-Left)
+   const bool rtl = (std::string_view(gettext("LTR")) == "RTL");
+   PropertyFormatter formatter("   ", { "", "- ", "+ ", "* " }, "=", rtl);
+   print(formatter, 1);
+   os << formatter;
 }
 
 
 // ###### Reset FlowTrafficSpec #############################################
 void FlowTrafficSpec::reset()
 {
-   MaxMsgSize               = 16000;
-   DefragmentTimeout        = 5000000;
-   // 209712 is the upper limit for NetBSD (with default kernel settings):
-   SndBufferSize            = 209712;
-   RcvBufferSize            = 209712;
-   OrderedMode              = 1.0;
-   ReliableMode             = 1.0;
-   RetransmissionTrials     = ~0U;
-   RetransmissionTrialsInMS = true;
-   ErrorOnAbort             = true;
-   Debug                    = false;
-   NoDelay                  = false;
-   BindV6Only               = false;
-   RepeatOnOff              = false;
-   CongestionControl        = "default";
-   CMT                      = 0x00;
-   CCID                     = 0x00;
-   for(size_t i = 0;i < NETPERFMETER_RNG_INPUT_PARAMETERS;i++) {
-      OutboundFrameRate[i] = 0.0;
-      OutboundFrameSize[i] = 0.0;
-      InboundFrameRate[i]  = 0.0;
-      InboundFrameSize[i]  = 0.0;
-   }
-   OutboundFrameRateRng = RANDOM_CONSTANT;
-   OutboundFrameSizeRng = RANDOM_CONSTANT;
-   InboundFrameRateRng  = RANDOM_CONSTANT;
-   InboundFrameSizeRng  = RANDOM_CONSTANT;
+   *this = FlowTrafficSpec{};
 }

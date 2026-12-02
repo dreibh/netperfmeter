@@ -25,8 +25,6 @@
 # Contact:  dreibh@simula.no
 # Homepage: https://www.nntb.no/~dreibh/netperfmeter/
 
-SET(CMAKE_INCLUDE_CURRENT_DIR ON)
-
 
 #############################################################################
 #### VERSION FILE                                                        ####
@@ -40,8 +38,107 @@ INCLUDE_DIRECTORIES(${CMAKE_CURRENT_BINARY_DIR})
 
 
 #############################################################################
+#### LIBRARIES                                                           ####
+#############################################################################
+
+# ====== libpropertyformatter ===============================================
+ADD_LIBRARY(libpropertyformatter STATIC
+            displaywidth.cc
+            propertyformatter.cc)
+TARGET_INCLUDE_DIRECTORIES(libpropertyformatter
+                           PRIVATE ${Intl_INCLUDE_DIRS})
+TARGET_LINK_LIBRARIES(libpropertyformatter PRIVATE
+                      ${Intl_LIBRARIES})
+
+
+# ====== libfileio ==========================================================
+LIST(APPEND libfileio_headers
+   fileio.h
+   inputfile.h
+   outputfile.h
+)
+LIST(APPEND libfileio_sources
+   fileio.cc
+   inputfile.cc
+   outputfile.cc
+)
+INSTALL(FILES       ${libfileio_headers}
+        DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/fileio)
+
+# --- Assemble library dependencies --------------------------------------
+SET(libfileio_dependencies
+   ${ZSTD_LIBRARY}
+   ${LZMA_LIBRARY}
+   ${BZ2_LIBRARY}
+   ${Z_LIBRARY}
+)
+
+# --- Library targets ----------------------------------------------------
+IF (WITH_STATIC_LIBRARIES)
+   ADD_LIBRARY(libfileio-static STATIC ${libfileio_sources})
+ENDIF()
+IF (WITH_SHARED_LIBRARIES)
+   ADD_LIBRARY(libfileio-shared SHARED ${libfileio_sources})
+ENDIF()
+
+FOREACH(TYPE shared;static)
+   IF ( (("${TYPE}" STREQUAL "static") AND (WITH_STATIC_LIBRARIES)) OR
+        (("${TYPE}" STREQUAL "shared") AND (WITH_SHARED_LIBRARIES)) )
+      SET_TARGET_PROPERTIES(libfileio-${TYPE} PROPERTIES
+         OUTPUT_NAME                fileio
+         CLEAN_DIRECT_OUTPUT        1
+         VERSION                    ${PROJECT_VERSION}
+         SOVERSION                  ${PROJECT_VERSION_MAJOR}
+         WINDOWS_EXPORT_ALL_SYMBOLS ON
+      )
+      TARGET_INCLUDE_DIRECTORIES(libfileio-${TYPE}
+                                 PRIVATE ${ZSTD_INCLUDE_DIR}
+                                         ${LZMA_INCLUDE_DIR}
+                                         ${BZ2_INCLUDE_DIR}
+                                         ${Z_INCLUDE_DIR})
+      TARGET_LINK_LIBRARIES(libfileio-${TYPE}
+                            PRIVATE ${libfileio_dependencies})
+      INSTALL(TARGETS             libfileio-${TYPE}
+              RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+              ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+              LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR})
+   ENDIF()
+ENDFOREACH()
+
+# --- Generate pkg-config metadata ------------------------------------------
+SET(PC_LIBS_PRIVATE "")
+FOREACH(dependency ${libfileio_dependencies})
+   IF (dependency MATCHES "^-")
+      STRING(APPEND PC_LIBS_PRIVATE " ${dependency}")
+   ELSEIF (IS_ABSOLUTE "${dependency}")
+      # Strip path, extension (.so, .a, .dylib), and leading "lib" to yield -l<name>
+      GET_FILENAME_COMPONENT(dep_name "${dependency}" NAME_WE)
+      STRING(REGEX REPLACE "^lib" "" dep_name "${dep_name}")
+      STRING(APPEND PC_LIBS_PRIVATE " -l${dep_name}")
+   ELSE()
+      STRING(APPEND PC_LIBS_PRIVATE " -l${dependency}")
+   ENDIF()
+ENDFOREACH()
+STRING(STRIP "${PC_LIBS_PRIVATE}" PC_LIBS_PRIVATE)
+
+CONFIGURE_FILE(
+   ${CMAKE_CURRENT_SOURCE_DIR}/libfileio.pc.in
+   ${CMAKE_CURRENT_BINARY_DIR}/libfileio.pc
+   @ONLY
+)
+INSTALL(FILES       ${CMAKE_CURRENT_BINARY_DIR}/libfileio.pc
+        DESTINATION ${CMAKE_INSTALL_LIBDIR}/pkgconfig)
+
+
+#############################################################################
 #### PROGRAMS                                                            ####
 #############################################################################
+
+IF (STATIC_BUILD)
+   SET(libraryType static)
+ELSE()
+   SET(libraryType shared)
+ENDIF()
 
 # ====== NetPerfMeter =======================================================
 ADD_EXECUTABLE(netperfmeter
@@ -72,8 +169,6 @@ ADD_EXECUTABLE(netperfmeter
    mutex.h
    netperfmeter.cc
    netperfmeterpackets.h
-   outputfile.cc
-   outputfile.h
    quic.cc
    quic.h
    thread.cc
@@ -85,14 +180,14 @@ ADD_EXECUTABLE(netperfmeter
 )
 TARGET_INCLUDE_DIRECTORIES(netperfmeter
                            PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}
-                                   ${BZ2_INCLUDE_DIR}
                                    ${SCTP_INCLUDE_DIR}
                                    ${QUIC_INCLUDE_DIR}
                                    ${GNUTLS_INCLUDE_DIR}
                                    ${Intl_INCLUDE_DIRS}
                                    ${LIBIBERTY_INCLUDE_DIR})
 TARGET_LINK_LIBRARIES(netperfmeter
-                      PRIVATE ${BZ2_LIBRARY}
+                      PRIVATE libpropertyformatter
+                              libfileio-${libraryType}
                               ${SCTP_LIBRARY}
                               ${QUIC_LIBRARY}
                               ${Intl_LIBRARIES}
@@ -138,17 +233,15 @@ ENDIF()
 ADD_EXECUTABLE(createsummary
    createsummary.cc
    debug.h
-   inputfile.cc
-   inputfile.h
-   outputfile.cc
-   outputfile.h
-   redblacktree.h
-   redblacktree_impl.h
-   simpleredblacktree.c
-   simpleredblacktree.h
 )
-TARGET_INCLUDE_DIRECTORIES(createsummary PRIVATE ${BZ2_INCLUDE_DIR} ${LIBIBERTY_INCLUDE_DIR})
-TARGET_LINK_LIBRARIES(createsummary PRIVATE ${BZ2_LIBRARY} ${LIBIBERTY_LIBRARY})
+TARGET_INCLUDE_DIRECTORIES(createsummary
+                           PRIVATE ${Intl_INCLUDE_DIRS}
+                                   ${LIBIBERTY_INCLUDE_DIR})
+TARGET_LINK_LIBRARIES(createsummary
+                      PRIVATE libpropertyformatter
+                              libfileio-${libraryType}
+                              ${Intl_LIBRARIES}
+                              ${LIBIBERTY_LIBRARY})
 INSTALL(TARGETS     createsummary   RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 INSTALL(FILES       createsummary.1 DESTINATION         ${CMAKE_INSTALL_MANDIR}/man1)
 INSTALL(FILES       createsummary.bash-completion
@@ -158,13 +251,15 @@ INSTALL(FILES       createsummary.bash-completion
 # ====== Combine Summaries Tool =============================================
 ADD_EXECUTABLE(combinesummaries
    combinesummaries.cc
-   inputfile.h
-   inputfile.cc
-   outputfile.h
-   outputfile.cc
 )
-TARGET_INCLUDE_DIRECTORIES(combinesummaries PRIVATE ${BZ2_INCLUDE_DIR} ${LIBIBERTY_INCLUDE_DIR})
-TARGET_LINK_LIBRARIES(combinesummaries PRIVATE ${BZ2_LIBRARY} ${LIBIBERTY_LIBRARY} ${LIBIBERTY_LIBRARY})
+TARGET_INCLUDE_DIRECTORIES(combinesummaries
+                           PRIVATE ${Intl_INCLUDE_DIRS}
+                                   ${LIBIBERTY_INCLUDE_DIR})
+TARGET_LINK_LIBRARIES(combinesummaries
+                      PRIVATE libpropertyformatter
+                              libfileio-${libraryType}
+                              ${Intl_LIBRARIES}
+                              ${LIBIBERTY_LIBRARY})
 INSTALL(TARGETS     combinesummaries   RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 INSTALL(FILES       combinesummaries.1 DESTINATION         ${CMAKE_INSTALL_MANDIR}/man1)
 INSTALL(FILES       combinesummaries.bash-completion
@@ -174,13 +269,15 @@ INSTALL(FILES       combinesummaries.bash-completion
 # ====== Extract Vectors Tool ===============================================
 ADD_EXECUTABLE(extractvectors
    extractvectors.cc
-   inputfile.h
-   inputfile.cc
-   outputfile.h
-   outputfile.cc
 )
-TARGET_INCLUDE_DIRECTORIES(extractvectors PRIVATE ${BZ2_INCLUDE_DIR} ${LIBIBERTY_INCLUDE_DIR})
-TARGET_LINK_LIBRARIES(extractvectors PRIVATE ${BZ2_LIBRARY} ${LIBIBERTY_LIBRARY})
+TARGET_INCLUDE_DIRECTORIES(extractvectors
+                           PRIVATE ${Intl_INCLUDE_DIRS}
+                                   ${LIBIBERTY_INCLUDE_DIR})
+TARGET_LINK_LIBRARIES(extractvectors
+                      PRIVATE libpropertyformatter
+                              libfileio-${libraryType}
+                              ${Intl_LIBRARIES}
+                              ${LIBIBERTY_LIBRARY})
 INSTALL(TARGETS     extractvectors  RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 INSTALL(FILES       extractvectors.1 DESTINATION        ${CMAKE_INSTALL_MANDIR}/man1)
 INSTALL(FILES       extractvectors.bash-completion
@@ -189,8 +286,12 @@ INSTALL(FILES       extractvectors.bash-completion
 
 # ====== Runtime Estimator Tool =============================================
 ADD_EXECUTABLE(runtimeestimator runtimeestimator.cc)
-TARGET_INCLUDE_DIRECTORIES(runtimeestimator PRIVATE ${LIBIBERTY_INCLUDE_DIR})
-TARGET_LINK_LIBRARIES(runtimeestimator PRIVATE ${LIBIBERTY_LIBRARY})
+TARGET_INCLUDE_DIRECTORIES(runtimeestimator
+                           PRIVATE ${Intl_INCLUDE_DIRS}
+                                   ${LIBIBERTY_INCLUDE_DIR})
+TARGET_LINK_LIBRARIES(runtimeestimator
+                      PRIVATE ${Intl_LIBRARIES}
+                              ${LIBIBERTY_LIBRARY})
 INSTALL(TARGETS runtimeestimator   RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 INSTALL(FILES   runtimeestimator.1 DESTINATION         ${CMAKE_INSTALL_MANDIR}/man1)
 INSTALL(FILES       runtimeestimator.bash-completion
@@ -199,13 +300,31 @@ INSTALL(FILES       runtimeestimator.bash-completion
 
 # ====== getabstime =========================================================
 ADD_EXECUTABLE(getabstime getabstime.cc)
-TARGET_INCLUDE_DIRECTORIES(getabstime PRIVATE ${LIBIBERTY_INCLUDE_DIR})
-TARGET_LINK_LIBRARIES(getabstime PRIVATE ${LIBIBERTY_LIBRARY})
+TARGET_INCLUDE_DIRECTORIES(getabstime
+                           PRIVATE ${Intl_INCLUDE_DIRS}
+                                   ${LIBIBERTY_INCLUDE_DIR})
+TARGET_LINK_LIBRARIES(getabstime
+                      PRIVATE ${Intl_LIBRARIES}
+                              ${LIBIBERTY_LIBRARY})
 INSTALL(TARGETS getabstime   RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 INSTALL(FILES   getabstime.1 DESTINATION         ${CMAKE_INSTALL_MANDIR}/man1)
 INSTALL(FILES       getabstime.bash-completion
         DESTINATION ${CMAKE_INSTALL_DATADIR}/bash-completion/completions
         RENAME      getabstime)
+
+# ====== getrelativepath ====================================================
+ADD_EXECUTABLE(getrelativepath getrelativepath.cc)
+TARGET_INCLUDE_DIRECTORIES(getrelativepath
+                           PRIVATE ${Intl_INCLUDE_DIRS}
+                                   ${LIBIBERTY_INCLUDE_DIR})
+TARGET_LINK_LIBRARIES(getrelativepath
+                      PRIVATE ${Intl_LIBRARIES}
+                              ${LIBIBERTY_LIBRARY})
+INSTALL(TARGETS getrelativepath   RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+INSTALL(FILES   getrelativepath.1 DESTINATION         ${CMAKE_INSTALL_MANDIR}/man1)
+INSTALL(FILES       getrelativepath.bash-completion
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/bash-completion/completions
+        RENAME      getrelativepath)
 
 # ====== Plot Programs ======================================================
 IF (WITH_PLOT_PROGRAMS)
@@ -244,14 +363,6 @@ IF (WITH_PLOT_PROGRAMS)
    INSTALL(FILES plotter.R
            DESTINATION ${CMAKE_INSTALL_DATADIR}/netperfmeter)
 ENDIF()
-
-# ====== Test Programs ======================================================
-# ADD_EXECUTABLE(t1 t1.cc assure.cc cpustatus.cc loglevel.cc tools.cc mutex.cc)
-# TARGET_LINK_LIBRARIES(t1 PRIVATE ${SCTP_LIBRARY} ${KSTAT_LIBRARY} ${SOCKET_LIBRARY})
-# ADD_EXECUTABLE(qs qs.cc assure.cc loglevel.cc tools.cc mutex.cc)
-# TARGET_LINK_LIBRARIES(qs PRIVATE ${SCTP_LIBRARY} ${QUIC_LIBRARY})
-# ADD_EXECUTABLE(qc qc.cc assure.cc loglevel.cc tools.cc mutex.cc)
-# TARGET_LINK_LIBRARIES(qc PRIVATE ${SCTP_LIBRARY} ${QUIC_LIBRARY})
 
 
 #############################################################################

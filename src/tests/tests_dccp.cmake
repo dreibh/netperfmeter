@@ -53,6 +53,12 @@ ADD_NETPERFMETER_FLOW_TEST(flow_dccp_ccid3
 ADD_NETPERFMETER_FLOW_TEST(flow_dccp_local_bind_ipv4
    127.0.0.1 dccp const10:const1000:const10:const1000 plain 2
    -L 127.0.0.1 --server-arg -L --server-arg 127.0.0.1)
+ADD_NETPERFMETER_FLOW_TEST(flow_dccp_tc_ef_ipv4
+   127.0.0.1 dccp const10:const1000:const10:const1000:tc=EF plain 2
+   --expect-config "FLOW0_TRAFFIC_CLASS=\"0xb8\"")
+ADD_NETPERFMETER_FLOW_TEST(flow_dccp_tc_fl_ipv6
+   ::1       dccp const10:const1000:const10:const1000:tc=AF31:fl=auto plain 2
+   --expect-config "FLOW0_TRAFFIC_CLASS_NAME=\"AF31\"")
 
 IF (HAVE_SCTP_FOR_TESTS)
    ADD_NETPERFMETER_FLOW_TEST(flow_dccp_ctrl_sctp_bidi_ipv4
@@ -70,7 +76,10 @@ IF (HAVE_QUIC_FOR_TESTS)
 ENDIF()
 
 # ====== 5. Compression Formats & Output Suppression ========================
+ADD_NETPERFMETER_FLOW_TEST(flow_dccp_format_gz  127.0.0.1 dccp const10:const1000:const10:const1000 gz)
 ADD_NETPERFMETER_FLOW_TEST(flow_dccp_format_bz2 127.0.0.1 dccp const10:const1000:const10:const1000 bz2)
+ADD_NETPERFMETER_FLOW_TEST(flow_dccp_format_xz  127.0.0.1 dccp const10:const1000:const10:const1000 xz)
+ADD_NETPERFMETER_FLOW_TEST(flow_dccp_format_zst 127.0.0.1 dccp const10:const1000:const10:const1000 zst)
 ADD_NETPERFMETER_FLOW_TEST(flow_dccp_no_scalar  127.0.0.1 dccp const10:const1000:const10:const1000 plain 2 --no-scalar)
 ADD_NETPERFMETER_FLOW_TEST(flow_dccp_no_vector  127.0.0.1 dccp const10:const1000:const10:const1000 plain 2 --no-vector)
 ADD_NETPERFMETER_FLOW_TEST(flow_dccp_no_outputs 127.0.0.1 dccp const10:const1000:const10:const1000 plain 2 --no-scalar --no-vector)

@@ -28,9 +28,10 @@
  */
 
 #include "quic.h"
+
+#if defined(HAVE_QUIC)
+
 #include "loglevel.h"
-#include "mutex.h"
-#include "tools.h"
 
 #include <algorithm>
 #include <cerrno>
@@ -46,8 +47,6 @@
 #include <thread>
 #include <type_traits>
 
-
-#if defined(HAVE_QUIC)
 
 namespace {
 
@@ -75,12 +74,8 @@ struct SessionDeleter
    }
 };
 
-using CredentialsPtr =
-   std::unique_ptr<typename std::remove_pointer<gnutls_certificate_credentials_t>::type,
-                   CredentialsDeleter>;
-using SessionPtr =
-   std::unique_ptr<typename std::remove_pointer<gnutls_session_t>::type,
-                   SessionDeleter>;
+using CredentialsPtr = std::unique_ptr<std::remove_pointer_t<gnutls_certificate_credentials_t>, CredentialsDeleter>;
+using SessionPtr     = std::unique_ptr<std::remove_pointer_t<gnutls_session_t>, SessionDeleter>;
 
 const char* safeGnutlsStrerror(const int error) noexcept
 {
@@ -164,26 +159,232 @@ void logQuicConnectionClose(const int sd, const bool toStdErr)
 {
    quic_connection_close closeInfo;
    socklen_t             closeInfoLength = sizeof(closeInfo);
-   memset(&closeInfo, 0, sizeof(closeInfo));
+   std::memset(&closeInfo, 0, sizeof(closeInfo));
    if(ext_getsockopt(sd, SOL_QUIC, QUIC_SOCKOPT_CONNECTION_CLOSE,
                      &closeInfo, &closeInfoLength) == 0) {
       closeInfo.phrase[sizeof(closeInfo.phrase) - 1] = 0x00;
       if(toStdErr) {
-         std::cerr << format("ERROR: QUIC connection closed: errcode=%u, frame=%u, phrase=\"%s\"",
-                             closeInfo.errcode,
-                             static_cast<unsigned int>(closeInfo.frame),
-                             reinterpret_cast<const char*>(closeInfo.phrase)) << "\n";
+         // TRANSLATORS: Error details when a QUIC connection is closed during handshake. Placeholders: {} 1: error code, 2: frame type, 3: reason phrase.
+         std::cerr << formatText(gettext("ERROR: QUIC connection closed: errcode={}, frame={}, phrase=\"{}\""),
+                                 closeInfo.errcode,
+                                 static_cast<unsigned int>(closeInfo.frame),
+                                 reinterpret_cast<const char*>(closeInfo.phrase)) << "\n";
       }
       else {
-         stdlog << format("QUIC connection closed: errcode=%u, frame=%u, phrase=\"%s\"",
-                          closeInfo.errcode,
-                          static_cast<unsigned int>(closeInfo.frame),
-                          reinterpret_cast<const char*>(closeInfo.phrase)) << "\n";
+         // TRANSLATORS: Error details when a QUIC connection is closed during handshake. Placeholders: {} 1: error code, 2: frame type, 3: reason phrase.
+         stdlog << formatText(gettext("QUIC connection closed: errcode={}, frame={}, phrase=\"{}\""),
+                              closeInfo.errcode,
+                              static_cast<unsigned int>(closeInfo.frame),
+                              reinterpret_cast<const char*>(closeInfo.phrase)) << "\n";
       }
    }
 }
 
 }   // namespace
+
+
+// ###### QUIC server handshake #############################################
+int quicServerHandshake(const int sd, const QuicTlsConfig& config)
+{
+   if((config.certFile == nullptr) || (config.keyFile == nullptr)) {
+      LOG_ERROR
+      // TRANSLATORS: Error message when server TLS certificate or key file is missing for QUIC.
+      stdlog << gettext("Server certificate and private key are required for QUIC!") << "\n";
+      LOG_END
+      return -1;
+   }
+
+   gnutls_certificate_credentials_t rawCred = nullptr;
+   int error = gnutls_certificate_allocate_credentials(&rawCred);
+   if(error < 0) {
+      LOG_ERROR
+      // TRANSLATORS: Error message when TLS setup fails. {} is the GnuTLS error string.
+      stdlog << formatText(gettext("TLS setup failed: {}"), safeGnutlsStrerror(error)) << "\n";
+      LOG_END
+      return error;
+   }
+   CredentialsPtr credentials(rawCred);
+
+   if(config.caFile != nullptr) {
+      const int loadedCAs =
+         gnutls_certificate_set_x509_trust_file(credentials.get(),
+                                                config.caFile, GNUTLS_X509_FMT_PEM);
+      if(loadedCAs <= 0) {
+         LOG_ERROR
+         // TRANSLATORS: Error message when TLS CA certificate fails to load. {} is the file path.
+         stdlog << formatText(gettext("Loading CA certificate from {} failed"), config.caFile) << "\n";
+         LOG_END
+         return -1;
+      }
+   }
+
+   error = gnutls_certificate_set_x509_key_file(credentials.get(),
+                                                config.certFile, config.keyFile,
+                                                GNUTLS_X509_FMT_PEM);
+   if(error < 0) {
+      LOG_ERROR
+      // TRANSLATORS: Error message when TLS server certificate/key fails to load. Placeholders: {} 1: cert path, 2: key path, 3: GnuTLS error string.
+      stdlog << formatText(gettext("Loading server certificate from {} and key from {} failed: {}"),
+                           config.certFile, config.keyFile, safeGnutlsStrerror(error)) << "\n";
+      LOG_END
+      return error;
+   }
+
+   gnutls_session_t rawSession = nullptr;
+   error = gnutls_init(&rawSession,
+                       GNUTLS_SERVER |
+                       GNUTLS_NO_AUTO_SEND_TICKET |
+                       GNUTLS_ENABLE_EARLY_DATA |
+                       GNUTLS_NO_END_OF_EARLY_DATA);
+   if(error < 0) {
+      LOG_ERROR
+      // TRANSLATORS: Error message when TLS setup fails. {} is the GnuTLS error string.
+      stdlog << formatText(gettext("TLS setup failed: {}"), safeGnutlsStrerror(error)) << "\n";
+      LOG_END
+      return error;
+   }
+   SessionPtr session(rawSession);
+
+   error = gnutls_credentials_set(session.get(), GNUTLS_CRD_CERTIFICATE, credentials.get());
+   if((error == 0) && (config.caFile != nullptr)) {
+      gnutls_certificate_server_set_request(session.get(), GNUTLS_CERT_REQUEST);
+      gnutls_session_set_verify_cert(session.get(), nullptr, 0);
+   }
+   if((error == 0) && (config.sessionKey != nullptr) && (config.sessionKeyLength > 0)) {
+      gnutls_datum_t skey = {
+         const_cast<unsigned char*>(config.sessionKey),
+         config.sessionKeyLength
+      };
+      error = gnutls_session_ticket_enable_server(session.get(), &skey);
+   }
+   if(error == 0) {
+      error = gnutls_record_set_max_early_data_size(session.get(), 0xffffffffu);
+   }
+   if(error == 0) {
+      error = gnutls_priority_set_direct(session.get(), QUIC_PRIORITY, nullptr);
+   }
+   if((error == 0) && (config.alpn != nullptr)) {
+      error = quic_session_set_alpn(session.get(), config.alpn, std::strlen(config.alpn));
+   }
+   if(error == 0) {
+      gnutls_transport_set_int(session.get(), sd);
+      gnutls_handshake_set_timeout(session.get(), 2500U);
+      ScopedQuicHandshakeTimeouts ioTimeouts(sd, 2500U);
+      error = quic_handshake(session.get());
+   }
+   if((error == 0) && (config.alpn != nullptr)) {
+      char   negotiatedAlpn[64];
+      size_t negotiatedAlpnLength = sizeof(negotiatedAlpn);
+      error = quic_session_get_alpn(session.get(), negotiatedAlpn, &negotiatedAlpnLength);
+   }
+
+   if(error != 0) {
+      LOG_ERROR
+      // TRANSLATORS: Error message when TLS setup fails. {} is the GnuTLS error string.
+      stdlog << formatText(gettext("TLS setup failed: {}"), safeGnutlsStrerror(error)) << "\n";
+      if(error < 0) {
+         logQuicConnectionClose(sd, false);
+      }
+      LOG_END
+   }
+   return error;
+}
+
+
+// ###### QUIC client handshake #############################################
+int quicClientHandshake(const int sd, const QuicTlsConfig& config)
+{
+   gnutls_certificate_credentials_t rawCred = nullptr;
+   int error = gnutls_certificate_allocate_credentials(&rawCred);
+   if(error < 0) {
+      // TRANSLATORS: Error message when TLS setup fails. {} is the GnuTLS error string.
+      std::cerr << formatText(gettext("ERROR: TLS setup failed: {}"), safeGnutlsStrerror(error)) << "\n";
+      return error;
+   }
+   CredentialsPtr credentials(rawCred);
+
+   if(config.caFile != nullptr) {
+      const int loadedCAs =
+         gnutls_certificate_set_x509_trust_file(credentials.get(),
+                                                config.caFile, GNUTLS_X509_FMT_PEM);
+      if(loadedCAs <= 0) {
+         // TRANSLATORS: Error message when TLS CA certificate fails to load. {} is the file path.
+         std::cerr << formatText(gettext("ERROR: Loading CA certificate from {} failed"), config.caFile) << "\n";
+         return -1;
+      }
+   }
+   else {
+      const int loadedCAs = gnutls_certificate_set_x509_system_trust(credentials.get());
+      if(loadedCAs < 0) {
+         // TRANSLATORS: Error message when system CA certificates fail to load. {} is the GnuTLS error string.
+         std::cerr << formatText(gettext("ERROR: Loading system CA certificates failed: {}"),
+                                 safeGnutlsStrerror(loadedCAs)) << "\n";
+         return loadedCAs;
+      }
+   }
+
+   if((config.certFile != nullptr) && (config.keyFile != nullptr)) {
+      error = gnutls_certificate_set_x509_key_file(credentials.get(),
+                                                   config.certFile, config.keyFile,
+                                                   GNUTLS_X509_FMT_PEM);
+      if(error < 0) {
+         // TRANSLATORS: Error message when TLS client certificate/key fails to load. Placeholders: {} 1: cert path, 2: key path, 3: GnuTLS error string.
+         std::cerr << formatText(gettext("ERROR: Loading client certificate from {} and key from {} failed: {}"),
+                                 config.certFile, config.keyFile, safeGnutlsStrerror(error)) << "\n";
+         return error;
+      }
+   }
+
+   gnutls_session_t rawSession = nullptr;
+   error = gnutls_init(&rawSession,
+                       GNUTLS_CLIENT |
+                       GNUTLS_ENABLE_EARLY_DATA |
+                       GNUTLS_NO_END_OF_EARLY_DATA);
+   if(error < 0) {
+      // TRANSLATORS: Error message when TLS setup fails. {} is the GnuTLS error string.
+      std::cerr << formatText(gettext("ERROR: TLS setup failed: {}"), safeGnutlsStrerror(error)) << "\n";
+      return error;
+   }
+   SessionPtr session(rawSession);
+
+   error = gnutls_credentials_set(session.get(), GNUTLS_CRD_CERTIFICATE, credentials.get());
+   if(error == 0) {
+      error = gnutls_priority_set_direct(session.get(), QUIC_PRIORITY, nullptr);
+   }
+   if((error == 0) && (config.alpn != nullptr)) {
+      error = quic_session_set_alpn(session.get(), config.alpn, std::strlen(config.alpn));
+   }
+   if((error == 0) && (config.hostname != nullptr) && (config.hostname[0] != '\0')) {
+      error = gnutls_server_name_set(session.get(), GNUTLS_NAME_DNS,
+                                     config.hostname, std::strlen(config.hostname));
+   }
+   if(error == 0) {
+      const char* verifyHost = ((config.hostname != nullptr) && (config.hostname[0] != '\0')) ?
+                                  config.hostname : nullptr;
+      gnutls_session_set_verify_cert(session.get(), verifyHost, 0);
+      gnutls_transport_set_int(session.get(), sd);
+      if(config.ticketIn != nullptr) {
+         error = quic_session_set_data(session.get(), config.ticketIn, config.ticketInLength);
+      }
+      if(error == 0) {
+         gnutls_handshake_set_timeout(session.get(), 10000U);
+         ScopedQuicHandshakeTimeouts ioTimeouts(sd, 10000U);
+         error = quic_handshake(session.get());
+      }
+      if((error == 0) && (config.ticketOut != nullptr) && (config.ticketOutLength != nullptr)) {
+         error = quic_session_get_data(session.get(), config.ticketOut, config.ticketOutLength);
+      }
+   }
+
+   if(error != 0) {
+      // TRANSLATORS: Error message when TLS setup fails. {} is the GnuTLS error string.
+      std::cerr << formatText(gettext("ERROR: TLS setup failed: {}"), safeGnutlsStrerror(error)) << "\n";
+      if(error < 0) {
+         logQuicConnectionClose(sd, true);
+      }
+   }
+   return error;
+}
 
 
 // ###### Configure QUIC idle timeout parameter #############################
@@ -192,7 +393,7 @@ bool configureQuicIdleTimeout(const int sd, const uint64_t idleTimeoutMs, const 
    if((idleTimeoutMs > 0) || allowZero) {
       quic_transport_param param;
       socklen_t            paramLength = sizeof(param);
-      memset(&param, 0, sizeof(param));
+      std::memset(&param, 0, sizeof(param));
       param.remote = 0;
       if(ext_getsockopt(sd, SOL_QUIC, QUIC_SOCKOPT_TRANSPORT_PARAM, &param, &paramLength) < 0) {
          return false;
@@ -212,33 +413,27 @@ bool configureQuicKeepAlive(const int      sd,
                             const uint64_t hbAssocMaxRtx,
                             const bool     setIdleTimeout)
 {
-   const uint64_t effectiveHbMs = (hbIntervalMs == 0) ? 0ULL :
-                                     std::max<uint64_t>(hbIntervalMs, 5000ULL);
-   if((hbIntervalMs > 0) && (hbIntervalMs < 5000ULL)) {
-      LOG_WARNING
-      stdlog << format("QUIC keep-alive minimum probe interval is 5000 ms; clamping %llu ms on QUIC socket %d!",
-                       static_cast<unsigned long long>(hbIntervalMs), sd) << "\n";
-      LOG_END
-   }
-
-   bool        configOk         = false;
    quic_config quicConfig;
    socklen_t   quicConfigLength = sizeof(quicConfig);
-   memset(&quicConfig, 0, sizeof(quicConfig));
-   if(ext_getsockopt(sd, SOL_QUIC, QUIC_SOCKOPT_CONFIG, &quicConfig, &quicConfigLength) == 0) {
-      const uint64_t probeIntervalUs = effectiveHbMs * 1000ULL;
-      quicConfig.keepalive_probe_interval =
-         static_cast<uint32_t>(std::min<uint64_t>(probeIntervalUs, static_cast<uint64_t>(UINT32_MAX)));
-      configOk = (ext_setsockopt(sd, SOL_QUIC, QUIC_SOCKOPT_CONFIG, &quicConfig, quicConfigLength) == 0);
+   std::memset(&quicConfig, 0, sizeof(quicConfig));
+   if(ext_getsockopt(sd, SOL_QUIC, QUIC_SOCKOPT_CONFIG, &quicConfig, &quicConfigLength) < 0) {
+      return false;
+   }
+   const uint64_t probeIntervalUs = hbIntervalMs * 1000ULL;
+   quicConfig.keepalive_probe_interval = static_cast<uint32_t>(
+      std::min<uint64_t>(probeIntervalUs, UINT32_MAX));
+   if(ext_setsockopt(sd, SOL_QUIC, QUIC_SOCKOPT_CONFIG, &quicConfig, quicConfigLength) < 0) {
+      return false;
    }
 
-   bool idleOk = true;
    if(setIdleTimeout) {
-      const uint64_t idleTimeoutMs = (effectiveHbMs == 0) ? 0ULL :
-         (effectiveHbMs * hbAssocMaxRtx);
-      idleOk = configureQuicIdleTimeout(sd, idleTimeoutMs, true);
+      const uint64_t idleTimeoutMs = (hbIntervalMs == 0) ? 0ULL :
+         (hbIntervalMs * hbAssocMaxRtx);
+      if(!configureQuicIdleTimeout(sd, idleTimeoutMs, true)) {
+         return false;
+      }
    }
-   return configOk && idleOk;
+   return true;
 }
 
 
@@ -251,210 +446,6 @@ bool configureQuicControlSocket(const int          sd,
                                  static_cast<uint64_t>(hbIntervalMs),
                                  static_cast<uint64_t>(hbAssocMaxRtx),
                                  true);
-}
-
-
-// ###### QUIC server handshake #############################################
-int quicServerHandshake(int          sd,
-                        const char*  alpns,
-                        const char*  tlsCAFile,
-                        const char*  tlsCertFile,
-                        const char*  tlsKeyFile,
-                        uint8_t*     sessionKey,
-                        unsigned int sessionKeyLength)
-{
-   if((tlsCertFile == nullptr) || (tlsKeyFile == nullptr)) {
-      LOG_ERROR
-      stdlog << "Server certificate and private key are required for QUIC!\n";
-      LOG_END
-      return -1;
-   }
-
-   gnutls_certificate_credentials_t rawCred = nullptr;
-   int error = gnutls_certificate_allocate_credentials(&rawCred);
-   if(error < 0) {
-      LOG_ERROR
-      stdlog << "TLS setup failed: " << safeGnutlsStrerror(error) << "\n";
-      LOG_END
-      return error;
-   }
-   CredentialsPtr credentials(rawCred);
-
-   if(tlsCAFile != nullptr) {
-      const int loadedCAs =
-         gnutls_certificate_set_x509_trust_file(credentials.get(),
-                                                tlsCAFile, GNUTLS_X509_FMT_PEM);
-      if(loadedCAs <= 0) {
-         LOG_ERROR
-         stdlog << "Loading CA certificate from " << tlsCAFile << " failed\n";
-         LOG_END
-         return -1;
-      }
-   }
-
-   error = gnutls_certificate_set_x509_key_file(credentials.get(),
-                                                tlsCertFile, tlsKeyFile,
-                                                GNUTLS_X509_FMT_PEM);
-   if(error < 0) {
-      LOG_ERROR
-      stdlog << "Loading server certificate from " << tlsCertFile
-             << " and key from " << tlsKeyFile
-             << " failed: " << safeGnutlsStrerror(error) << "\n";
-      LOG_END
-      return error;
-   }
-
-   gnutls_session_t rawSession = nullptr;
-   error = gnutls_init(&rawSession,
-                       GNUTLS_SERVER |
-                       GNUTLS_NO_AUTO_SEND_TICKET |
-                       GNUTLS_ENABLE_EARLY_DATA |
-                       GNUTLS_NO_END_OF_EARLY_DATA);
-   if(error < 0) {
-      LOG_ERROR
-      stdlog << "TLS setup failed: " << safeGnutlsStrerror(error) << "\n";
-      LOG_END
-      return error;
-   }
-   SessionPtr session(rawSession);
-
-   error = gnutls_credentials_set(session.get(), GNUTLS_CRD_CERTIFICATE, credentials.get());
-   if((error == 0) && (tlsCAFile != nullptr)) {
-      gnutls_certificate_server_set_request(session.get(), GNUTLS_CERT_REQUEST);
-      gnutls_session_set_verify_cert(session.get(), nullptr, 0);
-   }
-   if((error == 0) && (sessionKey != nullptr) && (sessionKeyLength > 0)) {
-      gnutls_datum_t skey = { sessionKey, sessionKeyLength };
-      error = gnutls_session_ticket_enable_server(session.get(), &skey);
-   }
-   if(error == 0) {
-      error = gnutls_record_set_max_early_data_size(session.get(), 0xffffffffu);
-   }
-   if(error == 0) {
-      error = gnutls_priority_set_direct(session.get(), QUIC_PRIORITY, nullptr);
-   }
-   if((error == 0) && (alpns != nullptr)) {
-      error = quic_session_set_alpn(session.get(), alpns, strlen(alpns));
-   }
-   if(error == 0) {
-      gnutls_transport_set_int(session.get(), sd);
-      gnutls_handshake_set_timeout(session.get(), 2500U);
-      ScopedQuicHandshakeTimeouts ioTimeouts(sd, 2500U);
-      error = quic_handshake(session.get());
-   }
-   if((error == 0) && (alpns != nullptr)) {
-      size_t alpnLength = 64;
-      char   alpn[64];
-      error = quic_session_get_alpn(session.get(), alpn, &alpnLength);
-   }
-
-   if(error != 0) {
-      LOG_ERROR
-      stdlog << "TLS setup failed: " << safeGnutlsStrerror(error) << "\n";
-      if(error < 0) {
-         logQuicConnectionClose(sd, false);
-      }
-      LOG_END
-   }
-   return error;
-}
-
-
-// ###### QUIC client handshake #############################################
-int quicClientHandshake(int            sd,
-                        const char*    alpns,
-                        const char*    host,
-                        const char*    tlsCAFile,
-                        const char*    tlsCertFile,
-                        const char*    tlsKeyFile,
-                        const uint8_t* ticketIn,
-                        size_t         ticketInLength,
-                        uint8_t*       ticketOut,
-                        size_t*        ticketOutLength)
-{
-   gnutls_certificate_credentials_t rawCred = nullptr;
-   int error = gnutls_certificate_allocate_credentials(&rawCred);
-   if(error < 0) {
-      std::cerr << "ERROR: TLS setup failed: " << safeGnutlsStrerror(error) << "\n";
-      return error;
-   }
-   CredentialsPtr credentials(rawCred);
-
-   if(tlsCAFile != nullptr) {
-      const int loadedCAs =
-         gnutls_certificate_set_x509_trust_file(credentials.get(),
-                                                tlsCAFile, GNUTLS_X509_FMT_PEM);
-      if(loadedCAs <= 0) {
-         std::cerr << "ERROR: Loading CA certificate from " << tlsCAFile << " failed\n";
-         return -1;
-      }
-   }
-   else {
-      const int loadedCAs = gnutls_certificate_set_x509_system_trust(credentials.get());
-      if(loadedCAs < 0) {
-         std::cerr << "ERROR: Loading system CA certificates failed: "
-                   << safeGnutlsStrerror(loadedCAs) << "\n";
-         return loadedCAs;
-      }
-   }
-
-   if((tlsCertFile != nullptr) && (tlsKeyFile != nullptr)) {
-      error = gnutls_certificate_set_x509_key_file(credentials.get(),
-                                                   tlsCertFile, tlsKeyFile,
-                                                   GNUTLS_X509_FMT_PEM);
-      if(error < 0) {
-         std::cerr << "ERROR: Loading client certificate from " << tlsCertFile
-                   << " and key from " << tlsKeyFile
-                   << " failed: " << safeGnutlsStrerror(error) << "\n";
-         return error;
-      }
-   }
-
-   gnutls_session_t rawSession = nullptr;
-   error = gnutls_init(&rawSession,
-                       GNUTLS_CLIENT |
-                       GNUTLS_ENABLE_EARLY_DATA |
-                       GNUTLS_NO_END_OF_EARLY_DATA);
-   if(error < 0) {
-      std::cerr << "ERROR: TLS setup failed: " << safeGnutlsStrerror(error) << "\n";
-      return error;
-   }
-   SessionPtr session(rawSession);
-
-   error = gnutls_credentials_set(session.get(), GNUTLS_CRD_CERTIFICATE, credentials.get());
-   if(error == 0) {
-      error = gnutls_priority_set_direct(session.get(), QUIC_PRIORITY, nullptr);
-   }
-   if((error == 0) && (alpns != nullptr)) {
-      error = quic_session_set_alpn(session.get(), alpns, strlen(alpns));
-   }
-   if((error == 0) && (host != nullptr) && (host[0] != '\0')) {
-      error = gnutls_server_name_set(session.get(), GNUTLS_NAME_DNS, host, strlen(host));
-   }
-   if(error == 0) {
-      const char* verifyHost = ((host != nullptr) && (host[0] != '\0')) ? host : nullptr;
-      gnutls_session_set_verify_cert(session.get(), verifyHost, 0);
-      gnutls_transport_set_int(session.get(), sd);
-      if(ticketIn != nullptr) {
-         error = quic_session_set_data(session.get(), ticketIn, ticketInLength);
-      }
-      if(error == 0) {
-         gnutls_handshake_set_timeout(session.get(), 10000U);
-         ScopedQuicHandshakeTimeouts ioTimeouts(sd, 10000U);
-         error = quic_handshake(session.get());
-      }
-      if((error == 0) && (ticketOut != nullptr) && (ticketOutLength != nullptr)) {
-         error = quic_session_get_data(session.get(), ticketOut, ticketOutLength);
-      }
-   }
-
-   if(error != 0) {
-      std::cerr << "ERROR: TLS setup failed: " << safeGnutlsStrerror(error) << "\n";
-      if(error < 0) {
-         logQuicConnectionClose(sd, true);
-      }
-   }
-   return error;
 }
 
 
@@ -482,24 +473,28 @@ bool quicIsControlSocket(const int sd)
 }
 
 
-// ###### Send message over QUIC control socket (stream 0) ##################
+// ###### Send control message over QUIC bidirectional stream 0 #############
 ssize_t quicSendControlMessage(const int sd, const void* buffer, const size_t length)
 {
    uint32_t streamFlags = 0;
    {
-      std::lock_guard<std::mutex>         lock(gQuicControlMutex);
-      const std::map<int, bool>::iterator found = gQuicControlSockets.find(sd);
+      std::lock_guard<std::mutex> lock(gQuicControlMutex);
+      const auto found = gQuicControlSockets.find(sd);
       if((found != gQuicControlSockets.end()) && found->second) {
          streamFlags   = MSG_QUIC_STREAM_NEW;
          found->second = false;
       }
    }
-   // Stream ID 0 = client-initiated bidirectional stream ((0 << 2) | 0)
+   // Stream ID 0 = client-initiated bidirectional stream ((0 << 2) | 0).
+   // Do NOT pass MSG_DONTWAIT: Linux kernel QUIC returns ENOSPC on non-blocking
+   // sendmsg() when Stream 0 reaches max_stream_data (~64 KiB). Blocking mode
+   // sleeps in the kernel waitqueue until MAX_STREAM_DATA arrives, bounded by
+   // SO_SNDTIMEO configured in sendControlMessage().
    const ssize_t sent = quic_sendmsg(sd, buffer, length, 0, streamFlags);
    if((sent < 0) && (streamFlags != 0)) {
-      const int                           savedErrno = errno;
-      std::lock_guard<std::mutex>         lock(gQuicControlMutex);
-      const std::map<int, bool>::iterator found = gQuicControlSockets.find(sd);
+      const int savedErrno = errno;
+      std::lock_guard<std::mutex> lock(gQuicControlMutex);
+      const auto found = gQuicControlSockets.find(sd);
       if(found != gQuicControlSockets.end()) {
          found->second = true;
       }

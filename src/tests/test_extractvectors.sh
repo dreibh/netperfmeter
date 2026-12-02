@@ -291,7 +291,7 @@ perl -e '
 ' "${OUT_GLOBAL_SPLIT}"
 
 # ====== 5. Compression formats round-trip (.gz, .bz2, .xz, .zst) ===========
-for _ext in bz2; do
+for _ext in gz bz2 xz zst; do
     _out_comp="${TMP_DIR}/compressed.data.${_ext}"
     run_expect_ok "${TMP_DIR}/comp_${_ext}.out" "${TMP_DIR}/comp_${_ext}.err" \
         -c 1 -q "${SAMPLE_VEC}" "${_out_comp}"
@@ -303,7 +303,7 @@ done
 
 # Verify compressed outputs with external decompressors when available, and
 # test compressed input files (.vec.gz, .vec.bz2, .vec.xz, .vec.zst)
-for _pair in "bz2:bzip2"; do
+for _pair in "gz:gzip" "bz2:bzip2" "xz:xz" "zst:zstd"; do
     _ext="${_pair%%:*}"
     _tool="${_pair#*:}"
     if command -v "${_tool}" >/dev/null 2>&1; then
@@ -349,6 +349,12 @@ run_expect_fail "Usage:"
 run_expect_fail "Usage:" "${SAMPLE_VEC}"
 run_expect_fail "Usage:" --non-existent-option
 run_expect_fail "Usage:" -Z
+
+# Invalid compression levels
+run_expect_fail "ERROR: Compression level 1 is invalid for format Plain!" \
+    -c 1 "${SAMPLE_VEC}" "${TMP_DIR}/bad_plain.data"
+run_expect_fail "ERROR: Compression level 99 is invalid for format BZip2!" \
+    -c 99 "${SAMPLE_VEC}" "${TMP_DIR}/bad_bz2.data.bz2"
 
 # Non-existent input file (with -q so startup banner does not write to stdout)
 run_expect_fail "ERROR:" -q "${TMP_DIR}/does_not_exist.vec" "${TMP_DIR}/no_out.data"

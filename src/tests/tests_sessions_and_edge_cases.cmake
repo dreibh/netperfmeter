@@ -112,7 +112,7 @@ ENDIF()
 
 
 # 11. Sequential Multi-Stream & Multi-Flow FD Reuse Regression Tests
-# 3 consecutive 3-flow UDP sessions across IPv4 and IPv6
+# 3 consecutive 3-flow UDP sessions with distinct QoS (tc=/fl=) markings
 ADD_NETPERFMETER_MULTI_CLIENT_TEST(session_reuse_sequential_multiflow_udp_qos_ipv4
    127.0.0.1 sequential_multiflow_udp_qos)
 ADD_NETPERFMETER_MULTI_CLIENT_TEST(session_reuse_sequential_multiflow_udp_qos_ipv6
@@ -221,7 +221,7 @@ ADD_NETPERFMETER_EDGE_CASE_TEST(edge_passive_premature_remove_flow_tcp
 ADD_NETPERFMETER_EDGE_CASE_TEST(edge_passive_upload_results_stalled_client
    127.0.0.1 passive_upload_results_stalled_client)
 
-# Active CLI flow-spec validation checks must fail BEFORE opening control connections
+# Active CLI flow-spec & multi-stream mismatch checks must fail BEFORE opening control connections
 ADD_NETPERFMETER_EDGE_CASE_TEST(edge_active_flowspec_validated_before_connect
    127.0.0.1 active_flowspec_validated_before_connect)
 
@@ -258,7 +258,7 @@ IF (HAVE_QUIC_FOR_TESTS)
    ADD_NETPERFMETER_EDGE_CASE_TEST(edge_control_quic_keepalive_timeout
       127.0.0.1 control_quic_keepalive_timeout)
 
-   # Mid-measurement 3-stream QUIC data disconnect while TCP control stays open (no poll spin)
+   # Mid-measurement 3-stream QUIC data blackhole timeout while TCP control stays open (no poll spin)
    ADD_NETPERFMETER_EDGE_CASE_TEST(edge_multistream_quic_data_eof_no_spin
       127.0.0.1 multistream_quic_data_eof_no_spin)
 
@@ -314,27 +314,19 @@ ENDIF()
 
 
 #############################################################################
-#### CLI FLOWSPEC UPFRONT VALIDATION HARDENING                           ####
+#### CLI MULTI-STREAM MISMATCH TEST HARDENING                            ####
 #############################################################################
 
-# Ensure standalone fail_flowspec_* and fail_quic_invalid_cc tests pass ONLY
-# when rejected upfront by CLI validation (never on 'Connection refused!')
-FOREACH(_flowspec_entry
-        "fail_flowspec_invalid_syntax|ERROR: Invalid parameters"
-        "fail_flowspec_unknown_option|ERROR: Invalid option"
-        "fail_flowspec_invalid_ordered|ERROR: Bad probability"
-        "fail_flowspec_invalid_reliable|ERROR: Bad probability"
-        "fail_flowspec_invalid_onoff_repeat|ERROR: Repeated on/off traffic needs even number of events"
-        "fail_flowspec_onoff_repeat_nonrel|ERROR: Repeated on/off traffic needs relative times"
-        "fail_flowspec_duplicate_id|ERROR: Flow ID 1 is used twice"
-        "fail_flowspec_invalid_cmt|ERROR: Invalid \"cmt\" setting"
-        "fail_flowspec_invalid_ccid|ERROR: Invalid \"ccid\" setting"
-        "fail_flowspec_invalid_nodelay|ERROR: Invalid \"nodelay\" setting"
-        "fail_flowspec_invalid_debug|ERROR: Invalid \"debug\" setting"
-        "fail_flowspec_invalid_error_on_abort|ERROR: Invalid \"error_on_abort\" setting"
-        "fail_flowspec_cc_too_long|ERROR: Invalid \"cc\" setting"
-        "fail_quic_invalid_cc|ERROR: Invalid \"cc\" setting")
-   STRING(REPLACE "|" ";" _parts "${_flowspec_entry}")
+# Ensure standalone fail_* multi-stream mismatch tests pass ONLY when the
+# actual parameter-mismatch diagnostic is printed (not on 'Connection refused!')
+FOREACH(_mismatch_entry
+        "fail_sctp_multistream_tc_mismatch|ERROR: Different Traffic Class settings"
+        "fail_sctp_multistream_fl_mismatch|ERROR: Different Flow Label settings"
+        "fail_sctp_multistream_hb_mismatch|ERROR: Different heartbeat/keep-alive settings"
+        "fail_quic_multistream_tc_mismatch|ERROR: Different Traffic Class settings"
+        "fail_quic_multistream_fl_mismatch|ERROR: Different Flow Label settings"
+        "fail_quic_multistream_hb_mismatch|ERROR: Different heartbeat/keep-alive settings")
+   STRING(REPLACE "|" ";" _parts "${_mismatch_entry}")
    LIST(GET _parts 0 _test_name)
    LIST(GET _parts 1 _expected_regex)
    IF (TEST ${_test_name})

@@ -57,7 +57,10 @@ ADD_NETPERFMETER_FLOW_TEST(flow_udp_default_shorthand
    127.0.0.1 udp default:description=DefaultUDP plain 2 --expect-config "DefaultUDP")
 
 # ====== 5. Compression Formats Matrix ======================================
+ADD_NETPERFMETER_FLOW_TEST(flow_tcp_format_gz  127.0.0.1 tcp const10:const1000:const10:const1000 gz)
 ADD_NETPERFMETER_FLOW_TEST(flow_tcp_format_bz2 127.0.0.1 tcp const10:const1000:const10:const1000 bz2)
+ADD_NETPERFMETER_FLOW_TEST(flow_tcp_format_xz  127.0.0.1 tcp const10:const1000:const10:const1000 xz)
+ADD_NETPERFMETER_FLOW_TEST(flow_tcp_format_zst 127.0.0.1 tcp const10:const1000:const10:const1000 zst)
 
 # ====== 6. Output Combinations (Without Scalars and/or Vectors) ============
 ADD_NETPERFMETER_FLOW_TEST(flow_tcp_no_scalar  127.0.0.1 tcp const10:const1000:const10:const1000 plain 2 --no-scalar)
@@ -157,6 +160,57 @@ ADD_NETPERFMETER_FLOW_TEST(flow_tcp_logfile_redirect
    127.0.0.1 tcp const10:const1000:const10:const1000 plain 2 --verify-logfile)
 ADD_NETPERFMETER_FLOW_TEST(flow_tcp_logappend_redirect
    127.0.0.1 tcp const10:const1000:const10:const1000 plain 2 --verify-logappend)
+
+# ====== 9. Traffic Class (DSCP/TOS), IPv6 Flow Label & Per-Flow Keep-Alives =
+# Per-flow Traffic Class (DSCP name, hex/decimal with ECN-bit masking) and control TC/FL
+ADD_NETPERFMETER_FLOW_TEST(flow_tcp_tc_dscp_ef_ipv4
+   127.0.0.1 tcp const10:const1000:const10:const1000:tc=EF plain 2
+   --expect-config "FLOW0_TRAFFIC_CLASS=\"0xb8\"")
+ADD_NETPERFMETER_FLOW_TEST(flow_tcp_tc_dscp_af21_ipv6
+   ::1 tcp const10:const1000:const10:const1000:tc=AF21 plain 2
+   --expect-config "FLOW0_TRAFFIC_CLASS_NAME=\"AF21\"")
+ADD_NETPERFMETER_FLOW_TEST(flow_tcp_tc_ecn_bits_masked_ipv4
+   127.0.0.1 tcp const10:const1000:const10:const1000:tc=186 plain 2
+   --expect-config "FLOW0_TRAFFIC_CLASS=\"0xb8\"")
+ADD_NETPERFMETER_FLOW_TEST(flow_tcp_control_tc_and_fl_ipv6
+   ::1 tcp const10:const1000:const10:const1000:tc=AF31:fl=auto plain 2
+   -Q CS6 -F auto --server-arg -Q --server-arg CS6
+   --expect-config "CONTROL_TRAFFIC_CLASS=\"0xc0\"")
+
+# IPv6 Flow Label modes (explicit 20-bit label, explicit 0, reflect)
+ADD_NETPERFMETER_FLOW_TEST(flow_tcp_fl_explicit_ipv6
+   ::1 tcp const10:const1000:const10:const1000:fl=0x12345 plain 2
+   --expect-config "FLOW0_FLOW_LABEL=\"0x12345\"")
+ADD_NETPERFMETER_FLOW_TEST(flow_tcp_fl_zero_ipv6
+   ::1 tcp const10:const1000:const10:const1000:fl=0 plain 2
+   --expect-config "FLOW0_FLOW_LABEL=\"0x00000\"")
+ADD_NETPERFMETER_FLOW_TEST(flow_tcp_fl_reflect_ipv6
+   ::1 tcp const10:const1000:const10:const1000:fl=reflect plain 2
+   --expect-config "FLOW0_FLOW_LABEL=\"reflect\"")
+
+# Per-flow TCP keep-alive enabled and explicitly disabled (hbinterval=0)
+ADD_NETPERFMETER_FLOW_TEST(flow_tcp_perflow_keepalive_ipv4
+   127.0.0.1 tcp const10:const1000:const10:const1000:hbinterval=5000:hbpathmaxrtx=4 plain 2
+   --expect-config "FLOW0_HBINTERVAL=\"5000\"")
+ADD_NETPERFMETER_FLOW_TEST(flow_tcp_perflow_keepalive_disabled_ipv4
+   127.0.0.1 tcp const10:const1000:const10:const1000:hbinterval=0 plain 2
+   --expect-config "FLOW0_HBINTERVAL=\"0\"")
+
+# Single and concurrent UDP flows with distinct Traffic Classes and Flow Labels (passive sendmsg() cmsg)
+ADD_NETPERFMETER_FLOW_TEST(flow_udp_tc_dscp_ef_ipv4
+   127.0.0.1 udp const10:const1000:const10:const1000:tc=EF plain 2
+   --expect-config "FLOW0_TRAFFIC_CLASS=\"0xb8\"")
+ADD_NETPERFMETER_FLOW_TEST(flow_udp_tc_and_fl_ipv6
+   ::1 udp const10:const1000:const10:const1000:tc=AF41:fl=0x00100 plain 2
+   --expect-config "FLOW0_FLOW_LABEL=\"0x00100\"")
+ADD_NETPERFMETER_FLOW_TEST(flow_multi_udp_different_tc_ipv4
+   127.0.0.1 udp const10:const1000:const10:const1000:tc=EF plain 3
+   -udp const10:const1000:const10:const1000:tc=AF11
+   --expect-config "FLOW1_TRAFFIC_CLASS=\"0x28\"")
+ADD_NETPERFMETER_FLOW_TEST(flow_multi_udp_different_tc_fl_ipv6
+   ::1 udp const10:const1000:const10:const1000:tc=EF:fl=0x00100 plain 3
+   -udp const10:const1000:const10:const1000:tc=AF21:fl=0x00200
+   --expect-config "FLOW1_FLOW_LABEL=\"0x00200\"")
 
 
 #############################################################################

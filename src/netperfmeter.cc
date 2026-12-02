@@ -14,7 +14,7 @@
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
-
+ *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
@@ -30,28 +30,39 @@
 #include "assure.h"
 #include "flow.h"
 #include "control.h"
+
+void setControlOperationTimeout(unsigned int hbIntervalMs,
+                                unsigned int hbAssocMaxRtx);
+#include "fileio.h"
 #include "loglevel.h"
-#include "quic.h"
-#include "transfer.h"
 #include "package-version.h"
+#include "outputfile.h"
+#include "tools.h"
+#include "transfer.h"
+#include "propertyformatter.h"
+#include "quic.h"
 
 #include <cctype>
 #include <cerrno>
+#include <fcntl.h>
+#include <clocale>
 #include <cmath>
+#include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
-#include <fcntl.h>
+#include <filesystem>
 #include <getopt.h>
 #include <iostream>
 #include <netinet/in.h>
 #include <netinet/tcp.h>
 #include <poll.h>
 #include <set>
+#include <utility>
 #include <signal.h>
+#include <sstream>
 #include <sys/stat.h>
 #include <unistd.h>
-#include <utility>
 
 #if !defined(HAVE_SCTP)
 #warning SCTP is not supported by the API of this system!
@@ -134,13 +145,18 @@ static double           gRuntime               = -1.0;
 static bool             gDisplayEnabled        = true;
 static bool             gStopTimeReached       = false;
 static const char*      gVectorNamePattern     = "";
-static OutputFileFormat gVectorFileFormat      = OFF_None;
+static FileFormat       gVectorFileFormat      = FileFormat::None;
 static const char*      gScalarNamePattern     = "";
-static OutputFileFormat gScalarFileFormat      = OFF_None;
+static FileFormat       gScalarFileFormat      = FileFormat::None;
 static const char*      gConfigName            = "";
 static unsigned int     gControlHBInterval     = 15000;   // ms
 static unsigned int     gControlHBPathMaxRtx   = 3;       // trials
 static unsigned int     gControlHBAssocMaxRtx  = 6;       // trials
+static std::optional<uint8_t> gControlTrafficClass   = std::nullopt;
+static FlowLabelSetting       gControlFlowLabel      = {};
+static bool                   gControlHasFlowLabel   = false;
+static struct in6_addr        gControlFlowLabelAddr  = {};
+static uint32_t               gControlFlowLabelValue = 0;
 
 struct AssocSpec
 {
@@ -155,7 +171,7 @@ struct ParsedFlowSpec
    uint16_t        StreamID;
    FlowTrafficSpec TrafficSpec;
 };
-static std::vector<std::vector<ParsedFlowSpec> > gParsedAssocSpecs;
+static std::vector<std::vector<ParsedFlowSpec>> gParsedAssocSpecs;
 
 // This is the MessageReader for the Control messages only!
 // (The Data messages are handled by the Flow Manager)
@@ -165,8 +181,8 @@ static MessageReader gMessageReader;
 // ###### Version ###########################################################
 [[ noreturn ]] static void version()
 {
-   std::cout << "NetPerfMeter " << NETPERFMETER_VERSION << "\n";
-   exit(0);
+   std::cout << "NetPerfMeter " << PROJECT_VERSION << "\n";
+   std::exit(0);
 }
 
 
@@ -183,7 +199,27 @@ static MessageReader gMessageReader;
 [[ noreturn ]]
 static void usage(const char* program, const int exitCode)
 {
-   std::cerr << HEADER("Usage:") << "\n"
+   // TRANSLATORS: Text direction: LTR (Left-to-Right) or RTL (Right-to-Left)
+   const bool rtl = (std::string(gettext("LTR")) == "RTL");
+   const std::string manpage(std::string("\x1b[1m") +
+                             std::filesystem::path(program).stem().string() +
+                             std::string("\x1b[0m"));
+   const std::string homepage((rtl ? std::string("\xe2\x80\x8e") : std::string("")) +
+                              std::string("[\x1b[1m\x1b]8;;") +
+                              std::string(PROJECT_HOMEPAGE_URL) +
+                              "\a" + std::string(PROJECT_HOMEPAGE_URL) + "\a" +
+                              std::string("\x1b]8;;\a\x1b[0m]") +
+                              (rtl ? std::string("\xe2\x80\x8f") : std::string("")) );
+   const std::string repository((rtl ? std::string("\xe2\x80\x8e") : std::string("")) +
+                                std::string("[\x1b[1m\x1b]8;;") +
+                                std::string(PROJECT_SOURCE_URL) +
+                                "\a" + std::string(PROJECT_SOURCE_URL) + "\a" +
+                                std::string("\x1b]8;;\a\x1b[0m]") +
+                                (rtl ? std::string("\xe2\x80\x8f") : std::string("")) );
+
+   // TRANSLATORS: Command-line syntax message prefix:
+   // "Usage: <program> [options]".
+   std::cerr << HEADER(gettext("Usage:")) << "\n"
              << CMD(program) << " "
                 ARG("local_port") "\n"
                    ENTRY(OPT("-x") PIPE OPT("--control-over-sctp") PIPE OPT("-X") PIPE OPT("--no-control-over-sctp"))
@@ -194,6 +230,8 @@ static void usage(const char* program, const int exitCode)
                    ENTRY(OPT("-K") " " ARG("key_file") PIPE OPT("--tls-key") " " ARG("key_file"))
                    ENTRY(OPT("-J") " " ARG("certificate_file") PIPE OPT("--tls-cert") " " ARG("certificate_file"))
                    ENTRY(OPT("-I") " " ARG("ca_certificate_file") PIPE OPT("--tls-ca") " " ARG("ca_certificate_file"))
+                   ENTRY(OPT("-Q") " " ARG("traffic_class") PIPE OPT("--control-tc") " " ARG("traffic_class"))
+                   ENTRY(OPT("-F") " " ARG("flow_label") PIPE OPT("--control-fl") " " ARG("flow_label"))
                    ENTRY(OPT("--control-hbinterval") " " ARG("milliseconds"))
                    ENTRY(OPT("--control-hbpathmaxrtx") " " ARG("count"))
                    ENTRY(OPT("--control-hbassocmaxrtx") " " ARG("count"))
@@ -207,13 +245,15 @@ static void usage(const char* program, const int exitCode)
                    ENTRY(OPT("-!") PIPE OPT("--verbose"))
              << CMD(program) << " "
                 ARG("remote_endpoint:remote_port") "\n"
-                   ENTRY(OPT("-x") PIPE OPT("--control-over-sctp") PIPE OPT("--control-over-tcp") PIPE OPT("-w") PIPE OPT("--control-over-mptcp") PIPE OPT("-z") PIPE OPT("--control-over-quic"))
+                   ENTRY(OPT("-x") PIPE OPT("--control-over-sctp") PIPE OPT("-y") PIPE OPT("--control-over-tcp") PIPE OPT("-w") PIPE OPT("--control-over-mptcp") PIPE OPT("-z") PIPE OPT("--control-over-quic"))
                    ENTRY(OPT("-L") " " ARG("address[,address,...]") PIPE OPT("--local") " " ARG("address[,address,...]"))
                    ENTRY(OPT("-l") " " ARG("address[,address,...]") PIPE OPT("--control-local") " " ARG("address[,address,...]"))
                    ENTRY(OPT("-K") " " ARG("key_file") PIPE OPT("--tls-key") " " ARG("key_file"))
                    ENTRY(OPT("-J") " " ARG("certificate_file") PIPE OPT("--tls-cert") " " ARG("certificate_file"))
                    ENTRY(OPT("-I") " " ARG("ca_certificate_file") PIPE OPT("--tls-ca") " " ARG("ca_certificate_file"))
                    ENTRY(OPT("-H") " " ARG("hostname") PIPE OPT("--tls-hostname") " " ARG("hostname"))
+                   ENTRY(OPT("-Q") " " ARG("traffic_class") PIPE OPT("--control-tc") " " ARG("traffic_class"))
+                   ENTRY(OPT("-F") " " ARG("flow_label") PIPE OPT("--control-fl") " " ARG("flow_label"))
                    ENTRY(OPT("--control-hbinterval") " " ARG("milliseconds"))
                    ENTRY(OPT("--control-hbpathmaxrtx") " " ARG("count"))
                    ENTRY(OPT("--control-hbassocmaxrtx") " " ARG("count"))
@@ -245,8 +285,13 @@ static void usage(const char* program, const int exitCode)
              << CMD(program) << "\n"
                    ENTRY(OPT("-v") PIPE OPT("--version"))
              << CMD("FLOWSPEC:") << " "
-                ARG("outgoing_frame_rate:outgoing_frame_size:incoming_frame_rate:incoming_frame_size:option:...") "\n";
-   exit(exitCode);
+                ARG("outgoing_frame_rate:outgoing_frame_size:incoming_frame_rate:incoming_frame_size:option:...") "\n"
+             << "\n"
+             // TRANSLATORS: Informational message at the end of usage:
+             // {0} = manpage name, {1} = documentation URL, {2} = repository URL
+             << formatText(gettext("For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."),
+                           manpage, homepage, repository) << "\n";
+   std::exit(exitCode);
 }
 // ------ END-OF-USAGE-BLOCK ------
 
@@ -258,23 +303,26 @@ static void checkReadableTLSFile(const char* optionName, const char* fileName)
    if(fileName != nullptr) {
       FILE* fh = fopen(fileName, "rb");
       if(fh == nullptr) {
-         std::cerr << format("ERROR: Unable to read %s file \"%s\": %s!",
-                             optionName, fileName, strerror(errno)) << "\n";
-         exit(1);
+         // TRANSLATORS: Error message when a TLS file (--tls-ca, --tls-cert, --tls-key) cannot be opened for reading. Placeholders: {} 1: option name, 2: file path, 3: strerror() message.
+         std::cerr << formatText(gettext("ERROR: Unable to read {} file \"{}\": {}!"),
+                                 optionName, fileName, strerror(errno)) << "\n";
+         std::exit(1);
       }
       struct stat st;
       if(fstat(fileno(fh), &st) < 0) {
          const int savedErrno = errno;
          fclose(fh);
-         std::cerr << format("ERROR: Unable to stat %s file \"%s\": %s!",
-                             optionName, fileName, strerror(savedErrno)) << "\n";
-         exit(1);
+         // TRANSLATORS: Error message when stat() fails on a TLS file. Placeholders: {} 1: option name, 2: file path, 3: strerror() message.
+         std::cerr << formatText(gettext("ERROR: Unable to stat {} file \"{}\": {}!"),
+                                 optionName, fileName, strerror(savedErrno)) << "\n";
+         std::exit(1);
       }
       fclose(fh);
       if(S_ISDIR(st.st_mode)) {
-         std::cerr << format("ERROR: Invalid %s file \"%s\": %s!",
-                             optionName, fileName, strerror(EISDIR)) << "\n";
-         exit(1);
+         // TRANSLATORS: Error message when a directory is passed instead of a TLS file. Placeholders: {} 1: option name, 2: path, 3: strerror(EISDIR).
+         std::cerr << formatText(gettext("ERROR: Invalid {} file \"{}\": {}!"),
+                                 optionName, fileName, strerror(EISDIR)) << "\n";
+         std::exit(1);
       }
    }
 }
@@ -331,6 +379,8 @@ static bool handleGlobalParameters(int argc, char** argv)
       { "sctp",                          required_argument, 0, 's'    },
       { "quic",                          required_argument, 0, 'k'    },
 
+      { "control-tc",                    required_argument, 0, 'Q'    },
+      { "control-fl",                    required_argument, 0, 'F'    },
       { "control-hbinterval",            required_argument, 0, 0x4000 },
       { "control-hbpathmaxrtx",          required_argument, 0, 0x4001 },
       { "control-hbassocmaxrtx",         required_argument, 0, 0x4002 },
@@ -349,14 +399,15 @@ static bool handleGlobalParameters(int argc, char** argv)
 
    int      option;
    int      longIndex;
-   while( (option = getopt_long_only(effectiveArgc, argv, "xXyYwWzZL:l:6T:o:i:N:C:S:V:A:P:K:J:I:H:t:m:u:d:s:k:B:b:q!hv", long_options, &longIndex)) != -1 ) {
+   while( (option = getopt_long_only(effectiveArgc, argv, "xXyYwWzZL:l:6T:o:i:N:C:S:V:A:P:K:J:I:H:Q:F:t:m:u:d:s:k:B:b:q!hv", long_options, &longIndex)) != -1 ) {
       switch(option) {
          case 'x':
 #if defined(HAVE_SCTP)
             gActiveControlProtocol = IPPROTO_SCTP;
             gPassiveControlSCTP    = true;
 #else
-            std::cerr << "ERROR: SCTP support is not compiled in!" << "\n";
+            // TRANSLATORS: Error message when SCTP protocol support was disabled at compile time.
+            std::cerr << gettext("ERROR: SCTP support is not compiled in!") << "\n";
             exit(1);
 #endif
           break;
@@ -381,7 +432,8 @@ static bool handleGlobalParameters(int argc, char** argv)
             gPassiveControlTCP     = true;
             gPassiveControlMPTCP   = true;
 #else
-            std::cerr << "ERROR: MPTCP support is not compiled in!" << "\n";
+            // TRANSLATORS: Error message when MPTCP protocol support was disabled at compile time.
+            std::cerr << gettext("ERROR: MPTCP support is not compiled in!") << "\n";
             exit(1);
 #endif
           break;
@@ -395,7 +447,8 @@ static bool handleGlobalParameters(int argc, char** argv)
             gActiveControlProtocol = IPPROTO_QUIC;
             gPassiveControlQUIC    = true;
 #else
-            std::cerr << "ERROR: QUIC support is not compiled in!" << "\n";
+            // TRANSLATORS: Error message when QUIC protocol support was disabled at compile time.
+            std::cerr << gettext("ERROR: QUIC support is not compiled in!") << "\n";
             exit(1);
 #endif
           break;
@@ -414,8 +467,8 @@ static bool handleGlobalParameters(int argc, char** argv)
                      *idx = 0x00;
                   }
                   if(!string2address(address, &gLocalDataAddressArray[gLocalDataAddresses])) {
-                     std::cerr << "ERROR: Bad address " << address
-                               << " for local data endpoint! Use format <address:port>.\n";
+                     // TRANSLATORS: Error message for invalid IP address or hostname. {} is the user input.
+                     std::cerr << formatText(gettext("ERROR: Bad address {} for local data endpoint! Use format <address:port>."), address) << "\n";
                      exit(1);
                   }
                   gLocalDataAddresses++;
@@ -437,8 +490,8 @@ static bool handleGlobalParameters(int argc, char** argv)
                      *idx = 0x00;
                   }
                   if(!string2address(address, &gLocalControlAddressArray[gLocalControlAddresses])) {
-                     std::cerr << "ERROR: Bad address " << address
-                               << " for local control endpoint! Use format <address:port>.\n";
+                     // TRANSLATORS: Error message for invalid IP address or hostname. {} is the user input.
+                     std::cerr << formatText(gettext("ERROR: Bad address {} for local control endpoint! Use format <address:port>."), address) << "\n";
                      exit(1);
                   }
                   gLocalControlAddresses++;
@@ -468,7 +521,8 @@ static bool handleGlobalParameters(int argc, char** argv)
          case 'N':
             gFlowCount = atol(optarg);
             if( (gFlowCount < 1) || (gFlowCount > 256) ) {
-               std::cerr << "ERROR: Invalid flow count " << gFlowCount << "!\n";
+               // TRANSLATORS: Error message when flow count is outside the valid range [1, 256]. {} is the input count.
+               std::cerr << formatText(gettext("ERROR: Invalid flow count {}!"), gFlowCount) << "\n";
                exit(1);
             }
           break;
@@ -480,24 +534,20 @@ static bool handleGlobalParameters(int argc, char** argv)
           break;
          case 'S':
             gScalarNamePattern = optarg;
-            if(gScalarNamePattern[0] == 0x00)
-               gScalarFileFormat = OFF_None;
-            else if(hasSuffix(gScalarNamePattern, ".bz2")) {
-               gScalarFileFormat = OFF_BZip2;
+            if(gScalarNamePattern[0] == 0x00) {
+               gScalarFileFormat = FileFormat::None;
             }
             else {
-               gScalarFileFormat = OFF_Plain;
+               gScalarFileFormat = detectFormat(gScalarNamePattern);
             }
           break;
          case 'V':
             gVectorNamePattern = optarg;
-            if(gVectorNamePattern[0] == 0x00)
-               gVectorFileFormat = OFF_None;
-            else if(hasSuffix(gVectorNamePattern, ".bz2")) {
-               gVectorFileFormat = OFF_BZip2;
+            if(gVectorNamePattern[0] == 0x00) {
+               gVectorFileFormat = FileFormat::None;
             }
             else {
-               gVectorFileFormat = OFF_Plain;
+               gVectorFileFormat = detectFormat(gVectorNamePattern);
             }
           break;
          case 'A':
@@ -533,7 +583,8 @@ static bool handleGlobalParameters(int argc, char** argv)
 #if defined(HAVE_MPTCP)
                      flow.Protocol = IPPROTO_MPTCP;
 #else
-                     std::cerr << "ERROR: MPTCP support is not compiled in!" << "\n";
+                     // TRANSLATORS: Error message when MPTCP protocol support was disabled at compile time.
+                     std::cerr << gettext("ERROR: MPTCP support is not compiled in!") << "\n";
                      exit(1);
 #endif
                    break;
@@ -541,7 +592,8 @@ static bool handleGlobalParameters(int argc, char** argv)
 #if defined(HAVE_DCCP)
                      flow.Protocol = IPPROTO_DCCP;
 #else
-                     std::cerr << "ERROR: DCCP support is not compiled in!" << "\n";
+                     // TRANSLATORS: Error message when DCCP protocol support was disabled at compile time.
+                     std::cerr << gettext("ERROR: DCCP support is not compiled in!") << "\n";
                      exit(1);
 #endif
                    break;
@@ -553,7 +605,8 @@ static bool handleGlobalParameters(int argc, char** argv)
                         optind++;
                      }
 #else
-                     std::cerr << "ERROR: QUIC support is not compiled in!" << "\n";
+                     // TRANSLATORS: Error message when QUIC protocol support was disabled at compile time.
+                     std::cerr << gettext("ERROR: QUIC support is not compiled in!") << "\n";
                      exit(1);
 #endif
                    break;
@@ -596,14 +649,16 @@ static bool handleGlobalParameters(int argc, char** argv)
             }
           break;
          case 0x3010:
-            if(!initLogFile(gLogLevel, optarg, true)) {
-               std::cerr << format("ERROR: Unable to initialise log file %s!", optarg) << "\n";
+            if(!initLogFile(gLogLevel,optarg,"a")) {
+               // TRANSLATORS: Error message when log file cannot be opened. {} is the file path.
+               std::cerr << formatText(gettext("ERROR: Unable to initialise log file {}!"), optarg) << "\n";
                exit(1);
             }
           break;
          case 0x3011:
-            if(!initLogFile(gLogLevel, optarg, false)) {
-               std::cerr << format("ERROR: Unable to initialise log file %s!", optarg) << "\n";
+            if(!initLogFile(gLogLevel,optarg,"w")) {
+               // TRANSLATORS: Error message when log file cannot be opened. {} is the file path.
+               std::cerr << formatText(gettext("ERROR: Unable to initialise log file {}!"), optarg) << "\n";
                exit(1);
             }
           break;
@@ -612,6 +667,30 @@ static bool handleGlobalParameters(int argc, char** argv)
           break;
          case '!':
             gLogLevel = LOGLEVEL_TRACE;
+          break;
+         case 'Q':
+            {
+               uint8_t tc             = 0;
+               bool    ecnBitsCleared = false;
+               if(!parseTrafficClass(optarg, tc, ecnBitsCleared)) {
+                  // TRANSLATORS: Error message for invalid Traffic Class / DSCP value in --control-tc. {} is the user input.
+                  std::cerr << formatText(gettext("ERROR: Invalid Traffic Class \"{}\" for --control-tc!"), optarg) << "\n";
+                  exit(1);
+               }
+               if(ecnBitsCleared) {
+                  // TRANSLATORS: Warning when non-zero ECN bits are cleared in --control-tc. Placeholders: {} 1: user input, {:02x} 2: masked hex TC value.
+                  std::cerr << formatText(gettext("WARNING: Lower 2 ECN bits cleared in --control-tc \"{}\" (using 0x{:02x})!"),
+                                          optarg, static_cast<unsigned int>(tc)) << "\n";
+               }
+               gControlTrafficClass = tc;
+            }
+          break;
+         case 'F':
+            if(!parseFlowLabel(optarg, gControlFlowLabel)) {
+               // TRANSLATORS: Error message for invalid IPv6 Flow Label in --control-fl. {} is the user input.
+               std::cerr << formatText(gettext("ERROR: Invalid IPv6 Flow Label \"{}\" for --control-fl!"), optarg) << "\n";
+               exit(1);
+            }
           break;
          case 0x4000:
             gControlHBInterval = std::min((unsigned int)atoi(optarg), 86400000U);
@@ -641,32 +720,63 @@ static bool handleGlobalParameters(int argc, char** argv)
       }
    }
 
+   if(
+#if defined(HAVE_SCTP)
+       (!gPassiveControlSCTP) &&
+#endif
+       (!gPassiveControlTCP)
+#if defined(HAVE_QUIC)
+       && (!gPassiveControlQUIC)
+#endif
+     ) {
+      // TRANSLATORS: Error message when all control protocols (SCTP, TCP, MPTCP, QUIC) are disabled.
+      std::cerr << gettext("ERROR: At least one control channel protocol must be enabled!") << "\n";
+      exit(1);
+   }
+
 #if defined(HAVE_QUIC)
    if( ((gQUICCertificate != nullptr) && (gQUICKey == nullptr)) ||
        ((gQUICCertificate == nullptr) && (gQUICKey != nullptr)) ) {
-      std::cerr << "ERROR: Both --tls-cert and --tls-key must be specified together!" << "\n";
+      // TRANSLATORS: Error message when only one of --tls-cert or --tls-key is specified.
+      std::cerr << gettext("ERROR: Both --tls-cert and --tls-key must be specified together!") << "\n";
       exit(1);
    }
    checkReadableTLSFile("--tls-ca",   gQUICCA);
    checkReadableTLSFile("--tls-cert", gQUICCertificate);
    checkReadableTLSFile("--tls-key",  gQUICKey);
-   const bool hasPassiveQUIC = gPassiveControlQUIC && (gQUICCertificate != nullptr) && (gQUICKey != nullptr);
-#else
-   const bool hasPassiveQUIC = false;
 #endif
-
-   if(
-#if defined(HAVE_SCTP)
-       (!gPassiveControlSCTP) &&
-#endif
-       (!gPassiveControlTCP) &&
-       (!hasPassiveQUIC)
-     ) {
-      std::cerr << "ERROR: At least one control channel protocol must be enabled!" << "\n";
-      exit(1);
-   }
 
    return true;
+}
+
+
+// ###### Create RTL-aware PropertyFormatter ################################
+static PropertyFormatter makePropertyFormatter(
+   std::string              indent    = "   ",
+   std::vector<std::string> prefixes  = { "", "- ", "+ " },
+   std::string              separator = "=")
+{
+   // TRANSLATORS: Text direction: LTR (Left-to-Right) or RTL (Right-to-Left)
+   const bool rtl = (std::string_view(gettext("LTR")) == "RTL");
+   return PropertyFormatter(std::move(indent), std::move(prefixes), std::move(separator), rtl);
+}
+
+
+// ###### Format socket address list ########################################
+static std::string formatAddressList(const sockaddr_union* addresses, const unsigned int count)
+{
+   if(count == 0) {
+      // TRANSLATORS: Indicates listening or binding on all available interfaces (INADDR_ANY / in6addr_any).
+      return gettext("(any)");
+   }
+   std::ostringstream oss;
+   for(unsigned int i = 0; i < count; i++) {
+      if(i > 0) {
+         oss << ", ";
+      }
+      printAddress(oss, &addresses[i].sa, false);
+   }
+   return oss.str();
 }
 
 
@@ -674,45 +784,51 @@ static bool handleGlobalParameters(int argc, char** argv)
 static void printGlobalParameters()
 {
    LOG_INFO
-   stdlog << "Global Parameters:\n"
-          << " - Runtime                   = ";
-   if(gRuntime >= 0.0) {
-      stdlog << gRuntime << " s\n";
-   }
-   else {
-      stdlog << "until manual stop\n";
-   }
-   stdlog << " - Minimum Logging Level     = " << gLogLevel << "\n"
-          << " - Active Node Name          = " << gActiveNodeName  << "\n"
-          << " - Passive Node Name         = " << gPassiveNodeName << "\n"
-          << " - Local Data Address(es)    = ";
-   if(gLocalDataAddresses > 0) {
-      for(unsigned int i = 0; i < gLocalDataAddresses; i++) {
-         if(i > 0) {
-            stdlog << ", ";
-         }
-         printAddress(stdlog, &gLocalDataAddressArray[i].sa, false);
+   {
+      PropertyFormatter formatter = makePropertyFormatter();
+
+      // TRANSLATORS: Header for printing active global configuration parameters.
+      formatter.addLine(0, gettext("Global Parameters:"));
+
+      std::string runtimeValue;
+      if(gRuntime >= 0.0) {
+         // TRANSLATORS: Runtime duration in seconds. {} is the number of seconds.
+         runtimeValue = formatText(gettext("{} s"), gRuntime);
       }
-   }
-   else {
-      stdlog << "(any)";
-   }
-   stdlog << "\n - Local Control Address(es) = ";
-   if(gLocalControlAddresses > 0) {
-      for(unsigned int i = 0; i < gLocalControlAddresses; i++) {
-         if(i > 0) {
-            stdlog << ", ";
-         }
-         printAddress(stdlog, &gLocalControlAddressArray[i].sa, false);
+      else {
+         // TRANSLATORS: Indication that the test runs until interrupted by the user.
+         runtimeValue = gettext("until manual stop");
       }
+      // TRANSLATORS: Parameter label for test duration.
+      formatter.add(1, gettext("Runtime"), std::move(runtimeValue));
+
+      // TRANSLATORS: Parameter label for log level.
+      formatter.add(1, gettext("Minimum Logging Level"), std::to_string(gLogLevel));
+      // TRANSLATORS: Parameter label for client/active node name.
+      formatter.add(1, gettext("Active Node Name"), gActiveNodeName);
+      // TRANSLATORS: Parameter label for server/passive node name.
+      formatter.add(1, gettext("Passive Node Name"), gPassiveNodeName);
+      // TRANSLATORS: Parameter label for local IP addresses bound for data flows.
+      formatter.add(1, gettext("Local Data Address(es)"),
+                    formatAddressList(gLocalDataAddressArray, gLocalDataAddresses));
+      // TRANSLATORS: Parameter label for local IP addresses bound for control connections.
+      formatter.add(1, gettext("Local Control Address(es)"),
+                    formatAddressList(gLocalControlAddressArray, gLocalControlAddresses));
+      // TRANSLATORS: Parameter label for control channel Traffic Class (DSCP).
+      formatter.add(1, gettext("Control Traffic Class"), formatTrafficClass(gControlTrafficClass));
+      // TRANSLATORS: Parameter label for control channel IPv6 Flow Label.
+      formatter.add(1, gettext("Control Flow Label"), formatFlowLabel(gControlFlowLabel));
+      const std::string controlHBIntervalStr = (gControlHBInterval == 0) ?
+         std::string(gettext("disabled")) :
+         formatText(gettext("{} ms"), gControlHBInterval);
+      formatter.add(1,
+                    /* TRANSLATORS: Parameter label for control channel heartbeat parameters. */
+                    gettext("Control Heartbeats"),
+                    /* TRANSLATORS: Control heartbeat parameters value. Placeholders: {} 1: path max retransmissions, 2: association max retransmissions, 3: interval. */
+                    formatText(gettext("{} per path / {} per association / {}"),
+                               gControlHBPathMaxRtx, gControlHBAssocMaxRtx, controlHBIntervalStr));
+      stdlog << formatter;
    }
-   else {
-      stdlog << "(any)";
-   }
-   stdlog << "\n - Control Heartbeats        = "
-          << gControlHBPathMaxRtx << " per path / "
-          << gControlHBAssocMaxRtx << " per association / "
-          << gControlHBInterval << " ms\n";
    LOG_END
 }
 
@@ -749,7 +865,8 @@ static const char* parseNextEntry(const char* parameters,
       *rng = RANDOM_CONSTANT;
    }
    else {
-      std::cerr << "ERROR: Invalid parameters " << parameters << "!\n";
+      // TRANSLATORS: Error message when parsing a numerical or random distribution specification fails. {} is the input string.
+      std::cerr << formatText(gettext("ERROR: Invalid parameters {}!"), parameters) << "\n";
       exit(1);
    }
    if(parameters[n] == 0x00) {
@@ -786,28 +903,32 @@ static const char* parseTrafficSpecOption(const char*      parameters,
    }
    else if(sscanf(parameters, "ordered=%lf%n", &dblValue, &n) == 1) {
       if((dblValue < 0.0) || (dblValue > 1.0)) {
-         std::cerr << "ERROR: Bad probability for \"ordered\" option in " << parameters << "!\n";
+         // TRANSLATORS: Error message when probability is outside [0.0, 1.0]. {} is the input string.
+         std::cerr << formatText(gettext("ERROR: Bad probability for \"ordered\" option in {}!"), parameters) << "\n";
          exit(1);
       }
       trafficSpec.OrderedMode = dblValue;
    }
    else if(sscanf(parameters, "unordered=%lf%n", &dblValue, &n) == 1) {
       if((dblValue < 0.0) || (dblValue > 1.0)) {
-         std::cerr << "ERROR: Bad probability for \"unordered\" option in " << parameters << "!\n";
+         // TRANSLATORS: Error message when probability is outside [0.0, 1.0]. {} is the input string.
+         std::cerr << formatText(gettext("ERROR: Bad probability for \"unordered\" option in {}!"), parameters) << "\n";
          exit(1);
       }
       trafficSpec.OrderedMode = 1.0 - dblValue;
    }
    else if(sscanf(parameters, "reliable=%lf%n", &dblValue, &n) == 1) {
       if((dblValue < 0.0) || (dblValue > 1.0)) {
-         std::cerr << "ERROR: Bad probability for \"reliable\" option in " << parameters << "!\n";
+         // TRANSLATORS: Error message when probability is outside [0.0, 1.0]. {} is the input string.
+         std::cerr << formatText(gettext("ERROR: Bad probability for \"reliable\" option in {}!"), parameters) << "\n";
          exit(1);
       }
       trafficSpec.ReliableMode = dblValue;
    }
    else if(sscanf(parameters, "unreliable=%lf%n", &dblValue, &n) == 1) {
       if((dblValue < 0.0) || (dblValue > 1.0)) {
-         std::cerr << "ERROR: Bad probability for \"unreliable\" option in " << parameters << "!\n";
+         // TRANSLATORS: Error message when probability is outside [0.0, 1.0]. {} is the input string.
+         std::cerr << formatText(gettext("ERROR: Bad probability for \"unreliable\" option in {}!"), parameters) << "\n";
          exit(1);
       }
       trafficSpec.ReliableMode = 1.0 - dblValue;
@@ -867,7 +988,8 @@ static const char* parseTrafficSpecOption(const char*      parameters,
          n = 4 + pos;
       }
       else {
-         std::cerr << "ERROR: Invalid \"cmt\" setting: " << (const char*)&parameters[4] << "!\n";
+         // TRANSLATORS: Error message when Concurrent Multipath Transfer setting is unknown. {} is the input setting.
+         std::cerr << formatText(gettext("ERROR: Invalid \"cmt\" setting: {}!"), (const char*)&parameters[4]) << "\n";
          exit(1);
       }
    }
@@ -879,7 +1001,8 @@ static const char* parseTrafficSpecOption(const char*      parameters,
          n = 5 + pos;
       }
       else {
-         std::cerr << "ERROR: Invalid \"ccid\" setting: " << (const char*)&parameters[5] << "!\n";
+         // TRANSLATORS: Error message when DCCP Congestion Control ID is invalid. {} is the input setting.
+         std::cerr << formatText(gettext("ERROR: Invalid \"ccid\" setting: {}!"), (const char*)&parameters[5]) << "\n";
          exit(1);
       }
    }
@@ -893,7 +1016,8 @@ static const char* parseTrafficSpecOption(const char*      parameters,
          n = 15 + 3;
       }
       else {
-         std::cerr << "ERROR: Invalid \"error_on_abort\" setting: " << (const char*)&parameters[15] << "!\n";
+         // TRANSLATORS: Error message when error_on_abort is not on/off. {} is the input setting.
+         std::cerr << formatText(gettext("ERROR: Invalid \"error_on_abort\" setting: {}!"), (const char*)&parameters[15]) << "\n";
          exit(1);
       }
    }
@@ -938,13 +1062,15 @@ static const char* parseTrafficSpecOption(const char*      parameters,
       }
       if(trafficSpec.RepeatOnOff == true) {
          if((trafficSpec.OnOffEvents.size() % 2) != 0) {
-            std::cerr << "ERROR: Repeated on/off traffic needs even number of events!\n";
+            // TRANSLATORS: Error message for on/off traffic pattern validation.
+            std::cerr << gettext("ERROR: Repeated on/off traffic needs even number of events!") << "\n";
             exit(1);
          }
          for(std::vector<OnOffEvent>::const_iterator iterator = trafficSpec.OnOffEvents.begin();
             iterator != trafficSpec.OnOffEvents.end();iterator++) {
             if((*iterator).RelativeTime == false) {
-               std::cerr << "ERROR: Repeated on/off traffic needs relative times!\n";
+               // TRANSLATORS: Error message for on/off traffic pattern validation.
+               std::cerr << gettext("ERROR: Repeated on/off traffic needs relative times!") << "\n";
                exit(1);
             }
          }
@@ -961,7 +1087,8 @@ static const char* parseTrafficSpecOption(const char*      parameters,
          n = 8 + 3;
       }
       else {
-         std::cerr << "ERROR: Invalid \"nodelay\" setting: " << (const char*)&parameters[8] << "!\n";
+         // TRANSLATORS: Error message when nodelay setting is not on/off. {} is the input setting.
+         std::cerr << formatText(gettext("ERROR: Invalid \"nodelay\" setting: {}!"), (const char*)&parameters[8]) << "\n";
          exit(1);
       }
    }
@@ -975,7 +1102,8 @@ static const char* parseTrafficSpecOption(const char*      parameters,
          n = 6 + 3;
       }
       else {
-         std::cerr << "ERROR: Invalid \"debug\" setting: " << (const char*)&parameters[6] << "!\n";
+         // TRANSLATORS: Error message when debug setting is not on/off. {} is the input setting.
+         std::cerr << formatText(gettext("ERROR: Invalid \"debug\" setting: {}!"), (const char*)&parameters[6]) << "\n";
          exit(1);
       }
    }
@@ -992,15 +1120,65 @@ static const char* parseTrafficSpecOption(const char*      parameters,
       }
       congestionControl[i] = 0x00;
       if( (parameters[3 + i] != ':') && (parameters[3 + i] != 0x00) ) {
-         std::cerr << "ERROR: Invalid \"cc\" setting: " << (const char*)&parameters[3]
-                   << " - name too long!\n";
+         // TRANSLATORS: Error message when TCP congestion control algorithm name exceeds buffer size. {} is the name.
+         std::cerr << formatText(gettext("ERROR: Invalid \"cc\" setting: {} - name too long!"), (const char*)&parameters[3]) << "\n";
          exit(1);
       }
       trafficSpec.CongestionControl = std::string((const char*)&congestionControl);
       n = 3 + strlen((const char*)&congestionControl);
    }
+   else if(strncmp(parameters, "tc=", 3) == 0) {
+      char   tcStr[64];
+      size_t i = 0;
+      while((i < sizeof(tcStr) - 1) && (parameters[3 + i] != ':') && (parameters[3 + i] != 0x00)) {
+         tcStr[i] = parameters[3 + i];
+         i++;
+      }
+      tcStr[i] = 0x00;
+      uint8_t tc             = 0;
+      bool    ecnBitsCleared = false;
+      if(((parameters[3 + i] != ':') && (parameters[3 + i] != 0x00)) ||
+         (!parseTrafficClass(tcStr, tc, ecnBitsCleared))) {
+         // TRANSLATORS: Error message when flow Traffic Class (tc=) setting is invalid. {} is the input value.
+         std::cerr << formatText(gettext("ERROR: Invalid \"tc\" setting: {}!"), tcStr) << "\n";
+         exit(1);
+      }
+      if(ecnBitsCleared) {
+         // TRANSLATORS: Warning when non-zero ECN bits are cleared in tc= option. Placeholders: {} 1: input value, {:02x} 2: masked hex TC value.
+         std::cerr << formatText(gettext("WARNING: Lower 2 ECN bits cleared in \"tc={}\" (using 0x{:02x})!"),
+                                 tcStr, static_cast<unsigned int>(tc)) << "\n";
+      }
+      trafficSpec.TrafficClass = tc;
+      n = 3 + static_cast<int>(i);
+   }
+   else if(strncmp(parameters, "fl=", 3) == 0) {
+      char   flStr[64];
+      size_t i = 0;
+      while((i < sizeof(flStr) - 1) && (parameters[3 + i] != ':') && (parameters[3 + i] != 0x00)) {
+         flStr[i] = parameters[3 + i];
+         i++;
+      }
+      flStr[i] = 0x00;
+      if(((parameters[3 + i] != ':') && (parameters[3 + i] != 0x00)) ||
+         (!parseFlowLabel(flStr, trafficSpec.FlowLabel))) {
+         // TRANSLATORS: Error message when flow IPv6 Flow Label (fl=) setting is invalid. {} is the input value.
+         std::cerr << formatText(gettext("ERROR: Invalid \"fl\" setting: {}!"), flStr) << "\n";
+         exit(1);
+      }
+      n = 3 + static_cast<int>(i);
+   }
+   else if(sscanf(parameters, "hbinterval=%u%n", &intValue, &n) == 1) {
+      trafficSpec.HBInterval = std::min<uint32_t>(intValue, 86400000U);
+   }
+   else if(sscanf(parameters, "hbpathmaxrtx=%u%n", &intValue, &n) == 1) {
+      trafficSpec.HBPathMaxRtx = std::max<uint32_t>(1U, std::min<uint32_t>(intValue, 1000000U));
+   }
+   else if(sscanf(parameters, "hbassocmaxrtx=%u%n", &intValue, &n) == 1) {
+      trafficSpec.HBAssocMaxRtx = std::max<uint32_t>(1U, std::min<uint32_t>(intValue, 1000000U));
+   }
    else {
-      std::cerr << "ERROR: Invalid option \"" << parameters << "\"!\n";
+      // TRANSLATORS: Error message when an unrecognized flow option is encountered. {} is the option string.
+      std::cerr << formatText(gettext("ERROR: Invalid option \"{}\"!"), parameters) << "\n";
       exit(1);
    }
 
@@ -1015,24 +1193,20 @@ static const char* parseTrafficSpecOption(const char*      parameters,
 static void parseAndValidateFlowSpecs()
 {
    gParsedAssocSpecs.clear();
-   gParsedAssocSpecs.reserve((size_t)gFlowCount * gAssocSpecs.size());
+   gParsedAssocSpecs.reserve(static_cast<size_t>(gFlowCount) * gAssocSpecs.size());
 
-   uint32_t                                 nextFlowID = 0;
-   std::set<std::pair<uint32_t, uint16_t> > usedFlowStreamIDs;
+   uint32_t                                nextFlowID = 0;
+   std::set<std::pair<uint32_t, uint16_t>> usedFlowStreamIDs;
 
    for(int f = 0; f < gFlowCount; f++) {
-      for(std::vector<AssocSpec>::const_iterator assocIt = gAssocSpecs.begin();
-          assocIt != gAssocSpecs.end(); ++assocIt) {
-         const AssocSpec&            assocSpec = *assocIt;
+      for(const AssocSpec& assocSpec : gAssocSpecs) {
          std::vector<ParsedFlowSpec> parsedStreams;
          parsedStreams.reserve(assocSpec.Flows.size());
          uint16_t streamID = 0;
 
-         for(std::vector<const char*>::const_iterator flowIt = assocSpec.Flows.begin();
-             flowIt != assocSpec.Flows.end(); ++flowIt) {
-            uint32_t        flowID        = nextFlowID;
-            const char*     rawParameters = *flowIt;
-            const char*     parameters    = rawParameters;
+         for(const char* rawParameters : assocSpec.Flows) {
+            uint32_t        flowID     = nextFlowID;
+            const char*     parameters = rawParameters;
             FlowTrafficSpec trafficSpec;
             trafficSpec.Protocol = assocSpec.Protocol;
 #if defined(HAVE_MPTCP)
@@ -1076,7 +1250,9 @@ static void parseAndValidateFlowSpecs()
                   while( (parameters = parseTrafficSpecOption(parameters, trafficSpec, flowID)) ) { }
                }
                else if(parameters[0] != 0x00) {
-                  std::cerr << "ERROR: Invalid parameters " << rawParameters << "!\n";
+                  // TRANSLATORS: Error message when parsing a numerical or random distribution specification fails. {} is the input string.
+                  std::cerr << formatText(gettext("ERROR: Invalid parameters {}!"), rawParameters) << "\n";
+                  finishLogging();
                   exit(1);
                }
             }
@@ -1096,7 +1272,8 @@ static void parseAndValidateFlowSpecs()
                }
             }
             if(trafficSpec.Description == "") {
-               trafficSpec.Description = format("Flow %u", flowID);
+               // TRANSLATORS: Default flow description label. {} is the flow index.
+               trafficSpec.Description = formatText(gettext("Flow {}"), flowID);
             }
 
             // ------ Use TCP or MPTCP? -------------------------------------
@@ -1105,33 +1282,55 @@ static void parseAndValidateFlowSpecs()
                trafficSpec.Protocol = IPPROTO_MPTCP;
             }
             if( (trafficSpec.Protocol == IPPROTO_MPTCP) && (trafficSpec.CMT != NPAF_LikeMPTCP) ) {
-               std::cerr << "ERROR: Invalid \"cmt\" setting (" << (unsigned int)trafficSpec.CMT
-                         << ") for MPTCP!\n";
+               // TRANSLATORS: Error message when CMT option is incompatible with MPTCP. {} is the numeric CMT value.
+               std::cerr << formatText(gettext("ERROR: Invalid \"cmt\" setting ({}) for MPTCP!"),
+                                       static_cast<unsigned int>(trafficSpec.CMT)) << "\n";
+               finishLogging();
                exit(1);
             }
 #endif
-#if defined(HAVE_QUIC)
-            if(trafficSpec.Protocol == IPPROTO_QUIC) {
-               const char* cc = trafficSpec.CongestionControl.c_str();
-               if((strcmp(cc, "default") != 0) &&
-                  (strcmp(cc, "reno") != 0) &&
-                  (strcmp(cc, "cubic") != 0)) {
-                  std::cerr << "ERROR: Invalid \"cc\" setting (" << cc << ") for QUIC!\n";
+            // --------------------------------------------------------------
+
+            // ====== Check consistency on multi-stream sockets (SCTP, QUIC)
+            if(!parsedStreams.empty()) {
+               const FlowTrafficSpec& prevSpec = parsedStreams.back().TrafficSpec;
+               if(trafficSpec.TrafficClass != prevSpec.TrafficClass) {
+                  // TRANSLATORS: Error when flows sharing the same SCTP/QUIC socket specify different Traffic Class settings. Placeholders: {} 1: new TC, 2: previous TC, 3: protocol name.
+                  std::cerr << formatText(gettext("ERROR: Different Traffic Class settings ({} vs. {}) on flows sharing the same {} socket!"),
+                                          formatTrafficClass(trafficSpec.TrafficClass),
+                                          formatTrafficClass(prevSpec.TrafficClass),
+                                          getProtocolName(trafficSpec.Protocol)) << "\n";
+                  finishLogging();
+                  exit(1);
+               }
+               if(trafficSpec.FlowLabel != prevSpec.FlowLabel) {
+                  // TRANSLATORS: Error when flows sharing the same SCTP/QUIC socket specify different IPv6 Flow Label settings. Placeholders: {} 1: new label, 2: previous label, 3: protocol name.
+                  std::cerr << formatText(gettext("ERROR: Different Flow Label settings ({} vs. {}) on flows sharing the same {} socket!"),
+                                          formatFlowLabel(trafficSpec.FlowLabel),
+                                          formatFlowLabel(prevSpec.FlowLabel),
+                                          getProtocolName(trafficSpec.Protocol)) << "\n";
+                  finishLogging();
+                  exit(1);
+               }
+               if((trafficSpec.HBInterval != prevSpec.HBInterval) ||
+                  (trafficSpec.HBPathMaxRtx != prevSpec.HBPathMaxRtx) ||
+                  (trafficSpec.HBAssocMaxRtx != prevSpec.HBAssocMaxRtx)) {
+                  // TRANSLATORS: Error when flows sharing the same SCTP/QUIC socket specify different heartbeat settings. Placeholder: {} is protocol name.
+                  std::cerr << formatText(gettext("ERROR: Different heartbeat/keep-alive settings on flows sharing the same {} socket!"),
+                                          getProtocolName(trafficSpec.Protocol)) << "\n";
+                  finishLogging();
                   exit(1);
                }
             }
-#endif
 
-            if(!usedFlowStreamIDs.insert(std::pair<uint32_t, uint16_t>(flowID, streamID)).second) {
-               std::cerr << "ERROR: Flow ID " << flowID << " is used twice. Ensure correct id=<ID> parameters!\n";
+            if(!usedFlowStreamIDs.emplace(flowID, streamID).second) {
+               // TRANSLATORS: Error message when a flow ID is duplicated. {} is the duplicate flow ID.
+               std::cerr << formatText(gettext("ERROR: Flow ID {} is used twice. Ensure correct id=<ID> parameters!"), flowID) << "\n";
+               finishLogging();
                exit(1);
             }
 
-            ParsedFlowSpec parsed;
-            parsed.FlowID      = flowID;
-            parsed.StreamID    = streamID;
-            parsed.TrafficSpec = std::move(trafficSpec);
-            parsedStreams.push_back(std::move(parsed));
+            parsedStreams.push_back(ParsedFlowSpec{flowID, streamID, std::move(trafficSpec)});
             nextFlowID = flowID + 1;
             streamID++;
          }
@@ -1154,20 +1353,12 @@ static Flow* createFlow(Flow*                 previousFlow,
 
    // ====== Create new flow ================================================
    if(FlowManager::getFlowManager()->findFlow(measurementID, flowID, streamID) != nullptr) {
-      std::cerr << "ERROR: Flow ID " << flowID << " is used twice. Ensure correct id=<ID> parameters!\n";
+      // TRANSLATORS: Error message when a flow ID is duplicated. {} is the duplicate flow ID.
+      std::cerr << formatText(gettext("ERROR: Flow ID {} is used twice. Ensure correct id=<ID> parameters!"), flowID) << "\n";
       exit(1);
    }
    Flow* flow = new Flow(measurementID, flowID, streamID, trafficSpec);
    assure(flow != nullptr);
-
-   // ====== Initialize vector file =========================================
-   const std::string vectorName = flow->getNodeOutputName(gVectorNamePattern,
-                                                          "active",
-                                                          format("-%08x-%04x", flowID, streamID));
-   if(!flow->initializeVectorFile(vectorName.c_str(), gVectorFileFormat)) {
-      std::cerr << "ERROR: Unable to create vector file <" << vectorName << ">!\n";
-      exit(1);
-   }
 
    // ====== Initialise destination address =================================
    sockaddr_union destinationAddress = remoteAddress;
@@ -1188,10 +1379,11 @@ static Flow* createFlow(Flow*                 previousFlow,
 
    // ====== Print information ==============================================
    LOG_INFO
-   stdlog << format("Flow #%u: connecting %s socket to",
-                     flow->getFlowID(), getProtocolName(trafficSpec.Protocol)) << " ";
+   // TRANSLATORS: Log message before connecting socket. Placeholders: {} 1: flow ID, 2: protocol name (TCP, SCTP, etc.).
+   stdlog << formatText(gettext("Flow #{}: connecting {} socket to "), flow->getFlowID(), getProtocolName(trafficSpec.Protocol));
    printAddress(stdlog, &destinationAddress.sa, true);
-   stdlog << " from ";
+   // TRANSLATORS: Separator in log line between destination and source addresses (e.g. "connecting to <dest> from <source>").
+   stdlog << gettext(" from ");
    if(gLocalDataAddresses > 0) {
       for(unsigned int i = 0;i < gLocalDataAddresses;i++) {
          if(i > 0) {
@@ -1201,7 +1393,8 @@ static Flow* createFlow(Flow*                 previousFlow,
       }
    }
    else {
-      stdlog << "(any)";
+      // TRANSLATORS: Indicates listening or binding on all available interfaces (INADDR_ANY / in6addr_any).
+      stdlog << gettext("(any)");
    }
    stdlog << " ...\n";
    LOG_END
@@ -1214,9 +1407,9 @@ static Flow* createFlow(Flow*                 previousFlow,
       originalSocketDescriptor = false;
       socketDescriptor         = previousFlow->getSocketDescriptor();
       LOG_INFO
-      stdlog << format("Flow #%u: connected %s socket %d",
-                       flow->getFlowID(), getProtocolName(trafficSpec.Protocol),
-                       socketDescriptor) << "\n";
+      // TRANSLATORS: Log message after socket connection. Placeholders: {} 1: flow ID, 2: protocol name, 3: socket descriptor number.
+      stdlog << formatText(gettext("Flow #{}: connected {} socket {}"),
+                           flow->getFlowID(), getProtocolName(trafficSpec.Protocol), socketDescriptor) << "\n";
       LOG_END
    }
    else {
@@ -1263,8 +1456,8 @@ static Flow* createFlow(Flow*                 previousFlow,
 
       }
       if(socketDescriptor < 0) {
-         std::cerr << format("ERROR: Unable to create %s socket: %s!",
-                             getProtocolName(trafficSpec.Protocol), strerror(errno)) << "\n";
+         // TRANSLATORS: Error message on socket() failure. Placeholders: {} 1: protocol name, 2: strerror() message.
+         std::cerr << formatText(gettext("ERROR: Unable to create {} socket - {}!"), getProtocolName(trafficSpec.Protocol), strerror(errno)) << "\n";
          exit(1);
       }
 
@@ -1276,8 +1469,9 @@ static Flow* createFlow(Flow*                 previousFlow,
          if(ext_setsockopt(socketDescriptor, IPPROTO_SCTP, SCTP_PRSCTP,
                            &prSctpOption, sizeof(prSctpOption)) < 0) {
             LOG_WARNING
-            stdlog << format("Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket %d: %s!",
-                             socketDescriptor, strerror(errno)) << "\n";
+            // TRANSLATORS: Warning when enabling PR-SCTP fails. Placeholders: {} 1: socket fd, 2: strerror() message.
+            stdlog << formatText(gettext("Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"),
+                                 socketDescriptor, strerror(errno)) << "\n";
             LOG_END
          }
 #endif
@@ -1288,8 +1482,9 @@ static Flow* createFlow(Flow*                 previousFlow,
          initmsg.sinit_max_instreams = 65535;
          if(ext_setsockopt(socketDescriptor, IPPROTO_SCTP, SCTP_INITMSG,
                            &initmsg, sizeof(initmsg)) < 0) {
-            std::cerr << format("ERROR: Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket %d: %s!",
-                                socketDescriptor, strerror(errno)) << "\n";
+            // TRANSLATORS: Error message when SCTP setsockopt(SCTP_INITMSG) fails. Placeholders: {} 1: socket fd, 2: strerror() message.
+            std::cerr << formatText(gettext("ERROR: Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"),
+                                    socketDescriptor, strerror(errno)) << "\n";
             exit(1);
          }
 
@@ -1299,19 +1494,26 @@ static Flow* createFlow(Flow*                 previousFlow,
          events.sctp_data_io_event = 1;
          if(ext_setsockopt(socketDescriptor, IPPROTO_SCTP, SCTP_EVENTS,
                            &events, sizeof(events)) < 0) {
-            std::cerr << format("ERROR: Unable to configure events (SCTP_EVENTS option) on SCTP socket %d: %s!",
-                                socketDescriptor, strerror(errno)) << "\n";
+            // TRANSLATORS: Error message when SCTP setsockopt(SCTP_EVENTS) fails. Placeholders: {} 1: socket fd, 2: strerror() message.
+            std::cerr << formatText(gettext("ERROR: Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"),
+                                    socketDescriptor, strerror(errno)) << "\n";
             exit(1);
          }
       }
 #endif
 
-      if(flow->configureSocket(socketDescriptor) == false) {
+      if(flow->configureSocket(socketDescriptor, &destinationAddress) == false) {
          exit(1);
       }
+      if((trafficSpec.FlowLabel.Mode == FlowLabelMode::Explicit) &&
+         (destinationAddress.sa.sa_family == AF_INET6) &&
+         (!IN6_IS_ADDR_V4MAPPED(&destinationAddress.in6.sin6_addr))) {
+         destinationAddress.in6.sin6_flowinfo = htobe32(trafficSpec.FlowLabel.Label & 0x000fffffU);
+      }
       if(ext_connect(socketDescriptor, &destinationAddress.sa, getSocklen(&destinationAddress.sa)) < 0) {
-         std::cerr << format("ERROR: Unable to connect %s socket %d: %s!",
-                             getProtocolName(trafficSpec.Protocol), socketDescriptor, strerror(errno)) << "\n";
+         // TRANSLATORS: Error message on connect() failure. Placeholders: {} 1: protocol name, 2: socket fd, 3: strerror() message.
+         std::cerr << formatText(gettext("ERROR: Unable to connect {} socket {}: {}!"),
+                                 getProtocolName(trafficSpec.Protocol), socketDescriptor, strerror(errno)) << "\n";
          exit(1);
       }
 
@@ -1319,7 +1521,7 @@ static Flow* createFlow(Flow*                 previousFlow,
       stdlog << "okay <sd=" << socketDescriptor << ">\n";
       LOG_END
 
-      // ====== QUIC handshake ==============================================
+// ====== QUIC handshake ==============================================
 #if defined(HAVE_QUIC)
       if(trafficSpec.Protocol == IPPROTO_QUIC) {
          LOG_TRACE
@@ -1331,10 +1533,14 @@ static Flow* createFlow(Flow*                 previousFlow,
                 << ">\n";
          LOG_END
 
-         if(quicClientHandshake(socketDescriptor,
-                                ALPN_NETPERFMETER_DATA, gQUICHostname, gQUICCA,
-                                gQUICCertificate, gQUICKey,
-                                nullptr, 0, nullptr, nullptr) != 0) {
+         QuicTlsConfig tlsConfig;
+         tlsConfig.alpn     = ALPN_NETPERFMETER_DATA;
+         tlsConfig.hostname = gQUICHostname;
+         tlsConfig.caFile   = gQUICCA;
+         tlsConfig.certFile = gQUICCertificate;
+         tlsConfig.keyFile  = gQUICKey;
+
+         if(quicClientHandshake(socketDescriptor, tlsConfig) != 0) {
             exit(1);
          }
       }
@@ -1348,110 +1554,49 @@ static Flow* createFlow(Flow*                 previousFlow,
 }
 
 
-// ###### Configure TCP control socket keepalive options ####################
-static bool configureTCPControlSocket(const int sd, const bool isMPTCP = false)
+// ###### Configure TCP/MPTCP control socket options ########################
+static bool configureTCPControlSocket(const int sd, const int protocol)
 {
-   const char* ctrlProto     = isMPTCP ? "MPTCP" : "TCP";
-   const int   noDelayOption = 1;
+   const int noDelayOption = 1;
    if(ext_setsockopt(sd, IPPROTO_TCP, TCP_NODELAY,
-                     (const char*)&noDelayOption, sizeof(noDelayOption)) < 0) {
+                     reinterpret_cast<const char*>(&noDelayOption), sizeof(noDelayOption)) < 0) {
       LOG_ERROR
-      stdlog << format("Unable to set TCP_NODELAY on %s control socket %d: %s!",
-                       ctrlProto, sd, strerror(errno)) << "\n";
+      // TRANSLATORS: Error disabling Nagle algorithm on control socket. Placeholders: {} 1: protocol name, 2: socket fd, 3: strerror() message.
+      stdlog << formatText(gettext("Unable to set TCP_NODELAY on {} control socket {}: {}!"),
+                           getProtocolName(protocol), sd, strerror(errno)) << "\n";
       LOG_END
       return false;
    }
-   const int keepAliveOption = (gControlHBInterval > 0) ? 1 : 0;
-   if(ext_setsockopt(sd, SOL_SOCKET, SO_KEEPALIVE,
-                     (const char*)&keepAliveOption, sizeof(keepAliveOption)) < 0) {
-      LOG_ERROR
-      stdlog << format("Unable to set SO_KEEPALIVE on %s control socket %d: %s!",
-                       ctrlProto, sd, strerror(errno)) << "\n";
-      LOG_END
-      return false;
-   }
-   if(gControlHBInterval == 0) {
-      return true;
-   }
-#if defined(TCP_KEEPIDLE) && !defined(__GNU__)
-   const int keepIdleOption = std::max(1, (int)gControlHBInterval / 1000);   // in s
-   if(ext_setsockopt(sd, IPPROTO_TCP, TCP_KEEPIDLE,
-                     (const char*)&keepIdleOption, sizeof(keepIdleOption)) < 0) {
-      if((!isMPTCP) ||
-         ((errno != ENOENT) && (errno != ENOPROTOOPT) && (errno != EOPNOTSUPP))) {
-         LOG_ERROR
-         stdlog << format("Unable to set TCP_KEEPIDLE on TCP control socket %d: %s!",
-                          sd, strerror(errno)) << "\n";
-         LOG_END
+
+   return configureTCPKeepAlive(sd, protocol,
+                                std::optional<uint32_t>(gControlHBInterval),
+                                std::optional<uint32_t>(gControlHBPathMaxRtx));
+}
+
+
+// ###### Apply control Traffic Class / Flow Label to socket ################
+static bool applyControlQoS(const int             sd,
+                            const int             protocol,
+                            const sockaddr_union* peerAddress,
+                            const bool            isAcceptedConnection,
+                            bool&                 leaseAcquired,
+                            struct in6_addr&      leaseAddr,
+                            uint32_t&             leaseValue)
+{
+   leaseAcquired = false;
+   if(gControlTrafficClass.has_value()) {
+      if(!setTrafficClass(sd, protocol, *gControlTrafficClass)) {
          return false;
       }
-      LOG_WARNING
-      stdlog << format("Unable to set TCP_KEEPIDLE on MPTCP control socket %d: %s!",
-                       sd, strerror(errno)) << "\n";
-      LOG_END
    }
-#elif defined(__APPLE__) && defined(TCP_KEEPALIVE)
-   const int keepIdleOption = std::max(1, (int)gControlHBInterval / 1000);   // in s
-   if(ext_setsockopt(sd, IPPROTO_TCP, TCP_KEEPALIVE,
-                     (const char*)&keepIdleOption, sizeof(keepIdleOption)) < 0) {
-      LOG_ERROR
-      stdlog << format("Unable to set TCP_KEEPALIVE on %s control socket %d: %s!",
-                       ctrlProto, sd, strerror(errno)) << "\n";
-      LOG_END
-      return false;
+   if(gControlFlowLabel.isSet()) {
+      setFlowLabel(sd,
+                   protocol,
+                   (peerAddress != nullptr) ? &peerAddress->sa : nullptr,
+                   gControlFlowLabel,
+                   isAcceptedConnection,
+                   leaseAcquired, leaseAddr, leaseValue);
    }
-#else
-   LOG_DEBUG
-   stdlog << format("TCP_KEEPIDLE option is not supported on this platform (%s control socket %d); using system default.",
-                    ctrlProto, sd) << "\n";
-   LOG_END
-#endif
-#if defined(TCP_KEEPINTVL) && !defined(__GNU__)
-   const int keepIntervalOption = std::max(1, (int)gControlHBInterval / 1000);   // in s
-   if(ext_setsockopt(sd, IPPROTO_TCP, TCP_KEEPINTVL,
-                     (const char*)&keepIntervalOption, sizeof(keepIntervalOption)) < 0) {
-      if((!isMPTCP) ||
-         ((errno != ENOENT) && (errno != ENOPROTOOPT) && (errno != EOPNOTSUPP))) {
-         LOG_ERROR
-         stdlog << format("Unable to set TCP_KEEPINTVL on TCP control socket %d: %s!",
-                          sd, strerror(errno)) << "\n";
-         LOG_END
-         return false;
-      }
-      LOG_WARNING
-      stdlog << format("Unable to set TCP_KEEPINTVL on MPTCP control socket %d: %s!",
-                       sd, strerror(errno)) << "\n";
-      LOG_END
-   }
-#else
-   LOG_DEBUG
-   stdlog << format("TCP_KEEPINTVL option is not supported on this platform (%s control socket %d); using system default.",
-                    ctrlProto, sd) << "\n";
-   LOG_END
-#endif
-#if defined(TCP_KEEPCNT) && !defined(__GNU__)
-   const int keepCountOption = (int)gControlHBPathMaxRtx;
-   if(ext_setsockopt(sd, IPPROTO_TCP, TCP_KEEPCNT,
-                     (const char*)&keepCountOption, sizeof(keepCountOption)) < 0) {
-      if((!isMPTCP) ||
-         ((errno != ENOENT) && (errno != ENOPROTOOPT) && (errno != EOPNOTSUPP))) {
-         LOG_ERROR
-         stdlog << format("Unable to set TCP_KEEPCNT on TCP control socket %d: %s!",
-                          sd, strerror(errno)) << "\n";
-         LOG_END
-         return false;
-      }
-      LOG_WARNING
-      stdlog << format("Unable to set TCP_KEEPCNT on MPTCP control socket %d: %s!",
-                       sd, strerror(errno)) << "\n";
-      LOG_END
-   }
-#else
-   LOG_DEBUG
-   stdlog << format("TCP_KEEPCNT option is not supported on this platform (%s control socket %d); using system default.",
-                    ctrlProto, sd) << "\n";
-   LOG_END
-#endif
    return true;
 }
 
@@ -1474,6 +1619,7 @@ static void addToPollFDs(pollfd* pollFDs, const int fd, nfds_t& n, int* index = 
 // ###### Set blocking or non-blocking mode on a socket #####################
 static void setSocketBlockingMode(const int sd, const bool blocking)
 {
+#if !defined(_WIN32)
    if(sd >= 0) {
       const int flags = fcntl(sd, F_GETFL, 0);
       if(flags >= 0) {
@@ -1484,12 +1630,16 @@ static void setSocketBlockingMode(const int sd, const bool blocking)
          }
       }
    }
+#else
+   (void)sd;
+   (void)blocking;
+#endif
 }
 
 
 // ###### Main loop #########################################################
-static bool mainLoop(const bool               isActiveMode,
-                     const unsigned long long stopAt)
+static bool mainLoop(const bool     isActiveMode,
+                     const uint64_t stopAt)
 {
    pollfd             fds[16 + gMessageReader.size()];
    nfds_t             n       = 0;
@@ -1513,7 +1663,7 @@ static bool mainLoop(const bool               isActiveMode,
 #if defined(HAVE_QUIC)
    int                quicID  = -1;
 #endif
-   unsigned long long now     = getMicroTime();
+   MonotonicMicroTime nowMonotonic = getMonotonicMicroTime();
    std::map<int, pollfd*> pollFDIndex;
 
 
@@ -1539,9 +1689,9 @@ static bool mainLoop(const bool               isActiveMode,
    addToPollFDs((pollfd*)&fds, gQUICSocket,    n, &quicID);
 #endif
    int    controlFDSet[gMessageReader.size()];
-   size_t controlFDs         = gMessageReader.getAllSDs((int*)&controlFDSet, sizeof(controlFDSet) / sizeof(int));
-   bool   hasBufferedControl = false;
-   const int controlIDMin    = (int)n;
+   size_t controlFDs          = gMessageReader.getAllSDs((int*)&controlFDSet, sizeof(controlFDSet) / sizeof(int));
+   bool   hasBufferedControl  = false;
+   const int controlIDMin     = (int)n;
    for(size_t i = 0; i < controlFDs; i++) {
       addToPollFDs((pollfd*)&fds, controlFDSet[i], n, nullptr);
       if(gMessageReader.hasReadyMessage(controlFDSet[i])) {
@@ -1553,9 +1703,9 @@ static bool mainLoop(const bool               isActiveMode,
 
    // ====== Use poll() to wait for events ==================================
    const int timeout = hasBufferedControl ? 0 :
-                       pollTimeout(now, 2,
+                       pollTimeout(nowMonotonic.value, 2,
                                    stopAt,
-                                   now + 1000000);
+                                   nowMonotonic.value + 1000000);
 
    // printf("timeout=%d\n",timeout);
    const int result = ext_poll((pollfd*)&fds, n, timeout);
@@ -1563,7 +1713,8 @@ static bool mainLoop(const bool               isActiveMode,
 
 
    // ====== Handle socket events ===========================================
-   now = getMicroTime();   // Get current time.
+   nowMonotonic                    = getMonotonicMicroTime();   // Get current time.
+   const SystemMicroTime nowSystem = getSystemMicroTime();
    if((result > 0) || hasBufferedControl) {
 
       // ====== Incoming control message ====================================
@@ -1582,8 +1733,9 @@ static bool mainLoop(const bool               isActiveMode,
                   const std::string peerStr =
                      resolvePeerAddress(newSD, (peerAddrLen > 0) ? &peerAddr.sa : nullptr);
                   LOG_TRACE
-                  stdlog << format("Accept on SCTP control socket %d -> new control connection %d from %s",
-                                   gControlSocket, newSD, peerStr.c_str()) << "\n";
+                  // TRANSLATORS: Log message on incoming SCTP control connection. Placeholders: {} 1: listening socket fd, 2: accepted socket fd, 3: remote endpoint.
+                  stdlog << formatText(gettext("Accept on SCTP control socket {} -> new SCTP control connection {} from {}"),
+                                       gControlSocket, newSD, peerStr) << "\n";
                   LOG_END
 #if defined(HAVE_SCTP)
                   sctp_sndrcvinfo sinfo;
@@ -1592,46 +1744,52 @@ static bool mainLoop(const bool               isActiveMode,
                   if(ext_setsockopt(newSD, IPPROTO_SCTP, SCTP_DEFAULT_SEND_PARAM,
                                     &sinfo, sizeof(sinfo)) < 0) {
                      LOG_WARNING
-                     stdlog << format("Unable to configure default send parameters (SCTP_DEFAULT_SEND_PARAM option) on SCTP control socket %d: %s!",
-                                      newSD, strerror(errno)) << "\n";
+                     // TRANSLATORS: Error configuring SCTP control socket default send params. Placeholders: {} 1: socket fd, 2: strerror() message.
+                     stdlog << formatText(gettext("Unable to configure default send parameters (SCTP_DEFAULT_SEND_PARAM option) on SCTP control socket {}: {}!"),
+                                          newSD, strerror(errno)) << "\n";
                      LOG_END
                   }
 #endif
+                  bool            dummyLease = false;
+                  struct in6_addr dummyAddr  = {};
+                  uint32_t        dummyVal   = 0;
+                  applyControlQoS(newSD, IPPROTO_SCTP, (peerAddrLen > 0) ? &peerAddr : nullptr, true, dummyLease, dummyAddr, dummyVal);
                   gMessageReader.registerSocket(IPPROTO_SCTP, newSD, true, 65535,
                                                 (peerAddrLen > 0) ? &peerAddr : nullptr);
                }
                else if((errno != EAGAIN) && (errno != EWOULDBLOCK) && (errno != EINTR) && (errno != ECONNABORTED)) {
                   LOG_ERROR
-                  stdlog << format("Accept on SCTP control socket %d failed: %s!",
-                                   gControlSocket, strerror(errno)) << "\n";
+                  // TRANSLATORS: Error message when accept() fails on SCTP control socket. Placeholders: {} 1: listening socket fd, 2: strerror() message.
+                  stdlog << formatText(gettext("Accept on SCTP control socket {} failed: {}!"), gControlSocket, strerror(errno)) << "\n";
                   LOG_END
                }
             }
             else if( (isActiveMode == false) &&
                      (fds[controlID].fd == gControlSocketTCP) ) {
-               sockaddr_union peerAddr;
-               socklen_t      peerAddrLen = sizeof(peerAddr);
-               memset(&peerAddr, 0, sizeof(peerAddr));
                const int ctrlProto =
 #if defined(HAVE_MPTCP)
                   gPassiveControlMPTCP ? IPPROTO_MPTCP :
 #endif
                   IPPROTO_TCP;
-               const char* ctrlProtoName = getProtocolName(ctrlProto);
-               const int   newSD         = ext_accept(gControlSocketTCP, &peerAddr.sa, &peerAddrLen);
+               const char*    ctrlProtoName = getProtocolName(ctrlProto);
+               sockaddr_union peerAddr;
+               socklen_t      peerAddrLen   = sizeof(peerAddr);
+               memset(&peerAddr, 0, sizeof(peerAddr));
+               const int newSD = ext_accept(gControlSocketTCP, &peerAddr.sa, &peerAddrLen);
                if(newSD >= 0) {
                   setSocketBlockingMode(newSD, true);
                   const std::string peerStr =
                      resolvePeerAddress(newSD, (peerAddrLen > 0) ? &peerAddr.sa : nullptr);
                   LOG_TRACE
-                  stdlog << format("Accept on %s control socket %d -> new control connection %d from %s",
-                                   ctrlProtoName, gControlSocketTCP, newSD, peerStr.c_str()) << "\n";
+                  // TRANSLATORS: Log message on incoming TCP/MPTCP control connection. Placeholders: {} 1: protocol name, 2: listening socket fd, 3: protocol name, 4: accepted socket fd, 5: remote endpoint.
+                  stdlog << formatText(gettext("Accept on {} control socket {} -> new {} control connection {} from {}"),
+                                       ctrlProtoName, gControlSocketTCP, ctrlProtoName, newSD, peerStr) << "\n";
                   LOG_END
-                  if(configureTCPControlSocket(newSD
-#if defined(HAVE_MPTCP)
-                                               , gPassiveControlMPTCP
-#endif
-                                              )) {
+                  bool            dummyLease = false;
+                  struct in6_addr dummyAddr  = {};
+                  uint32_t        dummyVal   = 0;
+                  if(applyControlQoS(newSD, ctrlProto, (peerAddrLen > 0) ? &peerAddr : nullptr, true, dummyLease, dummyAddr, dummyVal) &&
+                     configureTCPControlSocket(newSD, ctrlProto)) {
                      gMessageReader.registerSocket(ctrlProto, newSD, true, 65535,
                                                    (peerAddrLen > 0) ? &peerAddr : nullptr);
                   }
@@ -1641,14 +1799,20 @@ static bool mainLoop(const bool               isActiveMode,
                }
                else if((errno != EAGAIN) && (errno != EWOULDBLOCK) && (errno != EINTR) && (errno != ECONNABORTED)) {
                   LOG_ERROR
-                  stdlog << format("Accept on %s control socket %d failed: %s!",
-                                   ctrlProtoName, gControlSocketTCP, strerror(errno)) << "\n";
+                  // TRANSLATORS: Error message when accept() fails on TCP/MPTCP control socket. Placeholders: {} 1: protocol name, 2: listening socket fd, 3: strerror() message.
+                  stdlog << formatText(gettext("Accept on {} control socket {} failed: {}!"),
+                                       ctrlProtoName, gControlSocketTCP, strerror(errno)) << "\n";
                   LOG_END
                }
             }
 #if defined(__OpenBSD__)
             else if( (isActiveMode == false) &&
                      (fds[controlID].fd == gControlSocketTCP6) ) {
+               const int ctrlProto =
+#if defined(HAVE_MPTCP)
+                  gPassiveControlMPTCP ? IPPROTO_MPTCP :
+#endif
+                  IPPROTO_TCP;
                sockaddr_union peerAddr;
                socklen_t      peerAddrLen = sizeof(peerAddr);
                memset(&peerAddr, 0, sizeof(peerAddr));
@@ -1658,19 +1822,15 @@ static bool mainLoop(const bool               isActiveMode,
                   const std::string peerStr =
                      resolvePeerAddress(newSD, (peerAddrLen > 0) ? &peerAddr.sa : nullptr);
                   LOG_TRACE
-                  stdlog << format("Accept on TCP6 control socket %d -> new control connection %d from %s",
-                                   gControlSocketTCP6, newSD, peerStr.c_str()) << "\n";
+                  // TRANSLATORS: Log message on incoming TCP6 control connection. Placeholders: {} 1: listening socket fd, 2: accepted socket fd, 3: remote endpoint.
+                  stdlog << formatText(gettext("Accept on TCP6 control socket {} -> new TCP6 control connection {} from {}"),
+                                       gControlSocketTCP6, newSD, peerStr) << "\n";
                   LOG_END
-                  const int ctrlProto =
-#if defined(HAVE_MPTCP)
-                     gPassiveControlMPTCP ? IPPROTO_MPTCP :
-#endif
-                     IPPROTO_TCP;
-                  if(configureTCPControlSocket(newSD
-#if defined(HAVE_MPTCP)
-                                               , gPassiveControlMPTCP
-#endif
-                                              )) {
+                  bool            dummyLease = false;
+                  struct in6_addr dummyAddr  = {};
+                  uint32_t        dummyVal   = 0;
+                  if(applyControlQoS(newSD, ctrlProto, (peerAddrLen > 0) ? &peerAddr : nullptr, true, dummyLease, dummyAddr, dummyVal) &&
+                     configureTCPControlSocket(newSD, ctrlProto)) {
                      gMessageReader.registerSocket(ctrlProto, newSD, true, 65535,
                                                    (peerAddrLen > 0) ? &peerAddr : nullptr);
                   }
@@ -1680,8 +1840,8 @@ static bool mainLoop(const bool               isActiveMode,
                }
                else if((errno != EAGAIN) && (errno != EWOULDBLOCK) && (errno != EINTR) && (errno != ECONNABORTED)) {
                   LOG_ERROR
-                  stdlog << format("Accept on TCP6 control socket %d failed: %s!",
-                                   gControlSocketTCP6, strerror(errno)) << "\n";
+                  // TRANSLATORS: Error message when accept() fails on TCP6 control socket. Placeholders: {} 1: listening socket fd, 2: strerror() message.
+                  stdlog << formatText(gettext("Accept on TCP6 control socket {} failed: {}!"), gControlSocketTCP6, strerror(errno)) << "\n";
                   LOG_END
                }
             }
@@ -1698,8 +1858,9 @@ static bool mainLoop(const bool               isActiveMode,
                   const std::string peerStr =
                      resolvePeerAddress(newSD, (peerAddrLen > 0) ? &peerAddr.sa : nullptr);
                   LOG_TRACE
-                  stdlog << format("Accept on QUIC control socket %d -> new control connection %d from %s",
-                                   gControlSocketQUIC, newSD, peerStr.c_str()) << "\n";
+                  // TRANSLATORS: Log message on incoming QUIC control connection. Placeholders: {} 1: listening socket fd, 2: accepted socket fd, 3: remote endpoint.
+                  stdlog << formatText(gettext("Accept on QUIC control socket {} -> new QUIC control connection {} from {}"),
+                                       gControlSocketQUIC, newSD, peerStr) << "\n";
                   LOG_END
 
                   uint8_t      sessionKey[64];
@@ -1707,33 +1868,45 @@ static bool mainLoop(const bool               isActiveMode,
                   if(ext_getsockopt(newSD,
                                     SOL_QUIC, QUIC_SOCKOPT_SESSION_TICKET,
                                     &sessionKey, &sessionKeyLength) == 0) {
+                     QuicTlsConfig tlsConfig;
+                     tlsConfig.alpn             = ALPN_NETPERFMETER_CONTROL;
+                     tlsConfig.caFile           = gQUICCA;
+                     tlsConfig.certFile         = gQUICCertificate;
+                     tlsConfig.keyFile          = gQUICKey;
+                     tlsConfig.sessionKey       = sessionKey;
+                     tlsConfig.sessionKeyLength = sessionKeyLength;
+
+                     bool            dummyLease = false;
+                     struct in6_addr dummyAddr  = {};
+                     uint32_t        dummyVal   = 0;
+                     applyControlQoS(newSD, IPPROTO_QUIC, (peerAddrLen > 0) ? &peerAddr : nullptr, true, dummyLease, dummyAddr, dummyVal);
                      configureQuicControlSocket(newSD, gControlHBInterval, gControlHBAssocMaxRtx);
-                     if(quicServerHandshake(newSD, ALPN_NETPERFMETER_CONTROL,
-                                            gQUICCA, gQUICCertificate, gQUICKey,
-                                            sessionKey, sessionKeyLength) == 0) {
+                     if(quicServerHandshake(newSD, tlsConfig) == 0) {
                         quicRegisterControlSocket(newSD, false);
                         gMessageReader.registerSocket(IPPROTO_QUIC, newSD, true, 65535,
                                                       (peerAddrLen > 0) ? &peerAddr : nullptr);
                      }
                      else {
                         LOG_WARNING
-                        stdlog << format("QUIC handshake failed on incoming QUIC control socket %d from %s!",
-                                         newSD, peerStr.c_str()) << "\n";
+                        // TRANSLATORS: Warning when incoming QUIC control handshake fails. Placeholders: {} 1: socket descriptor, 2: remote endpoint.
+                        stdlog << formatText(gettext("QUIC handshake failed on incoming QUIC control socket {} from {}!"),
+                                             newSD, peerStr) << "\n";
                         LOG_END
                         ext_close(newSD);
                      }
                   }
                   else {
                      LOG_WARNING
-                     stdlog << format("getsockopt(QUIC_SOCKOPT_SESSION_TICKET): %s\n", strerror(errno));
+                     // TRANSLATORS: Warning when retrieving QUIC session ticket fails. {} is strerror() message.
+                     stdlog << formatText(gettext("getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"), strerror(errno)) << "\n";
                      LOG_END
                      ext_close(newSD);
                   }
                }
                else if((errno != EAGAIN) && (errno != EWOULDBLOCK) && (errno != EINTR) && (errno != ECONNABORTED)) {
                   LOG_ERROR
-                  stdlog << format("Accept on QUIC control socket %d failed: %s!",
-                                   gControlSocketQUIC, strerror(errno)) << "\n";
+                  // TRANSLATORS: Error message when accept() fails on QUIC control socket. Placeholders: {} 1: listening socket fd, 2: strerror() message.
+                  stdlog << formatText(gettext("Accept on QUIC control socket {} failed: {}!"), gControlSocketQUIC, strerror(errno)) << "\n";
                   LOG_END
                }
             }
@@ -1760,7 +1933,6 @@ static bool mainLoop(const bool               isActiveMode,
                      controlOkay = handleNetPerfMeterControlMessage(&gMessageReader, fds[controlID].fd);
                   } while(controlOkay && gMessageReader.hasReadyMessage(fds[controlID].fd));
                }
-
                if(!controlOkay) {
                   if(isActiveMode) {
                      handleControlAssocShutdown(fds[controlID].fd);
@@ -1793,8 +1965,9 @@ static bool mainLoop(const bool               isActiveMode,
             const std::string peerStr =
                resolvePeerAddress(newSD, (peerAddrLen > 0) ? &peerAddr.sa : nullptr);
             LOG_TRACE
-            stdlog << format("Accept on TCP data socket %d -> new TCP data connection %d from %s",
-                             gTCPSocket, newSD, peerStr.c_str()) << "\n";
+            // TRANSLATORS: Log message on incoming TCP data connection. Placeholders: {} 1: listening socket fd, 2: accepted socket fd, 3: remote endpoint.
+            stdlog << formatText(gettext("Accept on TCP data socket {} -> new TCP data connection {} from {}"),
+                                 gTCPSocket, newSD, peerStr) << "\n";
             LOG_END
             FlowManager::getFlowManager()->addUnidentifiedSocket(
                IPPROTO_TCP, newSD, (peerAddrLen > 0) ? &peerAddr : nullptr);
@@ -1811,8 +1984,9 @@ static bool mainLoop(const bool               isActiveMode,
             const std::string peerStr =
                resolvePeerAddress(newSD, (peerAddrLen > 0) ? &peerAddr.sa : nullptr);
             LOG_TRACE
-            stdlog << format("Accept on TCP6 data socket %d -> new TCP6 data connection %d from %s",
-                             gTCP6Socket, newSD, peerStr.c_str()) << "\n";
+            // TRANSLATORS: Log message on incoming TCP6 data connection. Placeholders: {} 1: listening socket fd, 2: accepted socket fd, 3: remote endpoint.
+            stdlog << formatText(gettext("Accept on TCP6 data socket {} -> new TCP6 data connection {} from {}"),
+                                 gTCP6Socket, newSD, peerStr) << "\n";
             LOG_END
             FlowManager::getFlowManager()->addUnidentifiedSocket(
                IPPROTO_TCP, newSD, (peerAddrLen > 0) ? &peerAddr : nullptr);
@@ -1830,8 +2004,9 @@ static bool mainLoop(const bool               isActiveMode,
             const std::string peerStr =
                resolvePeerAddress(newSD, (peerAddrLen > 0) ? &peerAddr.sa : nullptr);
             LOG_TRACE
-            stdlog << format("Accept on MPTCP data socket %d -> new MPTCP data connection %d from %s",
-                             gMPTCPSocket, newSD, peerStr.c_str()) << "\n";
+            // TRANSLATORS: Log message on incoming MPTCP data connection. Placeholders: {} 1: listening socket fd, 2: accepted socket fd, 3: remote endpoint.
+            stdlog << formatText(gettext("Accept on MPTCP data socket {} -> new MPTCP data connection {} from {}"),
+                                 gMPTCPSocket, newSD, peerStr) << "\n";
             LOG_END
             FlowManager::getFlowManager()->addUnidentifiedSocket(
                IPPROTO_MPTCP, newSD, (peerAddrLen > 0) ? &peerAddr : nullptr);
@@ -1840,13 +2015,13 @@ static bool mainLoop(const bool               isActiveMode,
 #endif
       if( (udpID >= 0) && (fds[udpID].revents & (POLLIN|POLLERR)) ) {
          FlowManager::getFlowManager()->lock();
-         handleNetPerfMeterData(isActiveMode, now, IPPROTO_UDP, gUDPSocket);
+         handleNetPerfMeterData(isActiveMode, nowMonotonic, nowSystem, IPPROTO_UDP, gUDPSocket);
          FlowManager::getFlowManager()->unlock();
       }
 #if defined(__OpenBSD__)
       if( (udp6ID >= 0) && (fds[udp6ID].revents & (POLLIN|POLLERR)) ) {
          FlowManager::getFlowManager()->lock();
-         handleNetPerfMeterData(isActiveMode, now, IPPROTO_UDP, gUDP6Socket);
+         handleNetPerfMeterData(isActiveMode, nowMonotonic, nowSystem, IPPROTO_UDP, gUDP6Socket);
          FlowManager::getFlowManager()->unlock();
       }
 #endif
@@ -1861,8 +2036,9 @@ static bool mainLoop(const bool               isActiveMode,
             const std::string peerStr =
                resolvePeerAddress(newSD, (peerAddrLen > 0) ? &peerAddr.sa : nullptr);
             LOG_TRACE
-            stdlog << format("Accept on SCTP data socket %d -> new SCTP data connection %d from %s",
-                             gSCTPSocket, newSD, peerStr.c_str()) << "\n";
+            // TRANSLATORS: Log message on incoming SCTP data connection. Placeholders: {} 1: listening socket fd, 2: accepted socket fd, 3: remote endpoint.
+            stdlog << formatText(gettext("Accept on SCTP data socket {} -> new SCTP data connection {} from {}"),
+                                 gSCTPSocket, newSD, peerStr) << "\n";
             LOG_END
             FlowManager::getFlowManager()->addUnidentifiedSocket(
                IPPROTO_SCTP, newSD, (peerAddrLen > 0) ? &peerAddr : nullptr);
@@ -1880,8 +2056,9 @@ static bool mainLoop(const bool               isActiveMode,
             const std::string peerStr =
                resolvePeerAddress(newSD, (peerAddrLen > 0) ? &peerAddr.sa : nullptr);
             LOG_TRACE
-            stdlog << format("Accept on DCCP data socket %d -> new DCCP data connection %d from %s",
-                             gDCCPSocket, newSD, peerStr.c_str()) << "\n";
+            // TRANSLATORS: Log message on incoming DCCP data connection. Placeholders: {} 1: listening socket fd, 2: accepted socket fd, 3: remote endpoint.
+            stdlog << formatText(gettext("Accept on DCCP data socket {} -> new DCCP data connection {} from {}"),
+                                 gDCCPSocket, newSD, peerStr) << "\n";
             LOG_END
             FlowManager::getFlowManager()->addUnidentifiedSocket(
                IPPROTO_DCCP, newSD, (peerAddrLen > 0) ? &peerAddr : nullptr);
@@ -1899,10 +2076,9 @@ static bool mainLoop(const bool               isActiveMode,
             const std::string peerStr =
                resolvePeerAddress(newSD, (peerAddrLen > 0) ? &peerAddr.sa : nullptr);
             LOG_TRACE
-            stdlog << format("Accept on QUIC data socket %d -> new QUIC data connection %d from %s",
-                             gQUICSocket, newSD, peerStr.c_str()) << "\n";
-            LOG_END
-            LOG_TRACE
+            // TRANSLATORS: Log message on incoming QUIC data connection. Placeholders: {} 1: listening socket fd, 2: accepted socket fd, 3: remote endpoint.
+            stdlog << formatText(gettext("Accept on QUIC data socket {} -> new QUIC data connection {} from {}"),
+                                 gQUICSocket, newSD, peerStr) << "\n";
             stdlog << "server handshake <sd=" << newSD
                    << ", K="  << ((gQUICKey != nullptr) ? gQUICKey : "(none)")
                    << ", C="  << ((gQUICCertificate != nullptr) ? gQUICCertificate : "(none)")
@@ -1915,35 +2091,42 @@ static bool mainLoop(const bool               isActiveMode,
             if(ext_getsockopt(newSD,
                               SOL_QUIC, QUIC_SOCKOPT_SESSION_TICKET,
                               &sessionKey, &sessionKeyLength) == 0) {
-               configureQuicKeepAlive(newSD, 15000ULL, 0ULL, true);
-               if(quicServerHandshake(newSD, ALPN_NETPERFMETER_DATA,
-                                      gQUICCA, gQUICCertificate, gQUICKey,
-                                      sessionKey, sessionKeyLength) == 0) {
+               QuicTlsConfig tlsConfig;
+               tlsConfig.alpn             = ALPN_NETPERFMETER_DATA;
+               tlsConfig.caFile           = gQUICCA;
+               tlsConfig.certFile         = gQUICCertificate;
+               tlsConfig.keyFile          = gQUICKey;
+               tlsConfig.sessionKey       = sessionKey;
+               tlsConfig.sessionKeyLength = sessionKeyLength;
+
+               configureQuicKeepAlive(newSD, 15000U, 0U, true);
+               if(quicServerHandshake(newSD, tlsConfig) == 0) {
                   FlowManager::getFlowManager()->addUnidentifiedSocket(
                      IPPROTO_QUIC, newSD, (peerAddrLen > 0) ? &peerAddr : nullptr);
                }
                else {
                   LOG_WARNING
-                  stdlog << format("QUIC handshake failed on incoming QUIC data socket %d from %s!",
-                                   newSD, peerStr.c_str()) << "\n";
+                  // TRANSLATORS: Warning when incoming QUIC data handshake fails. Placeholders: {} 1: socket descriptor, 2: remote endpoint.
+                  stdlog << formatText(gettext("QUIC handshake failed on incoming QUIC data socket {} from {}!"),
+                                       newSD, peerStr) << "\n";
                   LOG_END
                   ext_close(newSD);
                }
             }
             else {
                LOG_WARNING
-               stdlog << format("getsockopt(QUIC_SOCKOPT_SESSION_TICKET): %s\n", strerror(errno));
+               // TRANSLATORS: Warning when retrieving QUIC session ticket fails. {} is strerror() message.
+               stdlog << formatText(gettext("getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"), strerror(errno)) << "\n";
                LOG_END
                ext_close(newSD);
             }
          }
       }
 #endif
-
    }
 
    // ====== Stop-time reached ==============================================
-   if(now >= stopAt) {
+   if(nowMonotonic.value >= stopAt) {
       gStopTimeReached = true;
    }
    return true;
@@ -1965,49 +2148,11 @@ static void passiveMode(const uint16_t localPort)
                                     &testAddress, true, false);
    if(testSD >= 0) {
       LOG_WARNING
-      stdlog << "WARNING: This machine seems to have an interface with address 172.17.0.1! This is typically used by Docker setups. If you connect from another machine having the same configuration, in an environment with only private addresses SCTP may try to use this address -> OOTB ABORT." << "\n";
+      // TRANSLATORS: Warning about local Docker interface address 172.17.0.1 which can cause SCTP routing aborts.
+      stdlog << gettext("WARNING: This machine seems to have an interface with address 172.17.0.1! This is typically used by Docker setups. If you connect from another machine having the same configuration, in an environment with only private addresses SCTP may try to use this address -> OOTB ABORT.") << "\n";
       LOG_END
       ext_close(testSD);
    }
-
-   // ====== Initialize QUIC control socket =================================
-#if defined(HAVE_QUIC)
-   if(gPassiveControlQUIC && (gQUICCertificate != nullptr) && (gQUICKey != nullptr)) {
-      gControlSocketQUIC = createAndBindSocket(AF_UNSPEC, SOCK_DGRAM, IPPROTO_QUIC,
-                                               localPort + 1,
-                                               gLocalControlAddresses,
-                                               (const sockaddr_union*)&gLocalControlAddressArray,
-                                               false, gBindV6Only);
-      if(gControlSocketQUIC < 0) {
-         LOG_INFO
-         stdlog << format("QUIC is unavailable (%s); disabling QUIC control socket on port %d!",
-                          strerror(errno), localPort + 1) << "\n";
-         LOG_END
-      }
-      else {
-         if(ext_setsockopt(gControlSocketQUIC, SOL_QUIC, QUIC_SOCKOPT_ALPN,
-                           ALPN_NETPERFMETER_CONTROL, strlen(ALPN_NETPERFMETER_CONTROL)) < 0) {
-            LOG_FATAL
-            stdlog << format("Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC control socket %d: %s!",
-                             gControlSocketQUIC, strerror(errno)) << "\n";
-            LOG_END_FATAL
-         }
-         if(!configureQuicControlSocket(gControlSocketQUIC, gControlHBInterval, gControlHBAssocMaxRtx)) {
-            LOG_WARNING
-            stdlog << format("Unable to configure idle timeout on QUIC control socket %d: %s!",
-                             gControlSocketQUIC, strerror(errno)) << "\n";
-            LOG_END
-         }
-         if(ext_listen(gControlSocketQUIC, 100) < 0) {
-            LOG_FATAL
-            stdlog << format("Unable to enable listening on QUIC control socket %d: %s!",
-                             gControlSocketQUIC, strerror(errno)) << "\n";
-            LOG_END_FATAL
-         }
-         gMessageReader.registerSocket(IPPROTO_QUIC, gControlSocketQUIC);
-      }
-   }
-#endif
 
    // ====== Initialize SCTP control socket =================================
 #if defined(HAVE_SCTP)
@@ -2026,54 +2171,29 @@ static void passiveMode(const uint16_t localPort)
                            &sinfo, sizeof(sinfo)) < 0) {
             if(errno != ENOENT) {
                LOG_FATAL
-               stdlog << format("Unable to configure default send parameters (SCTP_DEFAULT_SEND_PARAM option) on SCTP control socket %d: %s!",
-                                gControlSocket, strerror(errno)) << "\n";
+               // TRANSLATORS: Error configuring SCTP control socket default send params. Placeholders: {} 1: socket fd, 2: strerror() message.
+               stdlog << formatText(gettext("Unable to configure default send parameters (SCTP_DEFAULT_SEND_PARAM option) on SCTP control socket {}: {}!"), gControlSocket, strerror(errno)) << "\n";
                LOG_END_FATAL
             }
          }
 
-         // ------ Set default peer parameters ---------------------------------
-         struct sctp_paddrparams params;
-         memset(&params, 0, sizeof(params));
-         params.spp_assoc_id          = SCTP_FUTURE_ASSOC;
-         params.spp_address.ss_family = checkIPv6() ? AF_INET6 : AF_INET;
-         if(gControlHBInterval == 0) {
-#if defined(SPP_HB_DISABLE)
-            params.spp_flags          = SPP_HB_DISABLE;
-#endif
-         }
-         else {
-#if defined(SPP_HB_ENABLE)
-            params.spp_flags          = SPP_HB_ENABLE;
-#endif
-            params.spp_hbinterval     = gControlHBInterval;
-         }
-         params.spp_pathmaxrxt        = gControlHBPathMaxRtx;
-         if(ext_setsockopt(gControlSocket, IPPROTO_SCTP, SCTP_PEER_ADDR_PARAMS,
-                           &params, sizeof(params)) < 0) {
-            LOG_WARNING
-            stdlog << format("Unable to enable heartbeats (SCTP_PEER_ADDR_PARAMS option) on SCTP control socket %d: %s!",
-                             gControlSocket, strerror(errno)) << "\n";
-            LOG_END
+         if(gControlTrafficClass.has_value()) {
+            setTrafficClass(gControlSocket, IPPROTO_SCTP, *gControlTrafficClass);
          }
 
-         sctp_assocparams assocparams;
-         memset(&assocparams, 0, sizeof(assocparams));
-         assocparams.sasoc_assoc_id   = SCTP_FUTURE_ASSOC;
-         assocparams.sasoc_asocmaxrxt = gControlHBAssocMaxRtx;
-         if(ext_setsockopt(gControlSocket, IPPROTO_SCTP, SCTP_ASSOCINFO, &assocparams, sizeof(assocparams)) < 0) {
-            LOG_WARNING
-            stdlog << format("Unable to configure retransmissions (SCTP_ASSOCINFO option) on SCTP control socket %d: %s!",
-                             gControlSocket, strerror(errno)) << "\n";
-            LOG_END
-         }
+         // ------ Set default peer parameters ---------------------------------
+         configureSCTPHeartbeats(gControlSocket, SCTP_FUTURE_ASSOC, nullptr,
+                                 std::optional<uint32_t>(gControlHBInterval),
+                                 std::optional<uint32_t>(gControlHBPathMaxRtx),
+                                 std::optional<uint32_t>(gControlHBAssocMaxRtx));
 
          const int noDelayOption = 1;
          if(ext_setsockopt(gControlSocket, IPPROTO_SCTP, SCTP_NODELAY,
                            (const char*)&noDelayOption, sizeof(noDelayOption)) < 0) {
             LOG_ERROR
-            stdlog << format("Unable to set SCTP_NODELAY on SCTP control socket %d: %s!",
-                             gControlSocket, strerror(errno)) << "\n";
+            // TRANSLATORS: Error disabling Nagle algorithm on SCTP control socket. Placeholders: {} 1: socket fd, 2: strerror() message.
+            stdlog << formatText(gettext("Unable to set SCTP_NODELAY on SCTP control socket {}: {}!"),
+                                 gControlSocket, strerror(errno)) << "\n";
             LOG_END_FATAL
          }
 
@@ -2084,8 +2204,9 @@ static void passiveMode(const uint16_t localPort)
          events.sctp_association_event = 1;
          if(ext_setsockopt(gControlSocket, IPPROTO_SCTP, SCTP_EVENTS, &events, sizeof(events)) < 0) {
             LOG_FATAL
-            stdlog << format("Unable to configure events (SCTP_EVENTS option) on SCTP socket %d: %s!",
-                             gControlSocket, strerror(errno)) << "\n";
+            // TRANSLATORS: Error subscribing to SCTP notification events. Placeholders: {} 1: socket fd, 2: strerror() message.
+            stdlog << formatText(gettext("Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"),
+                                 gControlSocket, strerror(errno)) << "\n";
             LOG_END_FATAL
          }
 
@@ -2095,20 +2216,24 @@ static void passiveMode(const uint16_t localPort)
          if( ((errno != EPROTONOSUPPORT) && (errno != EAFNOSUPPORT)) ||
              ((gPassiveControlTCP == false)
 #if defined(HAVE_QUIC)
-              && (gControlSocketQUIC < 0)
+              && (!gPassiveControlQUIC || (gQUICCertificate == nullptr) || (gQUICKey == nullptr))
 #endif
              ) ) {
             LOG_FATAL
-            stdlog << format("Unable to create and bind SCTP control socket on port %d: %s!",
-                             localPort + 1, strerror(errno)) << "\n";
+            // TRANSLATORS: Fatal error when binding SCTP control socket. Placeholders: {} 1: port number, 2: strerror() message.
+            stdlog << formatText(gettext("Unable to create and bind SCTP control socket on port {}: {}!"),
+                                 localPort + 1, strerror(errno)) << "\n";
             if(errno == EPROTONOSUPPORT) {
-               stdlog << "SCTP is not available => Try -y|--control-over-tcp for control over TCP!\n";
+               // TRANSLATORS: Hint suggesting TCP control channel when SCTP kernel support is unavailable.
+               stdlog << gettext("SCTP is not available => Try -y|--control-over-tcp for control over TCP!") << "\n";
             }
             LOG_END_FATAL
          }
          LOG_WARNING
-         stdlog << "WARNING: SCTP is not available => no control connections via SCTP possible!\n"
-                   "SCTP can be disabled by -X|--no-control-over-sctp.\n";
+         // TRANSLATORS: Warning when SCTP is unavailable on the host system.
+         stdlog << gettext("WARNING: SCTP is not available => no control connections via SCTP possible!") << "\n"
+                // TRANSLATORS: Hint explaining how to disable SCTP control connections via command-line option.
+                << gettext("SCTP can be disabled by -X|--no-control-over-sctp.") << "\n";
          LOG_END
       }
    }
@@ -2135,12 +2260,15 @@ static void passiveMode(const uint16_t localPort)
                                               true, gBindV6Only);
       if(gControlSocketTCP < 0) {
          LOG_FATAL
-         stdlog << format("Unable to create and bind %s control socket on port %d: %s!",
-                          getProtocolName(tcpControlProto),
-                          localPort + 1, strerror(errno)) << "\n";
+         // TRANSLATORS: Fatal error when binding TCP/MPTCP control socket. Placeholders: {} 1: protocol name, 2: port number, 3: strerror() message.
+         stdlog << formatText(gettext("Unable to create and bind {} control socket on port {}: {}!"),
+                              getProtocolName(tcpControlProto), localPort + 1, strerror(errno)) << "\n";
          LOG_END_FATAL
       }
 
+      if(gControlTrafficClass.has_value()) {
+         setTrafficClass(gControlSocketTCP, tcpControlProto, *gControlTrafficClass);
+      }
       gMessageReader.registerSocket(tcpControlProto, gControlSocketTCP);
 
 #if defined(__OpenBSD__)
@@ -2154,27 +2282,87 @@ static void passiveMode(const uint16_t localPort)
                                                   true, gBindV6Only);
          if(gControlSocketTCP6 < 0) {
             LOG_FATAL
-            stdlog << format("Unable to create and bind TCP6 control socket on port %d: %s!",
-                             localPort + 1, strerror(errno)) << "\n";
+            // TRANSLATORS: Fatal error when binding IPv6 TCP control socket. Placeholders: {} 1: port number, 2: strerror() message.
+            stdlog << formatText(gettext("Unable to create and bind TCP6 control socket on port {}: {}!"),
+                                 localPort + 1, strerror(errno)) << "\n";
             LOG_END_FATAL
+         }
+         if(gControlTrafficClass.has_value()) {
+            setTrafficClass(gControlSocketTCP6, tcpControlProto, *gControlTrafficClass);
          }
          gMessageReader.registerSocket(tcpControlProto, gControlSocketTCP6);
       }
 #endif
    }
 
-   if( (gControlSocket < 0) &&
-       (gControlSocketTCP < 0)
+   // ====== Initialize QUIC control socket =================================
+#if defined(HAVE_QUIC)
+   if(gPassiveControlQUIC) {
+      if((gQUICCertificate != nullptr) && (gQUICKey != nullptr)) {
+         gControlSocketQUIC = createAndBindSocket(AF_UNSPEC, SOCK_DGRAM, IPPROTO_QUIC,
+                                                  localPort + 1,
+                                                  gLocalControlAddresses,
+                                                  (const sockaddr_union*)&gLocalControlAddressArray,
+                                                  false, gBindV6Only);
+         if(gControlSocketQUIC >= 0) {
+            if(ext_setsockopt(gControlSocketQUIC, SOL_QUIC, QUIC_SOCKOPT_ALPN,
+                              ALPN_NETPERFMETER_CONTROL, strlen(ALPN_NETPERFMETER_CONTROL)) < 0) {
+               LOG_FATAL
+               // TRANSLATORS: Error setting QUIC Application-Layer Protocol Negotiation string. Placeholders: {} 1: socket fd, 2: strerror() message.
+               stdlog << formatText(gettext("Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC control socket {}: {}!"),
+                                    gControlSocketQUIC, strerror(errno)) << "\n";
+               LOG_END_FATAL
+            }
+            if(gControlTrafficClass.has_value()) {
+               setTrafficClass(gControlSocketQUIC, IPPROTO_QUIC, *gControlTrafficClass);
+            }
+            configureQuicControlSocket(gControlSocketQUIC, gControlHBInterval, gControlHBAssocMaxRtx);
+            if(ext_listen(gControlSocketQUIC, 100) < 0) {
+               LOG_FATAL
+               // TRANSLATORS: Error putting QUIC control socket into listening mode. Placeholders: {} 1: socket descriptor, 2: strerror() message.
+               stdlog << formatText(gettext("Unable to enable listening on QUIC control socket {}: {}!"),
+                                    gControlSocketQUIC, strerror(errno)) << "\n";
+               LOG_END_FATAL
+            }
+            gMessageReader.registerSocket(IPPROTO_QUIC, gControlSocketQUIC);
+         }
+         else {
+            if( ((errno != EPROTONOSUPPORT) && (errno != EAFNOSUPPORT)) ||
+                ((gPassiveControlTCP == false) && (gControlSocket < 0)) ) {
+               LOG_FATAL
+               // TRANSLATORS: Fatal error when binding QUIC control socket. Placeholders: {} 1: port number, 2: strerror() message.
+               stdlog << formatText(gettext("Unable to create and bind QUIC control socket on port {}: {}!"),
+                                    localPort + 1, strerror(errno)) << "\n";
+               LOG_END_FATAL
+            }
+            LOG_WARNING
+            // TRANSLATORS: Warning when QUIC control channel is unavailable on the host system. Placeholders: {} 1: strerror() message, 2: port number.
+            stdlog << formatText(gettext("QUIC is unavailable ({}); disabling QUIC control socket on port {}!"),
+                                 strerror(errno), localPort + 1) << "\n";
+            LOG_END
+         }
+      }
+      else {
+         LOG_INFO
+         // TRANSLATORS: Informational note when QUIC control listener is skipped because --tls-cert and --tls-key were not given. {} is port number.
+         stdlog << formatText(gettext("QUIC requires --tls-cert and --tls-key; disabling QUIC control socket on port {}!"),
+                              localPort + 1) << "\n";
+         LOG_END
+      }
+   }
+#endif
+
+   if((gControlSocket < 0) && (gControlSocketTCP < 0)
 #if defined(__OpenBSD__)
-       && (gControlSocketTCP6 < 0)
+      && (gControlSocketTCP6 < 0)
 #endif
 #if defined(HAVE_QUIC)
-       && (gControlSocketQUIC < 0)
+      && (gControlSocketQUIC < 0)
 #endif
      ) {
       LOG_FATAL
-      stdlog << format("Unable to create any control socket on port %d!",
-                       localPort + 1) << "\n";
+      // TRANSLATORS: Fatal error when no control channel socket could be initialized in passive mode.
+      stdlog << gettext("No control channel socket is available!") << "\n";
       LOG_END_FATAL
    }
 
@@ -2193,14 +2381,16 @@ static void passiveMode(const uint16_t localPort)
                                     true, gBindV6Only);
    if(gTCPSocket < 0) {
       LOG_FATAL
-      stdlog << format("Unable to create and bind TCP socket on port %d: %s!",
-                       localPort, strerror(errno)) << "\n";
+      // TRANSLATORS: Fatal error when binding TCP data socket. Placeholders: {} 1: port number, 2: strerror() message.
+      stdlog << formatText(gettext("Unable to create and bind TCP socket on port {}: {}!"),
+                           localPort, strerror(errno)) << "\n";
       LOG_END_FATAL
    }
    if(setBufferSizes(gTCPSocket, IPPROTO_TCP, gSndBufSize, gRcvBufSize) == false) {
       LOG_FATAL
-      stdlog << format("Unable to configure buffer sizes on TCP socket %d: %s!",
-                       gTCPSocket, strerror(errno)) << "\n";
+      // TRANSLATORS: Error setting socket buffer sizes (SO_SNDBUF/SO_RCVBUF). Placeholders: {} 1: socket descriptor, 2: strerror() message.
+      stdlog << formatText(gettext("Unable to configure buffer sizes on TCP socket {}: {}!"),
+                           gTCPSocket, strerror(errno)) << "\n";
       LOG_END_FATAL
    }
 #if defined(__OpenBSD__)
@@ -2211,14 +2401,16 @@ static void passiveMode(const uint16_t localPort)
                                         true, gBindV6Only);
       if(gTCP6Socket < 0) {
          LOG_FATAL
-         stdlog << format("Unable to create and bind TCP6 socket on port %d: %s!",
-                          localPort, strerror(errno)) << "\n";
+         // TRANSLATORS: Fatal error when binding IPv6 TCP data socket. Placeholders: {} 1: port number, 2: strerror() message.
+         stdlog << formatText(gettext("Unable to create and bind TCP6 socket on port {}: {}!"),
+                              localPort, strerror(errno)) << "\n";
          LOG_END_FATAL
       }
       if(setBufferSizes(gTCP6Socket, IPPROTO_TCP, gSndBufSize, gRcvBufSize) == false) {
          LOG_FATAL
-         stdlog << format("Unable to configure buffer sizes on TCP6 socket %d: %s!",
-                          gTCP6Socket, strerror(errno)) << "\n";
+         // TRANSLATORS: Error setting IPv6 TCP socket buffer sizes. Placeholders: {} 1: socket descriptor, 2: strerror() message.
+         stdlog << formatText(gettext("Unable to configure buffer sizes on TCP6 socket {}: {}!"),
+                              gTCP6Socket, strerror(errno)) << "\n";
          LOG_END_FATAL
       }
    }
@@ -2232,15 +2424,17 @@ static void passiveMode(const uint16_t localPort)
                                       true, gBindV6Only);
    if(gMPTCPSocket < 0) {
       LOG_DEBUG
-      stdlog << format("MPTCP is unavailable (%s); disabling MPTCP socket on port %d!",
-                       strerror(errno), localPort - 1) << "\n";
+      // TRANSLATORS: Informational note when MPTCP is unavailable. Placeholders: {} 1: strerror() message, 2: port number.
+      stdlog << formatText(gettext("MPTCP is unavailable ({}); disabling MPTCP socket on port {}!"),
+                           strerror(errno), localPort - 1) << "\n";
       LOG_END
    }
    else {
       if(setBufferSizes(gMPTCPSocket, IPPROTO_MPTCP, gSndBufSize, gRcvBufSize) == false) {
          LOG_FATAL
-         stdlog << format("Unable to configure buffer sizes on MPTCP socket %d: %s!",
-                          gMPTCPSocket, strerror(errno)) << "\n";
+         // TRANSLATORS: Error setting MPTCP socket buffer sizes. Placeholders: {} 1: socket descriptor, 2: strerror() message.
+         stdlog << formatText(gettext("Unable to configure buffer sizes on MPTCP socket {}: {}!"),
+                              gMPTCPSocket, strerror(errno)) << "\n";
          LOG_END_FATAL
       }
    }
@@ -2259,8 +2453,9 @@ static void passiveMode(const uint16_t localPort)
                                     true, gBindV6Only);
    if(gUDPSocket < 0) {
       LOG_FATAL
-      stdlog << format("ERROR: Unable to create and bind UDP socket on port %d - %s!\n",
-                       localPort, strerror(errno));
+      // TRANSLATORS: Fatal error when binding UDP socket. Placeholders: {} 1: port number, 2: strerror() message.
+      stdlog << formatText(gettext("ERROR: Unable to create and bind UDP socket on port {} - {}!"),
+                           localPort, strerror(errno)) << "\n";
       LOG_END_FATAL
    }
    // NOTE: For connection-less UDP, the FlowManager takes care of the socket!
@@ -2274,8 +2469,9 @@ static void passiveMode(const uint16_t localPort)
                                         true, gBindV6Only);
       if(gUDP6Socket < 0) {
          LOG_FATAL
-         stdlog << format("ERROR: Unable to create and bind UDP6 socket on port %d - %s!\n",
-                          localPort, strerror(errno));
+         // TRANSLATORS: Fatal error when binding IPv6 UDP socket. Placeholders: {} 1: port number, 2: strerror() message.
+         stdlog << formatText(gettext("ERROR: Unable to create and bind UDP6 socket on port {} - {}!"),
+                              localPort, strerror(errno)) << "\n";
          LOG_END_FATAL
       }
       // NOTE: For connection-less UDP, the FlowManager takes care of the socket!
@@ -2291,35 +2487,39 @@ static void passiveMode(const uint16_t localPort)
                                      true, gBindV6Only);
    if(gDCCPSocket < 0) {
       LOG_INFO
-      stdlog << format("DCCP is unavailable (%s); disabling DCCP socket on port %d!",
-                       strerror(errno), localPort) << "\n";
+      // TRANSLATORS: Informational note when DCCP is unavailable. Placeholders: {} 1: strerror() message, 2: port number.
+      stdlog << formatText(gettext("DCCP is unavailable ({}); disabling DCCP socket on port {}!"),
+                           strerror(errno), localPort) << "\n";
       LOG_END
    }
    else {
       const uint32_t service[1] = { htobe32(SC_NETPERFMETER_DATA) };
       if(ext_setsockopt(gDCCPSocket, SOL_DCCP, DCCP_SOCKOPT_SERVICE, &service, sizeof(service)) < 0) {
          LOG_FATAL
-         stdlog << format("Unable to configure DCCP service code %u (DCCP_SOCKOPT_SERVICE option) on DCCP socket %d: %s!",
-                          (unsigned int)be32toh(service[0]), gDCCPSocket, strerror(errno)) << "\n";
+         // TRANSLATORS: Error setting DCCP service code. Placeholders: {} 1: service code number, 2: socket fd, 3: strerror() message.
+         stdlog << formatText(gettext("Unable to configure DCCP service code {} (DCCP_SOCKOPT_SERVICE option) on DCCP socket {}: {}!"),
+                              static_cast<unsigned int>(be32toh(service[0])), gDCCPSocket, strerror(errno)) << "\n";
          LOG_END_FATAL
       }
       if(setBufferSizes(gDCCPSocket, IPPROTO_DCCP, gSndBufSize, gRcvBufSize) == false) {
          LOG_FATAL
-         stdlog << format("Unable to configure buffer sizes on DCCP socket %d: %s!",
-                          gDCCPSocket, strerror(errno)) << "\n";
+         // TRANSLATORS: Error setting DCCP socket buffer sizes. Placeholders: {} 1: socket descriptor, 2: strerror() message.
+         stdlog << formatText(gettext("Unable to configure buffer sizes on DCCP socket {}: {}!"),
+                              gDCCPSocket, strerror(errno)) << "\n";
          LOG_END_FATAL
       }
       const int txQlen = 128;
       if(ext_setsockopt(gDCCPSocket, SOL_DCCP, DCCP_SOCKOPT_QPOLICY_TXQLEN, &txQlen, sizeof(txQlen)) < 0) {
          LOG_WARNING
-         stdlog << format("Unable to configure DCCP TX queue length %d (DCCP_SOCKOPT_QPOLICY_TXQLEN option) on DCCP socket %d: %s!",
-                          txQlen, gDCCPSocket, strerror(errno)) << "\n";
+         // TRANSLATORS: Warning message when setsockopt(DCCP_SOCKOPT_QPOLICY_TXQLEN) fails. Placeholders: {} 1: queue length in packets, 2: socket fd, 3: strerror() message.
+         stdlog << formatText(gettext("Unable to configure DCCP TX queue length {} (DCCP_SOCKOPT_QPOLICY_TXQLEN option) on DCCP socket {}: {}!"),
+                              txQlen, gDCCPSocket, strerror(errno)) << "\n";
          LOG_END
       }
    }
 #endif
 
-   // ------ QUIC -----------------------------------------------------------
+// ------ QUIC -----------------------------------------------------------
 #if defined(HAVE_QUIC)
    if((gQUICCertificate != nullptr) && (gQUICKey != nullptr)) {
       gQUICSocket = createAndBindSocket(AF_UNSPEC, SOCK_DGRAM, IPPROTO_QUIC, localPort - 1,
@@ -2327,32 +2527,43 @@ static void passiveMode(const uint16_t localPort)
       // NOTE: It is necessary to set the ALPN before enabling the listening mode!
       if(gQUICSocket < 0) {
          LOG_INFO
-         stdlog << format("QUIC is unavailable (%s); disabling QUIC socket on port %d!",
-                          strerror(errno), localPort - 1) << "\n";
+         // TRANSLATORS: Informational note when QUIC is unavailable. Placeholders: {} 1: strerror() message, 2: port number.
+         stdlog << formatText(gettext("QUIC is unavailable ({}); disabling QUIC socket on port {}!"),
+                              strerror(errno), localPort - 1) << "\n";
          LOG_END
       }
       else {
          if(ext_setsockopt(gQUICSocket, SOL_QUIC, QUIC_SOCKOPT_ALPN,
                            ALPN_NETPERFMETER_DATA, strlen(ALPN_NETPERFMETER_DATA)) < 0) {
             LOG_FATAL
-            stdlog << format("Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC socket %d: %s!",
-                             gQUICSocket, strerror(errno)) << "\n";
+            // TRANSLATORS: Error setting QUIC Application-Layer Protocol Negotiation string. Placeholders: {} 1: socket fd, 2: strerror() message.
+            stdlog << formatText(gettext("Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC socket {}: {}!"),
+                                 gQUICSocket, strerror(errno)) << "\n";
             LOG_END_FATAL
          }
          if(setBufferSizes(gQUICSocket, IPPROTO_QUIC, gSndBufSize, gRcvBufSize) == false) {
             LOG_FATAL
-            stdlog << format("Unable to configure buffer sizes on QUIC socket %d: %s!",
-                             gQUICSocket, strerror(errno)) << "\n";
+            // TRANSLATORS: Error setting QUIC socket buffer sizes. Placeholders: {} 1: socket descriptor, 2: strerror() message.
+            stdlog << formatText(gettext("Unable to configure buffer sizes on QUIC socket {}: {}!"),
+                                 gQUICSocket, strerror(errno)) << "\n";
             LOG_END_FATAL
          }
-         configureQuicKeepAlive(gQUICSocket, 15000ULL, 0ULL, true);
+         configureQuicKeepAlive(gQUICSocket, 15000U, 0U, true);
          if(ext_listen(gQUICSocket, 100) < 0) {
             LOG_FATAL
-            stdlog << format("Unable to enable listening on QUIC socket %d: %s!",
-                             gQUICSocket, strerror(errno)) << "\n";
+            // TRANSLATORS: Error putting QUIC socket into listening mode. Placeholders: {} 1: socket descriptor, 2: strerror() message.
+            stdlog << formatText(gettext("Unable to enable listening on QUIC socket {}: {}!"),
+                                 gQUICSocket, strerror(errno)) << "\n";
             LOG_END_FATAL
          }
       }
+   }
+   else {
+      LOG_INFO
+      // TRANSLATORS: Informational note when QUIC listener is skipped because --tls-cert and --tls-key were not given. {} is port number.
+      stdlog << formatText(gettext("QUIC requires --tls-cert and --tls-key; disabling QUIC socket on port {}!"),
+                           localPort - 1) << "\n";
+      LOG_END
    }
 #endif
 
@@ -2368,8 +2579,9 @@ static void passiveMode(const uint16_t localPort)
       if(ext_setsockopt(gSCTPSocket, IPPROTO_SCTP, SCTP_PRSCTP,
                         &prSctpOption, sizeof(prSctpOption)) < 0) {
          LOG_WARNING
-         stdlog << format("Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket %d: %s!",
-                          gSCTPSocket, strerror(errno)) << "\n";
+         // TRANSLATORS: Warning when enabling PR-SCTP fails. Placeholders: {} 1: socket fd, 2: strerror() message.
+         stdlog << formatText(gettext("Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"),
+                              gSCTPSocket, strerror(errno)) << "\n";
          LOG_END
       }
 #endif
@@ -2382,8 +2594,9 @@ static void passiveMode(const uint16_t localPort)
       if(ext_setsockopt(gSCTPSocket, IPPROTO_SCTP, SCTP_INITMSG,
                         &initmsg, sizeof(initmsg)) < 0) {
          LOG_FATAL
-         stdlog << format("Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket %d: %s!",
-                          gSCTPSocket, strerror(errno)) << "\n";
+         // TRANSLATORS: Error setting SCTP stream parameters. Placeholders: {} 1: socket fd, 2: strerror() message.
+         stdlog << formatText(gettext("Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"),
+                              gSCTPSocket, strerror(errno)) << "\n";
          LOG_END_FATAL
       }
 
@@ -2394,23 +2607,26 @@ static void passiveMode(const uint16_t localPort)
       events.sctp_association_event = 1;
       if(ext_setsockopt(gSCTPSocket, IPPROTO_SCTP, SCTP_EVENTS, &events, sizeof(events)) < 0) {
          LOG_FATAL
-         stdlog << format("Unable to configure events (SCTP_EVENTS option) on SCTP socket %d: %s!",
-                          gSCTPSocket, strerror(errno)) << "\n";
+         // TRANSLATORS: Error subscribing to SCTP notification events. Placeholders: {} 1: socket fd, 2: strerror() message.
+         stdlog << formatText(gettext("Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"),
+                              gSCTPSocket, strerror(errno)) << "\n";
          LOG_END_FATAL
       }
 
       // ------ Set SCTP buffer sizes ---------------------------------------
       if(setBufferSizes(gSCTPSocket, IPPROTO_SCTP, gSndBufSize, gRcvBufSize) == false) {
          LOG_FATAL
-         stdlog << format("Unable to configure buffer sizes on SCTP socket %d: %s!",
-                          gSCTPSocket, strerror(errno)) << "\n";
+         // TRANSLATORS: Error setting SCTP socket buffer sizes. Placeholders: {} 1: socket descriptor, 2: strerror() message.
+         stdlog << formatText(gettext("Unable to configure buffer sizes on SCTP socket {}: {}!"),
+                              gSCTPSocket, strerror(errno)) << "\n";
          LOG_END_FATAL
       }
 
       if(ext_listen(gSCTPSocket, 10) < 0) {
          LOG_FATAL
-         stdlog << format("Unable to enable listening on SCTP socket %d: %s!",
-                          gSCTPSocket, strerror(errno)) << "\n";
+         // TRANSLATORS: Error putting SCTP socket into listening mode. Placeholders: {} 1: socket descriptor, 2: strerror() message.
+         stdlog << formatText(gettext("Unable to enable listening on SCTP socket {}: {}!"),
+                              gSCTPSocket, strerror(errno)) << "\n";
          LOG_END_FATAL
       }
 
@@ -2423,15 +2639,15 @@ static void passiveMode(const uint16_t localPort)
 #endif
           ) ) {
          LOG_FATAL
-         stdlog << format("Unable to create and bind SCTP socket on port %d: %s!",
-                          localPort, strerror(errno)) << "\n";
+         // TRANSLATORS: Fatal error when binding SCTP data socket. Placeholders: {} 1: port number, 2: strerror() message.
+         stdlog << formatText(gettext("Unable to create and bind SCTP socket on port {}: {}!"),
+                              localPort, strerror(errno)) << "\n";
          LOG_END_FATAL
       }
    }
 #endif
 
    // ====== Print status ===================================================
-   LOG_INFO
    std::string controlProtocols;
 #if defined(HAVE_SCTP)
    if(gControlSocket >= 0) {
@@ -2482,47 +2698,59 @@ static void passiveMode(const uint16_t localPort)
    }
 #endif
    if(dataProtocols2.size() > 0) {
-      dataProtocols2 = format(", and %s on port %u",
-                              dataProtocols2.c_str(), localPort - 1);
+      // TRANSLATORS: Append clause for additional listening ports (e.g. ", and MPTCP on port 8999"). Placeholders: {} 1: protocol list, 2: port number.
+      dataProtocols2 = formatText(gettext(", and {} on port {}"), dataProtocols2.c_str(), localPort - 1);
    }
-   stdlog << format("Passive Mode: Waiting for incoming connections:\n"
-                    " - Control Channel = %s on port %u\n"
-                    " - Data Channel    = %s on port %u%s\n",
-                    controlProtocols.c_str(), localPort + 1,
-                    dataProtocols1.c_str(), localPort,
-                    dataProtocols2.c_str());
+   LOG_INFO
+   {
+      PropertyFormatter formatter = makePropertyFormatter();
+      // TRANSLATORS: Passive mode startup summary banner.
+      formatter.addLine(0, gettext("Passive Mode: Waiting for incoming connections:"));
+      // TRANSLATORS: Passive mode control channel label.
+      formatter.add(1, gettext("Control Channel"),
+                    // TRANSLATORS: Passive mode control channel status value. Placeholders: {} 1: protocol name(s), 2: port number.
+                    formatText(gettext("{} on port {}"), controlProtocols, localPort + 1));
+      // TRANSLATORS: Passive mode data channel label.
+      formatter.add(1, gettext("Data Channel"),
+                    // TRANSLATORS: Passive mode data channel status value. Placeholders: {} 1: primary protocols, 2: base port, 3: secondary protocol append clause.
+                    formatText(gettext("{} on port {}{}"), dataProtocols1, localPort, dataProtocols2));
+      stdlog << formatter;
+   }
    LOG_END
    LOG_TRACE
-   stdlog << "Sockets:\n"
-          << "- SCTP Control = " << gControlSocket     << "\n"
-          << "- TCP Control  = " << gControlSocketTCP  << "\n"
+   {
+      PropertyFormatter formatter = makePropertyFormatter();
+      formatter.addLine(0, "Sockets:");
+      formatter.add(1, "SCTP Control", std::to_string(gControlSocket));
+      formatter.add(1, "TCP Control",  std::to_string(gControlSocketTCP));
 #if defined(__OpenBSD__)
-          << "- TCP6 Control = " << gControlSocketTCP6 << "\n"
+      formatter.add(1, "TCP6 Control", std::to_string(gControlSocketTCP6));
 #endif
 #if defined(HAVE_QUIC)
-          << "- QUIC Control = " << gControlSocketQUIC << "\n"
+      formatter.add(1, "QUIC Control", std::to_string(gControlSocketQUIC));
 #endif
-          << "- TCP Data     = " << gTCPSocket         << "\n"
+      formatter.add(1, "TCP Data",     std::to_string(gTCPSocket));
 #if defined(__OpenBSD__)
-          << "- TCP6 Data    = " << gTCP6Socket        << "\n"
+      formatter.add(1, "TCP6 Data",    std::to_string(gTCP6Socket));
 #endif
 #if defined(HAVE_MPTCP)
-          << "- MPTCP Data   = " << gMPTCPSocket       << "\n"
+      formatter.add(1, "MPTCP Data",   std::to_string(gMPTCPSocket));
 #endif
-          << "- UDP Data     = " << gUDPSocket         << "\n"
+      formatter.add(1, "UDP Data",     std::to_string(gUDPSocket));
 #if defined(__OpenBSD__)
-          << "- UDP6 Data    = " << gUDP6Socket        << "\n"
+      formatter.add(1, "UDP6 Data",    std::to_string(gUDP6Socket));
 #endif
 #if defined(HAVE_SCTP)
-          << "- SCTP Data    = " << gSCTPSocket        << "\n"
+      formatter.add(1, "SCTP Data",    std::to_string(gSCTPSocket));
 #endif
 #if defined(HAVE_DCCP)
-          << "- DCCP Data    = " << gDCCPSocket        << "\n"
+      formatter.add(1, "DCCP Data",    std::to_string(gDCCPSocket));
 #endif
 #if defined(HAVE_QUIC)
-          << "- QUIC Data    = " << gQUICSocket        << "\n"
+      formatter.add(1, "QUIC Data",    std::to_string(gQUICSocket));
 #endif
-          ;
+      stdlog << formatter;
+   }
    LOG_END
 
 
@@ -2558,8 +2786,8 @@ static void passiveMode(const uint16_t localPort)
 
    FlowManager::getFlowManager()->configureDisplay(gDisplayEnabled);
 
-   const unsigned long long stopAt = (gRuntime > 0) ?
-      (getMicroTime() + (unsigned long long)rint(gRuntime * 1000000.0)) : ~0ULL;
+   const uint64_t stopAt = (gRuntime > 0) ?
+      (getMonotonicMicroTime().value + static_cast<uint64_t>(rint(gRuntime * 1000000.0))) : ~0ULL;
    while( (!breakDetected()) && (!gStopTimeReached) ) {
       mainLoop(false, stopAt);
    }
@@ -2633,7 +2861,8 @@ static void activeMode(const char* remoteEndpoint)
    sockaddr_union remoteAddress;
    if(string2address(remoteEndpoint, &remoteAddress) == false) {
       LOG_FATAL
-      std::cerr << format("ERROR: Invalid remote address %s!", remoteEndpoint) << "\n";
+      // TRANSLATORS: Error message when target remote endpoint string cannot be parsed. {} is the endpoint string.
+      std::cerr << formatText(gettext("ERROR: Invalid remote address {}!"), remoteEndpoint) << "\n";
       LOG_END_FATAL
    }
    if(getPort(&remoteAddress.sa) < 2) {
@@ -2670,14 +2899,29 @@ static void activeMode(const char* remoteEndpoint)
    }
 
    LOG_INFO
-   stdlog << "Active Mode:\n"
-          << "- Measurement ID  = " << format("$%llx", measurementID) << "\n"
-          << "- Remote Address  = ";
-   printAddress(stdlog, &remoteAddress.sa, true);
-   stdlog << "\n"
-          << "- Control Address = ";
-   printAddress(stdlog, &controlAddress.sa, true);
-   stdlog << " - connecting via " << controlProtocol << " ...\n";
+   {
+      PropertyFormatter formatter = makePropertyFormatter();
+      // TRANSLATORS: Header for active mode test execution.
+      formatter.addLine(0, gettext("Active Mode:"));
+      // TRANSLATORS: Active mode display label for hexadecimal measurement ID.
+      formatter.add(1, gettext("Measurement ID"),
+                    // TRANSLATORS: Hexadecimal measurement ID format (e.g. "$1a2b3c4d"). Placeholder: {:x} is hex measurement ID.
+                    formatText(gettext("${:x}"), measurementID));
+
+      std::ostringstream remoteAddrStream;
+      printAddress(remoteAddrStream, &remoteAddress.sa, true);
+      // TRANSLATORS: Active mode display label for remote target address.
+      formatter.add(1, gettext("Remote Address"), remoteAddrStream.str());
+
+      std::ostringstream controlAddrStream;
+      printAddress(controlAddrStream, &controlAddress.sa, true);
+      // TRANSLATORS: Status indication while establishing control channel. {} is protocol name (SCTP, TCP, MPTCP, QUIC).
+      controlAddrStream << formatText(gettext(" - connecting via {} ..."), controlProtocol);
+      // TRANSLATORS: Active mode display label for remote control address.
+      formatter.add(1, gettext("Control Address"), controlAddrStream.str());
+
+      stdlog << formatter;
+   }
    LOG_END
 
    // ====== Initialize control socket ======================================
@@ -2691,10 +2935,12 @@ static void activeMode(const char* remoteEndpoint)
                                         false, gBindV6Only);
    if(gControlSocket < 0) {
       LOG_FATAL
-      stdlog << format("Unable to create and bind control socket: %s!",
-                       strerror(errno)) << "\n";
+      // TRANSLATORS: Fatal error when creating active control socket. Placeholders: {} 1: protocol name, 2: strerror() message.
+      stdlog << formatText(gettext("Unable to create and bind {} control socket: {}!"),
+                           controlProtocol, strerror(errno)) << "\n";
       if( (gActiveControlProtocol == IPPROTO_SCTP) && (errno == EPROTONOSUPPORT) ) {
-         stdlog << "SCTP is not available => Try -y|--control-over-tcp for control over TCP!\n";
+         // TRANSLATORS: Hint suggesting TCP control channel when SCTP kernel support is unavailable.
+         stdlog << gettext("SCTP is not available => Try -y|--control-over-tcp for control over TCP!") << "\n";
       }
       LOG_END_FATAL
    }
@@ -2709,28 +2955,37 @@ static void activeMode(const char* remoteEndpoint)
       }
       else if(errno != ENOENT) {
          LOG_FATAL
-         stdlog << format("Unable to configure default send parameters (SCTP_DEFAULT_SEND_PARAM option) on SCTP control socket %d: %s!",
-                          gControlSocket, strerror(errno)) << "\n";
+         // TRANSLATORS: Error configuring SCTP default send parameters. Placeholders: {} 1: socket fd, 2: strerror() message.
+         stdlog << formatText(gettext("Unable to configure default send parameters (SCTP_DEFAULT_SEND_PARAM option) on SCTP control socket {}: {}!"),
+                              gControlSocket, strerror(errno)) << "\n";
          LOG_END_FATAL
       }
    }
 #endif
 #if defined(HAVE_QUIC)
    if(gActiveControlProtocol == IPPROTO_QUIC) {
-      if(!configureQuicControlSocket(gControlSocket, gControlHBInterval, gControlHBAssocMaxRtx)) {
-         LOG_WARNING
-         stdlog << format("Unable to configure idle timeout on QUIC control socket %d: %s!",
-                          gControlSocket, strerror(errno)) << "\n";
-         LOG_END
-      }
+      configureQuicControlSocket(gControlSocket, gControlHBInterval, gControlHBAssocMaxRtx);
    }
 #endif
+   if(!applyControlQoS(gControlSocket, gActiveControlProtocol, &controlAddress, false,
+                       gControlHasFlowLabel, gControlFlowLabelAddr, gControlFlowLabelValue)) {
+      ext_close(gControlSocket);
+      finishLogging();
+      std::exit(1);
+   }
+   if((gControlFlowLabel.Mode == FlowLabelMode::Explicit) &&
+      (controlAddress.sa.sa_family == AF_INET6) &&
+      (!IN6_IS_ADDR_V4MAPPED(&controlAddress.in6.sin6_addr))) {
+      controlAddress.in6.sin6_flowinfo = htobe32(gControlFlowLabel.Label & 0x000fffffU);
+   }
    if(ext_connect(gControlSocket, &controlAddress.sa, getSocklen(&controlAddress.sa)) < 0) {
       LOG_FATAL
-      stdlog << format("Unable to establish control association: %s!",
-                       strerror(errno)) << "\n";
+      // TRANSLATORS: Fatal error when connecting to remote control endpoint. Placeholders: {} 1: protocol name, 2: strerror() message.
+      stdlog << formatText(gettext("Unable to establish {} control association: {}!"),
+                           controlProtocol, strerror(errno)) << "\n";
       if(gActiveControlProtocol == IPPROTO_SCTP) {
-         stdlog << "Note: Try -y|--control-over-tcp for control over TCP in case of NAT traversal or restrictive firewalls!\n";
+         // TRANSLATORS: Troubleshooting suggestion for SCTP connection failures behind NAT/firewalls.
+         stdlog << gettext("Note: Try -y|--control-over-tcp for control over TCP in case of NAT traversal or restrictive firewalls!") << "\n";
       }
       LOG_END_FATAL
    }
@@ -2741,20 +2996,26 @@ static void activeMode(const char* remoteEndpoint)
       sinfo.sinfo_ppid = htobe32(PPID_NETPERFMETER_CONTROL);
       if(ext_setsockopt(gControlSocket, IPPROTO_SCTP, SCTP_DEFAULT_SEND_PARAM, &sinfo, sizeof(sinfo)) < 0) {
          LOG_FATAL
-         stdlog << format("Unable to configure default send parameters (SCTP_DEFAULT_SEND_PARAM option) on SCTP control socket %d: %s!",
-                          gControlSocket, strerror(errno)) << "\n";
+         // TRANSLATORS: Error configuring SCTP default send parameters. Placeholders: {} 1: socket fd, 2: strerror() message.
+         stdlog << formatText(gettext("Unable to configure default send parameters (SCTP_DEFAULT_SEND_PARAM option) on SCTP control socket {}: {}!"),
+                              gControlSocket, strerror(errno)) << "\n";
          LOG_END_FATAL
       }
    }
 #endif
 #if defined(HAVE_QUIC)
    if(gActiveControlProtocol == IPPROTO_QUIC) {
-      if(quicClientHandshake(gControlSocket,
-                             ALPN_NETPERFMETER_CONTROL, gQUICHostname, gQUICCA,
-                             gQUICCertificate, gQUICKey,
-                             nullptr, 0, nullptr, nullptr) != 0) {
+      QuicTlsConfig tlsConfig;
+      tlsConfig.alpn     = ALPN_NETPERFMETER_CONTROL;
+      tlsConfig.hostname = gQUICHostname;
+      tlsConfig.caFile   = gQUICCA;
+      tlsConfig.certFile = gQUICCertificate;
+      tlsConfig.keyFile  = gQUICKey;
+
+      if(quicClientHandshake(gControlSocket, tlsConfig) != 0) {
          LOG_FATAL
-         stdlog << "Unable to establish QUIC control session!" << "\n";
+         // TRANSLATORS: Fatal error when QUIC TLS handshake fails on active control connection.
+         stdlog << gettext("Unable to complete QUIC handshake on control connection!") << "\n";
          LOG_END_FATAL
       }
       quicRegisterControlSocket(gControlSocket, true);
@@ -2763,39 +3024,10 @@ static void activeMode(const char* remoteEndpoint)
 #endif
 #if defined(HAVE_SCTP)
    if(gActiveControlProtocol == IPPROTO_SCTP) {
-      sctp_paddrparams paddrparams;
-      memset(&paddrparams, 0, sizeof(paddrparams));
-      paddrparams.spp_assoc_id          = SCTP_FUTURE_ASSOC;
-      paddrparams.spp_address.ss_family = controlAddress.sa.sa_family;
-      if(gControlHBInterval == 0) {
-#if defined(SPP_HB_DISABLE)
-         paddrparams.spp_flags          = SPP_HB_DISABLE;
-#endif
-      }
-      else {
-#if defined(SPP_HB_ENABLE)
-         paddrparams.spp_flags          = SPP_HB_ENABLE;
-#endif
-         paddrparams.spp_hbinterval     = gControlHBInterval;
-      }
-      paddrparams.spp_pathmaxrxt        = gControlHBPathMaxRtx;
-      if(ext_setsockopt(gControlSocket, IPPROTO_SCTP, SCTP_PEER_ADDR_PARAMS, &paddrparams, sizeof(paddrparams)) < 0) {
-         LOG_WARNING
-         stdlog << format("Unable to enable heartbeats (SCTP_PEER_ADDR_PARAMS option) on SCTP control socket %d: %s!",
-                          gControlSocket, strerror(errno)) << "\n";
-         LOG_END
-      }
-
-      sctp_assocparams assocparams;
-      memset(&assocparams, 0, sizeof(assocparams));
-      assocparams.sasoc_assoc_id   = SCTP_FUTURE_ASSOC;
-      assocparams.sasoc_asocmaxrxt = gControlHBAssocMaxRtx;
-      if(ext_setsockopt(gControlSocket, IPPROTO_SCTP, SCTP_ASSOCINFO, &assocparams, sizeof(assocparams)) < 0) {
-         LOG_WARNING
-         stdlog << format("Unable to configure retransmissions (SCTP_ASSOCINFO option) on SCTP control socket %d: %s!",
-                          gControlSocket, strerror(errno)) << "\n";
-         LOG_END
-      }
+      configureSCTPHeartbeats(gControlSocket, SCTP_CURRENT_ASSOC, &controlAddress,
+                              std::optional<uint32_t>(gControlHBInterval),
+                              std::optional<uint32_t>(gControlHBPathMaxRtx),
+                              std::optional<uint32_t>(gControlHBAssocMaxRtx));
    }
    else
 #endif
@@ -2807,14 +3039,10 @@ static void activeMode(const char* remoteEndpoint)
        (gActiveControlProtocol == IPPROTO_MPTCP)
 #endif
      ) {
-      if(!configureTCPControlSocket(gControlSocket
-#if defined(HAVE_MPTCP)
-                                    , (gActiveControlProtocol == IPPROTO_MPTCP)
-#endif
-                                   )) {
+      if(!configureTCPControlSocket(gControlSocket, gActiveControlProtocol)) {
          ext_close(gControlSocket);
          finishLogging();
-         exit(1);
+         std::exit(1);
       }
    }
 
@@ -2828,17 +3056,15 @@ static void activeMode(const char* remoteEndpoint)
    // ====== Handle command-line parameters =================================
 
    // ------ Create and register pre-validated flows ------------------------
-   for(std::vector<std::vector<ParsedFlowSpec> >::const_iterator assocIt = gParsedAssocSpecs.begin();
-       assocIt != gParsedAssocSpecs.end(); ++assocIt) {
-      const std::vector<ParsedFlowSpec>& parsedStreams = *assocIt;
+   for(const std::vector<ParsedFlowSpec>& parsedStreams : gParsedAssocSpecs) {
       Flow* lastFlow = nullptr;
-      for(std::vector<ParsedFlowSpec>::const_iterator flowIt = parsedStreams.begin();
-          flowIt != parsedStreams.end(); ++flowIt) {
-         lastFlow = createFlow(lastFlow, *flowIt, measurementID, remoteAddress);
-         if(!performNetPerfMeterAddFlow(&gMessageReader, gControlSocket, lastFlow)) {
+      for(const ParsedFlowSpec& parsedFlow : parsedStreams) {
+         lastFlow = createFlow(lastFlow, parsedFlow, measurementID, remoteAddress);
+         if(!performNetPerfMeterAddFlow(&gMessageReader, gControlSocket, lastFlow, gVectorFileFormat)) {
             FlowManager::getFlowManager()->removeAllMeasurements(gControlSocket);
             LOG_FATAL
-            stdlog << "ERROR: Unable to add flow to remote node!\n";
+            // TRANSLATORS: Fatal error when sending ADD_FLOW command to passive peer over control channel.
+            stdlog << gettext("ERROR: Unable to add flow to remote node!") << "\n";
             LOG_END_FATAL
          }
          LOG_TRACE
@@ -2855,16 +3081,20 @@ static void activeMode(const char* remoteEndpoint)
                                 gActiveNodeName, gPassiveNodeName,
                                 gConfigName,
                                 gVectorNamePattern, gVectorFileFormat,
-                                gScalarNamePattern, gScalarFileFormat)) {
+                                gScalarNamePattern, gScalarFileFormat,
+                                gControlTrafficClass, gControlFlowLabel,
+                                gControlHBInterval, gControlHBPathMaxRtx,
+                                gControlHBAssocMaxRtx)) {
       LOG_FATAL
-      stdlog << "ERROR: Unable to start measurement!\n";
+      // TRANSLATORS: Fatal error when sending START command to passive peer over control channel.
+      stdlog << gettext("ERROR: Unable to start measurement!") << "\n";
       LOG_END_FATAL
    }
 
 
    // ====== Main loop ======================================================
-   const unsigned long long stopAt = (gRuntime > 0) ?
-      (getMicroTime() + (unsigned long long)rint(gRuntime * 1000000.0)) : ~0ULL;
+   const uint64_t stopAt = (gRuntime > 0) ?
+      (getMonotonicMicroTime().value + static_cast<uint64_t>(rint(gRuntime * 1000000.0))) : ~0ULL;
    signal(SIGPIPE, SIG_IGN);
    installBreakDetector();
 
@@ -2872,7 +3102,8 @@ static void activeMode(const char* remoteEndpoint)
    FlowManager::getFlowManager()->configureDisplay(gDisplayEnabled);
    while( (!breakDetected()) && (!gStopTimeReached) ) {
       if(!mainLoop(true, stopAt)) {
-         std::cout << "\n" << "*** Aborted ***\n";
+         // TRANSLATORS: Notification when measurement is aborted due to error or break.
+         std::cout << "\n" << gettext("*** Aborted ***") << "\n";
          controlChannelBroken = true;
          break;
       }
@@ -2886,7 +3117,8 @@ static void activeMode(const char* remoteEndpoint)
 
    // ====== Stop measurement ===============================================
    LOG_INFO
-   stdlog << "Shutdown" << "\n";
+   // TRANSLATORS: Log notification indicating measurement shutdown sequence.
+   stdlog << gettext("Shutdown") << "\n";
    LOG_END
    if(controlChannelBroken ||
       !performNetPerfMeterStop(&gMessageReader, gControlSocket, measurementID)) {
@@ -2896,20 +3128,30 @@ static void activeMode(const char* remoteEndpoint)
       }
 #endif
       if(gControlSocket >= 0) {
+         if(gControlHasFlowLabel) {
+            releaseFlowLabel(gControlSocket, gControlFlowLabelAddr, gControlFlowLabelValue);
+            gControlHasFlowLabel = false;
+         }
          gMessageReader.deregisterSocket(gControlSocket);
          ext_close(gControlSocket);
          gControlSocket = -1;
       }
       LOG_FATAL
-      stdlog << "Unable to stop measurement and download the results!\n";
+      // TRANSLATORS: Fatal error when STOP command or result retrieval fails.
+      stdlog << gettext("Unable to stop measurement and download the results!") << "\n";
       LOG_END_FATAL
    }
+
 #if defined(HAVE_QUIC)
    if(gActiveControlProtocol == IPPROTO_QUIC) {
       quicDeregisterControlSocket(gControlSocket);
    }
 #endif
    if(gControlSocket >= 0) {
+      if(gControlHasFlowLabel) {
+         releaseFlowLabel(gControlSocket, gControlFlowLabelAddr, gControlFlowLabelValue);
+         gControlHasFlowLabel = false;
+      }
       gMessageReader.deregisterSocket(gControlSocket);
       ext_close(gControlSocket);
       gControlSocket = -1;
@@ -2921,6 +3163,33 @@ static void activeMode(const char* remoteEndpoint)
 // ###### Main program ######################################################
 int main(int argc, char** argv)
 {
+   // ====== Initialise locale support ======================================
+   if(std::setlocale(LC_ALL, "") == nullptr) {
+      std::setlocale(LC_ALL, "C.UTF-8");
+   }
+   std::setlocale(LC_NUMERIC, "C");   // Use "." for fractional numbers!
+
+   // ====== Initialise i18n support ========================================
+#if defined(ENABLE_NLS)
+#if !defined(_WIN32)
+   const char* textdomaindir     = std::getenv("TEXTDOMAINDIR");
+#else
+   char*       textdomaindir     = nullptr;
+   size_t      textdomaindirsize = 0;
+   _dupenv_s(&textdomaindir, &textdomaindirsize, "TEXTDOMAINDIR");
+#endif
+   bindtextdomain("netperfmeter",
+                  ( ((textdomaindir) && (textdomaindir[0] != 0x00)) ?
+                       textdomaindir : PROJECT_LOCALEDIR ));
+#if defined(_WIN32)
+   if(textdomaindir) {
+       free(textdomaindir);
+   }
+#endif
+   bind_textdomain_codeset("netperfmeter", "UTF-8");
+   textdomain("netperfmeter");
+#endif
+
    // ====== Handle parameters ==============================================
    handleGlobalParameters(argc, argv);
    if(argc - optind != 1) {
@@ -2931,7 +3200,8 @@ int main(int argc, char** argv)
    const bool         inPassiveMode = (localPort >= 1) && (localPort < 65535);
    if(!inPassiveMode) {
       if(gAssocSpecs.size() < 1) {
-         std::cerr << "ERROR: No flows specified!\n";
+         // TRANSLATORS: Error message when running in active mode without specifying any flows.
+         std::cerr << gettext("ERROR: No flows specified!") << "\n";
          return 1;
       }
       parseAndValidateFlowSpecs();
@@ -2940,10 +3210,11 @@ int main(int argc, char** argv)
    // ====== Start logging ==================================================
    beginLogging();
    LOG_INFO
-   stdlog << "Network Performance Meter " << NETPERFMETER_VERSION
-          << " in "
-          << ((inPassiveMode == true) ? "Passive Mode" : "Active Mode")
-          << "\n";
+   // TRANSLATORS: Main startup banner. Placeholders: {} 1: package version, 2: operational mode ("Active Mode" or "Passive Mode").
+   stdlog << formatText(gettext("Network Performance Meter {} in {}"),
+                        PROJECT_VERSION,
+                        inPassiveMode ? /* TRANSLATORS: Operational mode label for receiver/server instance. */ gettext("Passive Mode")
+                                      : /* TRANSLATORS: Operational mode label for sender/client instance. */   gettext("Active Mode")) << "\n";
    LOG_END
 
    // ====== Run active or passive instance =================================

@@ -1229,151 +1229,135 @@ case "${SCENARIO}" in
         stop_and_check_server
         ;;
 
-    # 5d. Mid-measurement 3-stream QUIC data disconnect while TCP control stays open (no poll spin)
+    # 5d. Mid-measurement 3-stream QUIC data blackhole timeout while TCP control stays open (no poll spin)
     multistream_quic_data_eof_no_spin)
         generate_ca_and_certs "qdeof"
 
-        # Bind QUIC data on 127.0.0.1:(PORT-1) and TCP control on [::1]:(PORT+1) so a
-        # delayed-close TCP proxy on 127.0.0.1:(PORT+1) holds the server's control socket
-        # open for 2.0s after the 3-stream QUIC client terminates mid-transfer.
         "${NETPERFMETER}" "${PORT}" -control-over-tcp -no-control-over-sctp -no-control-over-quic \
-            -L 127.0.0.1 -l ::1 --loglevel 1 \
+            --loglevel 1 \
             --tls-key "${TMP_DIR}/qdeof_srv.key" \
             --tls-cert "${TMP_DIR}/qdeof_srv.crt" \
             --tls-ca "${TMP_DIR}/qdeof_ca.crt" \
             >"${TMP_DIR}/server.log" 2>&1 &
         SERVER_PID=$!
 
-        if ! wait_for_listener "::1" "${CONTROL_PORT}" "tcp" 5; then
+        if ! wait_for_listener "${ADDRESS}" "${CONTROL_PORT}" "tcp" 5; then
             exit 1
         fi
 
+        PROXY_BASE_PORT=$((PORT + 4))
+        PROXY_QUIC_PORT=$((PROXY_BASE_PORT - 1))
+        PROXY_CTRL_PORT=$((PROXY_BASE_PORT + 1))
+        SERVER_QUIC_PORT=$((PORT - 1))
+
+        # Relay TCP control throughout the 5s run, and blackhole QUIC 3-stream data
+        # after 1.0s so the 1.2s QUIC data max_idle_timeout fires mid-measurement!
         perl -MIO::Socket::IP -MIO::Select -MTime::HiRes=time -e '
             use strict;
             use warnings;
 
-            my ($ctrl_port) = @ARGV;
-            my $ctrl_srv = IO::Socket::IP->new(
-                LocalHost => "127.0.0.1", LocalPort => $ctrl_port,
-                Proto => "tcp", Listen => 5, ReuseAddr => 1
-            ) or die "ctrl listen: $!";
-            $ctrl_srv->blocking(0);
+            my ($host, $q_lport, $q_tport, $c_lport, $c_tport) = @ARGV;
 
-            my $sel = IO::Select->new($ctrl_srv);
-            my (%cli_to_srv, %srv_to_cli, @delayed_close);
+            my $ctrl_srv = IO::Socket::IP->new(
+                LocalHost => $host, LocalPort => $c_lport,
+                Proto => "tcp", Listen => 5, ReuseAddr => 1
+            ) or die "tcp listen: $!";
+            my $quic_listen = IO::Socket::IP->new(
+                LocalHost => $host, LocalPort => $q_lport,
+                Proto => "udp", ReuseAddr => 1
+            ) or die "udp quic listen: $!";
+
+            $ctrl_srv->blocking(0);
+            $quic_listen->blocking(0);
+
+            my $sel = IO::Select->new($ctrl_srv, $quic_listen);
+            my (%tcp_peer, %cli_to_up, %up_to_cli);
+            my $blackhole_at;
 
             while (1) {
                 my @ready = $sel->can_read(0.1);
                 my $now = time();
-                @delayed_close = grep {
-                    my ($srv_sock, $close_at) = @$_;
-                    if ($now >= $close_at) {
-                        $sel->remove($srv_sock);
-                        close($srv_sock);
-                        0;
-                    } else { 1; }
-                } @delayed_close;
+                my $blackhole = (defined($blackhole_at) && $now >= $blackhole_at) ? 1 : 0;
 
                 for my $fh (@ready) {
                     if ($fh == $ctrl_srv) {
                         my $cli = $ctrl_srv->accept();
                         next unless $cli;
-                        my $srv = IO::Socket::IP->new(
-                            PeerHost => "::1", PeerPort => $ctrl_port, Proto => "tcp"
+                        my $dst = IO::Socket::IP->new(
+                            PeerHost => $host, PeerPort => $c_tport, Proto => "tcp"
                         );
-                        if (!$srv) { close($cli); next; }
+                        if (!$dst) { close($cli); next; }
                         $cli->blocking(0);
-                        $srv->blocking(0);
-                        $cli_to_srv{$cli} = $srv;
-                        $srv_to_cli{$srv} = $cli;
-                        $sel->add($cli, $srv);
+                        $dst->blocking(0);
+                        $tcp_peer{$cli} = $dst;
+                        $tcp_peer{$dst} = $cli;
+                        $sel->add($cli, $dst);
                     }
-                    elsif (exists $cli_to_srv{$fh}) {
-                        my $srv = $cli_to_srv{$fh};
+                    elsif (exists $tcp_peer{$fh}) {
+                        my $dst = $tcp_peer{$fh};
                         my $buf = "";
                         my $n = sysread($fh, $buf, 65536);
                         if (!defined($n) || $n <= 0) {
-                            $sel->remove($fh);
-                            delete $cli_to_srv{$fh};
-                            delete $srv_to_cli{$srv};
-                            close($fh);
-                            push @delayed_close, [$srv, $now + 2.0];
+                            $sel->remove($fh, $dst);
+                            delete $tcp_peer{$fh}; delete $tcp_peer{$dst};
+                            close($fh); close($dst);
                             next;
                         }
                         my $off = 0;
                         while ($off < length($buf)) {
-                            my $w = syswrite($srv, $buf, length($buf) - $off, $off);
+                            my $w = syswrite($dst, $buf, length($buf) - $off, $off);
                             last unless defined $w;
                             $off += $w;
                         }
                     }
-                    elsif (exists $srv_to_cli{$fh}) {
-                        my $cli = $srv_to_cli{$fh};
+                    elsif ($fh == $quic_listen) {
                         my $buf = "";
-                        my $n = sysread($fh, $buf, 65536);
-                        if (!defined($n) || $n <= 0) {
-                            $sel->remove($fh, $cli);
-                            delete $srv_to_cli{$fh};
-                            delete $cli_to_srv{$cli};
-                            close($fh); close($cli);
-                            next;
+                        my $sender = recv($quic_listen, $buf, 65536, 0);
+                        next unless defined($sender) && !$blackhole;
+                        my $up = $cli_to_up{$sender};
+                        if (!$up) {
+                            $up = IO::Socket::IP->new(
+                                PeerHost => $host, PeerPort => $q_tport, Proto => "udp"
+                            ) or next;
+                            $up->blocking(0);
+                            $cli_to_up{$sender} = $up;
+                            $up_to_cli{$up}     = $sender;
+                            $sel->add($up);
+                            $blackhole_at = $now + 1.0 unless defined $blackhole_at;
                         }
-                        my $off = 0;
-                        while ($off < length($buf)) {
-                            my $w = syswrite($cli, $buf, length($buf) - $off, $off);
-                            last unless defined $w;
-                            $off += $w;
-                        }
+                        send($up, $buf, 0);
+                    }
+                    elsif (exists $up_to_cli{$fh}) {
+                        my $buf = "";
+                        my $s = recv($fh, $buf, 65536, 0);
+                        next unless defined($s) && !$blackhole;
+                        send($quic_listen, $buf, 0, $up_to_cli{$fh});
                     }
                 }
             }
-        ' "${CONTROL_PORT}" >"${TMP_DIR}/relay.log" 2>&1 &
+        ' "${ADDRESS}" "${PROXY_QUIC_PORT}" "${SERVER_QUIC_PORT}" "${PROXY_CTRL_PORT}" "${CONTROL_PORT}" \
+            >"${TMP_DIR}/relay.log" 2>&1 &
         RELAY_PID=$!
 
-        if ! wait_for_listener "127.0.0.1" "${CONTROL_PORT}" "tcp" 5; then
+        if ! wait_for_listener "${ADDRESS}" "${PROXY_CTRL_PORT}" "tcp" 5; then
             exit 1
         fi
 
-        "${NETPERFMETER}" "127.0.0.1:${PORT}" -control-over-tcp \
+        CLIENT_RC=0
+        "${NETPERFMETER}" "${TARGET}:${PROXY_BASE_PORT}" -control-over-tcp \
             --tls-hostname localhost \
             --tls-ca "${TMP_DIR}/qdeof_ca.crt" \
             --tls-key "${TMP_DIR}/qdeof_cli.key" \
             --tls-cert "${TMP_DIR}/qdeof_cli.crt" \
-            -runtime=15 \
-            -quic const15:const500:const15:const500 \
-                  const15:const500:const15:const500 \
-                  const15:const500:const15:const500 \
-            >"${TMP_DIR}/client.log" 2>&1 &
-        CLIENT_PID=$!
+            -runtime=9 -scalar="${TMP_DIR}/qdeof.sca" \
+            -quic const15:const500:const15:const500:hbinterval=5000:hbassocmaxrtx=1:error_on_abort=off \
+                  const15:const500:const15:const500:hbinterval=5000:hbassocmaxrtx=1:error_on_abort=off \
+                  const15:const500:const15:const500:hbinterval=5000:hbassocmaxrtx=1:error_on_abort=off \
+            >"${TMP_DIR}/client.log" 2>&1 || CLIENT_RC=$?
 
-        _waited=0
-        while [ "${_waited}" -lt 5 ]; do
-            if [ -s "${TMP_DIR}/client.log" ] && grep -q "Starting measurement" "${TMP_DIR}/client.log"; then
-                break
-            fi
-            sleep 1
-            _waited=$((_waited + 1))
-        done
-        sleep 1
-
-        # Kill client: kernel QUIC socket teardown sends CONNECTION_CLOSE while TCP control stays open 2s
-        kill -9 "${CLIENT_PID}" 2>/dev/null || true
-        wait "${CLIENT_PID}" 2>/dev/null || true
-        CLIENT_PID=""
-        sleep 3
-
-        "${NETPERFMETER}" "127.0.0.1:${PORT}" -control-over-tcp \
-            --tls-hostname localhost \
-            --tls-ca "${TMP_DIR}/qdeof_ca.crt" \
-            --tls-key "${TMP_DIR}/qdeof_cli.key" \
-            --tls-cert "${TMP_DIR}/qdeof_cli.crt" \
-            -runtime=2 -scalar="${TMP_DIR}/qdeof.sca" \
-            -quic const10:const500:const10:const500 const10:const500:const10:const500 \
-            >"${TMP_DIR}/client2.log" 2>&1
-
-        if [ ! -s "${TMP_DIR}/qdeof-passive.sca" ]; then
-            echo "FAIL: Subsequent 2-stream QUIC run failed after 3-stream QUIC disconnect." >&2
-            cat "${TMP_DIR}/client2.log" >&2
+        if [ "${CLIENT_RC}" -ne 0 ]; then
+            echo "FAIL: Client failed with error_on_abort=off after 3-stream QUIC data timeout (rc=${CLIENT_RC})." >&2
+            cat "${TMP_DIR}/client.log" >&2
             exit 1
         fi
 
@@ -1407,15 +1391,15 @@ case "${SCENARIO}" in
             --tls-key "${TMP_DIR}/nornet_cli.key" \
             --tls-cert "${TMP_DIR}/nornet_cli.crt" \
             -runtime=30 \
-            --sctp const10:const200:const10:const200 \
-                   const10:const500:const10:const500 \
-                   const0:const0:const10:const1543:maxmsgsize=1400 \
-            --sctp const10:const200:const10:const200 \
-                   const10:const500:const10:const500 \
-                   const0:const0:const10:const1543:maxmsgsize=1400 \
-            --sctp const10:const200:const10:const200 \
-                   const10:const500:const10:const500 \
-                   const0:const0:const10:const1543:maxmsgsize=1400 \
+            --sctp const10:const200:const10:const200:tc=BE \
+                   const10:const500:const10:const500:tc=BE \
+                   const0:const0:const10:const1543:maxmsgsize=1400:tc=BE \
+            --sctp const10:const200:const10:const200:tc=AF21 \
+                   const10:const500:const10:const500:tc=AF21 \
+                   const0:const0:const10:const1543:maxmsgsize=1400:tc=AF21 \
+            --sctp const10:const200:const10:const200:tc=EF \
+                   const10:const500:const10:const500:tc=EF \
+                   const0:const0:const10:const1543:maxmsgsize=1400:tc=EF \
             >"${TMP_DIR}/client1.log" 2>&1 &
         CLIENT_PID=$!
 
@@ -2363,12 +2347,12 @@ case "${SCENARIO}" in
             --tls-ca "${TMP_DIR}/qstall_ca.crt" \
             --tls-key "${TMP_DIR}/qstall_cli.key" \
             --tls-cert "${TMP_DIR}/qstall_cli.crt" \
-            -runtime=2 \
+            -runtime=20 \
             -scalar="${TMP_DIR}/quic_stalled.sca" \
             -vector="${TMP_DIR}/quic_stalled.vec" \
-            -quic const0:const16000:const0:const0:sndbuf=16384 \
-                  const0:const16000:const0:const0:sndbuf=16384 \
-                  const0:const16000:const0:const0:sndbuf=16384 \
+            -quic const0:const16000:const0:const0:sndbuf=16384:hbinterval=5000:hbassocmaxrtx=1:error_on_abort=on \
+                  const0:const16000:const0:const0:sndbuf=16384:hbinterval=5000:hbassocmaxrtx=1:error_on_abort=on \
+                  const0:const16000:const0:const0:sndbuf=16384:hbinterval=5000:hbassocmaxrtx=1:error_on_abort=on \
             >"${TMP_DIR}/client.log" 2>&1 &
         CLIENT_PID=$!
 
@@ -3333,21 +3317,21 @@ case "${SCENARIO}" in
             "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp \
             -tcp default -tcp default:ordered=2.5
 
-        # 15c. Malformed default keyword, unknown option, and invalid repeated onoff
-        run_expect_early_cli_error "malformed default keyword" \
-            "ERROR: Invalid parameters default_invalid" \
+        # 15c. Multi-stream SCTP Traffic Class / Flow Label / Heartbeat mismatches
+        run_expect_early_cli_error "SCTP multi-stream tc mismatch" \
+            "ERROR: Different Traffic Class settings" \
             "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp \
-            -tcp default_invalid
+            -sctp default:tc=EF default:tc=AF21
 
-        run_expect_early_cli_error "unknown flow option" \
-            'ERROR: Invalid option "unknownopt=1"' \
+        run_expect_early_cli_error "SCTP multi-stream fl mismatch" \
+            "ERROR: Different Flow Label settings" \
             "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp \
-            -tcp default:unknownopt=1
+            -sctp default:fl=0x12345 default:fl=auto
 
-        run_expect_early_cli_error "invalid repeated onoff" \
-            "ERROR: Repeated on/off traffic needs even number of events" \
+        run_expect_early_cli_error "SCTP multi-stream hbinterval mismatch" \
+            "ERROR: Different heartbeat/keep-alive settings" \
             "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp \
-            -tcp default:onoff=+1,+2,+3,repeat
+            -sctp default:hbinterval=5000 default:hbinterval=10000
         ;;
 
     # 16. Multi-chunk result upload over QUIC control Stream 0 exceeding 256 KiB initial MAX_STREAM_DATA

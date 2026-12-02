@@ -14,7 +14,7 @@
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
-
+ *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
@@ -33,6 +33,7 @@
 #include "tools.h"
 
 #include <cerrno>
+#include <cstdint>
 #include <cstdlib>
 #include <cstring>
 #include <iostream>
@@ -52,12 +53,12 @@ MessageReader::MessageReader()
 // ###### Destructor ########################################################
 MessageReader::~MessageReader()
 {
-   ScopedLock guard(SocketMapMutex);
+   std::lock_guard<std::recursive_mutex> guard(SocketMapMutex);
    std::map<int, Socket*>::iterator iterator = SocketMap.begin();
    while(iterator != SocketMap.end()) {
       Socket* socket = iterator->second;
       SocketMap.erase(iterator);
-      delete [] socket->MessageBuffer;
+      delete[] socket->MessageBuffer;
       delete socket;
       iterator = SocketMap.begin();
    }
@@ -75,8 +76,8 @@ bool MessageReader::isStreamBufferReady(const StreamBuffer& sb,
    if(avail < sizeof(TLVHeader)) {
       return false;
    }
-   const TLVHeader* header  = (const TLVHeader*)(sb.Data.data() + sb.ReadOffset);
-   const size_t     msgSize = be16toh(header->Length);
+   const auto*  header  = reinterpret_cast<const TLVHeader*>(sb.Data.data() + sb.ReadOffset);
+   const size_t msgSize = be16toh(header->Length);
    if((msgSize < sizeof(TLVHeader)) || (msgSize > maxMessageSize)) {
       return true;   // Malformed header -> will report MRRM_STREAM_ERROR immediately
    }
@@ -95,13 +96,12 @@ ssize_t MessageReader::extractBufferedStreamMessage(Socket*      socket,
    }
 
    // Round-robin starting strictly after LastStreamID
-   std::map<int64_t, StreamBuffer>::iterator startIt =
-      socket->StreamBuffers.upper_bound(socket->LastStreamID);
+   auto startIt = socket->StreamBuffers.upper_bound(socket->LastStreamID);
    if(startIt == socket->StreamBuffers.end()) {
       startIt = socket->StreamBuffers.begin();
    }
 
-   std::map<int64_t, StreamBuffer>::iterator it = startIt;
+   auto it = startIt;
    do {
       const int64_t sid = it->first;
       StreamBuffer& sb  = it->second;
@@ -112,17 +112,18 @@ ssize_t MessageReader::extractBufferedStreamMessage(Socket*      socket,
 
       const size_t avail = sb.Data.size() - sb.ReadOffset;
       if(avail >= sizeof(TLVHeader)) {
-         const TLVHeader* header  = (const TLVHeader*)(sb.Data.data() + sb.ReadOffset);
-         const size_t     msgSize = be16toh(header->Length);
+         const auto*  header  = reinterpret_cast<const TLVHeader*>(sb.Data.data() + sb.ReadOffset);
+         const size_t msgSize = be16toh(header->Length);
          if(msgSize < sizeof(TLVHeader)) {
             const std::string peerStr =
                resolvePeerAddress(socket->SocketDescriptor,
                                   socket->RemoteAddressIsValid ? &socket->RemoteAddress.sa : nullptr);
             LOG_WARNING
-            stdlog << format("Message size < TLV size in message on %s socket %d from %s!",
-                             getProtocolName(socket->Protocol),
-                             socket->SocketDescriptor,
-                             peerStr.c_str()) << "\n";
+            // TRANSLATORS: Warning when message length is smaller than TLV header size. Placeholders: {} 1: protocol name, 2: socket descriptor, 3: remote endpoint.
+            stdlog << formatText(gettext("Message size < TLV size in message on {} socket {} from {}!"),
+                                 getProtocolName(socket->Protocol),
+                                 socket->SocketDescriptor,
+                                 peerStr) << "\n";
             LOG_END
             sb.StreamError = true;
             return MRRM_STREAM_ERROR;
@@ -132,10 +133,11 @@ ssize_t MessageReader::extractBufferedStreamMessage(Socket*      socket,
                resolvePeerAddress(socket->SocketDescriptor,
                                   socket->RemoteAddressIsValid ? &socket->RemoteAddress.sa : nullptr);
             LOG_WARNING
-            stdlog << format("Message too large to fit buffer for message on %s socket %d from %s!",
-                             getProtocolName(socket->Protocol),
-                             socket->SocketDescriptor,
-                             peerStr.c_str()) << "\n";
+            // TRANSLATORS: Warning when message size exceeds the internal buffer capacity. Placeholders: {} 1: protocol name, 2: socket descriptor, 3: remote endpoint.
+            stdlog << formatText(gettext("Message too large to fit buffer for message on {} socket {} from {}!"),
+                                 getProtocolName(socket->Protocol),
+                                 socket->SocketDescriptor,
+                                 peerStr) << "\n";
             LOG_END
             sb.StreamError = true;
             return MRRM_STREAM_ERROR;
@@ -147,11 +149,12 @@ ssize_t MessageReader::extractBufferedStreamMessage(Socket*      socket,
                   resolvePeerAddress(socket->SocketDescriptor,
                                      socket->RemoteAddressIsValid ? &socket->RemoteAddress.sa : nullptr);
                LOG_WARNING
-               stdlog << format("Buffer size is too small (buffer %zu, message %zu) for message on %s socket %d from %s!",
-                                bufferSize, msgSize,
-                                getProtocolName(socket->Protocol),
-                                socket->SocketDescriptor,
-                                peerStr.c_str()) << "\n";
+               // TRANSLATORS: Warning when destination buffer is smaller than received message size. Placeholders: {} 1: destination buffer size, 2: message size, 3: protocol name, 4: socket descriptor, 5: remote endpoint.
+               stdlog << formatText(gettext("Buffer size is too small (buffer {}, message {}) for message on {} socket {} from {}!"),
+                                    bufferSize, msgSize,
+                                    getProtocolName(socket->Protocol),
+                                    socket->SocketDescriptor,
+                                    peerStr) << "\n";
                LOG_END
                sb.StreamError = true;
                return MRRM_STREAM_ERROR;
@@ -164,7 +167,7 @@ ssize_t MessageReader::extractBufferedStreamMessage(Socket*      socket,
             }
             else if(sb.ReadOffset >= 4096) {
                sb.Data.erase(sb.Data.begin(),
-                             sb.Data.begin() + (std::ptrdiff_t)sb.ReadOffset);
+                             sb.Data.begin() + static_cast<std::ptrdiff_t>(sb.ReadOffset));
                sb.ReadOffset = 0;
             }
 
@@ -172,7 +175,7 @@ ssize_t MessageReader::extractBufferedStreamMessage(Socket*      socket,
             if(streamID != nullptr) {
                *streamID = sid;
             }
-            return (ssize_t)msgSize;
+            return static_cast<ssize_t>(msgSize);
          }
       }
 
@@ -189,15 +192,15 @@ ssize_t MessageReader::extractBufferedStreamMessage(Socket*      socket,
 // ###### Check whether a buffered message is ready without a syscall #######
 bool MessageReader::hasReadyMessage(const int sd) const
 {
-   ScopedLock guard(SocketMapMutex);
+   std::lock_guard<std::recursive_mutex> guard(SocketMapMutex);
    const std::map<int, Socket*>::const_iterator found = SocketMap.find(sd);
    if(found == SocketMap.end()) {
       return false;
    }
    const Socket* socket = found->second;
-   for(std::map<int64_t, StreamBuffer>::const_iterator it = socket->StreamBuffers.begin();
-       it != socket->StreamBuffers.end(); ++it) {
-      if(isStreamBufferReady(it->second, socket->MessageBufferSize)) {
+   for(const auto& [sid, sb] : socket->StreamBuffers) {
+      (void)sid;
+      if(isStreamBufferReady(sb, socket->MessageBufferSize)) {
          return true;
       }
    }
@@ -208,7 +211,7 @@ bool MessageReader::hasReadyMessage(const int sd) const
 // ###### Check whether an incomplete TLV message is buffered on socket #####
 bool MessageReader::hasPartialMessage(const int sd) const
 {
-   ScopedLock guard(SocketMapMutex);
+   std::lock_guard<std::recursive_mutex> guard(SocketMapMutex);
    const std::map<int, Socket*>::const_iterator found = SocketMap.find(sd);
    if(found == SocketMap.end()) {
       return false;
@@ -217,9 +220,9 @@ bool MessageReader::hasPartialMessage(const int sd) const
    if(socket->BytesRead > 0) {
       return true;
    }
-   for(std::map<int64_t, StreamBuffer>::const_iterator it = socket->StreamBuffers.begin();
-       it != socket->StreamBuffers.end(); ++it) {
-      if(it->second.Data.size() > it->second.ReadOffset) {
+   for(const auto& [sid, sb] : socket->StreamBuffers) {
+      (void)sid;
+      if(sb.Data.size() > sb.ReadOffset) {
          return true;
       }
    }
@@ -230,7 +233,7 @@ bool MessageReader::hasPartialMessage(const int sd) const
 // ###### Query cached remote address of a registered socket ################
 bool MessageReader::getRemoteAddress(const int sd, sockaddr_union& remoteAddress) const
 {
-   ScopedLock guard(SocketMapMutex);
+   std::lock_guard<std::recursive_mutex> guard(SocketMapMutex);
    const std::map<int, Socket*>::const_iterator found = SocketMap.find(sd);
    if((found != SocketMap.end()) && found->second->RemoteAddressIsValid) {
       remoteAddress = found->second->RemoteAddress;
@@ -245,7 +248,7 @@ bool MessageReader::getRemoteAddress(const int sd, sockaddr_union& remoteAddress
 std::string MessageReader::formatSocketEndpoint(const int              sd,
                                                 const struct sockaddr* from) const
 {
-   ScopedLock guard(SocketMapMutex);
+   std::lock_guard<std::recursive_mutex> guard(SocketMapMutex);
    const struct sockaddr* cachedAddr = nullptr;
    const std::map<int, Socket*>::const_iterator found = SocketMap.find(sd);
    if((found != SocketMap.end()) && found->second->RemoteAddressIsValid) {
@@ -262,7 +265,7 @@ bool MessageReader::registerSocket(const int             protocol,
                                    const size_t          maxMessageSize,
                                    const sockaddr_union* remoteAddress)
 {
-   ScopedLock                       guard(SocketMapMutex);
+   std::lock_guard<std::recursive_mutex> guard(SocketMapMutex);
    Socket*                          socket;
    std::map<int, Socket*>::iterator found = SocketMap.find(sd);
    if(found == SocketMap.end()) {
@@ -287,9 +290,9 @@ bool MessageReader::registerSocket(const int             protocol,
    else {
       if(mustBeNew) {
          LOG_FATAL
-         stdlog << format("%s socket %d should be new, but MessageReader already has a state!",
-                          getProtocolName(protocol), sd) << "\n";
-         gStdLog->flush();
+         // TRANSLATORS: Fatal error when attempting to register an already existing socket. Placeholders: {} 1: protocol name, 2: socket descriptor.
+         stdlog << formatText(gettext("{} socket {} should be new, but MessageReader already has a state!"),
+                              getProtocolName(protocol), sd) << "\n";
          abort();
          LOG_END_FATAL
       }
@@ -324,7 +327,7 @@ bool MessageReader::registerSocket(const int             protocol,
 // ###### Deregister a socket ###############################################
 bool MessageReader::deregisterSocket(const int sd)
 {
-   ScopedLock                       guard(SocketMapMutex);
+   std::lock_guard<std::recursive_mutex> guard(SocketMapMutex);
    std::map<int, Socket*>::iterator found = SocketMap.find(sd);
    if(found != SocketMap.end()) {
       Socket* socket = found->second;
@@ -335,7 +338,7 @@ bool MessageReader::deregisterSocket(const int sd)
 #endif
       if(socket->UseCount == 0) {
          SocketMap.erase(found);
-         delete [] socket->MessageBuffer;
+         delete[] socket->MessageBuffer;
          delete socket;
          return true;
       }
@@ -348,7 +351,7 @@ bool MessageReader::deregisterSocket(const int sd)
 // ###### Get all socket descriptors ########################################
 size_t MessageReader::getAllSDs(int* sds, const size_t maxEntries)
 {
-   ScopedLock guard(SocketMapMutex);
+   std::lock_guard<std::recursive_mutex> guard(SocketMapMutex);
    assure(maxEntries >= SocketMap.size());
    size_t count = 0;
    for(std::map<int, Socket*>::iterator iterator = SocketMap.begin(); iterator != SocketMap.end(); iterator++) {
@@ -359,16 +362,16 @@ size_t MessageReader::getAllSDs(int* sds, const size_t maxEntries)
 
 
 // ###### Receive full message ##############################################
-ssize_t MessageReader::receiveMessage(const int        sd,
-                                      void*            buffer,
-                                      size_t           bufferSize,
-                                      sockaddr*        from,
-                                      socklen_t*       fromSize,
-                                      int64_t*         streamID,
-                                      int*             msgFlags)
+ssize_t MessageReader::receiveMessage(const int  sd,
+                                      void*      buffer,
+                                      size_t     bufferSize,
+                                      sockaddr*  from,
+                                      socklen_t* fromSize,
+                                      int64_t*   streamID,
+                                      int*       msgFlags)
 {
-   ScopedLock guard(SocketMapMutex);
-   Socket*    socket = getSocket(sd);
+   std::lock_guard<std::recursive_mutex> guard(SocketMapMutex);
+   Socket* socket = getSocket(sd);
    if(socket != nullptr) {
       int flags = 0;
       if(msgFlags == nullptr) {
@@ -424,7 +427,7 @@ ssize_t MessageReader::receiveMessage(const int        sd,
          int64_t rxStreamID = 0;
          const ssize_t received =
             quic_recvmsg(socket->SocketDescriptor,
-                         (char*)socket->MessageBuffer, socket->MessageBufferSize,
+                         socket->MessageBuffer, socket->MessageBufferSize,
                          &rxStreamID, &quicFlags);
          if(received > 0) {
             StreamBuffer& sb = socket->StreamBuffers[rxStreamID];
@@ -503,16 +506,16 @@ ssize_t MessageReader::receiveMessage(const int        sd,
          sctp_sndrcvinfo sinfo;
          memset(&sinfo, 0, sizeof(sinfo));
          received = sctp_recvmsg(socket->SocketDescriptor,
-                                 (char*)&socket->MessageBuffer[socket->BytesRead], bytesToRead,
+                                 &socket->MessageBuffer[socket->BytesRead], bytesToRead,
                                  from, fromSize, &sinfo, msgFlags);
          if((received > 0) && (streamID != nullptr) && !((*msgFlags) & MSG_NOTIFICATION)) {
-            *streamID = (int64_t)sinfo.sinfo_stream;
+            *streamID = static_cast<int64_t>(sinfo.sinfo_stream);
          }
       }
 #endif
       else {
          received = ext_recvfrom(socket->SocketDescriptor,
-                                 (char*)&socket->MessageBuffer[socket->BytesRead], bytesToRead,
+                                 &socket->MessageBuffer[socket->BytesRead], bytesToRead,
                                  *msgFlags, from, fromSize);
       }
 
@@ -526,7 +529,7 @@ ssize_t MessageReader::receiveMessage(const int        sd,
             memcpy(&socket->RemoteAddress, from, getSocklen(from));
             socket->RemoteAddressIsValid = true;
          }
-         socket->BytesRead += (size_t)received;
+         socket->BytesRead += static_cast<size_t>(received);
          // ====== Handle message header ====================================
          if(socket->Status == Socket::MRS_WaitingForHeader) {
 #if defined(HAVE_SCTP)
@@ -547,7 +550,7 @@ ssize_t MessageReader::receiveMessage(const int        sd,
             else {
 #endif
                if(socket->BytesRead >= sizeof(TLVHeader)) {
-                  const TLVHeader* header = (const TLVHeader*)socket->MessageBuffer;
+                  const auto* header = reinterpret_cast<const TLVHeader*>(socket->MessageBuffer);
 #if defined(DEBUG_MESSAGEREADER)
                   printf("Socket %d:   header T=%u F=%02x L=%u   [Header]\n",
                           socket->SocketDescriptor,
@@ -560,10 +563,11 @@ ssize_t MessageReader::receiveMessage(const int        sd,
                         resolvePeerAddress(socket->SocketDescriptor, from,
                                            socket->RemoteAddressIsValid ? &socket->RemoteAddress.sa : nullptr);
                      LOG_WARNING
-                     stdlog << format("Message size < TLV size in message on %s socket %d from %s!",
-                                      getProtocolName(socket->Protocol),
-                                      socket->SocketDescriptor,
-                                      peerStr.c_str()) << "\n";
+                     // TRANSLATORS: Warning when message length is smaller than TLV header size. Placeholders: {} 1: protocol name, 2: socket descriptor, 3: remote endpoint.
+                     stdlog << formatText(gettext("Message size < TLV size in message on {} socket {} from {}!"),
+                                          getProtocolName(socket->Protocol),
+                                          socket->SocketDescriptor,
+                                          peerStr) << "\n";
                      LOG_END
                      socket->Status = Socket::MRS_StreamError;
                      return MRRM_STREAM_ERROR;
@@ -573,10 +577,11 @@ ssize_t MessageReader::receiveMessage(const int        sd,
                         resolvePeerAddress(socket->SocketDescriptor, from,
                                            socket->RemoteAddressIsValid ? &socket->RemoteAddress.sa : nullptr);
                      LOG_WARNING
-                     stdlog << format("Message too large to fit buffer for message on %s socket %d from %s!",
-                                      getProtocolName(socket->Protocol),
-                                      socket->SocketDescriptor,
-                                      peerStr.c_str()) << "\n";
+                     // TRANSLATORS: Warning when message size exceeds the internal buffer capacity. Placeholders: {} 1: protocol name, 2: socket descriptor, 3: remote endpoint.
+                     stdlog << formatText(gettext("Message too large to fit buffer for message on {} socket {} from {}!"),
+                                          getProtocolName(socket->Protocol),
+                                          socket->SocketDescriptor,
+                                          peerStr) << "\n";
                      LOG_END
                      socket->Status = Socket::MRS_StreamError;
                      return MRRM_STREAM_ERROR;
@@ -615,12 +620,13 @@ ssize_t MessageReader::receiveMessage(const int        sd,
                            resolvePeerAddress(socket->SocketDescriptor, from,
                                               socket->RemoteAddressIsValid ? &socket->RemoteAddress.sa : nullptr);
                         LOG_WARNING
-                        stdlog << format("SCTP message end before TLV message end (read %u, expected %u) for message on %s socket %d from %s!",
-                                         (unsigned int)socket->BytesRead,
-                                         (unsigned int)socket->MessageSize,
-                                         getProtocolName(socket->Protocol),
-                                         socket->SocketDescriptor,
-                                         peerStr.c_str()) << "\n";
+                        // TRANSLATORS: Warning when SCTP message end occurs before TLV payload completes. Placeholders: {} 1: bytes read, 2: expected bytes, 3: protocol name, 4: socket descriptor, 5: remote endpoint.
+                        stdlog << formatText(gettext("SCTP message end before TLV message end (read {}, expected {}) for message on {} socket {} from {}!"),
+                                             static_cast<unsigned int>(socket->BytesRead),
+                                             static_cast<unsigned int>(socket->MessageSize),
+                                             getProtocolName(socket->Protocol),
+                                             socket->SocketDescriptor,
+                                             peerStr) << "\n";
                         LOG_END
                         socket->Status = Socket::MRS_StreamError;
                         return MRRM_STREAM_ERROR;
@@ -650,10 +656,11 @@ ssize_t MessageReader::receiveMessage(const int        sd,
                   resolvePeerAddress(socket->SocketDescriptor, from,
                                      socket->RemoteAddressIsValid ? &socket->RemoteAddress.sa : nullptr);
                LOG_WARNING
-               stdlog << format("TLV message end does not match with SCTP message end in message on %s socket %d from %s!",
-                                getProtocolName(socket->Protocol),
-                                socket->SocketDescriptor,
-                                peerStr.c_str()) << "\n";
+               // TRANSLATORS: Warning when TLV message boundary does not align with SCTP message boundary. Placeholders: {} 1: protocol name, 2: socket descriptor, 3: remote endpoint.
+               stdlog << formatText(gettext("TLV message end does not match with SCTP message end in message on {} socket {} from {}!"),
+                                    getProtocolName(socket->Protocol),
+                                    socket->SocketDescriptor,
+                                    peerStr) << "\n";
                LOG_END
                socket->Status = Socket::MRS_StreamError;
                return MRRM_STREAM_ERROR;
@@ -664,11 +671,12 @@ ssize_t MessageReader::receiveMessage(const int        sd,
                   resolvePeerAddress(socket->SocketDescriptor, from,
                                      socket->RemoteAddressIsValid ? &socket->RemoteAddress.sa : nullptr);
                LOG_WARNING
-               stdlog << format("Buffer size is too small (buffer %zu, message %zu) for message on %s socket %d from %s!",
-                                bufferSize, socket->MessageSize,
-                                getProtocolName(socket->Protocol),
-                                socket->SocketDescriptor,
-                                peerStr.c_str()) << "\n";
+               // TRANSLATORS: Warning when destination buffer is smaller than received message size. Placeholders: {} 1: destination buffer size, 2: message size, 3: protocol name, 4: socket descriptor, 5: remote endpoint.
+               stdlog << formatText(gettext("Buffer size is too small (buffer {}, message {}) for message on {} socket {} from {}!"),
+                                    bufferSize, socket->MessageSize,
+                                    getProtocolName(socket->Protocol),
+                                    socket->SocketDescriptor,
+                                    peerStr) << "\n";
                LOG_END
                socket->Status = Socket::MRS_StreamError;
                return MRRM_STREAM_ERROR;
@@ -679,16 +687,17 @@ ssize_t MessageReader::receiveMessage(const int        sd,
                   resolvePeerAddress(socket->SocketDescriptor, from,
                                      socket->RemoteAddressIsValid ? &socket->RemoteAddress.sa : nullptr);
                LOG_WARNING
-               stdlog << format("TLV message end does not match with SCTP message end in message on %s socket %d from %s!",
-                                getProtocolName(socket->Protocol),
-                                socket->SocketDescriptor,
-                                peerStr.c_str()) << "\n";
+               // TRANSLATORS: Warning when TLV message boundary does not align with SCTP message boundary. Placeholders: {} 1: protocol name, 2: socket descriptor, 3: remote endpoint.
+               stdlog << formatText(gettext("TLV message end does not match with SCTP message end in message on {} socket {} from {}!"),
+                                    getProtocolName(socket->Protocol),
+                                    socket->SocketDescriptor,
+                                    peerStr) << "\n";
                LOG_END
                socket->Status = Socket::MRS_StreamError;
                return MRRM_STREAM_ERROR;
             }
 #endif
-            received = (ssize_t)socket->MessageSize;
+            received = static_cast<ssize_t>(socket->MessageSize);
             memcpy(buffer, socket->MessageBuffer, socket->MessageSize);
             socket->Status      = Socket::MRS_WaitingForHeader;
             socket->MessageSize = 0;
@@ -713,7 +722,8 @@ ssize_t MessageReader::receiveMessage(const int        sd,
    }
 
    LOG_ERROR
-   stdlog << format("Invalid socket %d!", sd) << "\n";
+   // TRANSLATORS: Error message when attempting to read from an invalid socket descriptor. Placeholder: {} is socket descriptor.
+   stdlog << formatText(gettext("Invalid socket {}!"), sd) << "\n";
    LOG_END
    return MRRM_BAD_SOCKET;
 }

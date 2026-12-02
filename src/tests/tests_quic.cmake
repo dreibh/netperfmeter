@@ -57,7 +57,10 @@ ADD_NETPERFMETER_FLOW_TEST(flow_quic_download_ipv4 127.0.0.1 quic const0:const0:
 ADD_NETPERFMETER_FLOW_TEST(flow_quic_download_ipv6 ::1       quic const0:const0:const10:const1000 plain 3)
 
 # ====== 3b. Compression Formats, Output Suppression & Defragtimeout ========
+ADD_NETPERFMETER_FLOW_TEST(flow_quic_format_gz     127.0.0.1 quic const10:const1000:const10:const1000 gz 3)
 ADD_NETPERFMETER_FLOW_TEST(flow_quic_format_bz2    127.0.0.1 quic const10:const1000:const10:const1000 bz2 3)
+ADD_NETPERFMETER_FLOW_TEST(flow_quic_format_xz     127.0.0.1 quic const10:const1000:const10:const1000 xz 3)
+ADD_NETPERFMETER_FLOW_TEST(flow_quic_format_zst    127.0.0.1 quic const10:const1000:const10:const1000 zst 3)
 ADD_NETPERFMETER_FLOW_TEST(flow_quic_no_scalar     127.0.0.1 quic const10:const1000:const10:const1000 plain 3 --no-scalar)
 ADD_NETPERFMETER_FLOW_TEST(flow_quic_no_vector     127.0.0.1 quic const10:const1000:const10:const1000 plain 3 --no-vector)
 ADD_NETPERFMETER_FLOW_TEST(flow_quic_no_outputs    127.0.0.1 quic const10:const1000:const10:const1000 plain 3 --no-scalar --no-vector)
@@ -131,6 +134,19 @@ ADD_NETPERFMETER_FLOW_TEST(flow_quic_multistream_staggered_onoff
 ADD_NETPERFMETER_FLOW_TEST(flow_quic_multistream_2streams_ctrl_quic
    127.0.0.1 quic const10:const1000:const10:const1000 plain 3
    --stream const10:const500:const10:const500 --control-over-quic)
+
+# Traffic Class, IPv6 Flow Label, and per-flow QUIC idle timeout (enabled, disabled, multi-stream matching)
+ADD_NETPERFMETER_FLOW_TEST(flow_quic_tc_and_idle_timeout_ipv4
+   127.0.0.1 quic const10:const1000:const10:const1000:tc=AF41:hbinterval=5000:hbassocmaxrtx=4 plain 3
+   --control-over-quic -Q CS6 --server-arg -Q --server-arg CS6
+   --expect-config "FLOW0_TRAFFIC_CLASS=\"0x88\"")
+ADD_NETPERFMETER_FLOW_TEST(flow_quic_tc_fl_hb_disabled_ipv6
+   ::1       quic const10:const1000:const10:const1000:tc=EF:fl=auto:hbinterval=0 plain 3
+   --expect-config "FLOW0_HBINTERVAL=\"0\"")
+ADD_NETPERFMETER_FLOW_TEST(flow_quic_multistream_shared_tc_hb
+   127.0.0.1 quic const10:const1000:const10:const1000:tc=AF21:hbinterval=5000:hbassocmaxrtx=4 plain 3
+   --stream const10:const500:const10:const500:tc=AF21:hbinterval=5000:hbassocmaxrtx=4
+   --expect-config "FLOW1_TRAFFIC_CLASS=\"0x48\"")
 
 
 # ====== 6. Heterogeneous Cross-Traffic Concurrency =========================
@@ -215,7 +231,8 @@ ADD_NETPERFMETER_FLOW_TEST(flow_quic_ctrl_keepalive_survives_idle_ipv4
    --control-over-quic
    --control-hbinterval 5000 --control-hbassocmaxrtx 2
    --server-arg --control-hbinterval --server-arg 5000
-   --server-arg --control-hbassocmaxrtx --server-arg 2)
+   --server-arg --control-hbassocmaxrtx --server-arg 2
+   --expect-config "CONTROL_HBINTERVAL=5000")
 ADD_NETPERFMETER_FLOW_TEST(flow_quic_ctrl_keepalive_survives_idle_ipv6
    ::1 udp const10:const500:const10:const500 plain 13
    --control-over-quic
@@ -223,10 +240,18 @@ ADD_NETPERFMETER_FLOW_TEST(flow_quic_ctrl_keepalive_survives_idle_ipv6
    --server-arg --control-hbinterval --server-arg 5000
    --server-arg --control-hbassocmaxrtx --server-arg 2)
 
+# QUIC PING keep-alive probes keep silent On-Off QUIC data flows alive past max_idle_timeout
+# (0..12s silent > 10s max_idle_timeout, then 12..15s active; also verifies passive max_idle_timeout=0 negotiation)
+ADD_NETPERFMETER_FLOW_TEST(flow_quic_data_keepalive_survives_onoff_silence_ipv4
+   127.0.0.1 quic const20:const1000:const0:const0:onoff=12:hbinterval=5000:hbassocmaxrtx=2 plain 15
+   --expect-config "FLOW0_HBINTERVAL=\"5000\"")
+ADD_NETPERFMETER_FLOW_TEST(flow_quic_data_keepalive_survives_onoff_silence_ipv6
+   ::1 quic const20:const1000:const0:const0:onoff=12:hbinterval=5000:hbassocmaxrtx=2 plain 15)
+
 # Multi-stream QUIC data + QUIC control both surviving silent intervals past max_idle_timeout
 ADD_NETPERFMETER_FLOW_TEST(flow_quic_multistream_keepalive_survives_onoff_silence
-   127.0.0.1 quic const20:const1000:const0:const0:onoff=12 plain 15
-   --stream const20:const500:const0:const0:onoff=12
+   127.0.0.1 quic const20:const1000:const0:const0:onoff=12:hbinterval=5000:hbassocmaxrtx=2 plain 15
+   --stream const20:const500:const0:const0:onoff=12:hbinterval=5000:hbassocmaxrtx=2
    --control-over-quic
    --control-hbinterval 5000 --control-hbassocmaxrtx 2
    --server-arg --control-hbinterval --server-arg 5000
@@ -240,15 +265,15 @@ IF (HAVE_SCTP_FOR_TESTS)
    # Multi-association, multi-stream QoS SCTP (3 associations x 3 streams = 9 flows) over QUIC control
    # running past 10s max_idle_timeout (13s runtime) with --loglevel 1 (DEBUG) on server
    ADD_NETPERFMETER_FLOW_TEST(flow_sctp_3assocs_9flows_ctrl_quic_keepalive
-      127.0.0.1 sctp const10:const200:const10:const200 plain 13
-      --stream const10:const500:const10:const500:onoff=2,11
-      --stream const0:const0:const10:const1543:maxmsgsize=1400
-      -sctp const10:const200:const10:const200
-      --stream const10:const500:const10:const500:onoff=2,11
-      --stream const0:const0:const10:const1543:maxmsgsize=1400
-      -sctp const10:const200:const10:const200
-      --stream const10:const500:const10:const500:onoff=2,11
-      --stream const0:const0:const10:const1543:maxmsgsize=1400
+      127.0.0.1 sctp const10:const200:const10:const200:tc=BE plain 13
+      --stream const10:const500:const10:const500:onoff=2,11:tc=BE
+      --stream const0:const0:const10:const1543:maxmsgsize=1400:tc=BE
+      -sctp const10:const200:const10:const200:tc=AF21
+      --stream const10:const500:const10:const500:onoff=2,11:tc=AF21
+      --stream const0:const0:const10:const1543:maxmsgsize=1400:tc=AF21
+      -sctp const10:const200:const10:const200:tc=EF
+      --stream const10:const500:const10:const500:onoff=2,11:tc=EF
+      --stream const0:const0:const10:const1543:maxmsgsize=1400:tc=EF
       --control-over-quic
       --control-hbinterval 5000 --control-hbassocmaxrtx 2
       --server-arg --loglevel --server-arg 1

@@ -10,10 +10,12 @@ WWW=		https://www.nntb.no/~dreibh/netperfmeter/
 LICENSE=	GPLv3+
 LICENSE_FILE=	${WRKSRC}/COPYING
 
+LIB_DEPENDS=	libzstd.so:archivers/zstd
 RUN_DEPENDS=	bash:shells/bash \
 		getopt>=0:misc/getopt
 TEST_DEPENDS=	bash:shells/bash \
 		getopt>=0:misc/getopt \
+		p5-Locale-gettext>=0:devel/p5-Locale-gettext \
 		p5-PDF-API2>=0:textproc/p5-PDF-API2 \
 		qpdf:print/qpdf
 
@@ -56,6 +58,7 @@ ICONS_CMAKE_BOOL=		WITH_ICONS
 PLOT_PROGRAMS_RUN_DEPENDS=	R-cran-data.table>0:devel/R-cran-data.table \
 				R-cran-dplyr>0:math/R-cran-dplyr \
 				R-cran-ggplot2>0:graphics/R-cran-ggplot2 \
+				p5-Locale-gettext>=0:devel/p5-Locale-gettext \
 				p5-PDF-API2>=0:textproc/p5-PDF-API2 \
 				qpdf:print/qpdf
 PLOT_PROGRAMS_CMAKE_BOOL=	WITH_PLOT_PROGRAMS

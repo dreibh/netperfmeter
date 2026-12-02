@@ -39,11 +39,9 @@ ADD_TOOL_CLI_TESTS(runtimeestimator)
 
 # ====== 2. Companion Scripts (.versioned) ==================================
 ADD_SCRIPT_CLI_TESTS(netperfmeter-module-loader)
-IF(WITH_PLOT_PROGRAMS)
-   ADD_SCRIPT_CLI_TESTS(pdfembedfonts)
-   ADD_SCRIPT_CLI_TESTS(plot-netperfmeter-results)
-   ADD_SCRIPT_CLI_TESTS(setpdfmetadata)
-ENDIF()
+ADD_SCRIPT_CLI_TESTS(pdfembedfonts)
+ADD_SCRIPT_CLI_TESTS(plot-netperfmeter-results)
+ADD_SCRIPT_CLI_TESTS(setpdfmetadata)
 
 
 #############################################################################
@@ -56,6 +54,18 @@ ADD_NETPERFMETER_FAIL_TEST(fail_no_args)
 # Unknown or malformed options must exit with code 1
 ADD_NETPERFMETER_FAIL_TEST(fail_invalid_option    --non-existent-option)
 ADD_NETPERFMETER_FAIL_TEST(fail_invalid_short_opt -U)
+
+# Invalid control Traffic Class (-Q / --control-tc) and IPv6 Flow Label (-F / --control-fl)
+ADD_NETPERFMETER_FAIL_TEST(fail_control_tc_missing_arg      9000 -Q)
+ADD_NETPERFMETER_FAIL_TEST(fail_control_tc_invalid_name     9000 --control-tc INVALID_DSCP)
+ADD_NETPERFMETER_FAIL_TEST(fail_control_tc_out_of_range     9000 -Q 256)
+ADD_NETPERFMETER_FAIL_TEST(fail_control_tc_negative         9000 -Q -1)
+ADD_NETPERFMETER_FAIL_TEST(fail_control_tc_invalid_hex      9000 --control-tc 0x100)
+ADD_NETPERFMETER_FAIL_TEST(fail_control_fl_missing_arg      9000 -F)
+ADD_NETPERFMETER_FAIL_TEST(fail_control_fl_invalid_name     9000 --control-fl bogus)
+ADD_NETPERFMETER_FAIL_TEST(fail_control_fl_out_of_range     9000 -F 1048576)
+ADD_NETPERFMETER_FAIL_TEST(fail_control_fl_hex_out_of_range 9000 --control-fl 0x100000)
+ADD_NETPERFMETER_FAIL_TEST(fail_control_fl_negative         9000 -F -1)
 
 # Active mode without any flow specification must exit with code 1
 ADD_NETPERFMETER_FAIL_TEST(fail_active_no_flows 127.0.0.1:9000)
@@ -81,27 +91,43 @@ ADD_NETPERFMETER_FAIL_TEST(fail_invalid_logappend_path 127.0.0.1:9000 --logappen
 
 # Invalid FLOWSPEC syntax, unknown options, probabilities, onoff=...,repeat, and duplicate IDs
 ADD_NETPERFMETER_FAIL_TEST(fail_flowspec_invalid_syntax          127.0.0.1:9000 -tcp invalid_spec)
-ADD_NETPERFMETER_FAIL_TEST(fail_flowspec_unknown_option          127.0.0.1:9000 -tcp const10:const1000:const10:const1000:unknownopt=1)
-ADD_NETPERFMETER_FAIL_TEST(fail_flowspec_invalid_ordered         127.0.0.1:9000 -tcp const10:const1000:const10:const1000:ordered=1.5)
-ADD_NETPERFMETER_FAIL_TEST(fail_flowspec_invalid_reliable        127.0.0.1:9000 -tcp const10:const1000:const10:const1000:reliable=-0.1)
+ADD_NETPERFMETER_FAIL_TEST(fail_flowspec_unknown_option        127.0.0.1:9000 -tcp const10:const1000:const10:const1000:unknownopt=1)
+ADD_NETPERFMETER_FAIL_TEST(fail_flowspec_invalid_ordered       127.0.0.1:9000 -tcp const10:const1000:const10:const1000:ordered=1.5)
+ADD_NETPERFMETER_FAIL_TEST(fail_flowspec_invalid_reliable      127.0.0.1:9000 -tcp const10:const1000:const10:const1000:reliable=-0.1)
 ADD_NETPERFMETER_FAIL_TEST(fail_flowspec_invalid_onoff_repeat    127.0.0.1:9000 -tcp const10:const1000:const10:const1000:onoff=1,2,3,repeat)
 ADD_NETPERFMETER_FAIL_TEST(fail_flowspec_onoff_repeat_nonrel     127.0.0.1:9000 -tcp const10:const1000:const10:const1000:onoff=1,2,repeat)
-ADD_NETPERFMETER_FAIL_TEST(fail_flowspec_duplicate_id            127.0.0.1:9000 -tcp const10:const1000:const10:const1000:id=1 -tcp const10:const1000:const10:const1000:id=1)
+ADD_NETPERFMETER_FAIL_TEST(fail_flowspec_duplicate_id          127.0.0.1:9000 -tcp const10:const1000:const10:const1000:id=1 -tcp const10:const1000:const10:const1000:id=1)
 ADD_NETPERFMETER_FAIL_TEST(fail_flowspec_invalid_cmt             127.0.0.1:9000 -tcp const10:const1000:const10:const1000:cmt=invalid)
 ADD_NETPERFMETER_FAIL_TEST(fail_flowspec_invalid_ccid            127.0.0.1:9000 -tcp const10:const1000:const10:const1000:ccid=invalid)
 ADD_NETPERFMETER_FAIL_TEST(fail_flowspec_invalid_nodelay         127.0.0.1:9000 -tcp const10:const1000:const10:const1000:nodelay=invalid)
 ADD_NETPERFMETER_FAIL_TEST(fail_flowspec_invalid_debug           127.0.0.1:9000 -tcp const10:const1000:const10:const1000:debug=invalid)
 ADD_NETPERFMETER_FAIL_TEST(fail_flowspec_invalid_error_on_abort  127.0.0.1:9000 -tcp const10:const1000:const10:const1000:error_on_abort=invalid)
 ADD_NETPERFMETER_FAIL_TEST(fail_flowspec_cc_too_long             127.0.0.1:9000 -tcp const10:const1000:const10:const1000:cc=abcdefghijklmnopqrstuvwxyz0123456789)
+ADD_NETPERFMETER_FAIL_TEST(fail_flowspec_invalid_tc_name         127.0.0.1:9000 -tcp const10:const1000:const10:const1000:tc=INVALID)
+ADD_NETPERFMETER_FAIL_TEST(fail_flowspec_invalid_tc_range        127.0.0.1:9000 -tcp const10:const1000:const10:const1000:tc=256)
+ADD_NETPERFMETER_FAIL_TEST(fail_flowspec_invalid_tc_hex          127.0.0.1:9000 -tcp const10:const1000:const10:const1000:tc=0x100)
+ADD_NETPERFMETER_FAIL_TEST(fail_flowspec_invalid_fl_name         127.0.0.1:9000 -tcp const10:const1000:const10:const1000:fl=invalid)
+ADD_NETPERFMETER_FAIL_TEST(fail_flowspec_invalid_fl_range        127.0.0.1:9000 -tcp const10:const1000:const10:const1000:fl=0x100000)
+
+IF (HAVE_SCTP_FOR_TESTS)
+   # Conflicting socket-level TC, Flow Label, or heartbeat settings across SCTP streams must exit with code 1
+   ADD_NETPERFMETER_FAIL_TEST(fail_sctp_multistream_tc_mismatch 127.0.0.1:9000 -sctp default:tc=EF default:tc=AF21)
+   ADD_NETPERFMETER_FAIL_TEST(fail_sctp_multistream_fl_mismatch [::1]:9000     -sctp default:fl=0x12345 default:fl=auto)
+   ADD_NETPERFMETER_FAIL_TEST(fail_sctp_multistream_hb_mismatch 127.0.0.1:9000 -sctp default:hbinterval=5000 default:hbinterval=10000)
+ENDIF()
 
 IF (HAVE_QUIC_FOR_TESTS)
-   # Mismatched/unreadable TLS files and unsupported QUIC CC must exit with code 1
-   ADD_NETPERFMETER_FAIL_TEST(fail_tls_key_without_cert         9000 --tls-key nonexistent.key)
-   ADD_NETPERFMETER_FAIL_TEST(fail_tls_cert_without_key         9000 --tls-cert nonexistent.crt)
-   ADD_NETPERFMETER_FAIL_TEST(fail_tls_nonexistent_cert_and_key 9000 --tls-cert nonexistent_cert_xyz.crt --tls-key nonexistent_key_xyz.key)
-   ADD_NETPERFMETER_FAIL_TEST(fail_tls_nonexistent_ca           9000 --tls-ca nonexistent_ca_xyz.crt)
-   ADD_NETPERFMETER_FAIL_TEST(fail_tls_dir_as_ca                9000 --tls-ca ${CMAKE_CURRENT_SOURCE_DIR})
-   ADD_NETPERFMETER_FAIL_TEST(fail_quic_invalid_cc              127.0.0.1:9000 -quic default:cc=bbr)
+   # Mismatched/unreadable TLS files, unsupported QUIC CC, and conflicting QUIC stream settings must exit with code 1
+   ADD_NETPERFMETER_FAIL_TEST(fail_tls_key_without_cert           9000 --tls-key nonexistent.key)
+   ADD_NETPERFMETER_FAIL_TEST(fail_tls_cert_without_key           9000 --tls-cert nonexistent.crt)
+   ADD_NETPERFMETER_FAIL_TEST(fail_tls_nonexistent_cert_and_key   9000 --tls-cert nonexistent_cert_xyz.crt --tls-key nonexistent_key_xyz.key)
+   ADD_NETPERFMETER_FAIL_TEST(fail_tls_nonexistent_ca             9000 --tls-ca nonexistent_ca_xyz.crt)
+   ADD_NETPERFMETER_FAIL_TEST(fail_tls_dir_as_ca                  9000 --tls-ca ${CMAKE_CURRENT_SOURCE_DIR})
+   ADD_NETPERFMETER_FAIL_TEST(fail_quic_invalid_cc                127.0.0.1:9000 -quic default:cc=bbr)
+   ADD_NETPERFMETER_FAIL_TEST(fail_quic_multistream_tc_mismatch      127.0.0.1:9000 -quic default:tc=EF default:tc=AF21)
+   ADD_NETPERFMETER_FAIL_TEST(fail_quic_multistream_fl_mismatch      [::1]:9000     -quic default:fl=0x12345 default:fl=auto)
+   ADD_NETPERFMETER_FAIL_TEST(fail_quic_multistream_hb_mismatch      127.0.0.1:9000 -quic default:hbinterval=5000 default:hbinterval=0)
+   ADD_NETPERFMETER_FAIL_TEST(fail_quic_multistream_hbassoc_mismatch 127.0.0.1:9000 -quic default:hbassocmaxrtx=4 default:hbassocmaxrtx=8)
 ENDIF()
 
 
@@ -116,10 +142,10 @@ IF(TARGET createsummary)
          $<TARGET_FILE:createsummary>
    )
    SET_TESTS_PROPERTIES(util_createsummary_summarize PROPERTIES
-      ENVIRONMENT "LC_ALL=C.UTF-8"
+      ENVIRONMENT "LC_ALL=C.UTF-8;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
       FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:;FAIL:"
       LABELS "cli;utility;createsummary"
-      TIMEOUT 60
+      TIMEOUT 15
    )
 ENDIF()
 
@@ -130,10 +156,10 @@ IF(TARGET combinesummaries)
          $<TARGET_FILE:combinesummaries>
    )
    SET_TESTS_PROPERTIES(util_combinesummaries_combine PROPERTIES
-      ENVIRONMENT "LC_ALL=C.UTF-8"
+      ENVIRONMENT "LC_ALL=C.UTF-8;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
       FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:;FAIL:"
       LABELS "cli;utility;combinesummaries"
-      TIMEOUT 60
+      TIMEOUT 15
    )
 ENDIF()
 
@@ -144,10 +170,10 @@ IF(TARGET extractvectors)
          $<TARGET_FILE:extractvectors>
    )
    SET_TESTS_PROPERTIES(util_extractvectors_extract PROPERTIES
-      ENVIRONMENT "LC_ALL=C.UTF-8"
+      ENVIRONMENT "LC_ALL=C.UTF-8;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
       FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:;FAIL:"
       LABELS "cli;utility;extractvectors"
-      TIMEOUT 60
+      TIMEOUT 15
    )
 ENDIF()
 
@@ -158,7 +184,7 @@ IF(TARGET getabstime)
          $<TARGET_FILE:getabstime>
    )
    SET_TESTS_PROPERTIES(util_getabstime_timestamp PROPERTIES
-      ENVIRONMENT "LC_ALL=C.UTF-8"
+      ENVIRONMENT "LC_ALL=C.UTF-8;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
       FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:;FAIL:"
       LABELS "cli;utility;getabstime"
       TIMEOUT 15
@@ -172,7 +198,7 @@ IF(TARGET runtimeestimator)
          $<TARGET_FILE:runtimeestimator>
    )
    SET_TESTS_PROPERTIES(util_runtimeestimator_estimate PROPERTIES
-      ENVIRONMENT "LC_ALL=C.UTF-8"
+      ENVIRONMENT "LC_ALL=C.UTF-8;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
       FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:;FAIL:"
       LABELS "cli;utility;runtimeestimator"
       TIMEOUT 15
@@ -191,7 +217,7 @@ IF(WITH_PLOT_PROGRAMS)
          "${PDFEMBEDFONTS_SCRIPT}"
    )
    SET_TESTS_PROPERTIES(util_pdfembedfonts_embed PROPERTIES
-      ENVIRONMENT "LC_ALL=C.UTF-8"
+      ENVIRONMENT "LC_ALL=C.UTF-8;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
       FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:;FAIL:"
       LABELS "cli;script;utility;pdfembedfonts"
       TIMEOUT 60
@@ -208,33 +234,34 @@ IF(WITH_PLOT_PROGRAMS)
          "${SETPDFMETADATA_SCRIPT}"
    )
    SET_TESTS_PROPERTIES(util_setpdfmetadata_update PROPERTIES
-      ENVIRONMENT "LC_ALL=C.UTF-8"
+      ENVIRONMENT "LC_ALL=C.UTF-8;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
       FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:;FAIL:"
       LABELS "cli;script;utility;setpdfmetadata"
       TIMEOUT 60
    )
+ENDIF()
 
-   IF(TARGET combinesummaries AND TARGET netperfmeter)
-      GET_NEXT_TEST_PORT(PLOT_TEST_PORT)
-      SET(PLOT_SCRIPT "${CMAKE_CURRENT_BINARY_DIR}/../plot-netperfmeter-results.versioned")
-      IF(NOT EXISTS "${PLOT_SCRIPT}")
-         SET(PLOT_SCRIPT "${PROJECT_BINARY_DIR}/src/plot-netperfmeter-results.versioned")
-      ENDIF()
 
-      ADD_TEST(
-         NAME util_plot_netperfmeter_results
-         COMMAND /bin/sh ${CMAKE_CURRENT_SOURCE_DIR}/test_plot_netperfmeter_results.sh
-            "${PLOT_SCRIPT}"
-            $<TARGET_FILE:combinesummaries>
-            "${CMAKE_CURRENT_SOURCE_DIR}/.."
-            $<TARGET_FILE:netperfmeter>
-            ${PLOT_TEST_PORT}
-      )
-      SET_TESTS_PROPERTIES(util_plot_netperfmeter_results PROPERTIES
-         ENVIRONMENT "LC_ALL=C.UTF-8"
-         FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:;FAIL:"
-         LABELS "cli;script;utility;plot-netperfmeter-results"
-         TIMEOUT 300
-      )
+IF(TARGET combinesummaries AND TARGET netperfmeter)
+   GET_NEXT_TEST_PORT(PLOT_TEST_PORT)
+   SET(PLOT_SCRIPT "${CMAKE_CURRENT_BINARY_DIR}/../plot-netperfmeter-results.versioned")
+   IF(NOT EXISTS "${PLOT_SCRIPT}")
+      SET(PLOT_SCRIPT "${PROJECT_BINARY_DIR}/src/plot-netperfmeter-results.versioned")
    ENDIF()
+
+   ADD_TEST(
+      NAME util_plot_netperfmeter_results
+      COMMAND /bin/sh ${CMAKE_CURRENT_SOURCE_DIR}/test_plot_netperfmeter_results.sh
+         "${PLOT_SCRIPT}"
+         $<TARGET_FILE:combinesummaries>
+         "${CMAKE_CURRENT_SOURCE_DIR}/.."
+         $<TARGET_FILE:netperfmeter>
+         ${PLOT_TEST_PORT}
+   )
+   SET_TESTS_PROPERTIES(util_plot_netperfmeter_results PROPERTIES
+      ENVIRONMENT "LC_ALL=C.UTF-8;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
+      FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:;FAIL:"
+      LABELS "cli;script;utility;plot-netperfmeter-results"
+      TIMEOUT 300
+   )
 ENDIF()

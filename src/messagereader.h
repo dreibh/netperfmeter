@@ -14,7 +14,7 @@
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
-
+ *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
@@ -30,22 +30,22 @@
 #ifndef MESSAGEREADER_H
 #define MESSAGEREADER_H
 
-#include "mutex.h"
-#include "tools.h"
-
 #include <cstddef>
 #include <cstdint>
+#include "tools.h"
+
 #include <ext_socket.h>
 #include <map>
+#include <mutex>
 #include <string>
 #include <sys/types.h>
 #include <vector>
 
 
-#define MRRM_SOCKET_ERROR (ssize_t)-1
-#define MRRM_STREAM_ERROR (ssize_t)-2
-#define MRRM_PARTIAL_READ (ssize_t)-3
-#define MRRM_BAD_SOCKET   (ssize_t)-4
+#define MRRM_SOCKET_ERROR static_cast<ssize_t>(-1)
+#define MRRM_STREAM_ERROR static_cast<ssize_t>(-2)
+#define MRRM_PARTIAL_READ static_cast<ssize_t>(-3)
+#define MRRM_BAD_SOCKET   static_cast<ssize_t>(-4)
 
 class MessageReader
 {
@@ -64,44 +64,30 @@ class MessageReader
    std::string formatSocketEndpoint(const int              sd,
                                     const struct sockaddr* from = nullptr) const;
 
-   ssize_t receiveMessage(const int        sd,
-                          void*            buffer,
-                          size_t           bufferSize,
-                          sockaddr*        from     = nullptr,
-                          socklen_t*       fromSize = nullptr,
-                          int64_t*         streamID = nullptr,
-                          int*             msgFlags = nullptr);
+   ssize_t receiveMessage(const int  sd,
+                          void*      buffer,
+                          size_t     bufferSize,
+                          sockaddr*  from     = nullptr,
+                          socklen_t* fromSize = nullptr,
+                          int64_t*   streamID = nullptr,
+                          int*       msgFlags = nullptr);
    size_t getAllSDs(int* sds, const size_t maxEntries);
    bool hasReadyMessage(const int sd) const;
    bool hasPartialMessage(const int sd) const;
 
    inline size_t size() const {
-      ScopedLock guard(SocketMapMutex);
+      std::lock_guard<std::recursive_mutex> guard(SocketMapMutex);
       return SocketMap.size();
    }
 
    inline int getSocketProtocol(const int sd) const {
-      ScopedLock guard(SocketMapMutex);
+      std::lock_guard<std::recursive_mutex> guard(SocketMapMutex);
       const std::map<int, Socket*>::const_iterator found = SocketMap.find(sd);
       return (found != SocketMap.end()) ? found->second->Protocol : -1;
    }
 
    // ====== Private Data ===================================================
    private:
-   class ScopedLock {
-      public:
-      explicit ScopedLock(Mutex& mutex) : MyMutex(mutex) {
-         MyMutex.lock();
-      }
-      ~ScopedLock() {
-         MyMutex.unlock();
-      }
-      private:
-      ScopedLock(const ScopedLock&);
-      ScopedLock& operator=(const ScopedLock&);
-      Mutex& MyMutex;
-   };
-
    struct TLVHeader {
       uint8_t  Type;
       uint8_t  Flags;
@@ -110,13 +96,8 @@ class MessageReader
 
    struct StreamBuffer {
       std::vector<char> Data;
-      size_t            ReadOffset;
-      bool              StreamError;
-
-      StreamBuffer()
-         : ReadOffset(0),
-           StreamError(false) {
-      }
+      size_t            ReadOffset  = 0;
+      bool              StreamError = false;
    };
 
    struct Socket {
@@ -125,18 +106,18 @@ class MessageReader
          MRS_PartialRead      = 1,
          MRS_StreamError      = 2
       };
-      MessageReaderStatus             Status;
-      int                             Protocol;
-      int                             SocketDescriptor;
-      unsigned int                    UseCount;
-      char*                           MessageBuffer;
-      size_t                          MessageBufferSize;
-      size_t                          MessageSize;
-      size_t                          BytesRead;
+      MessageReaderStatus           Status;
+      int                           Protocol;
+      int                           SocketDescriptor;
+      unsigned int                  UseCount;
+      char*                         MessageBuffer;
+      size_t                        MessageBufferSize;
+      size_t                        MessageSize;
+      size_t                        BytesRead;
       std::map<int64_t, StreamBuffer> StreamBuffers;
-      int64_t                         LastStreamID;
-      sockaddr_union                  RemoteAddress;
-      bool                            RemoteAddressIsValid;
+      int64_t                       LastStreamID         = -1;
+      sockaddr_union                RemoteAddress        = {};
+      bool                          RemoteAddressIsValid = false;
    };
 
    static bool isStreamBufferReady(const StreamBuffer& sb,
@@ -154,8 +135,8 @@ class MessageReader
       return nullptr;
    }
 
-   mutable Mutex          SocketMapMutex;
-   std::map<int, Socket*> SocketMap;
+   mutable std::recursive_mutex SocketMapMutex;
+   std::map<int, Socket*>       SocketMap;
 };
 
-#endif
+#endif // MESSAGEREADER_H

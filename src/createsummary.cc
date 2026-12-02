@@ -14,7 +14,7 @@
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
-
+ *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
@@ -27,16 +27,38 @@
  * Homepage: https://www.nntb.no/~dreibh/netperfmeter/
  */
 
+#include <algorithm>
 #include <cassert>
+#include <cctype>
+#include <cerrno>
+#include <charconv>
+#include <clocale>
+#include <cmath>
 #include <cstddef>
+#include <cstdio>
 #include <cstdlib>
 #include <cstring>
-#include <cctype>
-#include <getopt.h>
+#include <filesystem>
+#include <format>
 #include <iostream>
+#include <map>
 #include <string>
-#include <unistd.h>
+#include <string_view>
 #include <vector>
+#include <version>
+#include <getopt.h>
+
+#if !defined(_WIN32)
+#include <unistd.h>
+#else
+#include <io.h>
+#endif
+
+#if defined(ENABLE_NLS)
+#include <libintl.h>
+#else
+#define gettext(s) (s)
+#endif
 
 #if defined(HAVE_LIBIBERTY)
 #include <libiberty.h>
@@ -46,187 +68,117 @@ int getopt_long_only(int argc, char* const* argv, const char* optstring,
 }
 #endif
 
-#include "simpleredblacktree.h"
+template<typename... Args>
+static inline std::string formatText(std::string_view formatString, const Args&... arguments)
+{
+   try {
+      return std::vformat(formatString, std::make_format_args(arguments...));
+   }
+   catch(const std::format_error&) {
+      return std::string(formatString);
+   }
+}
+
+#include "fileio.h"
 #include "inputfile.h"
 #include "outputfile.h"
 #include "package-version.h"
+#include "propertyformatter.h"
 
 
-#define MAX_NAME_SIZE    256
-#define MAX_VALUES_SIZE 8192
-
-
-struct SkipListNode
+// ====== Statistics Key and Storage ========================================
+struct ScalarKey
 {
-   struct SkipListNode* Next;
-   char                 Prefix[128];
+   std::string scalarName;
+   std::string splitName;
+   std::string aggValues;
+   std::string varValues;
+   size_t      run { 0 };
+
+   auto operator<=>(const ScalarKey&) const = default;
 };
 
-
-class ScalarNode
+struct ScalarData
 {
-   public:
-   ScalarNode();
-   ~ScalarNode();
-
-   struct SimpleRedBlackTreeNode Node;
-   char*                         ScalarName;
-   char*                         SplitName;
-   char*                         AggNames;
-   char*                         AggValues;
-   char*                         VarValues;
-   size_t                        Run;
-   size_t                        Entries;
-   std::vector<double>           ValueSet;
+   std::string         aggNames;
+   size_t              entries { 0 };
+   std::vector<double> valueSet;
 };
 
+static std::map<ScalarKey, ScalarData> StatisticsStorage;
+static std::vector<std::string>        SkipList;
 
-// ###### Constructor #######################################################
-ScalarNode::ScalarNode()
+
+// ###### String modification helpers =======================================
+static inline void replaceSlashes(std::string& str)
 {
-   Run        = 0;
-   Entries    = 0;
-   ScalarName = nullptr;
-   SplitName  = nullptr;
-   VarValues  = nullptr;
-   AggNames   = nullptr;
-   AggValues  = nullptr;
-   simpleRedBlackTreeNodeNew(&Node);
+   std::ranges::replace(str, '/', ':');
 }
 
-
-// ###### Destructor ########################################################
-ScalarNode::~ScalarNode()
+static inline void removeSpaces(std::string& str)
 {
-   if(ScalarName) {
-      free(ScalarName);
-      ScalarName = nullptr;
-   }
-   if(SplitName) {
-      free(SplitName);
-      SplitName = nullptr;
-   }
-   if(VarValues) {
-      free(VarValues);
-      VarValues = nullptr;
-   }
-   if(AggNames) {
-      free(AggNames);
-      AggNames = nullptr;
-   }
-   if(AggValues) {
-      free(AggValues);
-      AggValues = nullptr;
+   std::erase(str, ' ');
+}
+
+static inline void removeBrackets(std::string& str)
+{
+   std::erase_if(str, [](char c) { return c == '[' || c == ']'; });
+}
+
+static inline void removeScenarioName(std::string& str)
+{
+   const auto dotPos = str.find('.');
+   if(dotPos != std::string::npos) {
+      str.erase(0, dotPos + 1);
    }
 }
 
 
-// ###### Get ScalarNode object from storage node ###########################
-static inline ScalarNode* getScalarNodeFromStorageNode(struct SimpleRedBlackTreeNode* node)
+// ###### Parse floating-point value portably (libstdc++ & FreeBSD libc++) ==
+template<typename T = double>
+static inline bool parseDouble(std::string_view sv, T& value)
 {
-   return (ScalarNode*)((char*)node - offsetof(ScalarNode, Node));
-}
-
-
-// ###### Print function ####################################################
-static void scalarNodePrintFunction(const void* node, FILE* fd)
-{
-   ScalarNode* scalarNode = getScalarNodeFromStorageNode((struct SimpleRedBlackTreeNode*)node);
-   fprintf(fd, "Run%u.%s|%s[%s].%s = { ",
-           (unsigned int)scalarNode->Run, scalarNode->ScalarName, scalarNode->SplitName,
-           scalarNode->AggValues, scalarNode->VarValues);
-
-   std::vector<double>::iterator valueIterator = scalarNode->ValueSet.begin();
-   while(valueIterator != scalarNode->ValueSet.end()) {
-      fprintf(fd, "%f ", *valueIterator);
-      valueIterator++;
+   if(sv.empty() || std::isspace(static_cast<unsigned char>(sv.front())) || (sv.front() == '+')) {
+      return false;
    }
-
-   fputs("}\n", fd);
-}
-
-
-// ###### Comparison function ###############################################
-static int scalarNodeComparisonFunction(const void* node1, const void* node2)
-{
-   const ScalarNode* scalarNode1 = getScalarNodeFromStorageNode((struct SimpleRedBlackTreeNode*)node1);
-   const ScalarNode* scalarNode2 = getScalarNodeFromStorageNode((struct SimpleRedBlackTreeNode*)node2);
-   int result = strcmp(scalarNode1->ScalarName, scalarNode2->ScalarName);
-   if(result != 0) {
-      return result;
+#if defined(__cpp_lib_to_chars) && (__cpp_lib_to_chars >= 201611L)
+   if constexpr (requires(const char* first, const char* last, T& out) {
+      std::from_chars(first, last, out, std::chars_format::general);
+   }) {
+      const auto [ptr, ec] = std::from_chars(sv.data(), sv.data() + sv.size(), value, std::chars_format::general);
+      return (ec == std::errc{});
    }
-   result = strcmp(scalarNode1->SplitName, scalarNode2->SplitName);
-   if(result != 0) {
-      return result;
-   }
-   result = strcmp(scalarNode1->AggValues, scalarNode2->AggValues);
-   if(result != 0) {
-      return result;
-   }
-   result = strcmp(scalarNode1->VarValues, scalarNode2->VarValues);
-   if(result != 0) {
-      return result;
-   }
-   if(scalarNode1->Run < scalarNode2->Run) {
-      return -1;
-   }
-   if(scalarNode1->Run > scalarNode2->Run) {
-      return 1;
-   }
-   return 0;
-}
-
-
-
-static struct SimpleRedBlackTree StatisticsStorage;
-static ScalarNode*               NextScalarNode = nullptr;
-static SkipListNode*             SkipList       = nullptr;
-
-
-
-// ###### Remove slashes ####################################################
-static void replaceSlashes(char* str)
-{
-   const size_t length = strlen(str);
-   for(size_t i = 0;i < length;i++) {
-      if(str[i] == '/') {
-         str[i] = ':';
+   else
+#endif
+   {
+      // Fallback for standard libraries without floating-point std::from_chars (e.g. FreeBSD libc++)
+      char stackBuf[128];
+      std::string heapBuf;
+      const char* cstr = nullptr;
+      if(sv.size() < sizeof(stackBuf)) {
+         std::memcpy(stackBuf, sv.data(), sv.size());
+         stackBuf[sv.size()] = '\0';
+         cstr = stackBuf;
       }
-   }
-}
-
-
-// ###### Remove spaces #####################################################
-static void removeSpaces(char* str)
-{
-   const size_t length = strlen(str);
-   size_t j = 0;
-   for(size_t i = 0;i < length;i++) {
-      if(str[i] != ' ') {
-         str[j++] = str[i];
+      else {
+         heapBuf.assign(sv.data(), sv.size());
+         cstr = heapBuf.c_str();
       }
-   }
-   str[j] = 0x00;
-}
-
-
-// ###### Remove square brackets ############################################
-static void removeBrackets(char* str)
-{
-   const size_t length = strlen(str);
-   size_t j = 0;
-   for(size_t i = 0;i < length;i++) {
-      if((str[i] != '[') && (str[i] != ']')) {
-         str[j++] = str[i];
+      errno = 0;
+      char* endPtr = nullptr;
+      const double parsed = std::strtod(cstr, &endPtr);
+      if((endPtr == cstr) || ((errno == ERANGE) && std::isinf(parsed))) {
+         return false;
       }
+      value = static_cast<T>(parsed);
+      return true;
    }
-   str[j] = 0x00;
 }
 
 
 // ###### Tokenize column list respecting double quotes & escapes ###########
-static bool tryTokenizeColumns(const std::string&        input,
-                               const std::string&        separator,
+static bool tryTokenizeColumns(std::string_view          input,
+                               std::string_view          separator,
                                std::vector<std::string>& tokens)
 {
    tokens.clear();
@@ -239,9 +191,7 @@ static bool tryTokenizeColumns(const std::string&        input,
    };
 
    auto atSeparator = [&](const size_t pos) -> bool {
-      return hasCustomSep &&
-             (input.size() - pos >= separator.size()) &&
-             (input.compare(pos, separator.size(), separator) == 0);
+      return hasCustomSep && input.substr(pos).starts_with(separator);
    };
 
    auto atDelimiter = [&](const size_t pos) -> bool {
@@ -291,7 +241,7 @@ static bool tryTokenizeColumns(const std::string&        input,
          if((i < input.size()) && !atDelimiter(i)) {
             return false;
          }
-         tokens.push_back(input.substr(start, i - start));
+         tokens.emplace_back(input.substr(start, i - start));
       }
       else {
          const size_t start = i;
@@ -310,7 +260,7 @@ static bool tryTokenizeColumns(const std::string&        input,
                i++;
             }
          }
-         tokens.push_back(input.substr(start, i - start));
+         tokens.emplace_back(input.substr(start, i - start));
       }
    }
 
@@ -319,10 +269,10 @@ static bool tryTokenizeColumns(const std::string&        input,
 
 
 // ###### Validate and normalize column list to output separator ############
-static bool formatColumns(const std::string& input,
-                          const std::string& separator,
-                          std::string&       output,
-                          const bool         allowOuterUnwrap)
+static bool formatColumns(std::string_view input,
+                          std::string_view separator,
+                          std::string&     output,
+                          const bool       allowOuterUnwrap)
 {
    std::vector<std::string> tokens;
    const bool parsedDirectly = tryTokenizeColumns(input, separator, tokens);
@@ -346,20 +296,20 @@ static bool formatColumns(const std::string& input,
       // (e.g. --varnames="Protocol\tRate" or --values="TCP;10") or a single
       // unspaced token (e.g. --values="host1.example"), while keeping a single
       // quoted value containing spaces (e.g. --values="Test 1") intact.
-      const std::string inner = input.substr(1, input.size() - 2);
+      const std::string_view inner = input.substr(1, input.size() - 2);
       const bool hasNonSpaceSep =
-         (inner.find('\t') != std::string::npos) ||
+         (inner.find('\t') != std::string_view::npos) ||
          ((!separator.empty()) && (separator != " ") &&
-          (inner.find(separator) != std::string::npos));
-      const bool hasSpace = (inner.find(' ') != std::string::npos);
+          (inner.find(separator) != std::string_view::npos));
+      const bool hasSpace = (inner.find(' ') != std::string_view::npos);
       if(hasNonSpaceSep) {
          std::vector<std::string> innerTokens;
          if(tryTokenizeColumns(inner, separator, innerTokens) && !innerTokens.empty()) {
             tokens = std::move(innerTokens);
          }
       }
-      else if(!hasSpace && (inner.find('"') == std::string::npos) && !inner.empty()) {
-         tokens[0] = inner;
+      else if(!hasSpace && (inner.find('"') == std::string_view::npos) && !inner.empty()) {
+         tokens[0] = std::string(inner);
       }
    }
 
@@ -374,507 +324,419 @@ static bool formatColumns(const std::string& input,
 }
 
 
-// ###### Remove scenario name  #############################################
-static void removeScenarioName(char* str)
+// ###### Get aggregate data ================================================
+static unsigned int getAggregate(std::string_view objectName,
+                                 std::string_view statName,
+                                 std::string_view separator,
+                                 std::string&     scalarName,
+                                 std::string&     aggNames,
+                                 std::string&     aggValues,
+                                 const bool       topLevel = true)
 {
-   char* s1 = strchr(str, '.');
-   if(s1 != nullptr) {
-      s1++;
-      while(*s1 != 0x00) {
-         *str++ = *s1++;
-      }
-      *str = 0x00;
-   }
-}
+   unsigned int levels = 0;
+   std::string_view segment;
+   const auto lastDot = objectName.rfind('.');
 
-
-// ###### Length-checking strcat() ##########################################
-static int safestrcat(char* dest, const char* src, const size_t size)
-{
-   const size_t l1 = strlen(dest);
-   const size_t l2 = strlen(src);
-   if (l1 >= size - 1) {
-      return 0;
-   }
-   strncat(dest, src, size - l1 - 1);
-   dest[size - 1] = 0x00;
-   return l1 + l2 < size;
-}
-
-
-// ###### Get aggregate data ################################################
-static unsigned int getAggregate(char*        objectName,
-                                 char*        statName,
-                                 const char*  separator,
-                                 char*        scalarName,
-                                 const size_t scalarNameSize,
-                                 char*        aggNames,
-                                 const size_t aggNamesSize,
-                                 char*        aggValues,
-                                 const size_t aggValuesSize,
-                                 const bool   topLevel = true)
-{
-   /*
-      Example:
-         objectName="configurableScenario.tsb[0].nameServerArray[0].poolElement"
-         statName="Value#1"
-      Hierarchy:
-         => tsb -> 0
-         => nameServerArray -> 0
-         => poolElement
-         => Value -> 1
-      Results:
-         scalarName="tsb.nameServerArray.poolElement-Value"
-         aggNames="tsb tsb.nameServerArray Value"
-         aggValues="0 0 1"
-   */
-
-   // ====== Get segment ====================================================
-   unsigned int levels;
-   char*        segment = strrchr(objectName, '.');
-   if(segment == nullptr) {
-      segment       = objectName;
-      scalarName[0] = 0x00;
-      aggNames[0]   = 0x00;
-      aggValues[0]  = 0x00;
-      levels        = 0;
+   if(lastDot == std::string_view::npos) {
+      segment = objectName;
+      scalarName.clear();
+      aggNames.clear();
+      aggValues.clear();
+      levels = 0;
    }
    else {
-      segment[0] = 0x00;
-      segment = &segment[1];
-      // ====== Recursively process top segments ============================
-      levels = getAggregate(objectName, statName, separator,
-                            scalarName, scalarNameSize,
-                            aggNames, aggNamesSize, aggValues, aggValuesSize,
-                            false);
+      segment = objectName.substr(lastDot + 1);
+      levels  = getAggregate(objectName.substr(0, lastDot), statName,
+                             separator, scalarName, aggNames, aggValues, false);
    }
 
-   // ====== Process segment ================================================
-   // printf("Segment=<%s>\n", segment);
-   const size_t length = strlen(segment);
+   const auto lastNonDigit = segment.find_last_not_of("0123456789");
+   std::string_view aggregate;
+   std::string_view numPart;
+   bool hasDigits = false;
 
-   // ------ Get object number (if it has one) ------------
-   ssize_t i;
-   for(i = (ssize_t)length - 1;i >= 0;i--) {
-      if(!isdigit(segment[i])) {
-         break;
+   if(lastNonDigit == std::string_view::npos) {
+      aggregate = "";
+      numPart   = segment;
+      hasDigits = !segment.empty();
+   }
+   else {
+      aggregate = segment.substr(0, lastNonDigit + 1);
+      if(lastNonDigit + 1 < segment.size()) {
+         numPart   = segment.substr(lastNonDigit + 1);
+         hasDigits = true;
       }
    }
-   char aggregate[4096];
-   assert((size_t)i + 1 < sizeof(aggregate));
-   if(i >= 0) {
-      strncpy(aggregate, segment, (size_t)i + 1);
-   }
-   aggregate[i + 1] = 0x00;
 
-   // ------ Extract aggregate and its value --------------
-   if (i < (ssize_t)length - 1) {
-     if(aggNames[0] != 0x00) {
-        safestrcat(aggNames, separator, aggNamesSize);
-     }
-     if(scalarName[0] != 0x00) {
-       safestrcat(aggNames, scalarName, aggNamesSize);
-       safestrcat(aggNames, ".", aggNamesSize);
-     }
-     safestrcat(aggNames, aggregate, aggNamesSize);
+   if(hasDigits) {
+      if(!aggNames.empty()) {
+         aggNames += separator;
+      }
+      if(!scalarName.empty()) {
+         aggNames += scalarName;
+         aggNames += '.';
+      }
+      aggNames += aggregate;
 
-     unsigned long value = (unsigned long)atol(&segment[i + 1]);
-     char valueString[32];
-     snprintf(valueString, sizeof(valueString), "%lu", value);
-     if(aggValues[0] != 0x00) {
-        safestrcat(aggValues, separator, aggValuesSize);
-     }
-     safestrcat(aggValues, valueString, aggValuesSize);
+      if(!aggValues.empty()) {
+         aggValues += separator;
+      }
+      unsigned long val = 0;
+      std::from_chars(numPart.data(), numPart.data() + numPart.size(), val);
+      aggValues += std::to_string(val);
    }
 
-   // ------ Add aggregate (or object) to scalarName ------
-   if(scalarName[0] != 0x00) {
-      safestrcat(scalarName, ".", scalarNameSize);
+   if(!scalarName.empty()) {
+      scalarName += '.';
    }
-   safestrcat(scalarName, aggregate, scalarNameSize);
+   scalarName += aggregate;
 
-   // ------ Add scalar name to scalarName-----------------
    if(topLevel) {
-      char* identifier = strchr(statName, '#');
-      if(identifier) {
-         const size_t identifierLength = strlen(identifier);
-         for(size_t i = 1;i < identifierLength;i++) {
-            if(!isdigit(identifier[i])) {
-               // Identifier is not a number -> skip it!
-               identifier = nullptr;
-               break;
-            }
-         }
-         if(identifier) {
-            identifier[0] = 0x00;   // Cut number off from statName.
+      const auto hashPos = statName.find('#');
+      if(hashPos != std::string_view::npos) {
+         const std::string_view statBase = statName.substr(0, hashPos);
+         const std::string_view idPart   = statName.substr(hashPos + 1);
+         const bool allDigits            = !idPart.empty() && std::ranges::all_of(idPart, [](char c) {
+            return std::isdigit(static_cast<unsigned char>(c));
+         });
 
-            if(aggNames[0] != 0x00) {
-               safestrcat(aggNames, separator, aggNamesSize);
+         if(allDigits) {
+            if(!aggNames.empty()) {
+               aggNames += separator;
             }
-            safestrcat(aggNames, statName, aggNamesSize);
+            aggNames += statBase;
 
-            if(aggValues[0] != 0x00) {
-               safestrcat(aggValues, separator, aggValuesSize);
+            if(!aggValues.empty()) {
+               aggValues += separator;
             }
-            safestrcat(aggValues, &identifier[1], aggValuesSize);
+            aggValues += idPart;
+
+            scalarName += '-';
+            scalarName += statBase;
+            return levels + 1;
          }
       }
 
-      safestrcat(scalarName, "-", scalarNameSize);
-      safestrcat(scalarName, statName, scalarNameSize);
+      scalarName += '-';
+      scalarName += statName;
    }
-
-   // printf("Level %u: scalarName=<%s> statName=<%s> aggNames=<%s> aggValues=<%s>\n",
-   //        levels, scalarName, statName, aggNames, aggValues);
 
    return levels + 1;
 }
 
 
-// ###### Get text word #####################################################
-static char* getWord(char* str, char* word)
+// ###### Extract word from text (quoted or unquoted) =======================
+static bool getWord(std::string_view& input, std::string& word)
 {
-   size_t n      = 0;
-   bool   quoted = false;
+   word.clear();
+   while(!input.empty() && (input.front() == ' ' || input.front() == '\t')) {
+      input.remove_prefix(1);
+   }
+   if(input.empty()) {
+      return false;
+   }
 
-   while( (str[n] == ' ') || (str[n] == '\t') ) {
-      n++;
-   }
-   if(str[n] == 0x00) {
-      return nullptr;
-   }
-   if(str[n] == '\"') {
+   bool quoted = false;
+   if(input.front() == '"') {
       quoted = true;
-      n++;
+      input.remove_prefix(1);
    }
 
    size_t i = 0;
-   while( ((quoted) && (str[n] != '\"')) ||
-          ((!quoted) && (str[n] != ' ') && (str[n] != '\t') && (str[n] != 0x00)) ) {
-      if( (quoted == true) && (str[n] == 0x00) ) {
-         return nullptr;
+   while(i < input.size()) {
+      if(quoted) {
+         if(input[i] == '"') {
+            word = input.substr(0, i);
+            input.remove_prefix(i + 1);
+            return true;
+         }
       }
-      word[i++] = str[n++];
+      else {
+         if(input[i] == ' ' || input[i] == '\t') {
+            word = input.substr(0, i);
+            input.remove_prefix(i + 1);
+            return true;
+         }
+      }
+      i++;
    }
-   word[i] = 0x00;
-   if (str[n] != 0x00) {
-      n++;
+
+   if(quoted) {
+      return false;
    }
-   return &str[n];
+   word = input;
+   input = {};
+   return true;
 }
 
 
-// ###### Add scalar to storage #############################################
-static void addScalar(const char*  scalarName,
-                      const char*  splitName,
-                      const char*  aggNames,
-                      const char*  aggValues,
-                      const char*  varNames,
-                      const char*  varValues,
-                      const size_t runNumber,
-                      const double value)
+// ###### Add scalar to storage =============================================
+static void addScalar(std::string_view scalarName,
+                      std::string_view splitName,
+                      std::string_view aggNames,
+                      std::string_view aggValues,
+                      std::string_view varValues,
+                      const size_t     runNumber,
+                      const double     value)
 {
-   // printf("addScalar: scalarName=<%s> splitName=<%s> aggN=<%s> aggV=<%s> varN=<%s> varV=<%s> run=%lu val=%f\n",
-   //        scalarName, splitName, aggNames, aggValues, varNames, varValues, runNumber, value);
+   ScalarKey key {
+      .scalarName = std::string(scalarName),
+      .splitName  = std::string(splitName),
+      .aggValues  = std::string(aggValues),
+      .varValues  = std::string(varValues),
+      .run        = runNumber
+   };
 
-   if(NextScalarNode == nullptr) {
-      NextScalarNode = new ScalarNode;
-      if(NextScalarNode == nullptr) {
-         std::cerr << "ERROR: Out of memory!\n";
-         exit(1);
-      }
+   auto& entry = StatisticsStorage[std::move(key)];
+   if(entry.aggNames.empty()) {
+      entry.aggNames = std::string(aggNames);
    }
-
-   NextScalarNode->Run        = runNumber;
-   NextScalarNode->ScalarName = (char*)scalarName;   // WARNING: String MUST be duplicated when node is added!
-   NextScalarNode->SplitName  = (char*)splitName;    // WARNING: String MUST be duplicated when node is added!
-   NextScalarNode->AggNames   = (char*)aggNames;     // WARNING: String MUST be duplicated when node is added!
-   NextScalarNode->AggValues  = (char*)aggValues;    // WARNING: String MUST be duplicated when node is added!
-   NextScalarNode->VarValues  = (char*)varValues;    // WARNING: String MUST be duplicated when node is added!
-
-   ScalarNode* scalarNode = (ScalarNode*)
-      simpleRedBlackTreeInsert(&StatisticsStorage, &NextScalarNode->Node);
-   if(scalarNode == NextScalarNode) {
-      // ====== Duplicate string, so that no temporary copies are linked ====
-      NextScalarNode->ScalarName = strdup(scalarName);
-      NextScalarNode->SplitName  = strdup(splitName);
-      NextScalarNode->AggNames   = strdup(aggNames);
-      NextScalarNode->AggValues  = strdup(aggValues);
-      NextScalarNode->VarValues  = strdup(varValues);
-      if( (NextScalarNode->ScalarName == nullptr) ||
-          (NextScalarNode->SplitName  == nullptr) ||
-          (NextScalarNode->AggNames   == nullptr) ||
-          (NextScalarNode->AggValues  == nullptr) ||
-          (NextScalarNode->VarValues  == nullptr) ) {
-         std::cerr << "ERROR: Out of memory!\n";
-         exit(1);
-      }
-      NextScalarNode = nullptr;
-   }
-   else {
-      NextScalarNode->ScalarName = nullptr;
-      NextScalarNode->SplitName  = nullptr;
-      NextScalarNode->AggNames   = nullptr;
-      NextScalarNode->AggValues  = nullptr;
-      NextScalarNode->VarValues  = nullptr;
-   }
-
-   scalarNode->ValueSet.push_back(value);
-   scalarNode->Entries++;
+   entry.valueSet.push_back(value);
+   entry.entries++;
 }
 
 
-// ###### Handle scalar #####################################################
-static void handleScalar(const std::string& varNames,
-                         const std::string& varValues,
+// ###### Handle scalar =====================================================
+static void handleScalar(const std::string& varValues,
                          const unsigned int run,
                          const bool         interactiveMode,
                          const bool         scalarSplittingMode,
-                         const char*        separator,
-                         char*              objectName,
-                         char*              statName,
+                         std::string_view   separator,
+                         std::string&       objectName,
+                         std::string&       statName,
                          const double       value)
 {
-/*
-   std::cout << "Object="    << objectName << "\n";
-   std::cout << "Statistic=" << statName   << "\n";
-   std::cout << "Value="     << value      << "\n";
-*/
-
-   // ====== Try to split scalar name =======================================
-   const char* splitName = "";
+   std::string splitName;
    if(scalarSplittingMode) {
-      for(int i = strlen(statName) - 1; i >= 0; i--) {
-         if(statName[i] == ' ') {
-            if(isdigit(statName[i + 1])) {
-               splitName   = &statName[i + 1];
-               statName[i] = 0x00;
-            }
-            break;
+      const auto spacePos = statName.rfind(' ');
+      if(spacePos != std::string::npos && spacePos + 1 < statName.size()) {
+         if(std::isdigit(static_cast<unsigned char>(statName[spacePos + 1]))) {
+            splitName = statName.substr(spacePos + 1);
+            statName.erase(spacePos);
          }
       }
    }
 
-   // ====== Get scalar name ================================================
    removeSpaces(statName);
    replaceSlashes(statName);
    removeBrackets(objectName);
 
-   char scalarName[4096];
-   char aggNames[MAX_NAME_SIZE];
-   char aggValues[MAX_VALUES_SIZE];
-   getAggregate(objectName, statName, separator,
-                scalarName, sizeof(scalarName),
-                aggNames, sizeof(aggNames),
-                aggValues, sizeof(aggValues));
+   std::string scalarName;
+   std::string aggNames;
+   std::string aggValues;
+   getAggregate(objectName, statName, separator, scalarName, aggNames, aggValues);
 
-   // ====== Reconciliate with skip list ====================================
-   SkipListNode* skipListNode = SkipList;
-   while(skipListNode != nullptr) {
-      if(strncmp(scalarName, skipListNode->Prefix,
-                 strlen(skipListNode->Prefix)) == 0) {
-         break;
-      }
-      skipListNode = skipListNode->Next;
-   }
-   if(skipListNode == nullptr) {
+   const bool isSkipped = std::ranges::any_of(SkipList, [&](std::string_view prefix) {
+      return std::string_view(scalarName).starts_with(prefix);
+   });
+
+   if(!isSkipped) {
       addScalar(scalarName, splitName, aggNames, aggValues,
-                varNames.c_str(), varValues.c_str(), run, value);
+                varValues, run, value);
    }
-   else {
-      if(interactiveMode) {
-         std::cout << "Skipping entry " << scalarName << "\n";
-      }
+   else if(interactiveMode) {
+      // TRANSLATORS: Status message in interactive mode when skipping a scalar matching --skip. {} is the scalar name.
+      std::cout << formatText(gettext("Skipping entry {}"), scalarName) << "\n";
    }
 }
 
 
-// ###### Read and process scalar file ######################################
-static bool handleScalarFile(const std::string& varNames,
-                             const std::string& varValues,
+// ###### Read and process scalar file ======================================
+static bool handleScalarFile(const std::string& varValues,
                              const std::string& fileName,
                              const bool         interactiveMode,
                              const bool         scalarSplitting,
-                             const char*        separator)
+                             std::string_view   separator)
 {
-   InputFile       inputFile;
-   InputFileFormat inputFileFormat = IFF_Plain;
-
-   // ====== Open input file ================================================
-   if( (fileName.size() >= 4) &&
-       ( (fileName.substr(fileName.size() - 4) == ".bz2") ||
-         (fileName.substr(fileName.size() - 4) == ".BZ2")) ) {
-       inputFileFormat = IFF_BZip2;
+   InputFile inputFile;
+   try {
+      inputFile.initialize(fileName, detectFormat(fileName));
    }
-   if(inputFile.initialize(fileName.c_str(), inputFileFormat) == false) {
+   catch(const InputFileException& exception) {
+      std::cerr << "ERROR: " << exception.what() << "\n";
       return false;
    }
 
-
-   // ====== Process input file =============================================
-   double       value;
    char         buffer[4096];
-   char         objectName[4096];
-   char         statName[4096];
-   char         fieldName[4096];
-   char         statisticObjectName[4096];
-   char         statisticBlockName[4096];
+   std::string  statisticObjectName;
+   std::string  statisticBlockName;
    bool         hasStatistic = false;
    unsigned int run          = 0;
    bool         success      = true;
-   memset(statName, 0, sizeof(statName));
-   for(;;) {
-      // ====== Read line from input file ===================================
-      bool eof;
-      const ssize_t bytesRead = inputFile.readLine(buffer, sizeof(buffer), eof);
-      if((bytesRead < 0) || (eof)) {
-         break;
-      }
 
-      // ====== Process line ================================================
-      if( (!(strncmp(buffer, "scalar ",  7))) ||
-          (!(strncmp(buffer, "scalar\t", 7))) ) {
-         // ====== Parse scalar line ========================================
-         char* s = getWord(&buffer[7], objectName);
-         if(s != nullptr) {
-            s = getWord(s, statName);
-            if(s != nullptr) {
-               if(sscanf(s, "%lf", &value) != 1) {
-                  std::cerr << "ERROR: File \"" << fileName << "\", line "
-                            << inputFile.getLine()
-                            << " - Value expected!\n";
+   try {
+      for(;;) {
+         bool eof = false;
+         const ssize_t bytesRead = inputFile.readLine(buffer, sizeof(buffer), eof);
+         if((bytesRead < 0) || eof) {
+            break;
+         }
+
+         std::string_view line(buffer);
+         if(line.ends_with('\n')) {
+            line.remove_suffix(1);
+         }
+         if(line.ends_with('\r')) {
+            line.remove_suffix(1);
+         }
+
+         if(line.starts_with("scalar ") || line.starts_with("scalar\t")) {
+            std::string_view rem = line.substr(7);
+            std::string objectName;
+            std::string statName;
+            if(!getWord(rem, objectName)) {
+               // TRANSLATORS: Parse error when a "scalar" line lacks an object name. Placeholders: {} 1: file name, 2: line number.
+               std::cerr << formatText(gettext("ERROR: File \"{}\", line {} - Object name expected for \"scalar\"!"),
+                                       fileName, inputFile.getLine()) << "\n";
+               success = false;
+               break;
+            }
+            if(!getWord(rem, statName)) {
+               // TRANSLATORS: Parse error when a "scalar" line lacks a statistics name. Placeholders: {} 1: file name, 2: line number.
+               std::cerr << formatText(gettext("ERROR: File \"{}\", line {} - Statistics name expected for \"scalar\"!"),
+                                       fileName, inputFile.getLine()) << "\n";
+               success = false;
+               break;
+            }
+
+            while(!rem.empty() && (rem.front() == ' ' || rem.front() == '\t')) {
+               rem.remove_prefix(1);
+            }
+
+            double value = 0.0;
+            if(!parseDouble(rem, value)) {
+               // TRANSLATORS: Parse error when a numeric value is missing or invalid. Placeholders: {} 1: file name, 2: line number.
+               std::cerr << formatText(gettext("ERROR: File \"{}\", line {} - Value expected!"),
+                                       fileName, inputFile.getLine()) << "\n";
+               success = false;
+               break;
+            }
+
+            removeScenarioName(objectName);
+            handleScalar(varValues, run, interactiveMode, scalarSplitting,
+                         separator, objectName, statName, value);
+         }
+         else if(line.starts_with('#')) {
+            // Comment line
+         }
+         else if(line.starts_with("bin")  || line.starts_with("par") ||
+                 line.starts_with("attr") || line.starts_with("config")) {
+            // Skip configuration/attribute items
+         }
+         else if(line.starts_with("run")) {
+            run++;
+         }
+         else if(line.starts_with("field ")) {
+            if(hasStatistic) {
+               std::string_view rem = line.substr(6);
+               std::string fieldName;
+               if(getWord(rem, fieldName)) {
+                  while(!rem.empty() && (rem.front() == ' ' || rem.front() == '\t')) {
+                     rem.remove_prefix(1);
+                  }
+                  double value = 0.0;
+                  if(!parseDouble(rem, value)) {
+                     // TRANSLATORS: Parse error when a numeric value is missing or invalid. Placeholders: {} 1: file name, 2: line number.
+                     std::cerr << formatText(gettext("ERROR: File \"{}\", line {} - Value expected!"),
+                                             fileName, inputFile.getLine()) << "\n";
+                     success = false;
+                     break;
+                  }
+
+                  std::string newStatName = fieldName;
+                  if(newStatName == "stddev") {
+                     newStatName = "StdDev";
+                  }
+                  else if(newStatName == "sqrsum") {
+                     newStatName = "SqrSum";
+                  }
+                  else if(!newStatName.empty()) {
+                     newStatName[0] = static_cast<char>(std::toupper(static_cast<unsigned char>(newStatName[0])));
+                  }
+                  newStatName += statisticBlockName;
+
+                  std::string objCopy = statisticObjectName;
+                  handleScalar(varValues, run, interactiveMode, scalarSplitting,
+                               separator, objCopy, newStatName, value);
+               }
+            }
+            else {
+               // TRANSLATORS: Parse error when a "field" entry appears before any "statistic" header. Placeholders: {} 1: file name, 2: line number.
+               std::cerr << formatText(gettext("ERROR: File \"{}\", line {} - \"field\" without \"statistic\"!"),
+                                       fileName, inputFile.getLine()) << "\n";
+               success = false;
+               break;
+            }
+         }
+         else if(line.starts_with("statistic ")) {
+            std::string_view rem = line.substr(10);
+            if(getWord(rem, statisticObjectName)) {
+               if(!getWord(rem, statisticBlockName)) {
+                  // TRANSLATORS: Parse error when a "statistic" line lacks a statistics name. Placeholders: {} 1: file name, 2: line number.
+                  std::cerr << formatText(gettext("ERROR: File \"{}\", line {} - Statistics name expected for \"statistic\"!"),
+                                          fileName, inputFile.getLine()) << "\n";
                   success = false;
                   break;
                }
             }
             else {
-               std::cerr << "ERROR: File \"" << fileName << "\", line " << inputFile.getLine()
-                         << " - Statistics name expected for \"scalar\"!\n";
+               // TRANSLATORS: Parse error when a "statistic" line lacks an object name. Placeholders: {} 1: file name, 2: line number.
+               std::cerr << formatText(gettext("ERROR: File \"{}\", line {} - Object name expected for \"statistic\"!"),
+                                       fileName, inputFile.getLine()) << "\n";
                success = false;
                break;
             }
+            removeScenarioName(statisticObjectName);
+            hasStatistic = true;
+         }
+         else if(line.empty()) {
+            // Empty line
+         }
+         else if(line.starts_with("version")) {
+            // Version header line
          }
          else {
-            std::cerr << "ERROR: File \"" << fileName << "\", line " << inputFile.getLine()
-                      << " - Object name expected for \"scalar\"!\n";
-            success = false;
-            break;
-         }
-         removeScenarioName(objectName);
-         handleScalar(varNames, varValues, run, interactiveMode, scalarSplitting,
-                      separator, objectName, statName, value);
-      }
-      else if(buffer[0] == '#') {
-      }
-      else if( (!(strncmp(buffer, "bin", 3))) ||
-               (!(strncmp(buffer, "par", 3))) ||
-               (!(strncmp(buffer, "attr", 4))) ||
-               (!(strncmp(buffer, "config", 6))) ) {
-         // Skip this item
-      }
-      else if(!(strncmp(buffer, "run", 3))) {
-         run++;
-      }
-      else if(!(strncmp(buffer, "field ", 6))) {
-         if(hasStatistic) {
-            char* s = getWord(&buffer[6], fieldName);
-            if(s) {
-               if(sscanf(s, "%lf", &value) != 1) {
-                  std::cerr << "ERROR: File \"" << fileName << "\", line " << inputFile.getLine()
-                            << " - Value expected!\n";
-                  success = false;
-                  break;
-               }
-               std::string newStatName = fieldName;
-               if(newStatName == "stddev") {
-                  newStatName = "StdDev";
-               }
-               else if(newStatName == "sqrsum") {
-                  newStatName = "SqrSum";
-               }
-               else {
-                  newStatName[0] = toupper(newStatName[0]);
-               }
-               newStatName = newStatName + statisticBlockName;
-               // handleScalar() will overwrite the fields object/stat => make copies first!
-               snprintf(statName,   sizeof(statName),   "%s", newStatName.c_str());
-               snprintf(objectName, sizeof(objectName), "%s", statisticObjectName);
-               handleScalar(varNames, varValues, run, interactiveMode, scalarSplitting,
-                            separator, objectName, statName, value);
-            }
-         }
-         else {
-            std::cerr << "ERROR: File \"" << fileName << "\", line " << inputFile.getLine()
-                      << " - \"field\" without \"statistic\"!\n";
-            success = false;
-            break;
+            // TRANSLATORS: Informational note when an unrecognized line in a scalar file is ignored. Placeholders: {} 1: file name, 2: line number, 3: line content.
+            std::cerr << formatText(gettext("NOTE: {}:{} - Ignoring line \"{}\""),
+                                    fileName, inputFile.getLine(), line) << "\n";
          }
       }
-      else if(!(strncmp(buffer, "statistic ", 10))) {
-         // ====== Parse scalar line ========================================
-         char* s = getWord(&buffer[10], statisticObjectName);
-         if(s) {
-            s = getWord(s, statisticBlockName);
-            if(s == nullptr) {
-               std::cerr << "ERROR: File \"" << fileName << "\", line " << inputFile.getLine()
-                         << " - Statistics name expected for \"statistic\"!\n";
-               success = false;
-               break;
-            }
-         }
-         else {
-            std::cerr << "ERROR: File \"" << fileName << "\", line " << inputFile.getLine()
-                      << " - Object name expected for \"statistic\"!\n";
-            success = false;
-            break;
-         }
-         removeScenarioName(statisticObjectName);
-         hasStatistic = true;
-      }
-      else if(buffer[0] == 0x00) {
-         // Empty line
-      }
-      else if(!(strncmp(buffer, "version", 7))) {
-         // Skip this item
-      }
-      else {
-         std::cerr << "NOTE: " << fileName << ":" << inputFile.getLine()
-                   << " - Ignoring line \"" << buffer << "\"\n";
-         // Skip this item
-      }
+
+      inputFile.finish();
+   }
+   catch(const InputFileException& exception) {
+      std::cerr << "ERROR: " << exception.what() << "\n";
+      return false;
    }
 
-
-   // ====== Close input file ===============================================
-   inputFile.finish();
    return success;
 }
 
 
-// ###### Close output file #################################################
-static void closeOutputFile(OutputFile&              outputFile,
-                            const std::string&       outputFileName,
-                            const unsigned long long lineNumber,
-                            unsigned long long&      totalIn,
-                            unsigned long long&      totalOut,
-                            unsigned long long&      totalLines,
-                            unsigned int&            totalFiles,
-                            const bool               interactiveMode)
+// ###### Close output file =================================================
+static void closeOutputFile(OutputFile&                         outputFile,
+                            [[maybe_unused]] const std::string& outputFileName,
+                            const unsigned long long            lineNumber,
+                            unsigned long long&                 totalIn,
+                            unsigned long long&                 totalOut,
+                            unsigned long long&                 totalLines,
+                            unsigned int&                       totalFiles,
+                            const bool                          interactiveMode)
 {
    if(outputFile.exists()) {
-      unsigned long long in, out;
-      if(!outputFile.finish(true, &in, &out)) {
-         exit(1);
-      }
+      unsigned long long in  = 0;
+      unsigned long long out = 0;
+      outputFile.finish(true, &in, &out);
       totalIn    += in;
       totalOut   += out;
       totalLines += lineNumber;
       totalFiles++;
       if(interactiveMode) {
-         std::cout << " (" << lineNumber << " lines";
+         // TRANSLATORS: Per-file written line count suffix in interactive mode. {} is the line count.
+         std::cout << " (" << formatText(gettext("{} lines"), lineNumber);
          if(in > 0) {
             std::cout << ", " << in << " -> " << out << " - "
-                      << ((double)out * 100.0 / in) << "%";
+                      << (static_cast<double>(out) * 100.0 / static_cast<double>(in)) << "%";
          }
          std::cout << ")\n";
       }
@@ -882,142 +744,112 @@ static void closeOutputFile(OutputFile&              outputFile,
 }
 
 
-// ###### Dump scalars to output files ######################################
-static void dumpScalars(const std::string& simulationsDirectory,
-                        const std::string& resultsDirectory,
+// ###### Dump scalars to output files ======================================
+static void dumpScalars(const std::string& resultsDirectory,
                         const std::string& varNames,
+                        const FileFormat   outputFormat,
                         const unsigned int compressionLevel,
                         const bool         interactiveMode,
+                        const bool         quietMode,
                         const char*        separator,
                         const bool         addLineNumbers)
 {
-   std::string        fileName           = "";
-   std::string        lastStatisticsName = "";
-   unsigned long long totalIn            = 0;
-   unsigned long long totalOut           = 0;
-   unsigned long long totalLines         = 0;
-   unsigned int       totalFiles         = 0;
-   unsigned long long lineNumber         = 0;
-   bool               hasAggregates      = false;
+   std::string        fileName;
+   std::string        lastStatisticsName;
+   unsigned long long totalIn    = 0;
+   unsigned long long totalOut   = 0;
+   unsigned long long totalLines = 0;
+   unsigned int       totalFiles = 0;
+   unsigned long long lineNumber = 0;
    OutputFile         outputFile;
+   bool               hasAggregates = false;
 
-   // simpleRedBlackTreePrint(&StatisticsStorage, stdout);
-
-   SimpleRedBlackTreeNode* node = simpleRedBlackTreeGetFirst(&StatisticsStorage);
-   while(node != nullptr) {
-      ScalarNode* scalarNode = getScalarNodeFromStorageNode(node);
-
-      if(strcmp(lastStatisticsName.c_str(), scalarNode->ScalarName) != 0) {
-         // ====== Close output file ========================================
+   for(const auto& [key, data] : StatisticsStorage) {
+      if(lastStatisticsName != key.scalarName) {
          closeOutputFile(outputFile, fileName, lineNumber,
                          totalIn, totalOut, totalLines, totalFiles,
                          interactiveMode);
 
-         // ====== Open output file =========================================
-         if(compressionLevel > 0) {
-            fileName = resultsDirectory + "/" + scalarNode->ScalarName + ".data";
-            unlink(fileName.c_str());
-            fileName += ".bz2";
-         }
-         else {
-            fileName = resultsDirectory + "/" + scalarNode->ScalarName + ".data.bz2";
-            unlink(fileName.c_str());
-            fileName = resultsDirectory + "/" + scalarNode->ScalarName + ".data";
-         }
-         if(interactiveMode) {
-            std::cout << "Statistics \"" << scalarNode->ScalarName << "\" ...";
-         }
-         std::cout.flush();
-         if(outputFile.initialize(fileName.c_str(),
-                                  (compressionLevel > 0) ? OFF_BZip2 : OFF_Plain,
-                                  compressionLevel) == false) {
-            exit(1);
-         }
-         lineNumber    = 1;
-         hasAggregates = (scalarNode->AggNames[0] != 0x00);
+         const std::string baseName = resultsDirectory + "/" + key.scalarName + ".data";
+         fileName = baseName + std::string(getFormatExtension(outputFormat));
 
-         // ====== Write table header =======================================
+         std::error_code ec;
+         std::filesystem::remove(fileName, ec);
+
+         if(interactiveMode) {
+            // TRANSLATORS: Progress status when starting to write a scalar output table. {} is the scalar name.
+            std::cout << formatText(gettext("Statistics \"{}\" ..."), key.scalarName);
+            std::cout.flush();
+         }
+
+         outputFile.initialize(fileName, outputFormat, compressionLevel);
+         lineNumber    = 1;
+         hasAggregates = !data.aggNames.empty();
+
          if(hasAggregates) {
-            if(outputFile.printf("RunNo%sValueNo%sSplit%s%s%s%s%s%s\n",
-                                 separator, separator, separator,
-                                 scalarNode->AggNames, separator,
-                                 varNames.c_str(),     separator,
-                                 scalarNode->ScalarName) == false) {
-               exit(1);
-            }
+            outputFile.printf("RunNo%sValueNo%sSplit%s%s%s%s%s%s\n",
+                              separator, separator, separator,
+                              data.aggNames.c_str(), separator,
+                              varNames.c_str(),      separator,
+                              key.scalarName.c_str());
          }
          else {
-            if(outputFile.printf("RunNo%sValueNo%sSplit%s%s%s%s\n",
-                                 separator, separator, separator,
-                                 varNames.c_str(),     separator,
-                                 scalarNode->ScalarName) == false) {
-               exit(1);
-            }
+            outputFile.printf("RunNo%sValueNo%sSplit%s%s%s%s\n",
+                              separator, separator, separator,
+                              varNames.c_str(),      separator,
+                              key.scalarName.c_str());
          }
-         lastStatisticsName = scalarNode->ScalarName;
+         lastStatisticsName = key.scalarName;
       }
 
-
-      // ====== Write table rows =========================================
       size_t valueNumber = 1;
-      std::vector<double>::iterator valueIterator = scalarNode->ValueSet.begin();
-      while(valueIterator != scalarNode->ValueSet.end()) {
+      for(const double val : data.valueSet) {
          if(addLineNumbers) {
-            if(outputFile.printf("%llu%s", lineNumber, separator) == false) {
-               exit(1);
-            }
+            outputFile.printf("%llu%s", lineNumber, separator);
          }
          if(hasAggregates) {
-            if(outputFile.printf("%u%s%u%s\"%s\"%s%s%s%s%s%lf\n",
-                                 (unsigned int)scalarNode->Run, separator,
-                                 (unsigned int)valueNumber,     separator,
-                                 scalarNode->SplitName,         separator,
-                                 scalarNode->AggValues,         separator,
-                                 scalarNode->VarValues,         separator,
-                                 *valueIterator) == false) {
-               exit(1);
-            }
+            outputFile.printf("%u%s%u%s\"%s\"%s%s%s%s%s%lf\n",
+                              static_cast<unsigned int>(key.run), separator,
+                              static_cast<unsigned int>(valueNumber), separator,
+                              key.splitName.c_str(), separator,
+                              key.aggValues.c_str(), separator,
+                              key.varValues.c_str(), separator,
+                              val);
          }
          else {
-            if(outputFile.printf("%u%s%u%s\"%s\"%s%s%s%lf\n",
-                                 (unsigned int)scalarNode->Run, separator,
-                                 (unsigned int)valueNumber,     separator,
-                                 scalarNode->SplitName,         separator,
-                                 scalarNode->VarValues,         separator,
-                                 *valueIterator) == false) {
-               exit(1);
-            }
+            outputFile.printf("%u%s%u%s\"%s\"%s%s%s%lf\n",
+                              static_cast<unsigned int>(key.run), separator,
+                              static_cast<unsigned int>(valueNumber), separator,
+                              key.splitName.c_str(), separator,
+                              key.varValues.c_str(), separator,
+                              val);
          }
          valueNumber++;
          lineNumber++;
-         valueIterator++;
       }
-
-      node = simpleRedBlackTreeGetNext(&StatisticsStorage, node);
    }
 
-   // ====== Close last output file =========================================
    closeOutputFile(outputFile, fileName, lineNumber,
-                     totalIn, totalOut, totalLines, totalFiles,
-                     interactiveMode);
+                   totalIn, totalOut, totalLines, totalFiles,
+                   interactiveMode);
 
-   // ====== Display some compression information ===========================
-   std::cout << "Wrote " << totalLines << " lines into "
-        << totalFiles << " files";
-   if(totalIn > 0) {
-      std::cout << ", "
-                << totalIn << " -> " << totalOut << " - "
-                << ((double)totalOut * 100.0 / totalIn) << "%";
+   if(!quietMode) {
+      // TRANSLATORS: Final summary showing total lines written across all generated scalar files. Placeholders: {} 1: line count, 2: file count.
+      std::cout << formatText(gettext("Wrote {} lines into {} files"), totalLines, totalFiles);
+      if(totalIn > 0) {
+         std::cout << ", " << totalIn << " -> " << totalOut << " - "
+                   << (static_cast<double>(totalOut) * 100.0 / static_cast<double>(totalIn)) << "%";
+      }
+      std::cout << "\n";
    }
-   std::cout << "\n";
 }
 
 
-// ###### Version ###########################################################
-[[ noreturn ]] static void version()
+// ###### Version ===========================================================
+[[noreturn]] static void version()
 {
    std::cout << "CreateSummary " << CREATESUMMARY_VERSION << "\n";
-   exit(0);
+   std::exit(0);
 }
 
 
@@ -1034,310 +866,394 @@ static void dumpScalars(const std::string& simulationsDirectory,
 [[ noreturn ]]
 static void usage(const char* program, const int exitCode)
 {
-   std::cerr << HEADER("Usage:") << "\n"
+   // TRANSLATORS: Text direction: LTR (Left-to-Right) or RTL (Right-to-Left)
+   const bool rtl = (std::string(gettext("LTR")) == "RTL");
+   const std::string manpage(std::string("\x1b[1m") +
+                             std::filesystem::path(program).stem().string() +
+                             std::string("\x1b[0m"));
+   const std::string homepage((rtl ? std::string("\xe2\x80\x8e") : std::string("")) +
+                              std::string("[\x1b[1m\x1b]8;;") +
+                              std::string(PROJECT_HOMEPAGE_URL) +
+                              "\a" + std::string(PROJECT_HOMEPAGE_URL) + "\a" +
+                              std::string("\x1b]8;;\a\x1b[0m]") +
+                              (rtl ? std::string("\xe2\x80\x8f") : std::string("")) );
+   const std::string repository((rtl ? std::string("\xe2\x80\x8e") : std::string("")) +
+                                std::string("[\x1b[1m\x1b]8;;") +
+                                std::string(PROJECT_SOURCE_URL) +
+                                "\a" + std::string(PROJECT_SOURCE_URL) + "\a" +
+                                std::string("\x1b]8;;\a\x1b[0m]") +
+                                (rtl ? std::string("\xe2\x80\x8f") : std::string("")) );
+
+   // TRANSLATORS: Command-line syntax message prefix:
+   // "Usage: <program> [options]".
+   std::cerr << HEADER(gettext("Usage:")) << "\n"
              << CMD(program) << "\n"
-                   ENTRY(ARG("variable_names"))
                    ENTRY(OPT("-b") PIPE OPT("--batch") PIPE OPT("-i") PIPE OPT("--interactive"))
+                   ENTRY(OPT("-F") " " ARG("format") PIPE OPT("--format") " " ARG("format"))
                    ENTRY(OPT("-c") " " ARG("level") PIPE OPT("--compress") " " ARG("level"))
                    ENTRY(OPT("-s") " " ARG("separator") PIPE OPT("--separator") " " ARG("separator"))
                    ENTRY(OPT("-l") PIPE OPT("--line-numbers") PIPE OPT("-n") PIPE OPT("--no-line-numbers"))
                    ENTRY(OPT("-p") PIPE OPT("--split") PIPE OPT("-a") PIPE OPT("--no-split"))
                    ENTRY(OPT("-r") PIPE OPT("--ignore-scalar-file-errors"))
                    ENTRY(OPT("-q") PIPE OPT("--quiet"))
+                   ENTRY(ARG("variable_names"))
              << CMD(program) << "\n"
                    ENTRY(OPT("-h") PIPE OPT("--help"))
              << CMD(program) << "\n"
-                   ENTRY(OPT("-v") PIPE OPT("--version"));
-   exit(exitCode);
+                   ENTRY(OPT("-v") PIPE OPT("--version"))
+             << "\n"
+             // TRANSLATORS: Informational message at the end of usage:
+             // {0} = manpage name, {1} = documentation URL, {2} = repository URL
+             << formatText(gettext("For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."),
+                           manpage, homepage, repository) << "\n";
+   std::exit(exitCode);
 }
 // ------ END-OF-USAGE-BLOCK ------
 
 
-
-// ###### Main program ######################################################
+// ###### Main program ======================================================
 int main(int argc, char** argv)
 {
-   unsigned int compressionLevel       = 9;
+   // ====== Initialise locale support ======================================
+   if(std::setlocale(LC_ALL, "") == nullptr) {
+      std::setlocale(LC_ALL, "C.UTF-8");
+   }
+   std::setlocale(LC_NUMERIC, "C");   // Use "." for fractional numbers!
+
+   // ====== Initialise i18n support ========================================
+#if defined(ENABLE_NLS)
+#if !defined(_WIN32)
+   const char* textdomaindir     = std::getenv("TEXTDOMAINDIR");
+#else
+   char*       textdomaindir     = nullptr;
+   size_t      textdomaindirsize = 0;
+   _dupenv_s(&textdomaindir, &textdomaindirsize, "TEXTDOMAINDIR");
+#endif
+   bindtextdomain("createsummary",
+                  ( ((textdomaindir) && (textdomaindir[0] != 0x00)) ?
+                       textdomaindir : PROJECT_LOCALEDIR ));
+#if defined(_WIN32)
+   if(textdomaindir) {
+       free(textdomaindir);
+   }
+#endif
+   bind_textdomain_codeset("createsummary", "UTF-8");
+   textdomain("createsummary");
+#endif
+
+   FileFormat   outputFormat           = FileFormat::BZip2;
+   int          explicitLevel          = -1;
    const char*  separator              = "\t";
-   bool         interactiveMode        = true;
+#if !defined(_WIN32)
+   bool         interactiveMode        = (isatty(STDIN_FILENO) != 0);
+#else
+   bool         interactiveMode        = (_isatty(_fileno(stdin)) != 0);
+#endif
    bool         addLineNumbers         = false;
    bool         scalarSplittingMode    = false;
    bool         quietMode              = false;
    bool         ignoreScalarFileErrors = false;
    std::string  varNames               = "_NoVarNamesGiven_";
-   std::string  varValues              = "";
+   std::string  varValues;
    std::string  simulationsDirectory   = ".";
    std::string  resultsDirectory       = ".";
-   std::string  logFileName            = "";
-   std::string  statusFileName         = "";
-   char         buffer[4096];
-   char*        command;
+   std::string  logFileName;
+   std::string  statusFileName;
 
    // ====== Handle command-line arguments ==================================
-   const static struct option long_options[] = {
-      { "interactive",               no_argument,       0, 'i' },
-      { "batch",                     no_argument,       0, 'b' },
+   static const struct option long_options[] = {
+      { "interactive",               no_argument,       nullptr, 'i' },
+      { "batch",                     no_argument,       nullptr, 'b' },
 
-      { "compress",                  required_argument, 0, 'c' },
-      { "separator",                 required_argument, 0, 's' },
-      { "line-numbers",              no_argument,       0, 'l' },
-      { "no-line-numbers",           no_argument,       0, 'n' },
-      { "split",                     no_argument,       0, 'p' },
-      { "no-split",                  no_argument,       0, 'a' },
-      { "ignore-scalar-file-errors", no_argument,       0, 'r' },
-      { "quiet",                     no_argument,       0, 'q' },
+      { "format",                    required_argument, nullptr, 'F' },
+      { "compress",                  required_argument, nullptr, 'c' },
+      { "separator",                 required_argument, nullptr, 's' },
+      { "line-numbers",              no_argument,       nullptr, 'l' },
+      { "no-line-numbers",           no_argument,       nullptr, 'n' },
+      { "split",                     no_argument,       nullptr, 'p' },
+      { "no-split",                  no_argument,       nullptr, 'a' },
+      { "ignore-scalar-file-errors", no_argument,       nullptr, 'r' },
+      { "quiet",                     no_argument,       nullptr, 'q' },
 
-      { "help",                      no_argument,       0, 'h' },
-      { "version",                   no_argument,       0, 'v' },
-      {  nullptr,                    0,                 0, 0   }
+      { "help",                      no_argument,       nullptr, 'h' },
+      { "version",                   no_argument,       nullptr, 'v' },
+      { nullptr,                     0,                 nullptr, 0   }
    };
 
-   int option;
-   int longIndex;
-   while( (option = getopt_long_only(argc, argv, "ibc:s:lnparqhv", long_options, &longIndex)) != -1 ) {
+   int option = 0;
+   int longIndex = 0;
+   while((option = getopt_long_only(argc, argv, "ibF:c:s:lnparqhv", long_options, &longIndex)) != -1) {
       switch(option) {
          case 'i':
             interactiveMode = true;
-          break;
+            break;
          case 'b':
             interactiveMode = false;
-          break;
-         case 'c':
-            {
-               const int parsedCompressionLevel = atoi(optarg);
-               if(parsedCompressionLevel < 0) {
-                  compressionLevel = 0;
-               }
-               else if(parsedCompressionLevel > 9) {
-                  compressionLevel = 9;
-               }
-               else {
-                  compressionLevel = (unsigned int)parsedCompressionLevel;
-               }
+            break;
+         case 'F': {
+            outputFormat = parseFormat(optarg);
+            if(outputFormat == FileFormat::None) {
+               // TRANSLATORS: Error message when an unsupported output compression format is requested. {} is the format argument.
+               std::cerr << formatText(gettext("ERROR: Invalid output format \"{}\"!"), optarg) << "\n"
+                         // TRANSLATORS: List of valid output compression formats.
+                         << gettext("Allowed formats: plain, bz2, gzip, xz, lzma, zstd") << "\n";
+               std::exit(1);
             }
-          break;
+            break;
+         }
+         case 'c':
+            explicitLevel = std::atoi(optarg);
+            break;
          case 's':
             separator = optarg;
-          break;
+            break;
          case 'l':
             addLineNumbers = true;
-          break;
+            break;
          case 'n':
             addLineNumbers = false;
-          break;
+            break;
          case 'p':
             scalarSplittingMode = true;
-          break;
+            break;
          case 'a':
             scalarSplittingMode = false;
-          break;
+            break;
          case 'r':
             ignoreScalarFileErrors = true;
-          break;
+            break;
          case 'q':
             quietMode = true;
-          break;
+            break;
          case 'v':
             version();
-          break;
+            break;
          case 'h':
          case '?':
-            // Exit with 0 on h/help, exit with 1 on '?' (unknown option):
             usage(argv[0], (option == 'h') ? 0 : 1);
-          break;
+            break;
          case '-':
-          break;
+            break;
          default:
-            // This should not happen: wrong getopt parameters, or missing case?
-            fprintf(stderr, "INTERNAL ERROR: Unhandled option c=%c code=%x!\n",
-                    (isprint(option) ? (char)option : ' '), option);
+            std::cerr << "INTERNAL ERROR: Unhandled option code=" << option << "!\n";
             return 1;
-          break;
       }
+   }
+
+   // ====== Validate compression level for format ==========================
+   unsigned int compressionLevel = 0;
+   if(explicitLevel >= 0) {
+      if(!isValidCompressionLevel(outputFormat, explicitLevel)) {
+         // TRANSLATORS: Error message when requested compression level is invalid for the output format. Placeholders: {} 1: compression level, 2: format name.
+         std::cerr << formatText(gettext("ERROR: Compression level {} is invalid for format {}!"),
+                                 explicitLevel, getFormatName(outputFormat)) << "\n";
+         if(outputFormat == FileFormat::Plain) {
+            // TRANSLATORS: Hint that Plain (uncompressed) output only accepts compression level 0.
+            std::cerr << gettext("Compression level for Plain format must be 0.") << "\n";
+         }
+         else {
+            // TRANSLATORS: Allowed compression level range hint. Placeholders: {} 1: minimum level, 2: maximum level.
+            std::cerr << formatText(gettext("Allowed range: {} to {}"),
+                                    getMinCompressionLevel(outputFormat),
+                                    getMaxCompressionLevel(outputFormat)) << "\n";
+         }
+         std::exit(1);
+      }
+      compressionLevel = static_cast<unsigned int>(explicitLevel);
+   }
+   else {
+      compressionLevel = getDefaultCompressionLevel(outputFormat);
    }
 
    if(optind < argc) {
       if(!formatColumns(argv[optind++], separator, varNames, false)) {
-         std::cerr << "ERROR: Invalid quotation in variable names string!\n";
-         exit(1);
+         // TRANSLATORS: Error message when variable_names contains unbalanced quotation marks.
+         std::cerr << gettext("ERROR: Invalid quotation in variable names string!") << "\n";
+         std::exit(1);
       }
    }
    if(optind < argc) {
-      std::cerr << "ERROR: Invalid option " << argv[optind] << "!\n";
+      // TRANSLATORS: Error message when an unexpected positional argument or invalid option is given. {} is the argument.
+      std::cerr << formatText(gettext("ERROR: Invalid option {}!"), argv[optind]) << "\n";
       usage(argv[0], 1);
    }
 
    // ====== Print information ==============================================
    if(!quietMode) {
-      std::cout << "CreateSummary " << CREATESUMMARY_VERSION << "\n"
-                << "* Interactive Mode:  " << (interactiveMode      ? "on" : "off") << "\n"
-                << "* Separator:         \"" << separator << "\"\n"
-                << "* Compression Level: " << compressionLevel << "\n"
-                << "* Line Numbers:      " << (addLineNumbers       ? "on" : "off") << "\n"
-                << "* Scalar Splitting:  " << (scalarSplittingMode  ? "on" : "off") << "\n"
-                << "\n";
+      // TRANSLATORS: Text direction: LTR (Left-to-Right) or RTL (Right-to-Left)
+      const bool rtl = (std::string_view(gettext("LTR")) == "RTL");
+      PropertyFormatter formatter("   ", { "", "- ", "+ " }, "=", rtl);
+      formatter.addLine(0, std::format("CreateSummary {}", CREATESUMMARY_VERSION));
+      formatter.add(1,
+                    // TRANSLATORS: Status label for interactive mode.
+                    gettext("Interactive Mode"),
+                    interactiveMode ? /* TRANSLATORS: Boolean state label when an option is enabled. */  gettext("on")
+                                    : /* TRANSLATORS: Boolean state label when an option is disabled. */ gettext("off"));
+      formatter.add(1,
+                    // TRANSLATORS: Status label for selected output file compression format.
+                    gettext("Output Format"),
+                    std::string(getFormatName(outputFormat)));
+      formatter.add(1,
+                    // TRANSLATORS: Status label for selected output compression level.
+                    gettext("Compression Level"),
+                    std::to_string(compressionLevel));
+      formatter.add(1,
+                    // TRANSLATORS: Status label for output column separator.
+                    gettext("Separator"),
+                    std::format("\"{}\"", separator));
+      formatter.add(1,
+                    // TRANSLATORS: Status label for output line numbering.
+                    gettext("Line Numbers"),
+                    addLineNumbers ? /* TRANSLATORS: Boolean state label when an option is enabled. */  gettext("on")
+                                   : /* TRANSLATORS: Boolean state label when an option is disabled. */ gettext("off"));
+      formatter.add(1,
+                    // TRANSLATORS: Status label for scalar name splitting mode.
+                    gettext("Scalar Splitting"),
+                    scalarSplittingMode ? /* TRANSLATORS: Boolean state label when an option is enabled. */  gettext("on")
+                                        : /* TRANSLATORS: Boolean state label when an option is disabled. */ gettext("off"));
+      std::cout << formatter << "\n";
    }
-
-
-   // ====== Handle interactiveMode commands ====================================
-   simpleRedBlackTreeNew(&StatisticsStorage,
-                         scalarNodePrintFunction,
-                         scalarNodeComparisonFunction);
 
    if(interactiveMode) {
-      std::cout << "Ready> ";
-      std::cout.flush();
+      std::cout << "Ready> " << std::flush;
    }
-   else {
-      std::cout << "Processing input ...\n";
+   else if(!quietMode) {
+      // TRANSLATORS: Status message in batch mode when starting to read commands from standard input.
+      std::cout << gettext("Processing input ...") << "\n";
    }
+
    bool scalarFileError = false;
-   while((command = fgets(buffer, sizeof(buffer), stdin))) {
-      size_t length = strlen(command);
-      if( (length > 0) && (command[length - 1] == '\n') ) {
-         command[length - 1] = 0x00;
-         length--;
-      }
-      if( (length > 0) && (command[length - 1] == '\r') ) {
-         command[length - 1] = 0x00;
-         length--;
+   std::string line;
+
+   while(std::getline(std::cin, line)) {
+      if(line.ends_with('\r')) {
+         line.pop_back();
       }
 
-      if(length == 0) {
+      if(line.empty()) {
          if(interactiveMode) {
-            std::cout << "Ready> ";
-            std::cout.flush();
+            std::cout << "Ready> " << std::flush;
          }
          continue;
       }
 
-      if(!(strncmp(command, "--values=", 9))) {
-         if(!formatColumns(&command[9], separator, varValues, true)) {
-            std::cerr << "ERROR: Invalid quotation in variable values string!\n";
-            exit(1);
+      if(line.starts_with("--values=")) {
+         if(!formatColumns(std::string_view(line).substr(9), separator, varValues, true)) {
+            // TRANSLATORS: Error message when --values contains unbalanced quotation marks.
+            std::cerr << gettext("ERROR: Invalid quotation in variable values string!") << "\n";
+            std::exit(1);
          }
       }
-      else if(!(strncmp(command, "--input=", 8))) {
-         if(varValues == "") {
-            std::cerr << "ERROR: No values given (parameter --values=...)!\n";
-            exit(1);
+      else if(line.starts_with("--input=")) {
+         if(varValues.empty()) {
+            // TRANSLATORS: Error message when --input is specified without a preceding --values setting.
+            std::cerr << gettext("ERROR: No values given (parameter --values=...)!") << "\n";
+            std::exit(1);
          }
-         if(!handleScalarFile(varNames, varValues,
-                              simulationsDirectory + "/" + &command[8],
+         const std::string inputFilePath = simulationsDirectory + "/" + std::string(line.substr(8));
+         if(!handleScalarFile(varValues, inputFilePath,
                               interactiveMode, scalarSplittingMode,
                               separator)) {
             scalarFileError = true;
-            if(logFileName != "") {
-               std::cerr << " => see logfile " << logFileName << "\n";
+            if(!logFileName.empty()) {
+               // TRANSLATORS: Reference to the simulation log file after a scalar file error. {} is the log file path.
+               std::cerr << formatText(gettext(" => see logfile {}"), simulationsDirectory + "/" + logFileName) << "\n";
             }
-            if(statusFileName != "") {
-               std::cerr << " Removing status file; restart simulation to re-create this run!\n";
-               unlink(statusFileName.c_str());
+            if(!statusFileName.empty()) {
+               // TRANSLATORS: Notice that the simulation status file was deleted after a scalar file error.
+               std::cerr << gettext("Removing status file; restart simulation to re-create this run!") << "\n";
+               std::error_code ec;
+               std::filesystem::remove(simulationsDirectory + "/" + statusFileName, ec);
             }
          }
-         varValues      = "";
-         logFileName    = "";
-         statusFileName = "";
+         varValues.clear();
+         logFileName.clear();
+         statusFileName.clear();
       }
-      else if(!(strncmp(command, "--varnames=", 11))) {
-         if(!formatColumns(&command[11], separator, varNames, true)) {
-            std::cerr << "ERROR: Invalid quotation in variable names string!\n";
-            exit(1);
+      else if(line.starts_with("--varnames=")) {
+         if(!formatColumns(std::string_view(line).substr(11), separator, varNames, true)) {
+            // TRANSLATORS: Error message when variable_names contains unbalanced quotation marks.
+            std::cerr << gettext("ERROR: Invalid quotation in variable names string!") << "\n";
+            std::exit(1);
          }
       }
-      else if(!(strncmp(command, "--logfile=", 10))) {
-         logFileName = &command[10];
+      else if(line.starts_with("--logfile=")) {
+         logFileName = line.substr(10);
       }
-      else if(!(strncmp(command, "--statusfile=", 13))) {
-         statusFileName = &command[13];
+      else if(line.starts_with("--statusfile=")) {
+         statusFileName = line.substr(13);
       }
-      else if(!(strncmp(command, "--skip=", 7))) {
-         SkipListNode* skipListNode = new SkipListNode;
-         if(skipListNode == nullptr) {
-            std::cerr << "ERROR: Out of memory!\n";
-            exit(1);
-         }
-         skipListNode->Next = SkipList;
-         snprintf(skipListNode->Prefix, sizeof(skipListNode->Prefix), "%s",
-                  &command[7]);
-         SkipList = skipListNode;
+      else if(line.starts_with("--skip=")) {
+         SkipList.emplace_back(line.substr(7));
       }
-      else if(!(strncmp(command, "--simulationsdirectory=", 23))) {
-         simulationsDirectory = &command[23];
+      else if(line.starts_with("--simulationsdirectory=")) {
+         simulationsDirectory = line.substr(23);
       }
-      else if(!(strncmp(command, "--resultsdirectory=", 19))) {
-         resultsDirectory = &command[19];
+      else if(line.starts_with("--resultsdirectory=")) {
+         resultsDirectory = line.substr(19);
       }
-      else if(!(strcmp(command, "--splitall"))) {
+      else if(line == "--splitall") {
          scalarSplittingMode = true;
       }
-      else if(!(strcmp(command, "--ignore-scalar-file-errors"))) {
+      else if(line == "--ignore-scalar-file-errors") {
          ignoreScalarFileErrors = true;
       }
-      else if(!(strncmp(command, "--level=", 8))) {
-         // Deprecated, ignore ...
+      else if(line.starts_with("--level=")) {
+         // Deprecated, ignore
       }
       else {
-         std::cerr << "ERROR: Invalid command \"" << command << "\"!\n"
-              << "Examples:\n"
-              << "   --skip=calcAppServer\n"
-              << "   --simulationsdirectory=MySimulationsDirectory\n"
-              << "   --resultsdirectory=MySimulationsDirectory/Results\n"
-              << "   --skip=calcAppServer\n"
-              << "   --varnames=Alpha Beta Gamma\n"
-              << "   --values=alpha100 beta200 gamma300\n"
-              << "   --input=simulations/scalar-file.sca.bz2\n"
-              << "   (Ctrl-D, EOF)\n";
+         // TRANSLATORS: Error message when an unrecognized command is read from standard input. {} is the command line.
+         std::cerr << formatText(gettext("ERROR: Invalid command \"{}\"!"), line) << "\n"
+                   // TRANSLATORS: Header for stdin command syntax examples.
+                   << gettext("Examples:") << "\n"
+                   << "   --skip=calcAppServer\n"
+                   << "   --simulationsdirectory=MySimulationsDirectory\n"
+                   << "   --resultsdirectory=MySimulationsDirectory/Results\n"
+                   << "   --varnames=Alpha Beta Gamma\n"
+                   << "   --values=alpha100 beta200 gamma300\n"
+                   << "   --input=simulations/scalar-file.sca.bz2\n"
+                   << "   (Ctrl-D, EOF)\n";
          if(!interactiveMode) {
-            exit(1);
+            std::exit(1);
          }
       }
 
       if(interactiveMode) {
-         std::cout << "Ready> ";
-         std::cout.flush();
+         std::cout << "Ready> " << std::flush;
       }
    }
-
 
    // ====== Write results ==================================================
    if(interactiveMode) {
-      std::cout << "\n" << "\n";
+      std::cout << "\n\n";
    }
    if(scalarFileError) {
-      if(ignoreScalarFileErrors == false) {
-         std::cerr << "ERROR: Not all scalar files have been read -> aborting!\n";
-         exit(1);
+      if(!ignoreScalarFileErrors) {
+         // TRANSLATORS: Fatal error when one or more scalar input files failed to load.
+         std::cerr << gettext("ERROR: Not all scalar files have been read -> aborting!") << "\n";
+         std::exit(1);
       }
-      else {
-         std::cerr << "WARNING: Not all scalar files have been read -> continuing!\n";
+      // TRANSLATORS: Non-fatal warning when scalar file errors were ignored via --ignore-scalar-file-errors.
+      std::cerr << gettext("WARNING: Not all scalar files have been read -> continuing!") << "\n";
+   }
+
+   try {
+      if(!quietMode) {
+         // TRANSLATORS: Status message before writing summary tables to disk.
+         std::cout << gettext("Writing scalar files...") << "\n";
       }
+      dumpScalars(resultsDirectory, varNames, outputFormat,
+                  compressionLevel, interactiveMode, quietMode,
+                  separator, addLineNumbers);
    }
-   std::cout << "Writing scalar files...\n";
-   dumpScalars(simulationsDirectory, resultsDirectory, varNames,
-               compressionLevel, interactiveMode, separator, addLineNumbers);
-
-
-   // ====== Clean up =======================================================
-   if(NextScalarNode) {
-      delete NextScalarNode;
-      NextScalarNode = nullptr;
+   catch(const OutputFileException& exception) {
+      std::cerr << "ERROR: " << exception.what() << "\n";
+      std::exit(1);
    }
-   SimpleRedBlackTreeNode* node = simpleRedBlackTreeGetFirst(&StatisticsStorage);
-   while(node != nullptr) {
-      ScalarNode* scalarNode = getScalarNodeFromStorageNode(node);
-      simpleRedBlackTreeRemove(&StatisticsStorage, node);
-      delete scalarNode;
-      node = simpleRedBlackTreeGetFirst(&StatisticsStorage);
+   catch(const std::exception& exception) {
+      std::cerr << "ERROR: " << exception.what() << "\n";
+      std::exit(1);
    }
-
-   SkipListNode* currentSkipNode = SkipList;
-   while(currentSkipNode != nullptr) {
-      SkipListNode* nextSkipNode = currentSkipNode->Next;
-      delete currentSkipNode;
-      currentSkipNode = nextSkipNode;
-   }
-   SkipList = nullptr;
 
    return 0;
 }

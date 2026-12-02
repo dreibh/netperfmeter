@@ -682,9 +682,9 @@ case "${SCENARIO}" in
     sequential_multistream_quic_ctrl_quic_after_sigkill)
         "${NETPERFMETER}" "${TARGET}:${PORT}" --control-over-quic ${CLIENT_TLS_ARGS} \
             --control-hbinterval 5000 --control-hbassocmaxrtx 1 --runtime 15 \
-            --quic const10:const1000:const10:const1000 \
-                   const10:const500:const10:const500 \
-                   const10:const500:const10:const500 \
+            --quic const10:const1000:const10:const1000:hbinterval=5000:hbassocmaxrtx=1 \
+                   const10:const500:const10:const500:hbinterval=5000:hbassocmaxrtx=1 \
+                   const10:const500:const10:const500:hbinterval=5000:hbassocmaxrtx=1 \
             >"${TMP_DIR}/client1.log" 2>&1 &
         CLIENT1_PID=$!
         wait_for_client_started "${TMP_DIR}/client1.log" "${CLIENT1_PID}"
@@ -762,18 +762,18 @@ case "${SCENARIO}" in
         CLIENT1_PID=""
         ;;
 
-    # 23. Sequential 3-flow UDP reuse across IPv4 and IPv6
+    # 23. Sequential 3-flow UDP reuse with distinct per-flow Traffic Class (and IPv6 Flow Labels)
     sequential_multiflow_udp_qos)
         case "${ADDRESS}" in
             *:*)
-                _f1="const5:const1000:const5:const1000"
-                _f2="const5:const500:const5:const500"
-                _f3="const5:const500:const5:const500"
+                _f1="const5:const1000:const5:const1000:tc=EF:fl=0x00100"
+                _f2="const5:const500:const5:const500:tc=AF21:fl=0x00200"
+                _f3="const5:const500:const5:const500:tc=AF11:fl=auto"
                 ;;
             *)
-                _f1="const5:const1000:const5:const1000"
-                _f2="const5:const500:const5:const500"
-                _f3="const5:const500:const5:const500"
+                _f1="const5:const1000:const5:const1000:tc=EF"
+                _f2="const5:const500:const5:const500:tc=AF21"
+                _f3="const5:const500:const5:const500:tc=AF11"
                 ;;
         esac
         for _gen in 1 2 3; do
@@ -815,8 +815,8 @@ case "${SCENARIO}" in
         "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp --runtime 1 \
             --config "${_prefix}.config" --scalar "${_prefix}.sca" --vector "${_prefix}.vec" \
             --tcp const5:const1000:const5:const1000 \
-            --udp const5:const500:const5:const500 \
-            --udp const5:const500:const5:const500 \
+            --udp const5:const500:const5:const500:tc=EF \
+            --udp const5:const500:const5:const500:tc=AF21 \
             >"${TMP_DIR}/client2.log" 2>&1 &
         CLIENT2_PID=$!
         wait "${CLIENT2_PID}" || CLIENT2_RC=$?
@@ -859,8 +859,8 @@ case "${SCENARIO}" in
         "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp --runtime 1 \
             --config "${_prefix}.config" --scalar "${_prefix}.sca" --vector "${_prefix}.vec" \
             --tcp const5:const1000:const5:const1000 \
-            --udp const5:const500:const5:const500 \
-            --udp const5:const500:const5:const500 \
+            --udp const5:const500:const5:const500:tc=EF \
+            --udp const5:const500:const5:const500:tc=AF21 \
             >"${TMP_DIR}/client2.log" 2>&1 &
         CLIENT2_PID=$!
         wait "${CLIENT2_PID}" || CLIENT2_RC=$?

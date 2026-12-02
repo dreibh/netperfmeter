@@ -334,6 +334,7 @@ run_expect_fail "ERROR: Invalid total runs parameter" "${START_FILE}" "" 0
 run_expect_fail "ERROR: Invalid total runs parameter" "${START_FILE}" "   " 0
 run_expect_fail "ERROR: Invalid total runs parameter" "${START_FILE}" abc 0
 run_expect_fail "ERROR: Invalid total runs parameter" "${START_FILE}" 10abc 0
+run_expect_fail "ERROR: Invalid total runs parameter" "${START_FILE}" 999999999999999999999999999999 0
 
 # Invalid current_run (must be >= 0; "--" terminates option parsing for "-1")
 run_expect_fail "ERROR: Invalid current run parameter" "${START_FILE}" 10 -- -1
@@ -341,6 +342,7 @@ run_expect_fail "ERROR: Invalid current run parameter" "${START_FILE}" 10 ""
 run_expect_fail "ERROR: Invalid current run parameter" "${START_FILE}" 10 "   "
 run_expect_fail "ERROR: Invalid current run parameter" "${START_FILE}" 10 xyz
 run_expect_fail "ERROR: Invalid current run parameter" "${START_FILE}" 10 1xyz
+run_expect_fail "ERROR: Invalid current run parameter" "${START_FILE}" 10 999999999999999999999999999999
 
 # current_run > total_runs
 run_expect_fail "ERROR: Current run must be less or equal to total runs" "${START_FILE}" 10 11

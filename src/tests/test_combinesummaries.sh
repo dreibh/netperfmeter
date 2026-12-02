@@ -105,13 +105,23 @@ run_expect_fail() {
     fi
 }
 
-# ====== 1. Create sample input summary tables (TSV & CSV) ===================
+# ====== 1. Create sample input summary tables (TSV & CSV, mixed LF/CRLF) ====
 SIM_DIR="${TMP_DIR}/tables"
 mkdir -p "${SIM_DIR}"
 
-# Table 1 (TSV)
+# Table 1 (TSV with CRLF line endings to verify \r stripping)
 TBL1_TSV="${SIM_DIR}/part1.data"
-printf "RunNo\tThroughput\n1\t100.5\n2\t200.0\n" >"${TBL1_TSV}"
+perl -e '
+    use strict;
+    use warnings;
+
+    my ($path) = @ARGV;
+    open(my $fh, ">:raw", $path) or die "Cannot write $path: $!\n";
+    print $fh "RunNo\tThroughput\r\n";
+    print $fh "1\t100.5\r\n";
+    print $fh "2\t200.0\r\n";
+    close($fh);
+' "${TBL1_TSV}"
 
 # Table 2 (TSV with LF line endings)
 TBL2_TSV="${SIM_DIR}/part2.data"
@@ -131,7 +141,7 @@ TBL_EMPTY="${SIM_DIR}/empty.data"
 TBL_HEADER_ONLY="${SIM_DIR}/header_only.data"
 printf "RunNo\tThroughput\n" >"${TBL_HEADER_ONLY}"
 
-# ====== 2. Combine tables in default mode (with CRLF stdin commands) ========
+# ====== 2. Combine tables in default batch mode (redirected stdin -> isatty() == 0)
 OUT_DEFAULT="${TMP_DIR}/combined_default.data"
 CMD_DEFAULT="${TMP_DIR}/cmd_default.txt"
 printf -- '--simulationsdirectory=%s\r\n\r\n--varnames="Protocol\tRate"\r\n--values="TCP\t10"\r\n--input=part1.data\r\n\n--values="UDP\t20"\r\n--input=part2.data\r\n' \
@@ -139,14 +149,14 @@ printf -- '--simulationsdirectory=%s\r\n\r\n--varnames="Protocol\tRate"\r\n--val
 
 run_expect_ok "${CMD_DEFAULT}" "${TMP_DIR}/def.out" "${TMP_DIR}/def.err" "${OUT_DEFAULT}"
 
-if ! grep -q "^CombineSummaries " "${TMP_DIR}/def.out"; then
-    echo "FAIL: Expected 'CombineSummaries' banner in non-quiet mode." >&2
+if ! grep -q "Interactive Mode  = off" "${TMP_DIR}/def.out"; then
+    echo "FAIL: Expected 'Interactive Mode  = off' when stdin is not a tty." >&2
     cat "${TMP_DIR}/def.out" >&2
     exit 1
 fi
 
-if ! grep -q "Ready> " "${TMP_DIR}/def.out"; then
-    echo "FAIL: Expected 'Ready> ' prompts in non-quiet mode." >&2
+if ! grep -q "Processing input \.\.\." "${TMP_DIR}/def.out"; then
+    echo "FAIL: Expected 'Processing input ...' in non-quiet batch mode." >&2
     cat "${TMP_DIR}/def.out" >&2
     exit 1
 fi
@@ -186,6 +196,42 @@ perl -e '
     }
     exit 0;
 ' "${OUT_DEFAULT}"
+
+# ====== 3. Interactive mode (-i / --interactive) prompts & error resilience ====
+OUT_INTER="${TMP_DIR}/combined_inter.data"
+CMD_INTER="${TMP_DIR}/cmd_inter.txt"
+printf -- '--simulationsdirectory=%s\n\n--bogus-interactive-command\n--varnames="Protocol"\n--values="TCP"\n--input=part1.data\n' \
+    "${SIM_DIR}" > "${CMD_INTER}"
+
+if ! "${COMBINESUMMARIES}" -i "${OUT_INTER}" <"${CMD_INTER}" \
+    >"${TMP_DIR}/inter.out" 2>"${TMP_DIR}/inter.err"; then
+    echo "FAIL: Interactive mode (-i) should survive invalid stdin command." >&2
+    cat "${TMP_DIR}/inter.err" >&2
+    exit 1
+fi
+
+if ! grep -q "Interactive Mode  = on" "${TMP_DIR}/inter.out"; then
+    echo "FAIL: Expected 'Interactive Mode  = on' with -i." >&2
+    cat "${TMP_DIR}/inter.out" >&2
+    exit 1
+fi
+
+if ! grep -q "Ready> " "${TMP_DIR}/inter.out"; then
+    echo "FAIL: Expected 'Ready> ' interactive prompts on stdout with -i." >&2
+    cat "${TMP_DIR}/inter.out" >&2
+    exit 1
+fi
+
+if ! grep -q 'ERROR: Invalid command "--bogus-interactive-command"!' "${TMP_DIR}/inter.err"; then
+    echo "FAIL: Expected invalid command error on stderr in interactive mode." >&2
+    cat "${TMP_DIR}/inter.err" >&2
+    exit 1
+fi
+
+if [ ! -s "${OUT_INTER}" ]; then
+    echo "FAIL: Interactive mode did not write output file." >&2
+    exit 1
+fi
 
 # ====== 4. Combine tables with line numbers (-l), custom separator (-s ";"), quiet (-q), positional varnames
 OUT_LINENUM="${TMP_DIR}/combined_linenum.csv"
@@ -351,8 +397,8 @@ perl -e '
     exit 0;
 ' "${OUT_PLOT_SYNTAX}"
 
-# ====== 6. Compression format round-trip (.bz2) ============================
-for _ext in bz2; do
+# ====== 6. Compression formats round-trip (.gz, .bz2, .xz, .zst) ===========
+for _ext in gz bz2 xz zst; do
     _out_comp="${TMP_DIR}/combined.data.${_ext}"
     run_expect_ok "${CMD_DEFAULT}" "${TMP_DIR}/comp_${_ext}.out" "${TMP_DIR}/comp_${_ext}.err" \
         -c 1 -q "${_out_comp}"
@@ -371,7 +417,7 @@ if [ ! -s "${OUT_DEFAULT_BZ2}" ]; then
 fi
 
 # Decompress and compare against plain output, plus test compressed inputs
-for _pair in "bz2:bzip2"; do
+for _pair in "gz:gzip" "bz2:bzip2" "xz:xz" "zst:zstd"; do
     _ext="${_pair%%:*}"
     _tool="${_pair#*:}"
     if command -v "${_tool}" >/dev/null 2>&1; then
@@ -384,7 +430,6 @@ for _pair in "bz2:bzip2"; do
         "${_tool}" -c "${TBL1_TSV}" >"${SIM_DIR}/part1.data.${_ext}"
         "${_tool}" -c "${TBL2_TSV}" >"${SIM_DIR}/part2.data.${_ext}"
         CMD_COMP_IN="${TMP_DIR}/cmd_comp_${_ext}.txt"
-        printf -- '--simulationsdirectory=%s\n--varnames="Protocol\tRate"\n--values="TCP\t10"\n--input=part1.data.%s\n--values="UDP\t20"\n--input=part1_or_2.data' >/dev/null
         printf -- '--simulationsdirectory=%s\n--varnames="Protocol\tRate"\n--values="TCP\t10"\n--input=part1.data.%s\n--values="UDP\t20"\n--input=part2.data.%s\n' \
             "${SIM_DIR}" "${_ext}" "${_ext}" > "${CMD_COMP_IN}"
         OUT_COMP_IN="${TMP_DIR}/from_comp_${_ext}.data"
@@ -416,6 +461,12 @@ printf -- '--values="Unclosed\n' >"${CMD_BAD_VAL_QUOTE}"
 run_expect_fail "${CMD_BAD_VAL_QUOTE}" "ERROR: Invalid quotation in variable values string!" \
     -q "${TMP_DIR}/out.data" "Var1"
 
+# Invalid compression levels
+run_expect_fail "${EMPTY_STDIN}" "ERROR: Compression level 1 is invalid for format Plain!" \
+    -c 1 "${TMP_DIR}/bad_plain.data"
+run_expect_fail "${EMPTY_STDIN}" "ERROR: Compression level 99 is invalid for format BZip2!" \
+    -c 99 "${TMP_DIR}/bad_bz2.data.bz2"
+
 # Missing --values= before --input= (initially and after a previous --input= clears varValues)
 CMD_NO_VALS="${TMP_DIR}/cmd_no_vals.txt"
 printf -- "--input=part1.data\n" >"${CMD_NO_VALS}"
@@ -435,7 +486,7 @@ run_expect_fail "${CMD_CONSECUTIVE_INPUT}" 'ERROR: No values given \(parameter -
 # Invalid stdin command
 CMD_BAD_CMD="${TMP_DIR}/cmd_bad_cmd.txt"
 printf -- "--invalid-directive=123\n" >"${CMD_BAD_CMD}"
-run_expect_fail "${CMD_BAD_CMD}" 'ERROR: Invalid command!' \
+run_expect_fail "${CMD_BAD_CMD}" 'ERROR: Invalid command "--invalid-directive=123"!' \
     -q "${TMP_DIR}/out.data" "Var1"
 
 # Non-existent input file
@@ -447,7 +498,7 @@ cat << EOF > "${CMD_MISSING_IN}"
 EOF
 run_expect_fail "${CMD_MISSING_IN}" "ERROR:" -q "${TMP_DIR}/out.data" "Var1"
 
-# Unwritable output file path
+# Unwritable output file path (OutputFileException)
 run_expect_fail "${EMPTY_STDIN}" "ERROR:" -q "${TMP_DIR}/non_existent_subdir/out.data" "Var1"
 
 echo "PASS: combinesummaries test passed."

@@ -14,7 +14,7 @@
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
-
+ *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
@@ -28,24 +28,15 @@
  */
 
 #include "flowbandwidthstats.h"
+#include "tools.h"
 
-
-// ###### Constructor #######################################################
-FlowBandwidthStats::FlowBandwidthStats()
-{
-   reset();
-}
-
-
-// ###### Destructor ########################################################
-FlowBandwidthStats::~FlowBandwidthStats()
-{
-}
+#include <algorithm>
+#include <string_view>
 
 
 // ###### "+" operator ######################################################
 FlowBandwidthStats operator+(const FlowBandwidthStats& s1,
-                             const FlowBandwidthStats& s2)
+                             const FlowBandwidthStats& s2) noexcept
 {
    FlowBandwidthStats result;
    result.TransmittedBytes   = s1.TransmittedBytes + s2.TransmittedBytes;
@@ -65,7 +56,7 @@ FlowBandwidthStats operator+(const FlowBandwidthStats& s1,
 
 // ###### "-" operator ######################################################
 FlowBandwidthStats operator-(const FlowBandwidthStats& s1,
-                             const FlowBandwidthStats& s2)
+                             const FlowBandwidthStats& s2) noexcept
 {
    FlowBandwidthStats result;
    result.TransmittedBytes   = s1.TransmittedBytes - s2.TransmittedBytes;
@@ -83,70 +74,141 @@ FlowBandwidthStats operator-(const FlowBandwidthStats& s1,
 }
 
 
+// ###### Add one traffic direction/loss block to PropertyFormatter #########
+static void addTrafficSection(PropertyFormatter& formatter,
+                              const size_t       level,
+                              const char*        sectionTitle,
+                              const double       duration,
+                              const uint64_t     bytes,   const uint64_t byteRate,
+                              const uint64_t     bits,    const uint64_t bitRate,
+                              const uint64_t     packets, const uint64_t packetRate,
+                              const uint64_t     frames,  const uint64_t frameRate)
+{
+   formatter.addLine(level, sectionTitle);
+   // TRANSLATORS: Measurement duration label.
+   formatter.add(level + 1, gettext("Duration"),
+                 // TRANSLATORS: Measurement duration value in seconds. Placeholder: {} is duration in seconds.
+                 formatText(gettext("{} s"), duration));
+
+   struct RateRow {
+      const char* label;
+      std::string total;
+      std::string rate;
+   };
+   const RateRow rows[4] = {
+      // TRANSLATORS: Byte statistics label.
+      { gettext("Bytes"),
+        // TRANSLATORS: Byte count. Placeholder: {} is total bytes.
+        formatText(gettext("{} B"), bytes),
+        // TRANSLATORS: Byte rate. Placeholder: {} is byte rate in B/s.
+        formatText(gettext("{} B/s"), byteRate) },
+      // TRANSLATORS: Bit statistics label.
+      { gettext("Bits"),
+        // TRANSLATORS: Bit count. Placeholder: {} is total bits.
+        formatText(gettext("{} bit"), bits),
+        // TRANSLATORS: Bit rate. Placeholder: {} is bit rate in bit/s.
+        formatText(gettext("{} bit/s"), bitRate) },
+      // TRANSLATORS: Packet statistics label.
+      { gettext("Packets"),
+        // TRANSLATORS: Packet count. Placeholder: {} is total packets.
+        formatText(gettext("{} packets"), packets),
+        // TRANSLATORS: Packet rate. Placeholder: {} is packet rate in packets/s.
+        formatText(gettext("{} packets/s"), packetRate) },
+      // TRANSLATORS: Frame statistics label.
+      { gettext("Frames"),
+        // TRANSLATORS: Frame count. Placeholder: {} is total frames.
+        formatText(gettext("{} frames"), frames),
+        // TRANSLATORS: Frame rate. Placeholder: {} is frame rate in frames/s.
+        formatText(gettext("{} frames/s"), frameRate) }
+   };
+
+   size_t maxTotalLen = 0;
+   for(const auto& row : rows) {
+      maxTotalLen = std::max(maxTotalLen, row.total.size());
+   }
+   for(const auto& row : rows) {
+      std::string paddedTotal = row.total;
+      if(paddedTotal.size() < maxTotalLen) {
+         paddedTotal.append(maxTotalLen - paddedTotal.size(), ' ');
+      }
+      // TRANSLATORS: Format combining total count and rate (e.g. "1000 B -> 500 B/s"). Placeholders: {} 1: total value with unit, 2: rate value with unit. RTL languages may reverse the arrow.
+      formatter.add(level + 1, row.label, formatText(gettext("{} -> {}"), paddedTotal, row.rate));
+   }
+}
+
+
+// ###### Print FlowBandwidthStats into PropertyFormatter ###################
+void FlowBandwidthStats::print(PropertyFormatter& formatter,
+                               const double       transmissionDuration,
+                               const double       receptionDuration,
+                               const size_t       level) const
+{
+   const uint64_t transmittedBits       = 8 * TransmittedBytes;
+   const uint64_t transmittedBitRate    = calculateRate(transmittedBits, transmissionDuration);
+   const uint64_t transmittedBytes      = TransmittedBytes;
+   const uint64_t transmittedByteRate   = calculateRate(transmittedBytes, transmissionDuration);
+   const uint64_t transmittedPackets    = TransmittedPackets;
+   const uint64_t transmittedPacketRate = calculateRate(transmittedPackets, transmissionDuration);
+   const uint64_t transmittedFrames     = TransmittedFrames;
+   const uint64_t transmittedFrameRate  = calculateRate(transmittedFrames, transmissionDuration);
+
+   const uint64_t receivedBits          = 8 * ReceivedBytes;
+   const uint64_t receivedBitRate       = calculateRate(receivedBits, receptionDuration);
+   const uint64_t receivedBytes         = ReceivedBytes;
+   const uint64_t receivedByteRate      = calculateRate(receivedBytes, receptionDuration);
+   const uint64_t receivedPackets       = ReceivedPackets;
+   const uint64_t receivedPacketRate    = calculateRate(receivedPackets, receptionDuration);
+   const uint64_t receivedFrames        = ReceivedFrames;
+   const uint64_t receivedFrameRate     = calculateRate(receivedFrames, receptionDuration);
+
+   const uint64_t lostBits              = 8 * LostBytes;
+   const uint64_t lostBitRate           = calculateRate(lostBits, receptionDuration);
+   const uint64_t lostBytes             = LostBytes;
+   const uint64_t lostByteRate          = calculateRate(lostBytes, receptionDuration);
+   const uint64_t lostPackets           = LostPackets;
+   const uint64_t lostPacketRate        = calculateRate(lostPackets, receptionDuration);
+   const uint64_t lostFrames            = LostFrames;
+   const uint64_t lostFrameRate         = calculateRate(lostFrames, receptionDuration);
+
+   addTrafficSection(formatter, level,
+                     // TRANSLATORS: Bandwidth statistics section header for transmitted traffic.
+                     gettext("Transmission:"),
+                     transmissionDuration,
+                     transmittedBytes, transmittedByteRate,
+                     transmittedBits, transmittedBitRate,
+                     transmittedPackets, transmittedPacketRate,
+                     transmittedFrames, transmittedFrameRate);
+
+   addTrafficSection(formatter, level,
+                     // TRANSLATORS: Bandwidth statistics section header for received traffic.
+                     gettext("Reception:"),
+                     receptionDuration,
+                     receivedBytes, receivedByteRate,
+                     receivedBits, receivedBitRate,
+                     receivedPackets, receivedPacketRate,
+                     receivedFrames, receivedFrameRate);
+
+   addTrafficSection(formatter, level,
+                     // TRANSLATORS: Bandwidth statistics section header for lost traffic.
+                     gettext("Loss:"),
+                     receptionDuration,
+                     lostBytes, lostByteRate,
+                     lostBits, lostBitRate,
+                     lostPackets, lostPacketRate,
+                     lostFrames, lostFrameRate);
+}
+
+
 // ###### Print FlowBandwidthStats ##########################################
 void FlowBandwidthStats::print(std::ostream& os,
                                const double  transmissionDuration,
                                const double  receptionDuration) const
 {
-   const unsigned long long transmittedBits       = 8 * TransmittedBytes;
-   const unsigned long long transmittedBitRate    = calculateRate(transmittedBits, transmissionDuration);
-   const unsigned long long transmittedBytes      = TransmittedBytes;
-   const unsigned long long transmittedByteRate   = calculateRate(transmittedBytes, transmissionDuration);
-   const unsigned long long transmittedPackets    = TransmittedPackets;
-   const unsigned long long transmittedPacketRate = calculateRate(transmittedPackets, transmissionDuration);
-   const unsigned long long transmittedFrames     = TransmittedFrames;
-   const unsigned long long transmittedFrameRate  = calculateRate(transmittedFrames, transmissionDuration);
-
-   const unsigned long long receivedBits          = 8 * ReceivedBytes;
-   const unsigned long long receivedBitRate       = calculateRate(receivedBits, receptionDuration);
-   const unsigned long long receivedBytes         = ReceivedBytes;
-   const unsigned long long receivedByteRate      = calculateRate(receivedBytes, receptionDuration);
-   const unsigned long long receivedPackets       = ReceivedPackets;
-   const unsigned long long receivedPacketRate    = calculateRate(receivedPackets, receptionDuration);
-   const unsigned long long receivedFrames        = ReceivedFrames;
-   const unsigned long long receivedFrameRate     = calculateRate(receivedFrames, receptionDuration);
-
-   const unsigned long long lostBits              = 8 * LostBytes;
-   const unsigned long long lostBitRate           = calculateRate(lostBits, receptionDuration);
-   const unsigned long long lostBytes             = LostBytes;
-   const unsigned long long lostByteRate          = calculateRate(lostBytes, receptionDuration);
-   const unsigned long long lostPackets           = LostPackets;
-   const unsigned long long lostPacketRate        = calculateRate(lostPackets, receptionDuration);
-   const unsigned long long lostFrames            = LostFrames;
-   const unsigned long long lostFrameRate         = calculateRate(lostFrames, receptionDuration);
-
-   os << " - Transmission:\n"
-      << "  * Duration:         " << transmissionDuration << " s\n"
-      << "  * Bytes:            " << transmittedBytes << " B\t-> "
-                                         << transmittedByteRate << " B/s\n"
-      << "  * Bits:             " << transmittedBits << " bit\t-> "
-                                         << transmittedBitRate << " bit/s\n"
-      << "  * Packets:          " << transmittedPackets << " packets\t-> "
-                                         << transmittedPacketRate << " packets/s\n"
-      << "  * Frames:           " << transmittedFrames << " frames\t-> "
-                                         << transmittedFrameRate << " frames/s\n";
-
-   os << " - Reception:\n"
-      << "  * Duration:         " << receptionDuration << "s\n"
-      << "  * Bytes:            " << receivedBytes << " B\t-> "
-                                         << receivedByteRate << " B/s\n"
-      << "  * Bits:             " << receivedBits << " bit\t-> "
-                                         << receivedBitRate << " bit/s\n"
-      << "  * Packets:          " << receivedPackets << " packets\t-> "
-                                         << receivedPacketRate << " packets/s\n"
-      << "  * Frames:           " << receivedFrames << " frames\t-> "
-                                         << receivedFrameRate << " frames/s\n";
-
-   os << " - Loss:\n"
-      << "  * Duration:         " << receptionDuration << "s\n"
-      << "  * Bytes:            " << lostBytes << " B\t-> "
-                                         << lostByteRate << " B/s\n"
-      << "  * Bits:             " << lostBits << " bit\t-> "
-                                         << lostBitRate << " bit/s\n"
-      << "  * Packets:          " << lostPackets << " packets\t-> "
-                                         << lostPacketRate << " packets/s\n"
-      << "  * Frames:           " << lostFrames << " frames\t-> "
-                                         << lostFrameRate << " frames/s\n";
+   // TRANSLATORS: Text direction: LTR (Left-to-Right) or RTL (Right-to-Left)
+   const bool rtl = (std::string_view(gettext("LTR")) == "RTL");
+   PropertyFormatter formatter("   ", { "", "- ", "+ ", "* " }, "=", rtl);
+   print(formatter, transmissionDuration, receptionDuration, 1);
+   os << formatter;
 }
 
 

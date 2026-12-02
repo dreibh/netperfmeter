@@ -176,7 +176,7 @@ cat << EOF > "${CMD_PLAIN}"
 EOF
 
 run_expect_ok "${CMD_PLAIN}" "${TMP_DIR}/plain.out" "${TMP_DIR}/plain.err" \
-    --batch --compress 0 --separator ";" --line-numbers --split
+    --batch --format plain --compress 0 --separator ";" --line-numbers --split
 
 if ! grep -q "Wrote 26 lines into 8 files" "${TMP_DIR}/plain.out"; then
     echo "FAIL: Expected 'Wrote 26 lines into 8 files' in stdout." >&2
@@ -312,7 +312,7 @@ cat << EOF > "${CMD_COMPLEX}"
 EOF
 
 run_expect_ok "${CMD_COMPLEX}" "${TMP_DIR}/complex.out" "${TMP_DIR}/complex.err" \
-    -b -c 0 -a -n -q "Experiment"
+    -b -F plain -a -n -q "Experiment"
 
 # Verify:
 # 1) '/' replaced by ':' -> rack.node.app-Sent:Received.data (with RunNo=1 ValueNo=1,2 and RunNo=2 ValueNo=1)
@@ -403,7 +403,7 @@ cat << EOF > "${CMD_SPACE}"
 --input=noagg.sca
 EOF
 
-run_expect_ok "${CMD_SPACE}" "${TMP_DIR}/space.out" "${TMP_DIR}/space.err" -b -c 0 -q
+run_expect_ok "${CMD_SPACE}" "${TMP_DIR}/space.out" "${TMP_DIR}/space.err" -b -F plain -q
 
 perl -e '
     use strict;
@@ -446,8 +446,8 @@ perl -e '
     exit 0;
 ' "${RES_SPACE}"
 
-# ====== 4. Compression format round-trip (.bz2) & compressed inputs
-for _pair in "bz2:.bz2:bzip2"; do
+# ====== 4. Compression formats round-trip (.bz2, .gz, .xz, .zst) & compressed inputs
+for _pair in "bz2:.bz2:bzip2" "gz:.gz:gzip" "xz:.xz:xz" "zst:.zst:zstd"; do
     _fmt="${_pair%%:*}"
     _rest="${_pair#*:}"
     _ext="${_rest%%:*}"
@@ -459,10 +459,10 @@ for _pair in "bz2:.bz2:bzip2"; do
     printf -- '--simulationsdirectory=%s\n--resultsdirectory=%s\n--values=TCP\t10\n--input=run1.sca\n' \
         "${SIM_DIR}" "${_res_fmt}" > "${_cmd_fmt}"
     run_expect_ok "${_cmd_fmt}" "${TMP_DIR}/fmt_${_fmt}.out" "${TMP_DIR}/fmt_${_fmt}.err" \
-        -b -c 1 -q "$(printf 'Protocol\tRate')"
+        -b -F "${_fmt}" -c 1 -q "$(printf 'Protocol\tRate')"
 
-    if grep -q "^CreateSummary " "${TMP_DIR}/fmt_${_fmt}.out"; then
-        echo "FAIL: Expected -q/--quiet to suppress startup banner for ${_fmt}." >&2
+    if [ -s "${TMP_DIR}/fmt_${_fmt}.out" ]; then
+        echo "FAIL: Expected empty stdout when -q/--quiet was passed for ${_fmt}." >&2
         exit 1
     fi
 
@@ -498,7 +498,7 @@ if command -v bzip2 >/dev/null 2>&1; then
 --input=run1.sca.bz2
 EOF
     run_expect_ok "${CMD_COMP_IN}" "${TMP_DIR}/compin.out" "${TMP_DIR}/compin.err" \
-        -b -c 0 -q "Protocol"
+        -b -F plain -q "Protocol"
     if [ ! -s "${RES_COMP_IN}/client.app-TotalBytesSent.data" ]; then
         echo "FAIL: Failed to read compressed .sca.bz2 input file." >&2
         exit 1
@@ -522,7 +522,7 @@ CMD_INTER="${TMP_DIR}/cmd_inter.txt"
 printf -- '--simulationsdirectory=%s\r\n\r\n--resultsdirectory=%s\r\n--skip=client.app-IgnoredMetric\r\n--bogus-interactive-command\r\n--values=INTER\r\n--input=with_note.sca\r\n' \
     "${SIM_DIR}" "${RES_INTER}" > "${CMD_INTER}"
 
-if ! "${CREATESUMMARY}" -i -c 0 "Mode" <"${CMD_INTER}" \
+if ! "${CREATESUMMARY}" -i -F plain "Mode" <"${CMD_INTER}" \
     >"${TMP_DIR}/inter.out" 2>"${TMP_DIR}/inter.err"; then
     echo "FAIL: Interactive mode (-i) should survive invalid stdin command and unrecognized .sca line." >&2
     cat "${TMP_DIR}/inter.err" >&2
@@ -563,15 +563,15 @@ cat << EOF > "${CMD_ERR_IGN}"
 --simulationsdirectory=${SIM_DIR}
 --resultsdirectory=${RES_ERR_IGN}
 --ignore-scalar-file-errors
---logfile=${LOG_FILE}
---statusfile=${STATUS_FILE}
+--logfile=sim.log
+--statusfile=sim.status
 --values=BAD
 --input=non_existent.sca
 --values=GOOD
 --input=run1.sca
 EOF
 
-"${CREATESUMMARY}" -b -c 0 -q "Tag" <"${CMD_ERR_IGN}" \
+"${CREATESUMMARY}" -b -F plain -q "Tag" <"${CMD_ERR_IGN}" \
     >"${TMP_DIR}/errign.out" 2>"${TMP_DIR}/errign.err"
 
 if [ -e "${STATUS_FILE}" ]; then
@@ -597,10 +597,13 @@ fi
 EMPTY_STDIN="${TMP_DIR}/empty_stdin.txt"
 : >"${EMPTY_STDIN}"
 
-# Invalid options / extra positional args / bad quotes
+# Invalid options / extra positional args / invalid format / invalid compression level / bad quotes
 run_expect_fail "${EMPTY_STDIN}" "Usage:" --non-existent-option
 run_expect_fail "${EMPTY_STDIN}" "Usage:" -Z
 run_expect_fail "${EMPTY_STDIN}" "ERROR: Invalid option extra_arg!" "Var1" extra_arg
+run_expect_fail "${EMPTY_STDIN}" 'ERROR: Invalid output format "invalidfmt"!' -F invalidfmt
+run_expect_fail "${EMPTY_STDIN}" "ERROR: Compression level 1 is invalid for format Plain!" -F plain -c 1
+run_expect_fail "${EMPTY_STDIN}" "ERROR: Compression level 99 is invalid for format BZip2!" -F bz2 -c 99
 run_expect_fail "${EMPTY_STDIN}" "ERROR: Invalid quotation in variable names string!" 'Unclosed"Quote'
 
 CMD_BAD_VAL_QUOTE="${TMP_DIR}/cmd_bad_val_quote.txt"
@@ -639,7 +642,7 @@ check_bad_sca() {
 --values=X
 --input=${_sca_name}
 EOF
-    run_expect_fail "${_cmd}" "${_err_regex}" -b -c 0 -q "Var"
+    run_expect_fail "${_cmd}" "${_err_regex}" -b -q "Var"
 }
 
 check_bad_sca "bad_scalar_noobj.sca"  "scalar "                   'Object name expected for "scalar"!'

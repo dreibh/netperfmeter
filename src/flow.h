@@ -14,7 +14,7 @@
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
-
+ *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
@@ -41,7 +41,10 @@
 #include "thread.h"
 #include "tools.h"
 
+#include <chrono>
+#include <cstdint>
 #include <map>
+#include <string>
 #include <vector>
 
 
@@ -110,16 +113,16 @@ class Flow : public Thread
    inline FlowBandwidthStats& getCurrentBandwidthStats() {
       return CurrentBandwidthStats;
    }
-   inline unsigned long long getFirstTransmission() const {
+   inline uint64_t getFirstTransmission() const {
       return FirstTransmission;
    }
-   inline unsigned long long getLastTransmission() const {
+   inline uint64_t getLastTransmission() const {
       return LastTransmission;
    }
-   inline unsigned long long getFirstReception() const {
+   inline uint64_t getFirstReception() const {
       return FirstReception;
    }
-   inline unsigned long long getLastReception() const {
+   inline uint64_t getLastReception() const {
       return LastReception;
    }
 
@@ -167,32 +170,32 @@ class Flow : public Thread
       std::string prefix;
       std::string suffix;
       dissectName(pattern, prefix, suffix);
-      const std::string result = prefix + "-" + std::string(type) +
-                                 std::string(extension) + suffix;
-      return result;
+      return std::format("{}-{}{}{}", prefix, type, extension, suffix);
    }
 
-   bool initializeVectorFile(const char* name, const OutputFileFormat format);
-   void updateTransmissionStatistics(const unsigned long long now,
-                                     const size_t             addedFrames,
-                                     const size_t             addedPackets,
-                                     const size_t             addedBytes);
-   void updateReceptionStatistics(const unsigned long long now,
-                                  const size_t             addedFrames,
-                                  const size_t             addedBytes,
-                                  const size_t             lostFrames,
-                                  const size_t             lostPackets,
-                                  const size_t             lostBytes,
-                                  const unsigned long long seqNumber,
+   void initializeVectorFile(const char* name, const FileFormat format);
+   void updateTransmissionStatistics(const MonotonicMicroTime nowMonotonic,
+                                     const uint64_t           addedFrames,
+                                     const uint64_t           addedPackets,
+                                     const uint64_t           addedBytes);
+
+   void updateReceptionStatistics(const MonotonicMicroTime nowMonotonic,
+                                  const SystemMicroTime    nowSystem,
+                                  const uint64_t           addedFrames,
+                                  const uint64_t           addedBytes,
+                                  const uint64_t           lostFrames,
+                                  const uint64_t           lostPackets,
+                                  const uint64_t           lostBytes,
+                                  const uint64_t           seqNumber,
                                   const double             delay,
                                   const double             delayDiff,
                                   const double             jitter);
 
-
    void print(std::ostream& os, const bool printStatistics = false);
    void resetStatistics();
 
-   bool configureSocket(const int socketDescriptor);
+   bool configureSocket(const int             socketDescriptor,
+                        const sockaddr_union* remoteAddress = nullptr);
 
    bool activate();
    void deactivate(const bool asyncStop = false);
@@ -203,9 +206,9 @@ class Flow : public Thread
 
    // ====== Private Methods ================================================
    private:
-   unsigned long long scheduleNextTransmissionEvent();
-   unsigned long long scheduleNextStatusChangeEvent(const unsigned long long now);
-   void handleStatusChangeEvent(const unsigned long long now);
+   uint64_t scheduleNextTransmissionEvent();
+   uint64_t scheduleNextStatusChangeEvent(const uint64_t now);
+   void handleStatusChangeEvent(const uint64_t now);
 
 
    // ====== Flow Identification ============================================
@@ -222,15 +225,18 @@ class Flow : public Thread
    int                ControlSocketDescriptor;
    sockaddr_union     RemoteAddress;
    bool               RemoteAddressIsValid;
+   bool               HasFlowLabelLease;
+   struct in6_addr    FlowLabelLeaseAddr;
+   uint32_t           FlowLabelLeaseValue;
 
 
    // ====== Timing =========================================================
-   unsigned long long TimeBase;     // when has flow been started?
-   unsigned long long TimeOffset;   // time offset to TimeBase for next event
-   unsigned long long FirstTransmission;
-   unsigned long long FirstReception;
-   unsigned long long LastTransmission;
-   unsigned long long LastReception;
+   uint64_t           TimeBase;     // when has flow been started?
+   uint64_t           TimeOffset;   // time offset to TimeBase for next event
+   uint64_t           FirstTransmission;
+   uint64_t           FirstReception;
+   uint64_t           LastTransmission;
+   uint64_t           LastReception;
 
    // ====== Traffic Specification ==========================================
    FlowTrafficSpec    TrafficSpec;
@@ -238,8 +244,8 @@ class Flow : public Thread
    FlowStatus         OutputStatus;
    uint32_t           LastOutboundFrameID;     // ID of last outbound frame
    uint64_t           LastOutboundSeqNumber;   // ID of last outbound packet
-   unsigned long long NextTransmissionEvent;
-   unsigned long long NextStatusChangeEvent;
+   uint64_t           NextTransmissionEvent;
+   uint64_t           NextStatusChangeEvent;
    size_t             OnOffEventPointer;
 
    // ====== Statistics =====================================================
@@ -252,4 +258,27 @@ class Flow : public Thread
    Defragmenter       MyDefragmenter;
 };
 
+bool setTrafficClass(int sd, int protocol, uint8_t trafficClass);
+bool setFlowLabel(int                     sd,
+                  int                     protocol,
+                  const struct sockaddr*  peerAddress,
+                  const FlowLabelSetting& flowLabel,
+                  bool                    isAcceptedConnection,
+                  bool&                   leaseAcquired,
+                  struct in6_addr&        leaseAddr,
+                  uint32_t&               leaseValue);
+void releaseFlowLabel(int sd, const struct in6_addr& leaseAddr, const uint32_t leaseValue);
+bool configureTCPKeepAlive(int                            sd,
+                           int                            protocol,
+                           const std::optional<uint32_t>& hbInterval,
+                           const std::optional<uint32_t>& hbPathMaxRtx);
+#if defined(HAVE_SCTP)
+bool configureSCTPHeartbeats(int                            sd,
+                             sctp_assoc_t                   assocID,
+                             const sockaddr_union*          peerAddress,
+                             const std::optional<uint32_t>& hbInterval,
+                             const std::optional<uint32_t>& hbPathMaxRtx,
+                             const std::optional<uint32_t>& hbAssocMaxRtx);
 #endif
+
+#endif // FLOW_H

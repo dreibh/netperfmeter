@@ -30,51 +30,46 @@
 #ifndef QUIC_H
 #define QUIC_H
 
-#include "ext_socket.h"
-
-#include <cstddef>
-#include <cstdint>
-
+#include "netperfmeterpackets.h"
+#include "tools.h"
 
 #if defined(HAVE_QUIC)
 
-#if !defined(ALPN_NETPERFMETER_CONTROL)
-#define ALPN_NETPERFMETER_CONTROL "netperfmeter/control"
-#endif
+#include <cstddef>
+#include <cstdint>
+#include <sys/types.h>
 
-bool configureQuicIdleTimeout(const int sd, const uint64_t idleTimeoutMs, const bool allowZero = false);
-bool configureQuicKeepAlive(const int      sd,
-                            const uint64_t hbIntervalMs,
-                            const uint64_t hbAssocMaxRtx,
-                            const bool     setIdleTimeout = true);
-bool configureQuicControlSocket(const int          sd,
-                                const unsigned int hbIntervalMs,
-                                const unsigned int hbAssocMaxRtx);
+struct QuicTlsConfig
+{
+   const char*    alpn             = ALPN_NETPERFMETER_DATA;
+   const char*    hostname         = nullptr;
+   const char*    caFile           = nullptr;
+   const char*    certFile         = nullptr;
+   const char*    keyFile          = nullptr;
+   const uint8_t* sessionKey       = nullptr;
+   unsigned int   sessionKeyLength = 0;
+   const uint8_t* ticketIn         = nullptr;
+   size_t         ticketInLength   = 0;
+   uint8_t*       ticketOut        = nullptr;
+   size_t*        ticketOutLength  = nullptr;
+};
 
-int quicServerHandshake(int          sd,
-                        const char*  alpns,
-                        const char*  tlsCAFile,
-                        const char*  tlsCertFile,
-                        const char*  tlsKeyFile,
-                        uint8_t*     sessionKey,
-                        unsigned int sessionKeyLength);
+int quicServerHandshake(int sd, const QuicTlsConfig& config);
+int quicClientHandshake(int sd, const QuicTlsConfig& config);
 
-int quicClientHandshake(int            sd,
-                        const char*    alpns,
-                        const char*    host,
-                        const char*    tlsCAFile,
-                        const char*    tlsCertFile,
-                        const char*    tlsKeyFile,
-                        const uint8_t* ticketIn,
-                        size_t         ticketInLength,
-                        uint8_t*       ticketOut,
-                        size_t*        ticketOutLength);
-
-void quicRegisterControlSocket(const int sd, const bool isClient);
-void quicDeregisterControlSocket(const int sd);
-bool quicIsControlSocket(const int sd);
-ssize_t quicSendControlMessage(const int sd, const void* buffer, const size_t length);
+bool configureQuicIdleTimeout(int sd, uint64_t idleTimeoutMs, bool allowZero = false);
+bool configureQuicKeepAlive(int      sd,
+                            uint64_t hbIntervalMs,
+                            uint64_t hbAssocMaxRtx,
+                            bool     setIdleTimeout = true);
+bool configureQuicControlSocket(int          sd,
+                                unsigned int hbIntervalMs,
+                                unsigned int hbAssocMaxRtx);
+void quicRegisterControlSocket(int sd, bool isClient);
+void quicDeregisterControlSocket(int sd);
+bool quicIsControlSocket(int sd);
+ssize_t quicSendControlMessage(int sd, const void* buffer, size_t length);
 
 #endif
 
-#endif
+#endif // QUIC_H

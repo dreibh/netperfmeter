@@ -14,12 +14,12 @@
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
-
+ *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
-
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
@@ -27,16 +27,27 @@
  * Homepage: https://www.nntb.no/~dreibh/netperfmeter/
  */
 
+#include <algorithm>
 #include <cctype>
+#include <cerrno>
 #include <chrono>
+#include <clocale>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <ctime>
+#include <filesystem>
+#include <format>
 #include <fstream>
 #include <getopt.h>
 #include <iostream>
 #include <unistd.h>
+
+#if defined(ENABLE_NLS)
+#include <libintl.h>
+#else
+#define gettext(s) (s)
+#endif
 
 #if defined(HAVE_LIBIBERTY)
 #include <libiberty.h>
@@ -72,11 +83,40 @@ int getopt_long_only(int argc, char* const* argv, const char* optstring,
 #include "package-version.h"
 
 
+// ###### Modern C++20 string formatting ###################################
+template<typename... Args>
+inline std::string formatText(const std::string_view fmt, const Args&... args)
+{
+   try {
+      return std::vformat(fmt, std::make_format_args(args...));
+   }
+   catch(const std::format_error&) {
+      return std::string(fmt);
+   }
+}
+
+
+// ###### Parse unsigned integer value ######################################
+static bool parseUnsigned(const char* str, unsigned long& result)
+{
+   while(std::isspace(static_cast<unsigned char>(*str))) {
+      str++;
+   }
+   if((*str == '\0') || (*str == '-')) {
+      return false;
+   }
+   char* endptr = nullptr;
+   errno = 0;
+   result = std::strtoul(str, &endptr, 10);
+   return (endptr != str) && (*endptr == '\0') && (errno != ERANGE);
+}
+
+
 // ###### Version ###########################################################
 [[ noreturn ]] static void version()
 {
    std::cout << "RuntimeEstimator " << RUNTIMEESTIMATOR_VERSION << "\n";
-   exit(0);
+   std::exit(0);
 }
 
 
@@ -93,14 +133,39 @@ int getopt_long_only(int argc, char* const* argv, const char* optstring,
 [[ noreturn ]]
 static void usage(const char* program, const int exitCode)
 {
-   std::cerr << HEADER("Usage:") << "\n"
+   // TRANSLATORS: Text direction: LTR (Left-to-Right) or RTL (Right-to-Left)
+   const bool rtl = (std::string(gettext("LTR")) == "RTL");
+   const std::string manpage(std::string("\x1b[1m") +
+                             std::filesystem::path(program).stem().string() +
+                             std::string("\x1b[0m"));
+   const std::string homepage((rtl ? std::string("\xe2\x80\x8e") : std::string("")) +
+                              std::string("[\x1b[1m\x1b]8;;") +
+                              std::string(PROJECT_HOMEPAGE_URL) +
+                              "\a" + std::string(PROJECT_HOMEPAGE_URL) + "\a" +
+                              std::string("\x1b]8;;\a\x1b[0m]") +
+                              (rtl ? std::string("\xe2\x80\x8f") : std::string("")) );
+   const std::string repository((rtl ? std::string("\xe2\x80\x8e") : std::string("")) +
+                                std::string("[\x1b[1m\x1b]8;;") +
+                                std::string(PROJECT_SOURCE_URL) +
+                                "\a" + std::string(PROJECT_SOURCE_URL) + "\a" +
+                                std::string("\x1b]8;;\a\x1b[0m]") +
+                                (rtl ? std::string("\xe2\x80\x8f") : std::string("")) );
+
+   // TRANSLATORS: Command-line syntax message prefix:
+   // "Usage: <program> [options]".
+   std::cerr << HEADER(gettext("Usage:")) << "\n"
              << CMD(program) << " "
                 ARG("start_file") " " ARG("total_runs") " " ARG("current_run") "\n"
              << CMD(program) << "\n"
                    ENTRY(OPT("-h") PIPE OPT("--help"))
              << CMD(program) << "\n"
-                   ENTRY(OPT("-v") PIPE OPT("--version"));
-   exit(exitCode);
+                   ENTRY(OPT("-v") PIPE OPT("--version"))
+             << "\n"
+             // TRANSLATORS: Informational message at the end of usage:
+             // {0} = manpage name, {1} = documentation URL, {2} = repository URL
+             << formatText(gettext("For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."),
+                           manpage, homepage, repository) << "\n";
+   std::exit(exitCode);
 }
 // ------ END-OF-USAGE-BLOCK ------
 
@@ -108,11 +173,38 @@ static void usage(const char* program, const int exitCode)
 // ###### Main program ######################################################
 int main(int argc, char** argv)
 {
+   // ====== Initialise locale support ======================================
+   if(std::setlocale(LC_ALL, "") == nullptr) {
+      std::setlocale(LC_ALL, "C.UTF-8");
+   }
+   std::setlocale(LC_NUMERIC, "C");   // Use "." for fractional numbers!
+
+   // ====== Initialise i18n support ========================================
+#if defined(ENABLE_NLS)
+#if !defined(_WIN32)
+   const char* textdomaindir     = std::getenv("TEXTDOMAINDIR");
+#else
+   char*       textdomaindir     = nullptr;
+   size_t      textdomaindirsize = 0;
+   _dupenv_s(&textdomaindir, &textdomaindirsize, "TEXTDOMAINDIR");
+#endif
+   bindtextdomain("runtimeestimator",
+                  ( ((textdomaindir) && (textdomaindir[0] != 0x00)) ?
+                       textdomaindir : PROJECT_LOCALEDIR ));
+#if defined(_WIN32)
+   if(textdomaindir) {
+       free(textdomaindir);
+   }
+#endif
+   bind_textdomain_codeset("runtimeestimator", "UTF-8");
+   textdomain("runtimeestimator");
+#endif
+
    // ====== Handle command-line arguments ==================================
    const static struct option long_options[] = {
-      { "help",    no_argument, 0, 'h' },
-      { "version", no_argument, 0, 'v' },
-      {  nullptr,  0,           0, 0   }
+      { "help",    no_argument, nullptr, 'h' },
+      { "version", no_argument, nullptr, 'v' },
+      { nullptr,   0,           nullptr, 0   }
    };
 
    int option;
@@ -121,20 +213,19 @@ int main(int argc, char** argv)
       switch(option) {
          case 'v':
             version();
-          break;
+            break;
          case 'h':
          case '?':
             // Exit with 0 on h/help, exit with 1 on '?' (unknown option):
             usage(argv[0], (option == 'h') ? 0 : 1);
-          break;
+            break;
          case '-':
-          break;
+            break;
          default:
             // This should not happen: wrong getopt parameters, or missing case?
             fprintf(stderr, "INTERNAL ERROR: Unhandled option c=%c code=%x!\n",
                     (isprint(option) ? (char)option : ' '), option);
             return 1;
-          break;
       }
    }
 
@@ -146,34 +237,33 @@ int main(int argc, char** argv)
    const char* totalRunsStr  = argv[optind++];
    const char* currentRunStr = argv[optind++];
 
-   char* endptr;
-   long  value;
-
-   value = strtol(totalRunsStr, &endptr, 10);
-   if( (endptr == totalRunsStr) || (*endptr != 0x00) || (value < 1) ) {
-      std::cerr << "ERROR: Invalid total runs parameter (must be >= 1)!\n";
-      exit(1);
+   unsigned long totalRuns = 0;
+   if(!parseUnsigned(totalRunsStr, totalRuns) || (totalRuns < 1)) {
+      // TRANSLATORS: Error message when total_runs argument is invalid or less than 1.
+      std::cerr << gettext("ERROR: Invalid total runs parameter (must be >= 1)!") << "\n";
+      std::exit(1);
    }
-   const unsigned int totalRuns = (unsigned int)value;
 
-   value = strtol(currentRunStr, &endptr, 10);
-   if( (endptr == currentRunStr) || (*endptr != 0x00) || (value < 0) ) {
-      std::cerr << "ERROR: Invalid current run parameter (must be >= 0)!\n";
-      exit(1);
+   unsigned long currentRun = 0;
+   if(!parseUnsigned(currentRunStr, currentRun)) {
+      // TRANSLATORS: Error message when current_run argument is invalid or negative.
+      std::cerr << gettext("ERROR: Invalid current run parameter (must be >= 0)!") << "\n";
+      std::exit(1);
    }
-   const unsigned int currentRun = (unsigned int)value;
 
    if(currentRun > totalRuns) {
-      std::cerr << "ERROR: Current run must be less or equal to total runs!\n";
-      exit(1);
+      // TRANSLATORS: Error message when current_run exceeds total_runs.
+      std::cerr << gettext("ERROR: Current run must be less or equal to total runs!") << "\n";
+      std::exit(1);
    }
 
    // ====== Initialise (Run 0) =============================================
    if(currentRun == 0) {
       std::ofstream stream(startFileName, std::ios::binary | std::ios::trunc);
       if(!stream.is_open()) {
-         std::cerr << "ERROR: Unable to create file <" << startFileName << ">!\n";
-         exit(1);
+         // TRANSLATORS: Error message when the start timestamp file cannot be created. {} is the file path.
+         std::cerr << formatText(gettext("ERROR: Unable to create file <{}>!"), startFileName) << "\n";
+         std::exit(1);
       }
       const std::chrono::system_clock::time_point now = std::chrono::system_clock::now();
       const uint64_t nowMicroseconds = static_cast<uint64_t>(
@@ -181,23 +271,29 @@ int main(int argc, char** argv)
       );
       const uint64_t nowToWrite = htobe64(nowMicroseconds);
       if(!stream.write(reinterpret_cast<const char*>(&nowToWrite), sizeof(nowToWrite))) {
-         std::cerr << "ERROR: Unable to write timestamp to file <" << startFileName << ">!\n";
-         exit(1);
+         // TRANSLATORS: Error message when writing the start timestamp fails. {} is the file path.
+         std::cerr << formatText(gettext("ERROR: Unable to write timestamp to file <{}>!"), startFileName) << "\n";
+         std::exit(1);
       }
-      printf("\x1b[34m##### ESTIMATION: - [0 of %u - 0.00%%]\x1b[0m\n", totalRuns);
+      // TRANSLATORS: Runtime estimation status line on initial run 0. {} is total_runs.
+      std::cout << "\x1b[34m##### "
+                << formatText(gettext("ESTIMATION: - [0 of {} - 0.00%]"), totalRuns)
+                << "\x1b[0m\n";
    }
 
    // ====== Estimate runtime (Run > 0) =====================================
    else {
       std::ifstream stream(startFileName, std::ios::binary);
       if(!stream.is_open()) {
-         std::cerr << "ERROR: Unable to open file <" << startFileName << ">!\n";
-         exit(1);
+         // TRANSLATORS: Error message when the start timestamp file cannot be opened. {} is the file path.
+         std::cerr << formatText(gettext("ERROR: Unable to open file <{}>!"), startFileName) << "\n";
+         std::exit(1);
       }
       uint64_t timeStampRead;
       if(!stream.read(reinterpret_cast<char*>(&timeStampRead), sizeof(timeStampRead))) {
-         std::cerr << "ERROR: Unable to read timestamp from file <" << startFileName << ">!\n";
-         exit(1);
+         // TRANSLATORS: Error message when reading the start timestamp fails. {} is the file path.
+         std::cerr << formatText(gettext("ERROR: Unable to read timestamp from file <{}>!"), startFileName) << "\n";
+         std::exit(1);
       }
       const uint64_t startTimeStamp = be64toh(timeStampRead);
 
@@ -225,19 +321,26 @@ int main(int argc, char** argv)
       const struct tm*  timeptr   = std::localtime(&timeStamp);
 
       char str[64];
-      std::strftime(str, sizeof(str), "ESTIMATION: %d-%b-%Y %H:%M:%S", timeptr);
+      std::strftime(str, sizeof(str), "%d-%b-%Y %H:%M:%S", timeptr);
 
       const uint64_t estimatedEndTimeUs = static_cast<uint64_t>(
          std::chrono::duration_cast<std::chrono::microseconds>(
             estimatedEndTime.time_since_epoch()).count()
       );
-      const double remainingMinutes =
-         std::chrono::duration_cast<std::chrono::duration<double, std::ratio<60>>>(estimatedRuntime).count();
+      const double remainingMinutes = std::max(0.0,
+         std::chrono::duration_cast<std::chrono::duration<double, std::ratio<60>>>(estimatedRuntime).count()
+      );
 
-      printf("\x1b[34m##### %s.%04u (in %1.2f minutes)  [%u of %u - %1.2f%%]\x1b[0m\n",
-             str, static_cast<unsigned int>((estimatedEndTimeUs % 1000000ULL) / 100ULL),
-             remainingMinutes,
-             currentRun, totalRuns, (100.0 * currentRun) / (double)totalRuns);
+      // TRANSLATORS: Runtime estimation status line. Placeholders: {} 1: date/time string, 2: sub-second fraction (4 digits), 3: remaining minutes, 4: current run, 5: total runs, 6: percentage complete.
+      std::cout << "\x1b[34m##### "
+                << formatText(gettext("ESTIMATION: {}.{:04} (in {:.2f} minutes)  [{} of {} - {:.2f}%]"),
+                              std::string_view(str),
+                              static_cast<unsigned int>((estimatedEndTimeUs % 1000000ULL) / 100ULL),
+                              remainingMinutes,
+                              currentRun,
+                              totalRuns,
+                              (100.0 * static_cast<double>(currentRun)) / static_cast<double>(totalRuns))
+                << "\x1b[0m\n";
    }
 
    return 0;

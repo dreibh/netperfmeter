@@ -77,6 +77,14 @@ ADD_NETPERFMETER_FLOW_TEST(flow_udp_ctrl_mptcp_bidi_ipv4
 ADD_NETPERFMETER_FLOW_TEST(flow_mptcp_cmt_alias_ipv4
    127.0.0.1 tcp   const10:const1000:const10:const1000:cmt=mptcp plain 2)
 
+# Traffic Class, IPv6 Flow Label, and per-flow keep-alive (enabled and disabled)
+ADD_NETPERFMETER_FLOW_TEST(flow_mptcp_tc_and_keepalive_ipv4
+   127.0.0.1 mptcp const10:const1000:const10:const1000:tc=AF21:hbinterval=5000:hbpathmaxrtx=3 plain 2
+   --expect-config "FLOW0_TRAFFIC_CLASS=\"0x48\"")
+ADD_NETPERFMETER_FLOW_TEST(flow_mptcp_tc_fl_keepalive_disabled_ipv6
+   ::1       mptcp const10:const1000:const10:const1000:tc=CS4:fl=auto:hbinterval=0 plain 2
+   --expect-config "FLOW0_HBINTERVAL=\"0\"")
+
 # ====== 5. Compression Formats & Output Suppression ========================
 ADD_NETPERFMETER_FLOW_TEST(flow_mptcp_format_bz2 127.0.0.1 mptcp const10:const1000:const10:const1000 bz2)
 ADD_NETPERFMETER_FLOW_TEST(flow_mptcp_no_scalar  127.0.0.1 mptcp const10:const1000:const10:const1000 plain 2 --no-scalar)

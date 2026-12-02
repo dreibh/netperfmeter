@@ -90,8 +90,11 @@ IF (HAVE_MPTCP_FOR_TESTS)
 ENDIF()
 
 # ====== 5. Compression Formats Matrix ======================================
-# Verify scalar/vector compressed stream logging (bzip2)
+# Verify scalar/vector compressed stream logging (gzip, bzip2, xz, zstd)
+ADD_NETPERFMETER_FLOW_TEST(flow_sctp_format_gz  127.0.0.1 sctp const10:const1000:const10:const1000 gz)
 ADD_NETPERFMETER_FLOW_TEST(flow_sctp_format_bz2 127.0.0.1 sctp const10:const1000:const10:const1000 bz2)
+ADD_NETPERFMETER_FLOW_TEST(flow_sctp_format_xz  127.0.0.1 sctp const10:const1000:const10:const1000 xz)
+ADD_NETPERFMETER_FLOW_TEST(flow_sctp_format_zst 127.0.0.1 sctp const10:const1000:const10:const1000 zst)
 
 # ====== 6. Output Combinations (Without Scalars and/or Vectors) ============
 # Verify CLI suppression flags (--no-scalar, --no-vector)
@@ -317,6 +320,19 @@ ADD_NETPERFMETER_FLOW_TEST(flow_sctp_multistream_ctrl_sctp
 ADD_NETPERFMETER_FLOW_TEST(flow_sctp_multistream_fragmented
    127.0.0.1 sctp const10:const2000:const10:const2000:maxmsgsize=500 plain 3
    --stream const10:const2000:const10:const2000:maxmsgsize=500)
+
+# Traffic Class, IPv6 Flow Label, and per-flow SCTP heartbeats (enabled, disabled, multi-stream matching)
+ADD_NETPERFMETER_FLOW_TEST(flow_sctp_tc_and_heartbeats_ipv4
+   127.0.0.1 sctp const10:const1000:const10:const1000:tc=EF:hbinterval=5000:hbpathmaxrtx=3:hbassocmaxrtx=6 plain 2
+   --control-over-sctp -Q CS6 --server-arg -Q --server-arg CS6
+   --expect-config "FLOW0_HBINTERVAL=\"5000\"")
+ADD_NETPERFMETER_FLOW_TEST(flow_sctp_tc_fl_hb_disabled_ipv6
+   ::1       sctp const10:const1000:const10:const1000:tc=AF31:fl=0x12345:hbinterval=0 plain 2
+   --expect-config "FLOW0_HBINTERVAL=\"0\"")
+ADD_NETPERFMETER_FLOW_TEST(flow_sctp_multistream_shared_tc_hb
+   127.0.0.1 sctp const10:const1000:const10:const1000:tc=AF21:hbinterval=5000:hbpathmaxrtx=3:hbassocmaxrtx=6 plain 3
+   --stream const10:const500:const10:const500:tc=AF21:hbinterval=5000:hbpathmaxrtx=3:hbassocmaxrtx=6
+   --expect-config "FLOW1_TRAFFIC_CLASS=\"0x48\"")
 
 
 # ===========================================================================
