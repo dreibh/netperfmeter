@@ -146,7 +146,7 @@ CPUStatus::CPUStatus()
 #endif
 
    // ====== Allocate current times array ===================================
-   const size_t cpuTimeElements = (CPUs + 1) * CpuStates;
+   const unsigned int cpuTimeElements = (CPUs + 1) * CpuStates;
    CpuTimes = new tick_t[cpuTimeElements]();   // () initialises the elements!
    assert(CpuTimes != nullptr);
 

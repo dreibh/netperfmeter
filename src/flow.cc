@@ -263,7 +263,7 @@ void Flow::updateReceptionStatistics(const unsigned long long now,
       VectorFile.printf(
          "%06llu\t%llu\t%1.6f\t%llu\t"
          "%llu\t%llu\t%llu\t"
-         "%u\t%u\t%u\t"
+         "%zu\t%u\t%zu\t"
          "%1.3f\t%1.3f\t%1.3f\n",
          VectorFile.nextLine(), now,
          (double)(now - MyMeasurement->getFirstStatisticsEvent()) / 1000000.0,
