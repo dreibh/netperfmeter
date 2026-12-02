@@ -86,7 +86,7 @@ jobs:
       # NOTE: dreibh/run-on-arch-action provides the upstream
       #       uraimo/run-on-arch-action action, with additional dockerfiles
       #       needed for the builds here!
-      - uses: dreibh/run-on-arch-action@dreibh/tests
+      - uses: dreibh/run-on-arch-action@latest
         name: Build
         id: build
         with:
