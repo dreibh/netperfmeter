@@ -35,19 +35,23 @@
 #include "transfer.h"
 #include "package-version.h"
 
+#include <cctype>
 #include <cerrno>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <fcntl.h>
 #include <getopt.h>
 #include <iostream>
 #include <netinet/in.h>
 #include <netinet/tcp.h>
 #include <poll.h>
+#include <set>
 #include <signal.h>
 #include <sys/stat.h>
 #include <unistd.h>
+#include <utility>
 
 #if !defined(HAVE_SCTP)
 #warning SCTP is not supported by the API of this system!
@@ -144,6 +148,14 @@ struct AssocSpec
    std::vector<const char*> Flows;
 };
 static std::vector<AssocSpec> gAssocSpecs;
+
+struct ParsedFlowSpec
+{
+   uint32_t        FlowID;
+   uint16_t        StreamID;
+   FlowTrafficSpec TrafficSpec;
+};
+static std::vector<std::vector<ParsedFlowSpec> > gParsedAssocSpecs;
 
 // This is the MessageReader for the Control messages only!
 // (The Data messages are handled by the Flow Manager)
@@ -584,13 +596,13 @@ static bool handleGlobalParameters(int argc, char** argv)
             }
           break;
          case 0x3010:
-            if(!initLogFile(gLogLevel,optarg,"a")) {
+            if(!initLogFile(gLogLevel, optarg, true)) {
                std::cerr << format("ERROR: Unable to initialise log file %s!", optarg) << "\n";
                exit(1);
             }
           break;
          case 0x3011:
-            if(!initLogFile(gLogLevel,optarg,"w")) {
+            if(!initLogFile(gLogLevel, optarg, false)) {
                std::cerr << format("ERROR: Unable to initialise log file %s!", optarg) << "\n";
                exit(1);
             }
@@ -999,94 +1011,146 @@ static const char* parseTrafficSpecOption(const char*      parameters,
 }
 
 
-// ###### Create Flow for new flow ##########################################
-static Flow* createFlow(Flow*                  previousFlow,
-                        const char*            parameters,
-                        const uint64_t         measurementID,
-                        const char*            gVectorNamePattern,
-                        const OutputFileFormat gVectorFileFormat,
-                        const int              initialProtocol,
-                        const sockaddr_union&  remoteAddress)
+// ###### Parse and validate all active-mode flow specifications ############
+static void parseAndValidateFlowSpecs()
 {
-   // ====== Get flow ID and stream ID ======================================
-   static uint32_t flowID   = 0; // will be increased with each successfull call
-   uint16_t        streamID = (previousFlow != nullptr) ? previousFlow->getStreamID() + 1 : 0;
+   gParsedAssocSpecs.clear();
+   gParsedAssocSpecs.reserve((size_t)gFlowCount * gAssocSpecs.size());
 
-   // ====== Get FlowTrafficSpec ============================================
-   FlowTrafficSpec trafficSpec;
-   trafficSpec.Protocol = initialProtocol;
+   uint32_t                                 nextFlowID = 0;
+   std::set<std::pair<uint32_t, uint16_t> > usedFlowStreamIDs;
+
+   for(int f = 0; f < gFlowCount; f++) {
+      for(std::vector<AssocSpec>::const_iterator assocIt = gAssocSpecs.begin();
+          assocIt != gAssocSpecs.end(); ++assocIt) {
+         const AssocSpec&            assocSpec = *assocIt;
+         std::vector<ParsedFlowSpec> parsedStreams;
+         parsedStreams.reserve(assocSpec.Flows.size());
+         uint16_t streamID = 0;
+
+         for(std::vector<const char*>::const_iterator flowIt = assocSpec.Flows.begin();
+             flowIt != assocSpec.Flows.end(); ++flowIt) {
+            uint32_t        flowID        = nextFlowID;
+            const char*     rawParameters = *flowIt;
+            const char*     parameters    = rawParameters;
+            FlowTrafficSpec trafficSpec;
+            trafficSpec.Protocol = assocSpec.Protocol;
 #if defined(HAVE_MPTCP)
-   if(trafficSpec.Protocol == IPPROTO_MPTCP) {
-      trafficSpec.CMT = NPAF_LikeMPTCP;
-   }
+            if(trafficSpec.Protocol == IPPROTO_MPTCP) {
+               trafficSpec.CMT = NPAF_LikeMPTCP;
+            }
 #endif
 
-   if(strncmp(parameters, "default", 7) == 0) {
-      trafficSpec.OutboundFrameRateRng = RANDOM_CONSTANT;
-      trafficSpec.OutboundFrameRate[0] = 0.0;
-      switch(trafficSpec.Protocol) {
-         case IPPROTO_TCP:
+            if(strncmp(parameters, "default", 7) == 0) {
+               trafficSpec.OutboundFrameRateRng = RANDOM_CONSTANT;
+               trafficSpec.OutboundFrameRate[0] = 0.0;
+               switch(trafficSpec.Protocol) {
+                  case IPPROTO_TCP:
 #if defined(HAVE_MPTCP)
-         case IPPROTO_MPTCP:
+                  case IPPROTO_MPTCP:
 #endif
-            trafficSpec.OutboundFrameSize[0] = 1500 - 40 - 20;
-          break;
-         case IPPROTO_UDP:
-            trafficSpec.OutboundFrameSize[0] = 1500 - 40 - 8;
-            trafficSpec.OutboundFrameRate[0] = 25;
-          break;
+                     trafficSpec.OutboundFrameSize[0] = 1500 - 40 - 20;
+                   break;
+                  case IPPROTO_UDP:
+                     trafficSpec.OutboundFrameSize[0] = 1500 - 40 - 8;
+                     trafficSpec.OutboundFrameRate[0] = 25;
+                   break;
 #if defined(HAVE_DCCP)
-         case IPPROTO_DCCP:
-            trafficSpec.OutboundFrameSize[0] = 1500 - 40 - 40;   // 1420B for IPv6 via 1500B MTU!
-            trafficSpec.OutboundFrameRate[0] = 25;
-          break;
+                  case IPPROTO_DCCP:
+                     trafficSpec.OutboundFrameSize[0] = 1500 - 40 - 40;   // 1420B for IPv6 via 1500B MTU!
+                     trafficSpec.OutboundFrameRate[0] = 25;
+                   break;
 #endif
 #if defined(HAVE_QUIC)
-         case IPPROTO_QUIC:
-            trafficSpec.OutboundFrameSize[0] = 1400;   // Some reasonable default
-          break;
+                  case IPPROTO_QUIC:
+                     trafficSpec.OutboundFrameSize[0] = 1400;   // Some reasonable default
+                   break;
 #endif
-         default:
-            trafficSpec.OutboundFrameSize[0] = 1500 - 40 - 12 - 16;
-          break;
-      }
-      parameters = (char*)&parameters[7];
-      if(parameters[0] != 0x00) {
-         parameters++;
-         while( (parameters = parseTrafficSpecOption(parameters, trafficSpec, flowID)) ) { }
-      }
-   }
-   else {
-      parameters = parseNextEntry(parameters, (double*)&trafficSpec.OutboundFrameRate, &trafficSpec.OutboundFrameRateRng);
-      if(parameters) {
-         parameters = parseNextEntry(parameters, (double*)&trafficSpec.OutboundFrameSize, &trafficSpec.OutboundFrameSizeRng);
-         if(parameters) {
-            parameters = parseNextEntry(parameters, (double*)&trafficSpec.InboundFrameRate, &trafficSpec.InboundFrameRateRng);
-            if(parameters) {
-               parameters = parseNextEntry(parameters, (double*)&trafficSpec.InboundFrameSize, &trafficSpec.InboundFrameSizeRng);
-               if(parameters) {
+                  default:
+                     trafficSpec.OutboundFrameSize[0] = 1500 - 40 - 12 - 16;
+                   break;
+               }
+               parameters = &parameters[7];
+               if(parameters[0] == ':') {
+                  parameters++;
                   while( (parameters = parseTrafficSpecOption(parameters, trafficSpec, flowID)) ) { }
                }
+               else if(parameters[0] != 0x00) {
+                  std::cerr << "ERROR: Invalid parameters " << rawParameters << "!\n";
+                  exit(1);
+               }
             }
+            else {
+               parameters = parseNextEntry(parameters, (double*)&trafficSpec.OutboundFrameRate, &trafficSpec.OutboundFrameRateRng);
+               if(parameters) {
+                  parameters = parseNextEntry(parameters, (double*)&trafficSpec.OutboundFrameSize, &trafficSpec.OutboundFrameSizeRng);
+                  if(parameters) {
+                     parameters = parseNextEntry(parameters, (double*)&trafficSpec.InboundFrameRate, &trafficSpec.InboundFrameRateRng);
+                     if(parameters) {
+                        parameters = parseNextEntry(parameters, (double*)&trafficSpec.InboundFrameSize, &trafficSpec.InboundFrameSizeRng);
+                        if(parameters) {
+                           while( (parameters = parseTrafficSpecOption(parameters, trafficSpec, flowID)) ) { }
+                        }
+                     }
+                  }
+               }
+            }
+            if(trafficSpec.Description == "") {
+               trafficSpec.Description = format("Flow %u", flowID);
+            }
+
+            // ------ Use TCP or MPTCP? -------------------------------------
+#if defined(HAVE_MPTCP)
+            if( (trafficSpec.Protocol == IPPROTO_TCP) && (trafficSpec.CMT == NPAF_LikeMPTCP) ) {
+               trafficSpec.Protocol = IPPROTO_MPTCP;
+            }
+            if( (trafficSpec.Protocol == IPPROTO_MPTCP) && (trafficSpec.CMT != NPAF_LikeMPTCP) ) {
+               std::cerr << "ERROR: Invalid \"cmt\" setting (" << (unsigned int)trafficSpec.CMT
+                         << ") for MPTCP!\n";
+               exit(1);
+            }
+#endif
+#if defined(HAVE_QUIC)
+            if(trafficSpec.Protocol == IPPROTO_QUIC) {
+               const char* cc = trafficSpec.CongestionControl.c_str();
+               if((strcmp(cc, "default") != 0) &&
+                  (strcmp(cc, "reno") != 0) &&
+                  (strcmp(cc, "cubic") != 0)) {
+                  std::cerr << "ERROR: Invalid \"cc\" setting (" << cc << ") for QUIC!\n";
+                  exit(1);
+               }
+            }
+#endif
+
+            if(!usedFlowStreamIDs.insert(std::pair<uint32_t, uint16_t>(flowID, streamID)).second) {
+               std::cerr << "ERROR: Flow ID " << flowID << " is used twice. Ensure correct id=<ID> parameters!\n";
+               exit(1);
+            }
+
+            ParsedFlowSpec parsed;
+            parsed.FlowID      = flowID;
+            parsed.StreamID    = streamID;
+            parsed.TrafficSpec = std::move(trafficSpec);
+            parsedStreams.push_back(std::move(parsed));
+            nextFlowID = flowID + 1;
+            streamID++;
          }
+
+         gParsedAssocSpecs.push_back(std::move(parsedStreams));
       }
    }
-   if(trafficSpec.Description == "") {
-      trafficSpec.Description = format("Flow %u", flowID);
-   }
+}
 
-   // ------ Use TCP or MPTCP? ----------------------------------------------
-#if defined(HAVE_MPTCP)
-   if( (trafficSpec.Protocol == IPPROTO_TCP) && (trafficSpec.CMT == NPAF_LikeMPTCP) ) {
-      trafficSpec.Protocol = IPPROTO_MPTCP;
-   }
-   if( (trafficSpec.Protocol == IPPROTO_MPTCP) && (trafficSpec.CMT != NPAF_LikeMPTCP) ) {
-      std::cerr << "ERROR: Invalid \"cmt\" setting (" << (unsigned int)trafficSpec.CMT
-                << ") for MPTCP!\n";
-      exit(1);
-   }
-#endif
-   // -----------------------------------------------------------------------
+
+// ###### Create Flow for new flow ##########################################
+static Flow* createFlow(Flow*                 previousFlow,
+                        const ParsedFlowSpec& parsedFlow,
+                        const uint64_t        measurementID,
+                        const sockaddr_union& remoteAddress)
+{
+   const uint32_t         flowID      = parsedFlow.FlowID;
+   const uint16_t         streamID    = parsedFlow.StreamID;
+   const FlowTrafficSpec& trafficSpec = parsedFlow.TrafficSpec;
 
    // ====== Create new flow ================================================
    if(FlowManager::getFlowManager()->findFlow(measurementID, flowID, streamID) != nullptr) {
@@ -1150,8 +1214,9 @@ static Flow* createFlow(Flow*                  previousFlow,
       originalSocketDescriptor = false;
       socketDescriptor         = previousFlow->getSocketDescriptor();
       LOG_INFO
-      stdlog << format("Flow #%u: connected socket %d",
-                       flow->getFlowID(), socketDescriptor) << "\n";
+      stdlog << format("Flow #%u: connected %s socket %d",
+                       flow->getFlowID(), getProtocolName(trafficSpec.Protocol),
+                       socketDescriptor) << "\n";
       LOG_END
    }
    else {
@@ -1279,7 +1344,6 @@ static Flow* createFlow(Flow*                  previousFlow,
    // ====== Update flow with socket descriptor =============================
    flow->setSocketDescriptor(socketDescriptor, originalSocketDescriptor);
 
-   flowID++;
    return flow;
 }
 
@@ -1287,13 +1351,13 @@ static Flow* createFlow(Flow*                  previousFlow,
 // ###### Configure TCP control socket keepalive options ####################
 static bool configureTCPControlSocket(const int sd, const bool isMPTCP = false)
 {
-   (void)isMPTCP;
-   const int noDelayOption = 1;
+   const char* ctrlProto     = isMPTCP ? "MPTCP" : "TCP";
+   const int   noDelayOption = 1;
    if(ext_setsockopt(sd, IPPROTO_TCP, TCP_NODELAY,
                      (const char*)&noDelayOption, sizeof(noDelayOption)) < 0) {
       LOG_ERROR
-      stdlog << format("Unable to set TCP_NODELAY on TCP control socket %d: %s!",
-                       sd, strerror(errno)) << "\n";
+      stdlog << format("Unable to set TCP_NODELAY on %s control socket %d: %s!",
+                       ctrlProto, sd, strerror(errno)) << "\n";
       LOG_END
       return false;
    }
@@ -1301,8 +1365,8 @@ static bool configureTCPControlSocket(const int sd, const bool isMPTCP = false)
    if(ext_setsockopt(sd, SOL_SOCKET, SO_KEEPALIVE,
                      (const char*)&keepAliveOption, sizeof(keepAliveOption)) < 0) {
       LOG_ERROR
-      stdlog << format("Unable to set SO_KEEPALIVE on TCP control socket %d: %s!",
-                       sd, strerror(errno)) << "\n";
+      stdlog << format("Unable to set SO_KEEPALIVE on %s control socket %d: %s!",
+                       ctrlProto, sd, strerror(errno)) << "\n";
       LOG_END
       return false;
    }
@@ -1331,15 +1395,15 @@ static bool configureTCPControlSocket(const int sd, const bool isMPTCP = false)
    if(ext_setsockopt(sd, IPPROTO_TCP, TCP_KEEPALIVE,
                      (const char*)&keepIdleOption, sizeof(keepIdleOption)) < 0) {
       LOG_ERROR
-      stdlog << format("Unable to set TCP_KEEPALIVE on TCP control socket %d: %s!",
-                       sd, strerror(errno)) << "\n";
+      stdlog << format("Unable to set TCP_KEEPALIVE on %s control socket %d: %s!",
+                       ctrlProto, sd, strerror(errno)) << "\n";
       LOG_END
       return false;
    }
 #else
    LOG_DEBUG
-   stdlog << format("TCP_KEEPIDLE option is not supported on this platform (socket %d); using system default.",
-                    sd) << "\n";
+   stdlog << format("TCP_KEEPIDLE option is not supported on this platform (%s control socket %d); using system default.",
+                    ctrlProto, sd) << "\n";
    LOG_END
 #endif
 #if defined(TCP_KEEPINTVL) && !defined(__GNU__)
@@ -1361,8 +1425,8 @@ static bool configureTCPControlSocket(const int sd, const bool isMPTCP = false)
    }
 #else
    LOG_DEBUG
-   stdlog << format("TCP_KEEPINTVL option is not supported on this platform (socket %d); using system default.",
-                    sd) << "\n";
+   stdlog << format("TCP_KEEPINTVL option is not supported on this platform (%s control socket %d); using system default.",
+                    ctrlProto, sd) << "\n";
    LOG_END
 #endif
 #if defined(TCP_KEEPCNT) && !defined(__GNU__)
@@ -1384,8 +1448,8 @@ static bool configureTCPControlSocket(const int sd, const bool isMPTCP = false)
    }
 #else
    LOG_DEBUG
-   stdlog << format("TCP_KEEPCNT option is not supported on this platform (socket %d); using system default.",
-                    sd) << "\n";
+   stdlog << format("TCP_KEEPCNT option is not supported on this platform (%s control socket %d); using system default.",
+                    ctrlProto, sd) << "\n";
    LOG_END
 #endif
    return true;
@@ -1403,6 +1467,22 @@ static void addToPollFDs(pollfd* pollFDs, const int fd, nfds_t& n, int* index = 
          *index = (int)n;
       }
       n++;
+   }
+}
+
+
+// ###### Set blocking or non-blocking mode on a socket #####################
+static void setSocketBlockingMode(const int sd, const bool blocking)
+{
+   if(sd >= 0) {
+      const int flags = fcntl(sd, F_GETFL, 0);
+      if(flags >= 0) {
+         const int newFlags = blocking ? (flags & ~O_NONBLOCK) : (flags | O_NONBLOCK);
+         if(newFlags != flags) {
+            const int rc = fcntl(sd, F_SETFL, newFlags);
+            (void)rc;
+         }
+      }
    }
 }
 
@@ -1498,6 +1578,7 @@ static bool mainLoop(const bool               isActiveMode,
                memset(&peerAddr, 0, sizeof(peerAddr));
                const int newSD = ext_accept(gControlSocket, &peerAddr.sa, &peerAddrLen);
                if(newSD >= 0) {
+                  setSocketBlockingMode(newSD, true);
                   const std::string peerStr =
                      resolvePeerAddress(newSD, (peerAddrLen > 0) ? &peerAddr.sa : nullptr);
                   LOG_TRACE
@@ -1519,7 +1600,7 @@ static bool mainLoop(const bool               isActiveMode,
                   gMessageReader.registerSocket(IPPROTO_SCTP, newSD, true, 65535,
                                                 (peerAddrLen > 0) ? &peerAddr : nullptr);
                }
-               else {
+               else if((errno != EAGAIN) && (errno != EWOULDBLOCK) && (errno != EINTR) && (errno != ECONNABORTED)) {
                   LOG_ERROR
                   stdlog << format("Accept on SCTP control socket %d failed: %s!",
                                    gControlSocket, strerror(errno)) << "\n";
@@ -1531,19 +1612,21 @@ static bool mainLoop(const bool               isActiveMode,
                sockaddr_union peerAddr;
                socklen_t      peerAddrLen = sizeof(peerAddr);
                memset(&peerAddr, 0, sizeof(peerAddr));
-               const int newSD = ext_accept(gControlSocketTCP, &peerAddr.sa, &peerAddrLen);
+               const int ctrlProto =
+#if defined(HAVE_MPTCP)
+                  gPassiveControlMPTCP ? IPPROTO_MPTCP :
+#endif
+                  IPPROTO_TCP;
+               const char* ctrlProtoName = getProtocolName(ctrlProto);
+               const int   newSD         = ext_accept(gControlSocketTCP, &peerAddr.sa, &peerAddrLen);
                if(newSD >= 0) {
+                  setSocketBlockingMode(newSD, true);
                   const std::string peerStr =
                      resolvePeerAddress(newSD, (peerAddrLen > 0) ? &peerAddr.sa : nullptr);
                   LOG_TRACE
-                  stdlog << format("Accept on TCP control socket %d -> new control connection %d from %s",
-                                   gControlSocketTCP, newSD, peerStr.c_str()) << "\n";
+                  stdlog << format("Accept on %s control socket %d -> new control connection %d from %s",
+                                   ctrlProtoName, gControlSocketTCP, newSD, peerStr.c_str()) << "\n";
                   LOG_END
-                  const int ctrlProto =
-#if defined(HAVE_MPTCP)
-                     gPassiveControlMPTCP ? IPPROTO_MPTCP :
-#endif
-                     IPPROTO_TCP;
                   if(configureTCPControlSocket(newSD
 #if defined(HAVE_MPTCP)
                                                , gPassiveControlMPTCP
@@ -1556,10 +1639,10 @@ static bool mainLoop(const bool               isActiveMode,
                      ext_close(newSD);
                   }
                }
-               else {
+               else if((errno != EAGAIN) && (errno != EWOULDBLOCK) && (errno != EINTR) && (errno != ECONNABORTED)) {
                   LOG_ERROR
-                  stdlog << format("Accept on TCP control socket %d failed: %s!",
-                                   gControlSocketTCP, strerror(errno)) << "\n";
+                  stdlog << format("Accept on %s control socket %d failed: %s!",
+                                   ctrlProtoName, gControlSocketTCP, strerror(errno)) << "\n";
                   LOG_END
                }
             }
@@ -1571,6 +1654,7 @@ static bool mainLoop(const bool               isActiveMode,
                memset(&peerAddr, 0, sizeof(peerAddr));
                const int newSD = ext_accept(gControlSocketTCP6, &peerAddr.sa, &peerAddrLen);
                if(newSD >= 0) {
+                  setSocketBlockingMode(newSD, true);
                   const std::string peerStr =
                      resolvePeerAddress(newSD, (peerAddrLen > 0) ? &peerAddr.sa : nullptr);
                   LOG_TRACE
@@ -1594,7 +1678,7 @@ static bool mainLoop(const bool               isActiveMode,
                      ext_close(newSD);
                   }
                }
-               else {
+               else if((errno != EAGAIN) && (errno != EWOULDBLOCK) && (errno != EINTR) && (errno != ECONNABORTED)) {
                   LOG_ERROR
                   stdlog << format("Accept on TCP6 control socket %d failed: %s!",
                                    gControlSocketTCP6, strerror(errno)) << "\n";
@@ -1610,6 +1694,7 @@ static bool mainLoop(const bool               isActiveMode,
                memset(&peerAddr, 0, sizeof(peerAddr));
                const int newSD = ext_accept(gControlSocketQUIC, &peerAddr.sa, &peerAddrLen);
                if(newSD >= 0) {
+                  setSocketBlockingMode(newSD, true);
                   const std::string peerStr =
                      resolvePeerAddress(newSD, (peerAddrLen > 0) ? &peerAddr.sa : nullptr);
                   LOG_TRACE
@@ -1645,7 +1730,7 @@ static bool mainLoop(const bool               isActiveMode,
                      ext_close(newSD);
                   }
                }
-               else {
+               else if((errno != EAGAIN) && (errno != EWOULDBLOCK) && (errno != EINTR) && (errno != ECONNABORTED)) {
                   LOG_ERROR
                   stdlog << format("Accept on QUIC control socket %d failed: %s!",
                                    gControlSocketQUIC, strerror(errno)) << "\n";
@@ -1678,6 +1763,7 @@ static bool mainLoop(const bool               isActiveMode,
 
                if(!controlOkay) {
                   if(isActiveMode) {
+                     handleControlAssocShutdown(fds[controlID].fd);
 #if defined(HAVE_QUIC)
                      quicDeregisterControlSocket(fds[controlID].fd);
 #endif
@@ -1703,6 +1789,7 @@ static bool mainLoop(const bool               isActiveMode,
          memset(&peerAddr, 0, sizeof(peerAddr));
          const int newSD = ext_accept(gTCPSocket, &peerAddr.sa, &peerAddrLen);
          if(newSD >= 0) {
+            setSocketBlockingMode(newSD, true);
             const std::string peerStr =
                resolvePeerAddress(newSD, (peerAddrLen > 0) ? &peerAddr.sa : nullptr);
             LOG_TRACE
@@ -1720,6 +1807,7 @@ static bool mainLoop(const bool               isActiveMode,
          memset(&peerAddr, 0, sizeof(peerAddr));
          const int newSD = ext_accept(gTCP6Socket, &peerAddr.sa, &peerAddrLen);
          if(newSD >= 0) {
+            setSocketBlockingMode(newSD, true);
             const std::string peerStr =
                resolvePeerAddress(newSD, (peerAddrLen > 0) ? &peerAddr.sa : nullptr);
             LOG_TRACE
@@ -1738,6 +1826,7 @@ static bool mainLoop(const bool               isActiveMode,
          memset(&peerAddr, 0, sizeof(peerAddr));
          const int newSD = ext_accept(gMPTCPSocket, &peerAddr.sa, &peerAddrLen);
          if(newSD >= 0) {
+            setSocketBlockingMode(newSD, true);
             const std::string peerStr =
                resolvePeerAddress(newSD, (peerAddrLen > 0) ? &peerAddr.sa : nullptr);
             LOG_TRACE
@@ -1768,6 +1857,7 @@ static bool mainLoop(const bool               isActiveMode,
          memset(&peerAddr, 0, sizeof(peerAddr));
          const int newSD = ext_accept(gSCTPSocket, &peerAddr.sa, &peerAddrLen);
          if(newSD >= 0) {
+            setSocketBlockingMode(newSD, true);
             const std::string peerStr =
                resolvePeerAddress(newSD, (peerAddrLen > 0) ? &peerAddr.sa : nullptr);
             LOG_TRACE
@@ -1786,6 +1876,7 @@ static bool mainLoop(const bool               isActiveMode,
          memset(&peerAddr, 0, sizeof(peerAddr));
          const int newSD = ext_accept(gDCCPSocket, &peerAddr.sa, &peerAddrLen);
          if(newSD >= 0) {
+            setSocketBlockingMode(newSD, true);
             const std::string peerStr =
                resolvePeerAddress(newSD, (peerAddrLen > 0) ? &peerAddr.sa : nullptr);
             LOG_TRACE
@@ -1804,6 +1895,7 @@ static bool mainLoop(const bool               isActiveMode,
          memset(&peerAddr, 0, sizeof(peerAddr));
          const int newSD = ext_accept(gQUICSocket, &peerAddr.sa, &peerAddrLen);
          if(newSD >= 0) {
+            setSocketBlockingMode(newSD, true);
             const std::string peerStr =
                resolvePeerAddress(newSD, (peerAddrLen > 0) ? &peerAddr.sa : nullptr);
             LOG_TRACE
@@ -1864,6 +1956,7 @@ static void passiveMode(const uint16_t localPort)
 {
    // ====== Print global parameters ========================================
    printGlobalParameters();
+   setControlOperationTimeout(gControlHBInterval, gControlHBAssocMaxRtx);
 
    // ====== Test for problems ==============================================
    sockaddr_union testAddress;
@@ -2023,6 +2116,11 @@ static void passiveMode(const uint16_t localPort)
 
    // ====== Initialize TCP/MPTCP control socket ============================
    if(gPassiveControlTCP) {
+      const int tcpControlProto =
+#if defined(HAVE_MPTCP)
+         (gPassiveControlMPTCP) ? IPPROTO_MPTCP :
+#endif
+         IPPROTO_TCP;
       gControlSocketTCP = createAndBindSocket(
 #if defined(__OpenBSD__)
                                               (gLocalControlAddresses > 0) ? gLocalControlAddressArray[0].sa.sa_family : AF_INET,
@@ -2030,33 +2128,26 @@ static void passiveMode(const uint16_t localPort)
                                               AF_UNSPEC,
 #endif
                                               SOCK_STREAM,
-#if defined(HAVE_MPTCP)
-                                              (gPassiveControlMPTCP) ? IPPROTO_MPTCP : IPPROTO_TCP,
-#else
-                                              IPPROTO_TCP,
-#endif
+                                              tcpControlProto,
                                               localPort + 1,
                                               gLocalControlAddresses,
                                               (const sockaddr_union*)&gLocalControlAddressArray,
                                               true, gBindV6Only);
       if(gControlSocketTCP < 0) {
          LOG_FATAL
-         stdlog << format("Unable to create and bind TCP control socket on port %d: %s!",
+         stdlog << format("Unable to create and bind %s control socket on port %d: %s!",
+                          getProtocolName(tcpControlProto),
                           localPort + 1, strerror(errno)) << "\n";
          LOG_END_FATAL
       }
 
-      gMessageReader.registerSocket(IPPROTO_TCP, gControlSocketTCP);
+      gMessageReader.registerSocket(tcpControlProto, gControlSocketTCP);
 
 #if defined(__OpenBSD__)
       if(gLocalControlAddresses == 0) {
          gControlSocketTCP6 = createAndBindSocket(AF_INET6,
                                                   SOCK_STREAM,
-#if defined(HAVE_MPTCP)
-                                                  (gPassiveControlMPTCP) ? IPPROTO_MPTCP : IPPROTO_TCP,
-#else
-                                                  IPPROTO_TCP,
-#endif
+                                                  tcpControlProto,
                                                   localPort + 1,
                                                   gLocalControlAddresses,
                                                   (const sockaddr_union*)&gLocalControlAddressArray,
@@ -2067,7 +2158,7 @@ static void passiveMode(const uint16_t localPort)
                              localPort + 1, strerror(errno)) << "\n";
             LOG_END_FATAL
          }
-         gMessageReader.registerSocket(IPPROTO_TCP, gControlSocketTCP6);
+         gMessageReader.registerSocket(tcpControlProto, gControlSocketTCP6);
       }
 #endif
    }
@@ -2106,7 +2197,7 @@ static void passiveMode(const uint16_t localPort)
                        localPort, strerror(errno)) << "\n";
       LOG_END_FATAL
    }
-   if(setBufferSizes(gTCPSocket, gSndBufSize, gRcvBufSize) == false) {
+   if(setBufferSizes(gTCPSocket, IPPROTO_TCP, gSndBufSize, gRcvBufSize) == false) {
       LOG_FATAL
       stdlog << format("Unable to configure buffer sizes on TCP socket %d: %s!",
                        gTCPSocket, strerror(errno)) << "\n";
@@ -2124,7 +2215,7 @@ static void passiveMode(const uint16_t localPort)
                           localPort, strerror(errno)) << "\n";
          LOG_END_FATAL
       }
-      if(setBufferSizes(gTCP6Socket, gSndBufSize, gRcvBufSize) == false) {
+      if(setBufferSizes(gTCP6Socket, IPPROTO_TCP, gSndBufSize, gRcvBufSize) == false) {
          LOG_FATAL
          stdlog << format("Unable to configure buffer sizes on TCP6 socket %d: %s!",
                           gTCP6Socket, strerror(errno)) << "\n";
@@ -2146,7 +2237,7 @@ static void passiveMode(const uint16_t localPort)
       LOG_END
    }
    else {
-      if(setBufferSizes(gMPTCPSocket, gSndBufSize, gRcvBufSize) == false) {
+      if(setBufferSizes(gMPTCPSocket, IPPROTO_MPTCP, gSndBufSize, gRcvBufSize) == false) {
          LOG_FATAL
          stdlog << format("Unable to configure buffer sizes on MPTCP socket %d: %s!",
                           gMPTCPSocket, strerror(errno)) << "\n";
@@ -2212,7 +2303,7 @@ static void passiveMode(const uint16_t localPort)
                           (unsigned int)be32toh(service[0]), gDCCPSocket, strerror(errno)) << "\n";
          LOG_END_FATAL
       }
-      if(setBufferSizes(gDCCPSocket, gSndBufSize, gRcvBufSize) == false) {
+      if(setBufferSizes(gDCCPSocket, IPPROTO_DCCP, gSndBufSize, gRcvBufSize) == false) {
          LOG_FATAL
          stdlog << format("Unable to configure buffer sizes on DCCP socket %d: %s!",
                           gDCCPSocket, strerror(errno)) << "\n";
@@ -2248,7 +2339,7 @@ static void passiveMode(const uint16_t localPort)
                              gQUICSocket, strerror(errno)) << "\n";
             LOG_END_FATAL
          }
-         if(setBufferSizes(gQUICSocket, gSndBufSize, gRcvBufSize) == false) {
+         if(setBufferSizes(gQUICSocket, IPPROTO_QUIC, gSndBufSize, gRcvBufSize) == false) {
             LOG_FATAL
             stdlog << format("Unable to configure buffer sizes on QUIC socket %d: %s!",
                              gQUICSocket, strerror(errno)) << "\n";
@@ -2309,7 +2400,7 @@ static void passiveMode(const uint16_t localPort)
       }
 
       // ------ Set SCTP buffer sizes ---------------------------------------
-      if(setBufferSizes(gSCTPSocket, gSndBufSize, gRcvBufSize) == false) {
+      if(setBufferSizes(gSCTPSocket, IPPROTO_SCTP, gSndBufSize, gRcvBufSize) == false) {
          LOG_FATAL
          stdlog << format("Unable to configure buffer sizes on SCTP socket %d: %s!",
                           gSCTPSocket, strerror(errno)) << "\n";
@@ -2434,6 +2525,32 @@ static void passiveMode(const uint16_t localPort)
           ;
    LOG_END
 
+
+   // ====== Ensure passive listening sockets are non-blocking ==============
+   setSocketBlockingMode(gControlSocket, false);
+   setSocketBlockingMode(gControlSocketTCP, false);
+#if defined(__OpenBSD__)
+   setSocketBlockingMode(gControlSocketTCP6, false);
+#endif
+#if defined(HAVE_QUIC)
+   setSocketBlockingMode(gControlSocketQUIC, false);
+#endif
+   setSocketBlockingMode(gTCPSocket, false);
+#if defined(__OpenBSD__)
+   setSocketBlockingMode(gTCP6Socket, false);
+#endif
+#if defined(HAVE_MPTCP)
+   setSocketBlockingMode(gMPTCPSocket, false);
+#endif
+#if defined(HAVE_SCTP)
+   setSocketBlockingMode(gSCTPSocket, false);
+#endif
+#if defined(HAVE_DCCP)
+   setSocketBlockingMode(gDCCPSocket, false);
+#endif
+#if defined(HAVE_QUIC)
+   setSocketBlockingMode(gQUICSocket, false);
+#endif
 
    // ====== Main loop ======================================================
    signal(SIGPIPE, SIG_IGN);
@@ -2695,6 +2812,7 @@ static void activeMode(const char* remoteEndpoint)
                                     , (gActiveControlProtocol == IPPROTO_MPTCP)
 #endif
                                    )) {
+         ext_close(gControlSocket);
          finishLogging();
          exit(1);
       }
@@ -2703,33 +2821,29 @@ static void activeMode(const char* remoteEndpoint)
    LOG_TRACE
    stdlog << "<okay; sd=" << gControlSocket << ">\n";
    LOG_END
+   setControlOperationTimeout(gControlHBInterval, gControlHBAssocMaxRtx);
    gMessageReader.registerSocket(gActiveControlProtocol, gControlSocket, true, 65535, &controlAddress);
 
 
    // ====== Handle command-line parameters =================================
 
-   // ------ Handle other parameters ----------------------------------------
-   for(int f = 0; f <gFlowCount; f++) {
-      for(std::vector<AssocSpec>::const_iterator assocSpecIterator = gAssocSpecs.begin();
-         assocSpecIterator != gAssocSpecs.end(); assocSpecIterator++) {
-         const AssocSpec& assocSpec = *assocSpecIterator;
-         Flow* lastFlow = nullptr;
-         for(std::vector<const char*>::const_iterator flowIterator = assocSpec.Flows.begin();
-            flowIterator != assocSpec.Flows.end(); flowIterator++) {
-            const char* flowSpec = *flowIterator;
-            lastFlow = createFlow(lastFlow, flowSpec, measurementID,
-                                  gVectorNamePattern, gVectorFileFormat,
-                                  assocSpec.Protocol, remoteAddress);
-            if(!performNetPerfMeterAddFlow(&gMessageReader, gControlSocket, lastFlow)) {
-               LOG_FATAL
-               stdlog << "ERROR: Unable to add flow to remote node!\n";
-               LOG_END_FATAL
-            }
-            LOG_TRACE
-            stdlog << "<okay; sd=" << gControlSocket << ">\n";
-            LOG_END
+   // ------ Create and register pre-validated flows ------------------------
+   for(std::vector<std::vector<ParsedFlowSpec> >::const_iterator assocIt = gParsedAssocSpecs.begin();
+       assocIt != gParsedAssocSpecs.end(); ++assocIt) {
+      const std::vector<ParsedFlowSpec>& parsedStreams = *assocIt;
+      Flow* lastFlow = nullptr;
+      for(std::vector<ParsedFlowSpec>::const_iterator flowIt = parsedStreams.begin();
+          flowIt != parsedStreams.end(); ++flowIt) {
+         lastFlow = createFlow(lastFlow, *flowIt, measurementID, remoteAddress);
+         if(!performNetPerfMeterAddFlow(&gMessageReader, gControlSocket, lastFlow)) {
+            FlowManager::getFlowManager()->removeAllMeasurements(gControlSocket);
+            LOG_FATAL
+            stdlog << "ERROR: Unable to add flow to remote node!\n";
+            LOG_END_FATAL
          }
-         lastFlow = nullptr;
+         LOG_TRACE
+         stdlog << "<okay; sd=" << gControlSocket << ">\n";
+         LOG_END
       }
    }
 
@@ -2754,10 +2868,12 @@ static void activeMode(const char* remoteEndpoint)
    signal(SIGPIPE, SIG_IGN);
    installBreakDetector();
 
+   bool controlChannelBroken = false;
    FlowManager::getFlowManager()->configureDisplay(gDisplayEnabled);
    while( (!breakDetected()) && (!gStopTimeReached) ) {
       if(!mainLoop(true, stopAt)) {
          std::cout << "\n" << "*** Aborted ***\n";
+         controlChannelBroken = true;
          break;
       }
    }
@@ -2772,7 +2888,18 @@ static void activeMode(const char* remoteEndpoint)
    LOG_INFO
    stdlog << "Shutdown" << "\n";
    LOG_END
-   if(!performNetPerfMeterStop(&gMessageReader, gControlSocket, measurementID)) {
+   if(controlChannelBroken ||
+      !performNetPerfMeterStop(&gMessageReader, gControlSocket, measurementID)) {
+#if defined(HAVE_QUIC)
+      if(gActiveControlProtocol == IPPROTO_QUIC) {
+         quicDeregisterControlSocket(gControlSocket);
+      }
+#endif
+      if(gControlSocket >= 0) {
+         gMessageReader.deregisterSocket(gControlSocket);
+         ext_close(gControlSocket);
+         gControlSocket = -1;
+      }
       LOG_FATAL
       stdlog << "Unable to stop measurement and download the results!\n";
       LOG_END_FATAL
@@ -2802,9 +2929,12 @@ int main(int argc, char** argv)
    const unsigned int localPort     = (strchr(argv[optind], ':') == nullptr) ?
                                          atol(argv[optind]) : 0;
    const bool         inPassiveMode = (localPort >= 1) && (localPort < 65535);
-   if( (!inPassiveMode) && (gAssocSpecs.size() < 1) ) {
-      std::cerr << "ERROR: No flows specified!\n";
-      return 1;
+   if(!inPassiveMode) {
+      if(gAssocSpecs.size() < 1) {
+         std::cerr << "ERROR: No flows specified!\n";
+         return 1;
+      }
+      parseAndValidateFlowSpecs();
    }
 
    // ====== Start logging ==================================================

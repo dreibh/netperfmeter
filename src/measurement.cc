@@ -34,16 +34,18 @@
 // ###### Constructor #######################################################
 Measurement::Measurement()
 {
-   MeasurementID        = 0;
-   FirstTransmission    = 0;
-   LastTransmission     = 0;
-   FirstReception       = 0;
-   LastReception        = 0;
+   ControlSocketDescriptor = -1;
+   ControlProtocol         = 0;
+   MeasurementID           = 0;
+   FirstTransmission       = 0;
+   LastTransmission        = 0;
+   FirstReception          = 0;
+   LastReception           = 0;
 
-   StatisticsInterval   = 1000000;
-   FirstStatisticsEvent = 0;
-   LastStatisticsEvent  = 0;
-   NextStatisticsEvent  = 0;
+   StatisticsInterval      = 1000000;
+   FirstStatisticsEvent    = 0;
+   LastStatisticsEvent     = 0;
+   NextStatisticsEvent     = 0;
 }
 
 
@@ -57,6 +59,7 @@ Measurement::~Measurement()
 // ###### Initialize measurement ############################################
 bool Measurement::initialize(const unsigned long long now,
                              const int                controlSocketDescriptor,
+                             const int                controlProtocol,
                              const uint64_t           measurementID,
                              const char*              vectorNamePattern,
                              const OutputFileFormat   vectorFileFormat,
@@ -64,6 +67,7 @@ bool Measurement::initialize(const unsigned long long now,
                              const OutputFileFormat   scalarFileFormat)
 {
    ControlSocketDescriptor = controlSocketDescriptor;
+   ControlProtocol         = controlProtocol;
    MeasurementID           = measurementID;
    FirstStatisticsEvent    = 0;
    LastStatisticsEvent     = 0;

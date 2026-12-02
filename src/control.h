@@ -45,6 +45,9 @@
 
 extern unsigned int gOutputVerbosity;
 
+void setControlOperationTimeout(unsigned int hbIntervalMs,
+                                unsigned int hbAssocMaxRtx);
+
 
 // ##########################################################################
 // #### Active Side Control                                              ####

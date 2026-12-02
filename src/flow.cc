@@ -34,10 +34,12 @@
 #include "quic.h"
 #include "transfer.h"
 
+#include <cerrno>
 #include <cstring>
 #include <netinet/tcp.h>
 #include <signal.h>
 #include <sstream>
+#include <sys/time.h>
 
 
 // ###### Constructor #######################################################
@@ -53,12 +55,15 @@ Flow::Flow(const uint64_t         measurementID,
 
    SocketDescriptor         = -1;
    OriginalSocketDescriptor = false;
+   DeleteWhenFinished       = true;
+   PollFDEntry              = nullptr;
    ControlSocketDescriptor  = controlSocketDescriptor;
    RemoteAddressIsValid     = false;
 
    InputStatus              = WaitingForStartup;
    OutputStatus             = WaitingForStartup;
    TimeBase                 = getMicroTime();
+   TimeOffset               = 0;
 
    TrafficSpec              = trafficSpec;
 
@@ -277,6 +282,23 @@ bool Flow::activate()
 {
    deactivate();
    assure(SocketDescriptor >= 0);
+#if defined(HAVE_SCTP) && defined(SO_SNDTIMEO)
+   if(TrafficSpec.Protocol == IPPROTO_SCTP) {
+      struct timeval sndTimeo;
+      memset(&sndTimeo, 0, sizeof(sndTimeo));
+      sndTimeo.tv_sec  = 0;
+      sndTimeo.tv_usec = 200000;   // 200 ms: wakes exclusive sctp_wait_for_sndbuf() waiters on ABORT
+      if(ext_setsockopt(SocketDescriptor, SOL_SOCKET, SO_SNDTIMEO,
+                        (const char*)&sndTimeo, sizeof(sndTimeo)) < 0) {
+         if((errno != ENOPROTOOPT) && (errno != EOPNOTSUPP)) {
+            LOG_WARNING
+            stdlog << format("Unable to configure send timeout (SO_SNDTIMEO option) on SCTP socket %d: %s!",
+                             SocketDescriptor, strerror(errno)) << "\n";
+            LOG_END
+         }
+      }
+   }
+#endif
    return start();
 }
 
@@ -323,7 +345,7 @@ void Flow::deactivate(const bool asyncStop)
           break;
       }
 
-      if((SocketDescriptor >= 0) && (!socketStillShared)) {
+      if((SocketDescriptor >= 0) && ((!socketStillShared) || (!asyncStop))) {
          if(TrafficSpec.Protocol == IPPROTO_UDP) {
             // NOTE: There is only one UDP socket. We cannot close it here!
          }
@@ -483,6 +505,10 @@ void Flow::run()
          // ====== Outgoing data (saturated sender) =========================
          if(TrafficSpec.outgoingFlowIsSaturated()) {
             result = transmitFrame(this, now);
+            if((!result) && (!isStopping()) && (SocketDescriptor >= 0) &&
+               ((errno == EAGAIN) || (errno == EWOULDBLOCK) || (errno == EINTR))) {
+               result = true;
+            }
          }
 
          // ====== Outgoing data (non-saturated sender) =====================
@@ -490,6 +516,11 @@ void Flow::run()
             if(nextTransmission <= now) {
                do {
                   result = transmitFrame(this, now);
+                  if((!result) && (!isStopping()) && (SocketDescriptor >= 0) &&
+                     ((errno == EAGAIN) || (errno == EWOULDBLOCK) || (errno == EINTR))) {
+                     result = true;
+                     break;
+                  }
                   if(now - nextTransmission > 1000000) {
                      // Time gap of more than 1s -> do not try to correct.
                      // But the next transmission needs to be scheduled!
@@ -523,6 +554,7 @@ void Flow::run()
 bool Flow::configureSocket(const int socketDescriptor)
 {
    if(setBufferSizes(socketDescriptor,
+                     TrafficSpec.Protocol,
                      (int)TrafficSpec.SndBufferSize,
                      (int)TrafficSpec.RcvBufferSize) == false) {
       return false;
@@ -532,11 +564,12 @@ bool Flow::configureSocket(const int socketDescriptor)
 #else
    if(TrafficSpec.Protocol == IPPROTO_TCP) {
 #endif
-      const int noDelayOption = (TrafficSpec.NoDelay == true) ? 1 : 0;
+      const char* protoName     = getProtocolName(TrafficSpec.Protocol);
+      const int   noDelayOption = (TrafficSpec.NoDelay == true) ? 1 : 0;
       if (ext_setsockopt(socketDescriptor, IPPROTO_TCP, TCP_NODELAY, (const char*)&noDelayOption, sizeof(noDelayOption)) < 0) {
          LOG_ERROR
-         stdlog << format("Unable to configure Nagle algorithm (TCP_NODELAY option) on TCP socket %d: %s!",
-                          socketDescriptor, strerror(errno)) << "\n";
+         stdlog << format("Unable to configure Nagle algorithm (TCP_NODELAY option) on %s socket %d: %s!",
+                          protoName, socketDescriptor, strerror(errno)) << "\n";
          LOG_END
          return false;
       }
@@ -546,15 +579,15 @@ bool Flow::configureSocket(const int socketDescriptor)
 #if defined(TCP_CONGESTION)
          if (ext_setsockopt(socketDescriptor, IPPROTO_TCP, TCP_CONGESTION, congestionControl, strlen(congestionControl)) < 0) {
             LOG_ERROR
-            stdlog << format("Unable to configure congestion control %s (TCP_CONGESTION option) on TCP socket %d: %s!",
-                             congestionControl, socketDescriptor, strerror(errno)) << "\n";
+            stdlog << format("Unable to configure congestion control %s (TCP_CONGESTION option) on %s socket %d: %s!",
+                             congestionControl, protoName, socketDescriptor, strerror(errno)) << "\n";
             LOG_END
             return false;
          }
 #else
          LOG_ERROR
-         stdlog << format("Congestion control configuration to %s is not supported by TCP socket %d!",
-                          congestionControl, socketDescriptor) << "\n";
+         stdlog << format("Congestion control configuration to %s is not supported by %s socket %d!",
+                          congestionControl, protoName, socketDescriptor) << "\n";
          LOG_END
          return false;
 #endif
@@ -626,8 +659,25 @@ bool Flow::configureSocket(const int socketDescriptor)
 #endif
 #if defined(HAVE_QUIC)
    else if(TrafficSpec.Protocol == IPPROTO_QUIC) {
+      const char* congestionControl = TrafficSpec.CongestionControl.c_str();
+      uint8_t     congAlgo          = QUIC_CONG_ALG_RENO;
+      if( (strcmp(congestionControl, "reno") == 0) || (strcmp(congestionControl, "default") == 0) ) {
+         congAlgo = QUIC_CONG_ALG_RENO;
+      }
+      else if(strcmp(congestionControl, "cubic") == 0) {
+         congAlgo = QUIC_CONG_ALG_CUBIC;
+      }
+      else {
+         LOG_ERROR
+         stdlog << format("Invalid congestion control %s for QUIC requested on QUIC socket %d!",
+                          congestionControl, socketDescriptor) << "\n";
+         LOG_END
+         return false;
+      }
+
       quic_config quicConfig;
       socklen_t   quicConfigLength = sizeof(quicConfig);
+      memset(&quicConfig, 0, sizeof(quicConfig));
       if(ext_getsockopt(socketDescriptor, SOL_QUIC, QUIC_SOCKOPT_CONFIG, &quicConfig, &quicConfigLength) < 0) {
          if(errno != ENOTCONN) {
             LOG_ERROR
@@ -638,20 +688,7 @@ bool Flow::configureSocket(const int socketDescriptor)
          }
       }
       else {
-         const char* congestionControl = TrafficSpec.CongestionControl.c_str();
-         if( (strcmp(congestionControl, "reno") == 0) || (strcmp(congestionControl, "default") == 0) ) {
-            quicConfig.congestion_control_algo = QUIC_CONG_ALG_RENO;
-         }
-         else if(strcmp(congestionControl, "cubic") == 0) {
-            quicConfig.congestion_control_algo = QUIC_CONG_ALG_CUBIC;
-         }
-         else {
-            LOG_ERROR
-            stdlog << format("Invalid congestion control %s for QUIC requested on socket %d!",
-                             congestionControl, socketDescriptor) << "\n";
-            LOG_END
-            return false;
-         }
+         quicConfig.congestion_control_algo  = congAlgo;
          quicConfig.keepalive_probe_interval = 15000000U;   // 15 s default QUIC PING keep-alive
          if(ext_setsockopt(socketDescriptor, SOL_QUIC, QUIC_SOCKOPT_CONFIG, &quicConfig, quicConfigLength) < 0) {
             if(errno != EINVAL) {
@@ -661,13 +698,13 @@ bool Flow::configureSocket(const int socketDescriptor)
                LOG_END
             }
          }
-         if(!isAcceptedIncomingFlow()) {
-            if(!configureQuicIdleTimeout(socketDescriptor, 15000ULL * 6ULL, true)) {
-               LOG_WARNING
-               stdlog << format("Unable to configure QUIC idle timeout on QUIC socket %d: %s!",
-                                socketDescriptor, strerror(errno)) << "\n";
-               LOG_END
-            }
+      }
+      if(!isAcceptedIncomingFlow()) {
+         if(!configureQuicIdleTimeout(socketDescriptor, 15000ULL * 6ULL, true)) {
+            LOG_WARNING
+            stdlog << format("Unable to configure QUIC idle timeout on QUIC socket %d: %s!",
+                             socketDescriptor, strerror(errno)) << "\n";
+            LOG_END
          }
       }
    }

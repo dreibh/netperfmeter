@@ -33,8 +33,283 @@
 #include "quic.h"
 #include "tools.h"
 
+#include <algorithm>
+#include <cerrno>
+#include <chrono>
+#include <climits>
 #include <cmath>
+#include <cstdint>
 #include <cstring>
+#include <fcntl.h>
+#include <sys/time.h>
+
+
+// ##########################################################################
+// #### Control Timeout & Non-Blocking I/O Helpers                       ####
+// ##########################################################################
+
+#define DEFAULT_CONTROL_TIMEOUT_MS  30000
+#define MIN_CONTROL_TIMEOUT_MS       1000
+#define MAX_CONTROL_TIMEOUT_MS     300000
+
+static int gControlTimeoutMs = DEFAULT_CONTROL_TIMEOUT_MS;
+
+
+// ###### Get monotonic timestamp in microseconds ###########################
+static uint64_t getMonotonicMicroTime()
+{
+   return static_cast<uint64_t>(
+      std::chrono::duration_cast<std::chrono::microseconds>(
+         std::chrono::steady_clock::now().time_since_epoch()).count());
+}
+
+
+// ###### Configure control operation timeout from heartbeat settings #######
+void setControlOperationTimeout(const unsigned int hbIntervalMs,
+                                const unsigned int hbAssocMaxRtx)
+{
+   if((hbIntervalMs == 0) || (hbAssocMaxRtx == 0)) {
+      gControlTimeoutMs = DEFAULT_CONTROL_TIMEOUT_MS;
+   }
+   else {
+      const uint64_t rawTimeoutMs =
+         static_cast<uint64_t>(hbIntervalMs) * static_cast<uint64_t>(hbAssocMaxRtx);
+      const uint64_t clampedMs =
+         std::min<uint64_t>(std::max<uint64_t>(rawTimeoutMs, MIN_CONTROL_TIMEOUT_MS),
+                            MAX_CONTROL_TIMEOUT_MS);
+      gControlTimeoutMs = static_cast<int>(clampedMs);
+   }
+}
+
+
+#if defined(__NetBSD__) || defined(__APPLE__)
+// NetBSD and macOS ignore MSG_DONTWAIT on send(), although the flag is defined.
+// Temporarily set O_NONBLOCK instead.
+struct ScopedNonBlockingSocket
+{
+   int  sd{-1};
+   int  savedFlags{0};
+   bool modified{false};
+
+   explicit ScopedNonBlockingSocket(const int socketFD)
+      : sd(socketFD)
+   {
+      if(sd >= 0) {
+         const int flags = fcntl(sd, F_GETFL, 0);
+         if((flags >= 0) && ((flags & O_NONBLOCK) == 0)) {
+            if(fcntl(sd, F_SETFL, flags | O_NONBLOCK) == 0) {
+               savedFlags = flags;
+               modified   = true;
+            }
+         }
+      }
+   }
+
+   ~ScopedNonBlockingSocket()
+   {
+      if(modified) {
+         const int savedErrno = errno;
+         const int rc         = fcntl(sd, F_SETFL, savedFlags);
+         (void)rc;
+         errno = savedErrno;
+      }
+   }
+
+   ScopedNonBlockingSocket(const ScopedNonBlockingSocket&) = delete;
+   ScopedNonBlockingSocket& operator=(const ScopedNonBlockingSocket&) = delete;
+};
+#endif
+
+
+// ###### Read one full control TLV message within a monotonic deadline #####
+static ssize_t receiveControlMessageWithTimeout(MessageReader* messageReader,
+                                                const int      controlSocket,
+                                                void*          buffer,
+                                                const size_t   bufferSize,
+                                                const int      timeoutMs)
+{
+#if defined(__NetBSD__) || defined(__APPLE__)
+   ScopedNonBlockingSocket nonBlockingGuard(controlSocket);
+#endif
+
+   const int      chosenTimeoutMs    = std::max(0, (timeoutMs >= 0) ? timeoutMs : gControlTimeoutMs);
+   const uint64_t effectiveTimeoutMs = static_cast<uint64_t>(chosenTimeoutMs);
+   const uint64_t deadlineUs         = getMonotonicMicroTime() + (effectiveTimeoutMs * 1000ULL);
+
+   for(;;) {
+      if(messageReader->hasReadyMessage(controlSocket)) {
+#if defined(MSG_DONTWAIT)
+         int flags = MSG_DONTWAIT;
+#else
+         int flags = 0;
+#endif
+         errno = 0;
+         const ssize_t received =
+            messageReader->receiveMessage(controlSocket, buffer, bufferSize,
+                                          nullptr, nullptr, nullptr, &flags);
+         if(received != MRRM_PARTIAL_READ) {
+            if((received <= 0) && (errno == 0)) {
+               errno = (received == MRRM_STREAM_ERROR) ? EBADMSG : ECONNRESET;
+            }
+            return received;
+         }
+      }
+
+      const uint64_t nowUs = getMonotonicMicroTime();
+      if(nowUs >= deadlineUs) {
+         errno = ETIMEDOUT;
+         return MRRM_SOCKET_ERROR;
+      }
+
+      const int remainingMs = static_cast<int>(
+         std::min<uint64_t>(((deadlineUs - nowUs) + 999ULL) / 1000ULL,
+                            static_cast<uint64_t>(INT_MAX)));
+      struct pollfd pfd;
+      pfd.fd      = controlSocket;
+      pfd.events  = POLLIN;
+      pfd.revents = 0;
+      const int pr = ext_poll(&pfd, 1, remainingMs);
+      if(pr == 0) {
+         errno = ETIMEDOUT;
+         return MRRM_SOCKET_ERROR;
+      }
+      if(pr < 0) {
+         if(errno == EINTR) {
+            continue;
+         }
+         return MRRM_SOCKET_ERROR;
+      }
+      if((pfd.revents & POLLNVAL) ||
+         ((pfd.revents & (POLLERR|POLLHUP)) && !(pfd.revents & POLLIN))) {
+         errno = ECONNRESET;
+         return MRRM_SOCKET_ERROR;
+      }
+
+#if defined(MSG_DONTWAIT)
+      int flags = MSG_DONTWAIT;
+#else
+      int flags = 0;
+#endif
+      errno = 0;
+      const ssize_t received =
+         messageReader->receiveMessage(controlSocket, buffer, bufferSize,
+                                       nullptr, nullptr, nullptr, &flags);
+      if(received == MRRM_PARTIAL_READ) {
+         continue;
+      }
+      if((received <= 0) && (errno == 0)) {
+         errno = (received == MRRM_STREAM_ERROR) ? EBADMSG : ECONNRESET;
+      }
+      return received;
+   }
+}
+
+
+// ###### Send full control message within gControlTimeoutMs ################
+static ssize_t sendControlMessage(const int    controlSocket,
+                                  const void*  buffer,
+                                  const size_t length)
+{
+   const bool isQuicControl =
+#if defined(HAVE_QUIC)
+      quicIsControlSocket(controlSocket);
+#else
+      false;
+#endif
+#if defined(__NetBSD__) || defined(__APPLE__)
+   ScopedNonBlockingSocket nonBlockingGuard(isQuicControl ? -1 : controlSocket);
+#endif
+
+   const uint64_t effectiveTimeoutMs =
+      static_cast<uint64_t>(std::max(0, gControlTimeoutMs));
+   uint64_t deadlineUs =
+      getMonotonicMicroTime() + (effectiveTimeoutMs * 1000ULL);
+
+   const char* ptr       = static_cast<const char*>(buffer);
+   size_t      totalSent = 0;
+   while(totalSent < length) {
+      ssize_t sent;
+#if defined(HAVE_QUIC)
+      if(isQuicControl) {
+         const uint64_t nowUs = getMonotonicMicroTime();
+         if(nowUs >= deadlineUs) {
+            errno = ETIMEDOUT;
+            return -1;
+         }
+#if defined(SO_SNDTIMEO)
+         const uint64_t remMs =
+            std::max<uint64_t>(1ULL, ((deadlineUs - nowUs) + 999ULL) / 1000ULL);
+         timeval tv{};
+         tv.tv_sec  = static_cast<decltype(tv.tv_sec)>(remMs / 1000ULL);
+         tv.tv_usec = static_cast<decltype(tv.tv_usec)>((remMs % 1000ULL) * 1000ULL);
+         ext_setsockopt(controlSocket, SOL_SOCKET, SO_SNDTIMEO, &tv, sizeof(tv));
+#endif
+         sent = quicSendControlMessage(controlSocket,
+                                       ptr + totalSent,
+                                       length - totalSent);
+      }
+      else
+#endif
+      {
+#if defined(MSG_DONTWAIT)
+         const int sendFlags = MSG_DONTWAIT;
+#else
+         const int sendFlags = 0;
+#endif
+         sent = ext_send(controlSocket,
+                         ptr + totalSent,
+                         length - totalSent,
+                         sendFlags);
+      }
+
+      if(sent > 0) {
+         totalSent += static_cast<size_t>(sent);
+         deadlineUs = getMonotonicMicroTime() + (effectiveTimeoutMs * 1000ULL);
+         continue;
+      }
+      if(sent < 0) {
+         if(errno == EINTR) {
+            continue;
+         }
+         if((errno == EAGAIN) || (errno == EWOULDBLOCK) ||
+            (isQuicControl && (errno == ENOSPC))) {
+            const bool     streamFlowBlocked = isQuicControl && (errno == ENOSPC);
+            const uint64_t nowUs             = getMonotonicMicroTime();
+            if(nowUs >= deadlineUs) {
+               errno = ETIMEDOUT;
+               return -1;
+            }
+            const int remainingMs = static_cast<int>(
+               std::min<uint64_t>(((deadlineUs - nowUs) + 999ULL) / 1000ULL,
+                                  static_cast<uint64_t>(INT_MAX)));
+            struct pollfd pfd;
+            pfd.fd      = controlSocket;
+            pfd.events  = streamFlowBlocked ? 0 : POLLOUT;
+            pfd.revents = 0;
+            const int pr = ext_poll(&pfd, 1,
+                                    streamFlowBlocked ? std::min(remainingMs, 5) : remainingMs);
+            if((pr == 0) && (!streamFlowBlocked)) {
+               errno = ETIMEDOUT;
+               return -1;
+            }
+            if(pr < 0) {
+               if(errno == EINTR) {
+                  continue;
+               }
+               return -1;
+            }
+            if((pfd.revents & POLLNVAL) ||
+               ((pfd.revents & (POLLERR|POLLHUP)) && !(pfd.revents & POLLOUT))) {
+               errno = ECONNRESET;
+               return -1;
+            }
+            continue;
+         }
+      }
+      return -1;
+   }
+   return static_cast<ssize_t>(totalSent);
+}
 
 
 // ##########################################################################
@@ -48,20 +323,6 @@
 #define RELIABLE_IDENTIFY_TIMEOUT      10000   // TCP+MPTCP, SCTP, QUIC
 
 
-// ###### Send message over control socket (TCP, MPTCP, SCTP, or QUIC) ######
-static ssize_t sendControlMessage(const int    controlSocket,
-                                  const void*  buffer,
-                                  const size_t length)
-{
-#if defined(HAVE_QUIC)
-   if(quicIsControlSocket(controlSocket)) {
-      return quicSendControlMessage(controlSocket, buffer, length);
-   }
-#endif
-   return ext_send(controlSocket, buffer, length, 0);
-}
-
-
 // ###### Download file #####################################################
 static bool downloadOutputFile(MessageReader* messageReader,
                                const int      controlSocket,
@@ -70,6 +331,7 @@ static bool downloadOutputFile(MessageReader* messageReader,
    char                 messageBuffer[sizeof(NetPerfMeterResults) +
                                       NETPERFMETER_RESULTS_MAX_DATA_LENGTH];
    NetPerfMeterResults* resultsMsg = (NetPerfMeterResults*)&messageBuffer;
+   const char*          ctrlProto  = getProtocolName(messageReader->getSocketProtocol(controlSocket));
 
    FILE* fh = fopen(fileName, "w");
    if(fh == nullptr) {
@@ -79,58 +341,68 @@ static bool downloadOutputFile(MessageReader* messageReader,
       LOG_END
       return false;
    }
-   bool success = false;
-   ssize_t received = messageReader->receiveMessage(controlSocket, resultsMsg, sizeof(messageBuffer));
-   while( (received == MRRM_PARTIAL_READ) || (received >= (ssize_t)sizeof(NetPerfMeterResults)) ) {
-      if(received > 0) {
-         const size_t bytes = be16toh(resultsMsg->Header.Length);
-         if(resultsMsg->Header.Type != NETPERFMETER_RESULTS) {
+   bool    success  = false;
+   ssize_t received = receiveControlMessageWithTimeout(messageReader, controlSocket,
+                                                       resultsMsg, sizeof(messageBuffer),
+                                                       gControlTimeoutMs);
+   while(received >= (ssize_t)sizeof(NetPerfMeterResults)) {
+      const size_t bytes = be16toh(resultsMsg->Header.Length);
+      if(resultsMsg->Header.Type != NETPERFMETER_RESULTS) {
+         LOG_ERROR
+         stdlog << format("Received unexpected message type $%02x on %s control socket %d!",
+                          (unsigned int)resultsMsg->Header.Type, ctrlProto, controlSocket) << "\n";
+         LOG_END
+         fclose(fh);
+         return false;
+      }
+      if(bytes != (size_t)received) {
+         LOG_ERROR
+         stdlog << "Received malformed NETPERFMETER_RESULTS message!" << "\n";
+         LOG_END
+         fclose(fh);
+         return false;
+      }
+
+      if(bytes > sizeof(NetPerfMeterResults)) {
+         if(fwrite((char*)&resultsMsg->Data, bytes - sizeof(NetPerfMeterResults), 1, fh) != 1) {
             LOG_ERROR
-            stdlog << format("Received unexpected message type $%02x on socket %d!",
-                             (unsigned int)resultsMsg->Header.Type, controlSocket) << "\n";
+            stdlog << format("Unable to write results to file %s: %s!",
+                             fileName, strerror(errno)) << "\n";
             LOG_END
             fclose(fh);
             return false;
-         }
-         if(bytes != (size_t)received) {
-            LOG_ERROR
-            stdlog << "Received malformed NETPERFMETER_RESULTS message!" << "\n";
-            LOG_END
-            fclose(fh);
-            return false;
-         }
-
-         if(bytes > sizeof(NetPerfMeterResults)) {
-            if(fwrite((char*)&resultsMsg->Data, bytes - sizeof(NetPerfMeterResults), 1, fh) != 1) {
-               LOG_ERROR
-               stdlog << format("Unable to write results to file %s: %s!",
-                                fileName, strerror(errno)) << "\n";
-               LOG_END
-               fclose(fh);
-               return false;
-            }
-         }
-         else {
-            LOG_WARNING
-            stdlog << format("No results received for file %s from socket %d!",
-                             fileName, controlSocket) << "\n";
-            LOG_END
-         }
-
-         if(resultsMsg->Header.Flags & NPMRF_EOF) {
-            LOG_TRACE
-            stdlog << "<done>" << "\n";
-            LOG_END
-            success = true;
-            break;
          }
       }
-      received = messageReader->receiveMessage(controlSocket, resultsMsg, sizeof(messageBuffer));
+      else {
+         LOG_WARNING
+         stdlog << format("No results received for file %s from %s control socket %d!",
+                          fileName, ctrlProto, controlSocket) << "\n";
+         LOG_END
+      }
+
+      if(resultsMsg->Header.Flags & NPMRF_EOF) {
+         LOG_TRACE
+         stdlog << "<done>" << "\n";
+         LOG_END
+         success = true;
+         break;
+      }
+      received = receiveControlMessageWithTimeout(messageReader, controlSocket,
+                                                  resultsMsg, sizeof(messageBuffer),
+                                                  gControlTimeoutMs);
    }
    if(!success) {
+      const int savedErrno = errno;
+      if(savedErrno == ETIMEDOUT) {
+         const std::string peerStr = messageReader->formatSocketEndpoint(controlSocket);
+         LOG_WARNING
+         stdlog << format("Timeout (%d ms) waiting for NETPERFMETER_RESULTS [%s] on %s control socket %d from %s!",
+                          gControlTimeoutMs, fileName, ctrlProto, controlSocket, peerStr.c_str()) << "\n";
+         LOG_END
+      }
       LOG_ERROR
-      stdlog << format("Unable to download results from socket %d (errno=%s)!",
-                       controlSocket, strerror(errno)) << "\n";
+      stdlog << format("Unable to download results from %s control socket %d (errno=%s)!",
+                       ctrlProto, controlSocket, strerror(savedErrno)) << "\n";
       LOG_END
    }
    fclose(fh);
@@ -150,8 +422,10 @@ static bool downloadResults(MessageReader*     messageReader,
          format("-%08x-%04x", flow->getFlowID(), flow->getStreamID()));
 
    LOG_INFO
-   stdlog << format("Downloading results [%s] from socket %d",
-                    outputName.c_str(), controlSocket) << "\n";
+   stdlog << format("Downloading results [%s] from %s control socket %d",
+                    outputName.c_str(),
+                    getProtocolName(messageReader->getSocketProtocol(controlSocket)),
+                    controlSocket) << "\n";
    LOG_END
    bool success = awaitNetPerfMeterAcknowledge(messageReader, controlSocket,
                                                flow->getMeasurementID(),
@@ -176,6 +450,8 @@ bool performNetPerfMeterAddFlow(MessageReader* messageReader,
                                 int            controlSocket,
                                 const Flow*    flow)
 {
+   const char* ctrlProto = getProtocolName(messageReader->getSocketProtocol(controlSocket));
+
    // ====== Sent NETPERFMETER_ADD_FLOW to remote node ======================
    const size_t                addFlowMsgSize = sizeof(NetPerfMeterAddFlowMessage) +
                                                    (sizeof(NetPerfMeterOnOffEvent) * flow->getTrafficSpec().OnOffEvents.size());
@@ -247,8 +523,8 @@ bool performNetPerfMeterAddFlow(MessageReader* messageReader,
    LOG_END
    if(sendControlMessage(controlSocket, addFlowMsg, addFlowMsgSize) <= 0) {
       LOG_ERROR
-      stdlog << format("Sending message failed on socket %d: %s!",
-                       controlSocket, strerror(errno)) << "\n";
+      stdlog << format("Sending message failed on %s control socket %d: %s!",
+                       ctrlProto, controlSocket, strerror(errno)) << "\n";
       LOG_END
       return false;
    }
@@ -261,8 +537,8 @@ bool performNetPerfMeterAddFlow(MessageReader* messageReader,
                                    flow->getMeasurementID(),
                                    flow->getFlowID(), flow->getStreamID()) == false) {
       LOG_ERROR
-      stdlog << format("Receiving message failed on socket %d: %s!",
-                       controlSocket, strerror(errno)) << "\n";
+      stdlog << format("Receiving message failed on %s control socket %d: %s!",
+                       ctrlProto, controlSocket, strerror(errno)) << "\n";
       LOG_END
       return false;
    }
@@ -296,7 +572,7 @@ bool performNetPerfMeterIdentifyFlow(MessageReader* messageReader,
       // SCTP, TCP/MPTCP, and QUIC are reliable transport protocols
       // => no retransmissions necessary!
       maxTrials = RELIABLE_IDENTIFY_MAX_TRIALS;
-      timeout   = RELIABLE_IDENTIFY_TIMEOUT;
+      timeout   = std::min(RELIABLE_IDENTIFY_TIMEOUT, gControlTimeoutMs);
    }
    for(unsigned int trial = 1; trial <= maxTrials; trial++) {
       NetPerfMeterIdentifyMessage identifyMsg;
@@ -437,9 +713,12 @@ bool performNetPerfMeterStart(MessageReader*         messageReader,
       fclose(configFile);
    }
 
+   const int   controlProto  = messageReader->getSocketProtocol(controlSocket);
+   const char* ctrlProtoName = getProtocolName(controlProto);
+
    // ====== Start flows ====================================================
    const bool success = FlowManager::getFlowManager()->beginMeasurement(
-                           controlSocket, measurementID, getMicroTime(),
+                           controlSocket, controlProto, measurementID, getMicroTime(),
                            vectorNamePattern, vectorFileFormat,
                            scalarNamePattern, scalarFileFormat);
    if(success) {
@@ -464,10 +743,11 @@ bool performNetPerfMeterStart(MessageReader*         messageReader,
       }
 
       LOG_INFO
-      stdlog << format("Starting measurement $%llx on socket %d ...",
-                       (unsigned long long)measurementID, controlSocket) << "\n";
+      stdlog << format("Starting measurement $%llx on %s control socket %d ...",
+                       (unsigned long long)measurementID, ctrlProtoName, controlSocket) << "\n";
       LOG_END
       if(sendControlMessage(controlSocket, &startMsg, sizeof(startMsg)) < 0) {
+         FlowManager::getFlowManager()->removeAllMeasurements(controlSocket);
          return false;
       }
       LOG_TRACE
@@ -475,6 +755,7 @@ bool performNetPerfMeterStart(MessageReader*         messageReader,
       LOG_END
       if(awaitNetPerfMeterAcknowledge(messageReader, controlSocket,
                                       measurementID, 0, 0) == false) {
+         FlowManager::getFlowManager()->removeAllMeasurements(controlSocket);
          return false;
       }
       LOG_TRACE
@@ -521,6 +802,9 @@ bool performNetPerfMeterStop(MessageReader* messageReader,
                              int            controlSocket,
                              const uint64_t measurementID)
 {
+   const int   controlProto  = messageReader->getSocketProtocol(controlSocket);
+   const char* ctrlProtoName = getProtocolName(controlProto);
+
    FlowManager::getFlowManager()->lock();
    Measurement* measurement = FlowManager::getFlowManager()->findMeasurement(controlSocket,
                                                                              measurementID);
@@ -551,10 +835,11 @@ bool performNetPerfMeterStop(MessageReader* messageReader,
    stopMsg.MeasurementID = htobe64(measurementID);
 
    LOG_INFO
-   stdlog << format("Stopping measurement on socket %d ...",
-                    controlSocket) << "\n";
+   stdlog << format("Stopping measurement $%llx on %s control socket %d ...",
+                    (unsigned long long)measurementID, ctrlProtoName, controlSocket) << "\n";
    LOG_END
    if(sendControlMessage(controlSocket, &stopMsg, sizeof(stopMsg)) < 0) {
+      FlowManager::getFlowManager()->removeAllMeasurements(controlSocket);
       return false;
    }
    LOG_TRACE
@@ -562,6 +847,7 @@ bool performNetPerfMeterStop(MessageReader* messageReader,
    LOG_END
    if(awaitNetPerfMeterAcknowledge(messageReader, controlSocket,
                                    measurementID, 0, 0) == false) {
+      FlowManager::getFlowManager()->removeAllMeasurements(controlSocket);
       return false;
    }
 
@@ -571,8 +857,8 @@ bool performNetPerfMeterStop(MessageReader* messageReader,
          measurement->getVectorNamePattern(), "passive");
 
       LOG_INFO
-      stdlog << format("Downloading vector results [%s] from socket %d",
-                       vectorName.c_str(), controlSocket) << "\n";
+      stdlog << format("Downloading vector results [%s] from %s control socket %d",
+                       vectorName.c_str(), ctrlProtoName, controlSocket) << "\n";
       LOG_END
       if(downloadOutputFile(messageReader, controlSocket, vectorName.c_str()) == false) {
          FlowManager::getFlowManager()->removeAllMeasurements(controlSocket);
@@ -588,8 +874,8 @@ bool performNetPerfMeterStop(MessageReader* messageReader,
       const std::string scalarName = Flow::getNodeOutputName(
          measurement->getScalarNamePattern(), "passive");
       LOG_INFO
-      stdlog << format("Downloading scalar results [%s] from socket %d",
-                       scalarName.c_str(), controlSocket) << "\n";
+      stdlog << format("Downloading scalar results [%s] from %s control socket %d",
+                       scalarName.c_str(), ctrlProtoName, controlSocket) << "\n";
       LOG_END
       if(downloadOutputFile(messageReader, controlSocket, scalarName.c_str()) == false) {
          FlowManager::getFlowManager()->removeAllMeasurements(controlSocket);
@@ -632,7 +918,7 @@ bool performNetPerfMeterStop(MessageReader* messageReader,
       iterator++;
    }
 
-   FlowManager::getFlowManager()->finishMeasurement(controlSocket, measurementID);
+   FlowManager::getFlowManager()->finishMeasurement(controlSocket, measurementID, controlProto);
 
    FlowManager::getFlowManager()->unlock();
 
@@ -650,40 +936,31 @@ bool awaitNetPerfMeterAcknowledge(MessageReader* messageReader,
                                   const uint16_t streamID,
                                   const int      timeout)
 {
-   // ====== Wait until there is something to read or a timeout =============
-   if(!messageReader->hasReadyMessage(controlSocket)) {
-      struct pollfd pfd;
-      pfd.fd      = controlSocket;
-      pfd.events  = POLLIN;
-      pfd.revents = 0;
-      const int result = ext_poll(&pfd, 1, timeout);
-      if(result < 1) {
-         LOG_TRACE
-         stdlog << "<timeout>" << "\n";
-         LOG_END
-         return false;
-      }
-      if((pfd.revents & (POLLERR|POLLNVAL)) || !(pfd.revents & POLLIN)) {
-         LOG_TRACE
-         stdlog << "<no answer>" << "\n";
-         LOG_END
-         return false;
-      }
-   }
+   const int   effectiveTimeoutMs = (timeout >= 0) ? timeout : gControlTimeoutMs;
+   const char* ctrlProto          = getProtocolName(messageReader->getSocketProtocol(controlSocket));
 
    // ====== Read NETPERFMETER_ACKNOWLEDGE message ==========================
    NetPerfMeterAcknowledgeMessage ackMsg;
-   ssize_t                        received;
-   do {
-      received = messageReader->receiveMessage(controlSocket, &ackMsg, sizeof(ackMsg));
-   } while(received == MRRM_PARTIAL_READ);
+   const ssize_t received =
+      receiveControlMessageWithTimeout(messageReader, controlSocket,
+                                       &ackMsg, sizeof(ackMsg),
+                                       effectiveTimeoutMs);
    if(received < (ssize_t)sizeof(ackMsg)) {
+      const int savedErrno = errno;
+      if(savedErrno == ETIMEDOUT) {
+         const std::string peerStr = messageReader->formatSocketEndpoint(controlSocket);
+         LOG_WARNING
+         stdlog << format("Timeout (%d ms) waiting for NETPERFMETER_ACKNOWLEDGE on %s control socket %d from %s!",
+                          effectiveTimeoutMs, ctrlProto, controlSocket, peerStr.c_str()) << "\n";
+         LOG_END
+      }
+      errno = savedErrno;
       return false;
    }
    if(ackMsg.Header.Type != NETPERFMETER_ACKNOWLEDGE) {
       LOG_WARNING
-      stdlog << format("Received message type $%02x instead of NETPERFMETER_ACKNOWLEDGE on socket %d!",
-                       (unsigned int)ackMsg.Header.Type, controlSocket) << "\n";
+      stdlog << format("Received message type $%02x instead of NETPERFMETER_ACKNOWLEDGE on %s control socket %d!",
+                       (unsigned int)ackMsg.Header.Type, ctrlProto, controlSocket) << "\n";
       LOG_END
       return false;
    }
@@ -693,8 +970,8 @@ bool awaitNetPerfMeterAcknowledge(MessageReader* messageReader,
        (be32toh(ackMsg.FlowID) != flowID) ||
        (be16toh(ackMsg.StreamID) != streamID) ) {
       LOG_WARNING
-      stdlog << format("Received NETPERFMETER_ACKNOWLEDGE for wrong measurement/flow/stream on socket %d!",
-                       controlSocket) << "\n";
+      stdlog << format("Received NETPERFMETER_ACKNOWLEDGE for wrong measurement/flow/stream on %s control socket %d!",
+                       ctrlProto, controlSocket) << "\n";
       LOG_END
       return false;
    }
@@ -714,22 +991,26 @@ bool awaitNetPerfMeterAcknowledge(MessageReader* messageReader,
 
 
 // ###### Upload file #######################################################
-static bool uploadOutputFile(const int         controlSocket,
+static bool uploadOutputFile(MessageReader*    messageReader,
+                             const int         controlSocket,
                              const OutputFile& outputFile)
 {
    char                 messageBuffer[sizeof(NetPerfMeterResults) +
                                       NETPERFMETER_RESULTS_MAX_DATA_LENGTH];
    NetPerfMeterResults* resultsMsg = (NetPerfMeterResults*)&messageBuffer;
+   const char*          ctrlProto  = getProtocolName(messageReader->getSocketProtocol(controlSocket));
 
    // ====== Initialize header ==============================================
    resultsMsg->Header.Type = NETPERFMETER_RESULTS;
 
    // ====== Transmission loop ==============================================
    LOG_DEBUG
-   stdlog << format("Uploading results on socket %d ...", controlSocket) << "\n";
+   stdlog << format("Uploading results on %s control socket %d ...",
+                    ctrlProto, controlSocket) << "\n";
    LOG_END
 
-   bool success = true;
+   bool success    = true;
+   int  savedErrno = 0;
    do {
       // ====== Read chunk from file ========================================
       const size_t bytes = fread(&resultsMsg->Data, 1,
@@ -738,9 +1019,10 @@ static bool uploadOutputFile(const int         controlSocket,
       resultsMsg->Header.Flags  = feof(outputFile.getFile()) ? NPMRF_EOF : 0x00;
       resultsMsg->Header.Length = htobe16(sizeof(NetPerfMeterResults) + bytes);
       if(ferror(outputFile.getFile())) {
+         savedErrno = errno;
          LOG_ERROR
          stdlog << format("Unable to read results from %s: %s!",
-                          outputFile.getName().c_str(), strerror(errno)) << "\n";
+                          outputFile.getName().c_str(), strerror(savedErrno)) << "\n";
          LOG_END
          success = false;
          break;
@@ -748,10 +1030,20 @@ static bool uploadOutputFile(const int         controlSocket,
 
       // ====== Transmit chunk ==============================================
       if(sendControlMessage(controlSocket, resultsMsg, sizeof(NetPerfMeterResults) + bytes) < 0) {
-         LOG_ERROR
-         stdlog << format("Unable to upload results on socket %d: %s!",
-                          controlSocket, strerror(errno)) << "\n";
-         LOG_END
+         savedErrno = errno;
+         if(savedErrno == ETIMEDOUT) {
+            const std::string peerStr = messageReader->formatSocketEndpoint(controlSocket);
+            LOG_WARNING
+            stdlog << format("Timeout (%d ms) uploading results on %s control socket %d to %s!",
+                             gControlTimeoutMs, ctrlProto, controlSocket, peerStr.c_str()) << "\n";
+            LOG_END
+         }
+         else {
+            LOG_ERROR
+            stdlog << format("Unable to upload results on %s control socket %d: %s!",
+                             ctrlProto, controlSocket, strerror(savedErrno)) << "\n";
+            LOG_END
+         }
          success = false;
          break;
       }
@@ -760,8 +1052,8 @@ static bool uploadOutputFile(const int         controlSocket,
    // ====== Check results ==================================================
    if(!success) {
       LOG_WARNING
-      stdlog << format("Unable to upload results on socket %d (errno=%s)!",
-                       controlSocket, strerror(errno)) << "\n";
+      stdlog << format("Unable to upload results on %s control socket %d (errno=%s)!",
+                       ctrlProto, controlSocket, strerror(savedErrno)) << "\n";
       LOG_END
       ext_shutdown(controlSocket, SHUT_RDWR);
    }
@@ -773,8 +1065,9 @@ static bool uploadOutputFile(const int         controlSocket,
 
 
 // ###### Upload per-flow statistics file ###################################
-static bool uploadResults(const int controlSocket,
-                          Flow*     flow)
+static bool uploadResults(MessageReader* messageReader,
+                          const int      controlSocket,
+                          Flow*          flow)
 {
    bool success = flow->getVectorFile().finish(false);
    if(success) {
@@ -785,7 +1078,7 @@ static bool uploadResults(const int controlSocket,
                                        NETPERFMETER_STATUS_ERROR);
       if(success) {
          if(flow->getVectorFile().exists()) {
-            success = uploadOutputFile(controlSocket, flow->getVectorFile());
+            success = uploadOutputFile(messageReader, controlSocket, flow->getVectorFile());
          }
       }
    }
@@ -828,8 +1121,8 @@ static bool handleNetPerfMeterAddFlow(MessageReader*                    messageR
    description[sizeof(addFlowMsg->Description)] = 0x00;
    if(FlowManager::getFlowManager()->findFlow(measurementID, flowID, streamID)) {
       LOG_WARNING
-      stdlog << format("NETPERFMETER_ADD_FLOW tried to add already-existing flow on socket %d!",
-                       controlSocket) << "\n";
+      stdlog << format("NETPERFMETER_ADD_FLOW tried to add already-existing flow on %s control socket %d!",
+                       ctrlProto, controlSocket) << "\n";
       LOG_END
       return(sendNetPerfMeterAcknowledge(controlSocket,
                                          measurementID, flowID, streamID,
@@ -896,12 +1189,12 @@ static bool handleNetPerfMeterRemoveFlow(MessageReader*                       me
                                          const NetPerfMeterRemoveFlowMessage* removeFlowMsg,
                                          const size_t                         received)
 {
+   const char* ctrlProto = getProtocolName(messageReader->getSocketProtocol(controlSocket));
    if(received < sizeof(NetPerfMeterRemoveFlowMessage)) {
       const std::string peerStr = messageReader->formatSocketEndpoint(controlSocket);
       LOG_WARNING
       stdlog << format("Received malformed NETPERFMETER_REMOVE_FLOW control message on %s socket %d from %s!",
-                       getProtocolName(messageReader->getSocketProtocol(controlSocket)),
-                       controlSocket, peerStr.c_str()) << "\n";
+                       ctrlProto, controlSocket, peerStr.c_str()) << "\n";
       LOG_END
       ext_shutdown(controlSocket, SHUT_RDWR);
       return false;
@@ -910,27 +1203,40 @@ static bool handleNetPerfMeterRemoveFlow(MessageReader*                       me
    const uint32_t flowID        = be32toh(removeFlowMsg->FlowID);
    const uint16_t streamID      = be16toh(removeFlowMsg->StreamID);
    Flow* flow = FlowManager::getFlowManager()->findFlow(measurementID, flowID, streamID);
-   if(flow == nullptr) {
+   if((flow == nullptr) || (flow->getControlSocketDescriptor() != controlSocket)) {
       LOG_WARNING
-      stdlog << format("NETPERFMETER_REMOVE_FLOW tried to remove not-existing flow on socket %d!",
-                       controlSocket) << "\n";
+      stdlog << format("NETPERFMETER_REMOVE_FLOW tried to remove not-existing flow on %s control socket %d!",
+                       ctrlProto, controlSocket) << "\n";
       LOG_END
       return(sendNetPerfMeterAcknowledge(controlSocket,
                                          measurementID, flowID, streamID,
                                          NETPERFMETER_STATUS_ERROR));
    }
-   else {
-      // ------ Remove Flow from Flow Manager -------------------------
-      FlowManager::getFlowManager()->removeFlow(flow);
-      // ------ Upload statistics file --------------------------------
-      flow->getVectorFile().finish(false);
-      if(flow->getVectorFile().exists()) {
-         uploadResults(controlSocket, flow);
-      }
-
-      delete flow;
+   if((flow->getMeasurement() != nullptr) ||
+      (FlowManager::getFlowManager()->findMeasurement(controlSocket, measurementID) != nullptr)) {
+      const std::string peerStr = messageReader->formatSocketEndpoint(controlSocket);
+      LOG_WARNING
+      stdlog << format("NETPERFMETER_REMOVE_FLOW received while measurement is still running on %s control socket %d from %s!",
+                       ctrlProto, controlSocket, peerStr.c_str()) << "\n";
+      LOG_END
+      return(sendNetPerfMeterAcknowledge(controlSocket,
+                                         measurementID, flowID, streamID,
+                                         NETPERFMETER_STATUS_ERROR));
    }
-   return true;
+
+   // ------ Remove Flow from Flow Manager ----------------------------
+   FlowManager::getFlowManager()->removeFlow(flow);
+   // ------ Upload statistics file -----------------------------------
+   bool ok = flow->getVectorFile().finish(false);
+   if(ok && flow->getVectorFile().exists()) {
+      ok = uploadResults(messageReader, controlSocket, flow);
+   }
+   else {
+      flow->getVectorFile().finish(true);
+   }
+
+   delete flow;
+   return ok;
 }
 
 
@@ -940,20 +1246,21 @@ static bool handleNetPerfMeterStart(MessageReader*                  messageReade
                                     const NetPerfMeterStartMessage* startMsg,
                                     const size_t                    received)
 {
+   const int   controlProto  = messageReader->getSocketProtocol(controlSocket);
+   const char* ctrlProtoName = getProtocolName(controlProto);
    if(received < sizeof(NetPerfMeterStartMessage)) {
       const std::string peerStr = messageReader->formatSocketEndpoint(controlSocket);
       LOG_WARNING
       stdlog << format("Received malformed NETPERFMETER_START control message on %s socket %d from %s!",
-                       getProtocolName(messageReader->getSocketProtocol(controlSocket)),
-                       controlSocket, peerStr.c_str()) << "\n";
+                       ctrlProtoName, controlSocket, peerStr.c_str()) << "\n";
       LOG_END
       ext_shutdown(controlSocket, SHUT_RDWR);
       return false;
    }
    const uint64_t measurementID = be64toh(startMsg->MeasurementID);
    LOG_INFO
-   stdlog << format("Starting measurement $%llx on socket %d ...",
-                    (unsigned long long)measurementID, controlSocket) << "\n";
+   stdlog << format("Starting measurement $%llx on %s control socket %d ...",
+                    (unsigned long long)measurementID, ctrlProtoName, controlSocket) << "\n";
    LOG_END
 
    OutputFileFormat scalarFileFormat = OFF_Plain;
@@ -973,7 +1280,7 @@ static bool handleNetPerfMeterStart(MessageReader*                  messageReade
 
    const unsigned long long now = getMicroTime();
    bool success = FlowManager::getFlowManager()->beginMeasurement(
-      controlSocket, measurementID, now,
+      controlSocket, controlProto, measurementID, now,
       nullptr, vectorFileFormat,
       nullptr, scalarFileFormat);
 
@@ -990,20 +1297,21 @@ static bool handleNetPerfMeterStop(MessageReader*                 messageReader,
                                    const NetPerfMeterStopMessage* stopMsg,
                                    const size_t                   received)
 {
+   const int   controlProto  = messageReader->getSocketProtocol(controlSocket);
+   const char* ctrlProtoName = getProtocolName(controlProto);
    if(received < sizeof(NetPerfMeterStopMessage)) {
       const std::string peerStr = messageReader->formatSocketEndpoint(controlSocket);
       LOG_WARNING
       stdlog << format("Received malformed NETPERFMETER_STOP control message on %s socket %d from %s!",
-                       getProtocolName(messageReader->getSocketProtocol(controlSocket)),
-                       controlSocket, peerStr.c_str()) << "\n";
+                       ctrlProtoName, controlSocket, peerStr.c_str()) << "\n";
       LOG_END
       ext_shutdown(controlSocket, SHUT_RDWR);
       return false;
    }
    const uint64_t measurementID = be64toh(stopMsg->MeasurementID);
    LOG_INFO
-   stdlog << format("Stopping measurement $%llx on socket %d ...",
-                    (unsigned long long)measurementID, controlSocket) << "\n";
+   stdlog << format("Stopping measurement $%llx on %s control socket %d ...",
+                    (unsigned long long)measurementID, ctrlProtoName, controlSocket) << "\n";
    LOG_END
 
    // ====== Stop flows =====================================================
@@ -1013,7 +1321,7 @@ static bool handleNetPerfMeterStop(MessageReader*                 messageReader,
    Measurement* measurement =
       FlowManager::getFlowManager()->findMeasurement(controlSocket, measurementID);
    if(measurement != nullptr) {
-      FlowManager::getFlowManager()->finishMeasurement(controlSocket, measurementID);
+      FlowManager::getFlowManager()->finishMeasurement(controlSocket, measurementID, controlProto);
       measurement->lock();
       measurement->writeScalarStatistics(getMicroTime());
       success = measurement->finish(false);
@@ -1033,24 +1341,24 @@ static bool handleNetPerfMeterStop(MessageReader*                 messageReader,
    FlowManager::getFlowManager()->unlock();
 
    // ====== Acknowledge result =============================================
-   sendNetPerfMeterAcknowledge(controlSocket,
-                               measurementID, 0, 0,
-                               (success == true) ? NETPERFMETER_STATUS_OKAY :
-                                                   NETPERFMETER_STATUS_ERROR);
+   bool ok = sendNetPerfMeterAcknowledge(controlSocket,
+                                         measurementID, 0, 0,
+                                         (success == true) ? NETPERFMETER_STATUS_OKAY :
+                                                             NETPERFMETER_STATUS_ERROR);
 
    // ====== Upload results =================================================
    if(measurement) {
-      if(success) {
+      if(success && ok) {
          if(measurement->getVectorFile().exists()) {
-            uploadOutputFile(controlSocket, measurement->getVectorFile());
+            ok = uploadOutputFile(messageReader, controlSocket, measurement->getVectorFile());
          }
-         if(measurement->getScalarFile().exists()) {
-            uploadOutputFile(controlSocket, measurement->getScalarFile());
+         if(ok && measurement->getScalarFile().exists()) {
+            ok = uploadOutputFile(messageReader, controlSocket, measurement->getScalarFile());
          }
       }
       delete measurement;
    }
-   return true;
+   return ok;
 }
 
 
