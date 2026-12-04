@@ -1,6 +1,6 @@
 # Maintainer: Thomas Dreibholz <dreibh@simula.no>
 pkgname=netperfmeter
-pkgver=2.0.18
+pkgver=2.0.19
 pkgrel=1
 pkgdesc="Network performance meter for UDP, TCP, MPTCP, SCTP, DCCP and QUIC protocols"
 url="https://www.nntb.no/~dreibh/netperfmeter/"
@@ -130,5 +130,5 @@ _all() {
 }
 
 sha512sums="
-82021834b2cc3ff4f4cdd27720783791f38ea3dd3c657f6a69cfad2c9ae491c763681332fd93044e9fcc0586027e768e2714947d11bc6ebf2b6501c5dcfe38fe  netperfmeter-2.0.18.tar.xz
+fd0e15b91b2230a200d6688197dc3e23f7997419dbf0adcccea979d3513fe0d77a23661a49eeabab6f7d5f72e1422a48975399b1479ce7a0b557c0d4c83db063  netperfmeter-2.0.19.tar.xz
 "
