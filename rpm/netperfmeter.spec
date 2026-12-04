@@ -24,6 +24,8 @@ BuildRequires: perl-PDF-API2
 BuildRequires: (procps-ng or procps)
 BuildRequires: qpdf
 %if !0%{?suse_version}
+# Fedora does not provide R packages for i386:
+ExcludeArch: %{ix86}
 BuildRequires: R-core
 BuildRequires: R-data.table
 BuildRequires: R-dplyr
