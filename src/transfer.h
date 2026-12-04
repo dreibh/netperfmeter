@@ -37,7 +37,7 @@
 #include <sys/types.h>
 
 
-bool transmitFrame(Flow*                   flow,
+bool transmitFrame(Flow*                    flow,
                    const MonotonicMicroTime now);
 
 bool handleNetPerfMeterData(const bool               isActiveMode,
