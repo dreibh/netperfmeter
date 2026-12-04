@@ -1,3 +1,11 @@
+netperfmeter (2.0.19-1ubuntu1) unstable; urgency=medium
+
+  * New upstream release.
+  * debian/control: Removed Priority and Rules-Requires-Root
+                    (defaults are used)
+
+ -- Thomas Dreibholz <dreibh@simula.no>  Fri, 04 Dec 2026 16:33:53 +0100
+
 netperfmeter (2.0.18-1ubuntu1) unstable; urgency=medium
 
   * New upstream release.

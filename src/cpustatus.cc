@@ -146,23 +146,12 @@ CPUStatus::CPUStatus()
 #error Missing case!
 #endif
 
-   // ====== Allocate current times array ===================================
-   const unsigned int cpuTimeElements = (CPUs + 1) * CpuStates;
-   CpuTimes = new tick_t[cpuTimeElements]();   // () initialises the elements!
-   assert(CpuTimes != nullptr);
-
-   // ====== Allocate old times array =======================================
-   OldCpuTimes = new tick_t[cpuTimeElements];
-   assert(OldCpuTimes != nullptr);
-   const size_t cpuTimesSize = sizeof(tick_t) * cpuTimeElements;
-   memcpy(OldCpuTimes, CpuTimes, cpuTimesSize);
-
-   // ====== Allocate percentages array =====================================
-   Percentages = new float[cpuTimeElements];
-   assert(Percentages != nullptr);
-   for(unsigned int i = 0; i < cpuTimeElements; i++) {
-      Percentages[i] = 100.0 / CpuStates;
-   }
+   // ====== Allocate current/old times and percentages vectors =============
+   const size_t cpuTimeElements =
+      static_cast<size_t>(CPUs + 1U) * static_cast<size_t>(CpuStates);
+   CpuTimes.assign(cpuTimeElements, 0);
+   OldCpuTimes.assign(cpuTimeElements, 0);
+   Percentages.assign(cpuTimeElements, 100.0f / static_cast<float>(CpuStates));
 
    // ====== Initialise =====================================================
    update();

@@ -1,6 +1,5 @@
 Source: netperfmeter
 Section: net
-Priority: optional
 Maintainer: Thomas Dreibholz <dreibh@simula.no>
 Homepage: https://www.nntb.no/~dreibh/netperfmeter/
 Vcs-Git: https://github.com/dreibh/netperfmeter.git
@@ -27,7 +26,6 @@ Build-Depends: cmake,
                zlib1g-dev,
                zstd
 Standards-Version: 4.7.4
-Rules-Requires-Root: no
 
 Package: netperfmeter
 Architecture: any

@@ -83,16 +83,15 @@ static void fillPayload(unsigned char* payload,
 
 // ###### Send NETPERFMETER_DATA message ####################################
 static ssize_t sendNetPerfMeterData(Flow*                    flow,
+                                    int&                     sd,
+                                    const uint64_t           baseTransmittedBytes,
                                     const uint32_t           frameID,
                                     const bool               isFrameBegin,
                                     const bool               isFrameEnd,
                                     const MonotonicMicroTime now,
-                                    const uint64_t           byteOffset,
+                                    const size_t             byteOffset,
                                     size_t                   bytesToSend)
 {
-   flow->lock();
-   const int sd = flow->getSocketDescriptor();
-   flow->unlock();
    if(sd < 0) {
       return -1;
    }
@@ -121,7 +120,7 @@ static ssize_t sendNetPerfMeterData(Flow*                    flow,
    dataMsg->Padding       = 0x0000;
    dataMsg->FrameID       = htobe32(frameID);
    dataMsg->SeqNumber     = htobe64(flow->nextOutboundSeqNumber());
-   dataMsg->ByteSeqNumber = htobe64(flow->getCurrentBandwidthStats().TransmittedBytes + byteOffset);
+   dataMsg->ByteSeqNumber = htobe64(baseTransmittedBytes + byteOffset);
    dataMsg->TimeStamp     = htobe64(now.value);
 
    // ------ Create payload data pattern ------------------
@@ -130,180 +129,224 @@ static ssize_t sendNetPerfMeterData(Flow*                    flow,
                flow->isAcceptedIncomingFlow());
 
    // ====== Send NETPERFMETER_DATA message =================================
-   ssize_t sent;
-   if( (flow->getTrafficSpec().Protocol == IPPROTO_TCP)
+   const int  protocol = flow->getTrafficSpec().Protocol;
+   const bool isStream =
+      (protocol == IPPROTO_TCP)
 #if defined(HAVE_MPTCP)
-       || (flow->getTrafficSpec().Protocol == IPPROTO_MPTCP)
+      || (protocol == IPPROTO_MPTCP)
 #endif
-     ) {
-      int flags = 0;
-#if defined(MSG_MORE)
-      if(!isFrameEnd) {
-         flags |= MSG_MORE;   // Accumulate chunks belonging to the frame
+#if defined(HAVE_QUIC)
+      || (protocol == IPPROTO_QUIC)
+#endif
+      ;
+
+   ssize_t sent      = -1;
+   size_t  totalSent = 0;
+   bool    isRetry   = false;
+   for(;;) {
+      if(isRetry) {
+         flow->lock();
+         sd = flow->getSocketDescriptor();
+         const bool canRetry = (!flow->isStopping()) &&
+                               ((totalSent > 0) || (flow->getOutputStatus() == Flow::On)) &&
+                               (sd >= 0);
+         flow->unlock();
+         if(!canRetry) {
+            errno = EAGAIN;
+            return -1;
+         }
+         if(totalSent == 0) {
+            dataMsg->TimeStamp = htobe64(getMonotonicMicroTime().value);
+         }
       }
+
+      if( (protocol == IPPROTO_TCP)
+#if defined(HAVE_MPTCP)
+          || (protocol == IPPROTO_MPTCP)
 #endif
-      sent = ext_send(sd, outputBuffer, bytesToSend, flags);
-   }
-   else if(flow->getTrafficSpec().Protocol == IPPROTO_UDP) {
-      if(flow->isRemoteAddressValid()) {
-         const FlowTrafficSpec& spec = flow->getTrafficSpec();
-         const bool useSendMsg =
-            spec.TrafficClass.has_value() ||
-            (spec.FlowLabel.Mode == FlowLabelMode::Explicit);
-         if(useSendMsg) {
-            sockaddr_union dst;
-            memset(&dst, 0, sizeof(dst));
-            const size_t dstLen = getSocklen(flow->getRemoteAddress());
-            memcpy(&dst, flow->getRemoteAddress(), dstLen);
+        ) {
+         int flags = 0;
+#if defined(MSG_MORE)
+         if(!isFrameEnd) {
+            flags |= MSG_MORE;   // Accumulate chunks belonging to the frame
+         }
+#endif
+         sent = ext_send(sd, outputBuffer + totalSent, bytesToSend - totalSent, flags);
+      }
+      else if(protocol == IPPROTO_UDP) {
+         if(flow->isRemoteAddressValid()) {
+            const FlowTrafficSpec& spec = flow->getTrafficSpec();
+            const bool useSendMsg =
+               spec.TrafficClass.has_value() ||
+               (spec.FlowLabel.Mode == FlowLabelMode::Explicit);
+            if(useSendMsg) {
+               sockaddr_union dst;
+               memset(&dst, 0, sizeof(dst));
+               const size_t dstLen = getSocklen(flow->getRemoteAddress());
+               memcpy(&dst, flow->getRemoteAddress(), dstLen);
 
-            const bool isNativeIPv6 =
-               (dst.sa.sa_family == AF_INET6) && (!IN6_IS_ADDR_V4MAPPED(&dst.in6.sin6_addr));
-            if(isNativeIPv6 && (spec.FlowLabel.Mode == FlowLabelMode::Explicit)) {
-               dst.in6.sin6_flowinfo = htobe32(spec.FlowLabel.Label & 0x000fffffU);
-            }
+               const bool isNativeIPv6 =
+                  (dst.sa.sa_family == AF_INET6) && (!IN6_IS_ADDR_V4MAPPED(&dst.in6.sin6_addr));
+               if(isNativeIPv6 && (spec.FlowLabel.Mode == FlowLabelMode::Explicit)) {
+                  dst.in6.sin6_flowinfo = htobe32(spec.FlowLabel.Label & 0x000fffffU);
+               }
 
-            struct iovec iov;
-            iov.iov_base = outputBuffer;
-            iov.iov_len  = bytesToSend;
+               struct iovec iov;
+               iov.iov_base = outputBuffer;
+               iov.iov_len  = bytesToSend;
 
-            struct msghdr msg;
-            memset(&msg, 0, sizeof(msg));
-            msg.msg_name    = &dst;
-            msg.msg_namelen = static_cast<socklen_t>(dstLen);
-            msg.msg_iov     = &iov;
-            msg.msg_iovlen  = 1;
+               struct msghdr msg;
+               memset(&msg, 0, sizeof(msg));
+               msg.msg_name    = &dst;
+               msg.msg_namelen = static_cast<socklen_t>(dstLen);
+               msg.msg_iov     = &iov;
+               msg.msg_iovlen  = 1;
 
 #if defined(__GNUC__) || defined(__clang__)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wsign-conversion"
 #endif
-            alignas(struct cmsghdr) char cmsgBuf[CMSG_SPACE(sizeof(int))];
-            memset(cmsgBuf, 0, sizeof(cmsgBuf));
-            if(spec.TrafficClass.has_value()) {
-               const uint8_t tcByte = static_cast<uint8_t>(*spec.TrafficClass & 0xfcU);
-               if(isNativeIPv6) {
+               alignas(struct cmsghdr) char cmsgBuf[CMSG_SPACE(sizeof(int))];
+               memset(cmsgBuf, 0, sizeof(cmsgBuf));
+               if(spec.TrafficClass.has_value()) {
+                  const uint8_t tcByte = static_cast<uint8_t>(*spec.TrafficClass & 0xfcU);
+                  if(isNativeIPv6) {
 #if defined(IPV6_TCLASS)
-                  msg.msg_control    = cmsgBuf;
-                  msg.msg_controllen = static_cast<decltype(msg.msg_controllen)>(CMSG_SPACE(sizeof(int)));
-                  struct cmsghdr* cmsg = CMSG_FIRSTHDR(&msg);
-                  cmsg->cmsg_level = IPPROTO_IPV6;
-                  cmsg->cmsg_type  = IPV6_TCLASS;
-                  cmsg->cmsg_len   = static_cast<decltype(cmsg->cmsg_len)>(CMSG_LEN(sizeof(int)));
-                  const int tclass = static_cast<int>(tcByte);
-                  memcpy(CMSG_DATA(cmsg), &tclass, sizeof(tclass));
+                     msg.msg_control    = cmsgBuf;
+                     msg.msg_controllen = static_cast<decltype(msg.msg_controllen)>(CMSG_SPACE(sizeof(int)));
+                     struct cmsghdr* cmsg = CMSG_FIRSTHDR(&msg);
+                     cmsg->cmsg_level = IPPROTO_IPV6;
+                     cmsg->cmsg_type  = IPV6_TCLASS;
+                     cmsg->cmsg_len   = static_cast<decltype(cmsg->cmsg_len)>(CMSG_LEN(sizeof(int)));
+                     const int tclass = static_cast<int>(tcByte);
+                     memcpy(CMSG_DATA(cmsg), &tclass, sizeof(tclass));
 #endif
-               }
-               else {
+                  }
+                  else {
 #if defined(IP_TOS)
-                  msg.msg_control    = cmsgBuf;
-                  msg.msg_controllen = static_cast<decltype(msg.msg_controllen)>(CMSG_SPACE(sizeof(uint8_t)));
-                  struct cmsghdr* cmsg = CMSG_FIRSTHDR(&msg);
-                  cmsg->cmsg_level = IPPROTO_IP;
-                  cmsg->cmsg_type  = IP_TOS;
-                  cmsg->cmsg_len   = static_cast<decltype(cmsg->cmsg_len)>(CMSG_LEN(sizeof(uint8_t)));
-                  memcpy(CMSG_DATA(cmsg), &tcByte, sizeof(tcByte));
+                     msg.msg_control    = cmsgBuf;
+                     msg.msg_controllen = static_cast<decltype(msg.msg_controllen)>(CMSG_SPACE(sizeof(uint8_t)));
+                     struct cmsghdr* cmsg = CMSG_FIRSTHDR(&msg);
+                     cmsg->cmsg_level = IPPROTO_IP;
+                     cmsg->cmsg_type  = IP_TOS;
+                     cmsg->cmsg_len   = static_cast<decltype(cmsg->cmsg_len)>(CMSG_LEN(sizeof(uint8_t)));
+                     memcpy(CMSG_DATA(cmsg), &tcByte, sizeof(tcByte));
 #endif
+                  }
                }
-            }
 #if defined(__GNUC__) || defined(__clang__)
 #pragma GCC diagnostic pop
 #endif
 
-            sent = ext_sendmsg(sd, &msg, 0);
-            if((sent < 0) &&
-               ((errno == EINVAL) || (errno == ENOPROTOOPT) || (errno == EOPNOTSUPP)) &&
-               (msg.msg_controllen > 0)) {
-               static bool warnedCmsgUnsupported = false;
-               if(!warnedCmsgUnsupported) {
-                  warnedCmsgUnsupported = true;
-                  LOG_WARNING
-                  // TRANSLATORS: Warning when per-packet UDP Traffic Class cmsg is rejected by the OS. Placeholder: {} is strerror() message.
-                  stdlog << formatText(gettext("Per-packet UDP Traffic Class via sendmsg() is unsupported on this OS ({}); falling back to plain send!"),
-                                       strerror(errno)) << "\n";
-                  LOG_END
-               }
-               msg.msg_control    = nullptr;
-               msg.msg_controllen = 0;
                sent = ext_sendmsg(sd, &msg, 0);
+               if((sent < 0) &&
+                  ((errno == EINVAL) || (errno == ENOPROTOOPT) || (errno == EOPNOTSUPP)) &&
+                  (msg.msg_controllen > 0)) {
+                  static bool warnedCmsgUnsupported = false;
+                  if(!warnedCmsgUnsupported) {
+                     warnedCmsgUnsupported = true;
+                     LOG_WARNING
+                     // TRANSLATORS: Warning when per-packet UDP Traffic Class cmsg is rejected by the OS. Placeholder: {} is strerror() message.
+                     stdlog << formatText(gettext("Per-packet UDP Traffic Class via sendmsg() is unsupported on this OS ({}); falling back to plain send!"),
+                                          strerror(errno)) << "\n";
+                     LOG_END
+                  }
+                  msg.msg_control    = nullptr;
+                  msg.msg_controllen = 0;
+                  sent = ext_sendmsg(sd, &msg, 0);
+               }
+            }
+            else {
+               sent = ext_sendto(sd,
+                                 outputBuffer, bytesToSend, 0,
+                                 flow->getRemoteAddress(),
+                                 getSocklen(flow->getRemoteAddress()));
             }
          }
          else {
-            sent = ext_sendto(sd,
-                              outputBuffer, bytesToSend, 0,
-                              flow->getRemoteAddress(),
-                              getSocklen(flow->getRemoteAddress()));
+            sent = ext_send(sd,
+                            outputBuffer, bytesToSend, 0);
          }
       }
-      else {
-         sent = ext_send(sd,
-                         outputBuffer, bytesToSend, 0);
-      }
-   }
 #if defined(HAVE_SCTP)
-   else if(flow->getTrafficSpec().Protocol == IPPROTO_SCTP) {
-      sctp_sndrcvinfo sinfo;
-      memset(&sinfo, 0, sizeof(sinfo));
-      sinfo.sinfo_stream   = flow->getStreamID();
-      sinfo.sinfo_ppid     = htobe32(PPID_NETPERFMETER_DATA);
-      if(flow->getTrafficSpec().ReliableMode < 1.0) {
-         const bool sendUnreliable = (randomDouble() > flow->getTrafficSpec().ReliableMode);
-         if(sendUnreliable) {
-            if(flow->getTrafficSpec().RetransmissionTrialsInMS) {
-               sinfo.sinfo_timetolive = flow->getTrafficSpec().RetransmissionTrials;
-               sinfo.sinfo_flags |= SCTP_PR_SCTP_TTL;
-            }
-            else {
-#if defined(SCTP_PR_SCTP_RTX)
-               sinfo.sinfo_timetolive = flow->getTrafficSpec().RetransmissionTrials;
-               sinfo.sinfo_flags |= SCTP_PR_SCTP_RTX;
-#else
-               static bool warnedPrSctpRtxUnsupported = false;
-               if(!warnedPrSctpRtxUnsupported) {
-                  warnedPrSctpRtxUnsupported = true;
-                  LOG_WARNING
-                  // TRANSLATORS: Warning when count-based PR-SCTP (SCTP_PR_SCTP_RTX) is unsupported on the OS.
-                  stdlog << gettext("SCTP option SCTP_PR_SCTP_RTX is not supported on this platform; sending reliably!") << "\n";
-                  LOG_END
+      else if(protocol == IPPROTO_SCTP) {
+         sctp_sndrcvinfo sinfo;
+         memset(&sinfo, 0, sizeof(sinfo));
+         sinfo.sinfo_stream   = flow->getStreamID();
+         sinfo.sinfo_ppid     = htobe32(PPID_NETPERFMETER_DATA);
+         if(flow->getTrafficSpec().ReliableMode < 1.0) {
+            const bool sendUnreliable = (randomDouble() > flow->getTrafficSpec().ReliableMode);
+            if(sendUnreliable) {
+               if(flow->getTrafficSpec().RetransmissionTrialsInMS) {
+                  sinfo.sinfo_timetolive = flow->getTrafficSpec().RetransmissionTrials;
+                  sinfo.sinfo_flags |= SCTP_PR_SCTP_TTL;
                }
+               else {
+#if defined(SCTP_PR_SCTP_RTX)
+                  sinfo.sinfo_timetolive = flow->getTrafficSpec().RetransmissionTrials;
+                  sinfo.sinfo_flags |= SCTP_PR_SCTP_RTX;
+#else
+                  static bool warnedPrSctpRtxUnsupported = false;
+                  if(!warnedPrSctpRtxUnsupported) {
+                     warnedPrSctpRtxUnsupported = true;
+                     LOG_WARNING
+                     // TRANSLATORS: Warning when count-based PR-SCTP (SCTP_PR_SCTP_RTX) is unsupported on the OS.
+                     stdlog << gettext("SCTP option SCTP_PR_SCTP_RTX is not supported on this platform; sending reliably!") << "\n";
+                     LOG_END
+                  }
 #endif
+               }
             }
          }
-      }
-      if(flow->getTrafficSpec().OrderedMode < 1.0) {
-         const bool sendUnordered = (randomDouble() > flow->getTrafficSpec().OrderedMode);
-         if(sendUnordered) {
-            sinfo.sinfo_flags |= SCTP_UNORDERED;
+         if(flow->getTrafficSpec().OrderedMode < 1.0) {
+            const bool sendUnordered = (randomDouble() > flow->getTrafficSpec().OrderedMode);
+            if(sendUnordered) {
+               sinfo.sinfo_flags |= SCTP_UNORDERED;
+            }
          }
+         sent = sctp_send(sd,
+                          outputBuffer, bytesToSend,
+                          &sinfo, 0);
       }
-      bool keepTrying = false;
-      do {
-         sent       = sctp_send(sd,
-                                outputBuffer, bytesToSend,
-                                &sinfo, 0);
-         keepTrying = false;
-         if((sent < 0) &&
-            ((errno == EAGAIN) || (errno == EWOULDBLOCK) || (errno == EINTR))) {
-            const int savedErrno = errno;
-            flow->lock();
-            keepTrying = (!flow->isStopping()) &&
-                         (flow->getOutputStatus() == Flow::On) &&
-                         (flow->getSocketDescriptor() == sd);
-            flow->unlock();
-            errno = savedErrno;
-         }
-      } while(keepTrying);
-   }
 #endif
 #if defined(HAVE_QUIC)
-   else if(flow->getTrafficSpec().Protocol == IPPROTO_QUIC) {
-      // Both active and passive sides use the client-initiated bidirectional
-      // stream created by NETPERFMETER_IDENTIFY_FLOW ((StreamID << 2) | 0).
-      const int64_t sid = static_cast<int64_t>(flow->getStreamID()) << 2;
-      sent = quic_sendmsg(sd, outputBuffer, bytesToSend, sid, 0);
-   }
+      else if(protocol == IPPROTO_QUIC) {
+         // Both active and passive sides use the client-initiated bidirectional
+         // stream created by NETPERFMETER_IDENTIFY_FLOW ((StreamID << 2) | 0).
+         const int64_t sid = static_cast<int64_t>(flow->getStreamID()) << 2;
+         sent = quic_sendmsg(sd, outputBuffer + totalSent, bytesToSend - totalSent, sid, 0);
+      }
 #endif
-   else {
-      sent = ext_send(sd, outputBuffer, bytesToSend, 0);
+      else {
+         sent = ext_send(sd, outputBuffer, bytesToSend, 0);
+      }
+
+      if(isStream && (sent > 0)) {
+         totalSent += static_cast<size_t>(sent);
+         if(totalSent < bytesToSend) {
+            isRetry = true;
+            continue;
+         }
+         sent = static_cast<ssize_t>(totalSent);
+         break;
+      }
+      if(isStream && (sent == 0)) {
+         errno = ECONNRESET;
+         sent  = -1;
+         break;
+      }
+      if((sent < 0) &&
+         (protocol != IPPROTO_UDP) &&
+         ((errno == EINTR) || (errno == EAGAIN) || (errno == EWOULDBLOCK))) {
+#if defined(HAVE_DCCP)
+         if((protocol == IPPROTO_DCCP) && (errno != EINTR)) {
+            ext_poll(nullptr, 0, 1);
+         }
+#endif
+         isRetry = true;
+         continue;
+      }
+      break;
    }
 
    // ====== Check, whether flow has been aborted unintentionally ===========
@@ -311,25 +354,30 @@ static ssize_t sendNetPerfMeterData(Flow*                    flow,
        (errno != EAGAIN) &&
        (errno != EWOULDBLOCK) &&
        (!flow->isAcceptedIncomingFlow()) &&
-       (flow->getTrafficSpec().ErrorOnAbort) &&
-       (flow->getOutputStatus() == Flow::On) &&
-       (!flow->isStopping()) ) {
+       (flow->getTrafficSpec().ErrorOnAbort) ) {
       const int savedErrno = errno;
-      const std::string peerStr =
-         FlowManager::getFlowManager()->getMessageReader()->formatSocketEndpoint(
-            sd, flow->isRemoteAddressValid() ? flow->getRemoteAddress() : nullptr);
-      LOG_ERROR
-      // TRANSLATORS: Error message when a data flow is unexpectedly terminated. Placeholders: {} 1: flow ID, 2: protocol name, 3: socket descriptor, 4: remote endpoint, 5: strerror() message.
-      stdlog << formatText(gettext("Flow #{} on {} socket {} to {} has been aborted: {}!"),
-                           flow->getFlowID(),
-                           getProtocolName(flow->getTrafficSpec().Protocol),
-                           sd,
-                           peerStr,
-                           strerror(savedErrno)) << "\n";
-      LOG_END
+      flow->lock();
+      const bool reportAbort =
+         (flow->getOutputStatus() == Flow::On) && (!flow->isStopping());
+      flow->unlock();
       errno = savedErrno;
-      flow->stop();
-      sendBreak(true);
+      if(reportAbort) {
+         const std::string peerStr =
+            FlowManager::getFlowManager()->getMessageReader()->formatSocketEndpoint(
+               sd, flow->isRemoteAddressValid() ? flow->getRemoteAddress() : nullptr);
+         LOG_ERROR
+         // TRANSLATORS: Error message when a data flow is unexpectedly terminated. Placeholders: {} 1: flow ID, 2: protocol name, 3: socket descriptor, 4: remote endpoint, 5: strerror() message.
+         stdlog << formatText(gettext("Flow #{} on {} socket {} to {} has been aborted: {}!"),
+                              flow->getFlowID(),
+                              getProtocolName(flow->getTrafficSpec().Protocol),
+                              sd,
+                              peerStr,
+                              strerror(savedErrno)) << "\n";
+         LOG_END
+         errno = savedErrno;
+         flow->stop();
+         sendBreak(true);
+      }
    }
 
    return sent;
@@ -348,19 +396,28 @@ bool transmitFrame(Flow*                    flow,
    uint64_t packetsSent = 0;
    uint64_t framesSent  = 0;
    if(bytesToSend > 0) {
-      const uint32_t frameID = flow->nextOutboundFrameID();
-      bool           success = true;
+      flow->lock();
+      int            sd                   = flow->getSocketDescriptor();
+      const uint64_t baseTransmittedBytes = flow->getCurrentBandwidthStats().TransmittedBytes;
+      const uint32_t frameID              = (sd >= 0) ? flow->nextOutboundFrameID() : 0;
+      flow->unlock();
+      if(sd < 0) {
+         errno = EBADF;
+         return false;
+      }
+
+      bool success = true;
       while(bytesSent < bytesToSend) {
          // ====== Send message =============================================
          ssize_t chunkSize = std::min(bytesToSend - bytesSent,
                                       std::min(static_cast<ssize_t>(flow->getTrafficSpec().MaxMsgSize),
                                                static_cast<ssize_t>(MAXIMUM_MESSAGE_SIZE)));
          const ssize_t sent =
-            sendNetPerfMeterData(flow, frameID,
+            sendNetPerfMeterData(flow, sd, baseTransmittedBytes, frameID,
                                  (bytesSent == 0),                       // Is frame begin?
                                  (bytesSent + chunkSize >= bytesToSend), // Is frame end?
                                  now,
-                                 static_cast<uint64_t>(bytesSent),
+                                 static_cast<size_t>(bytesSent),
                                  static_cast<size_t>(chunkSize));
          // NOTE: Due to minimum size for a NETPERFMETER_DATA chunk (48 B),
          //       the sent size may be >= chunkSize!
@@ -385,10 +442,12 @@ bool transmitFrame(Flow*                    flow,
    }
 
    // ====== Update statistics ==============================================
-   flow->updateTransmissionStatistics(now,
-                                      framesSent,
-                                      packetsSent,
-                                      static_cast<size_t>(bytesSent));
+   if(bytesSent > 0) {
+      flow->updateTransmissionStatistics(now,
+                                         framesSent,
+                                         packetsSent,
+                                         static_cast<size_t>(bytesSent));
+   }
    return (bytesSent >= bytesToSend);
 }
 

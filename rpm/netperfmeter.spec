@@ -1,5 +1,5 @@
 Name: netperfmeter
-Version: 2.0.18
+Version: 2.0.19
 Release: 1
 Summary: Network performance meter for the UDP, TCP, MPTCP, SCTP, DCCP and QUIC protocols
 License: GPL-3.0-or-later
@@ -372,6 +372,8 @@ This metapackage installs all sub-packages of NetPerfMeter.
 
 
 %changelog
+* Fri Dec 04 2026 Thomas Dreibholz <dreibh@simula.no> - 2.0.19-1
+- New upstream release.
 * Thu Nov 26 2026 Thomas Dreibholz <dreibh@simula.no> - 2.0.18-1
 - New upstream release.
 * Mon Nov 23 2026 Thomas Dreibholz <dreibh@simula.no> - 2.0.17-1
