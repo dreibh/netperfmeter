@@ -586,12 +586,19 @@ check_scalar() {
                     }
 
                     # Average frame size check during active transmissions
+                    # (Under fragmentation, Bytes includes at most one incomplete trailing in-flight frame < target_size at stop)
                     if ($target_size > 0 && $f > 0) {
-                        my $avg_size = $b / $f;
+                        my $adj_b = $b;
+                        if ($frag && !$is_rand_s && $b > ($f * $target_size) &&
+                            ($b - ($f * $target_size)) < $target_size) {
+                            $adj_b = $f * $target_size;
+                        }
+                        my $avg_size = $adj_b / $f;
                         my $diff = abs($avg_size - $target_size);
                         if ($diff > ($target_size * $eff_tol_size)) {
+                            my $raw_avg = $b / $f;
                             my $pct = sprintf("%.1f%%", ($diff / $target_size) * 100);
-                            warn "FAIL in $filename ($flow_obj): $dir Avg Frame Size ($avg_size) deviated from expected ($target_size) by $pct\n";
+                            warn "FAIL in $filename ($flow_obj): $dir Avg Frame Size ($raw_avg) deviated from expected ($target_size) by $pct\n";
                             if ($is_rand_s) { $stat_errors++; }
                             else { $fatal_errors++; }
                         }

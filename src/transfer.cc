@@ -349,8 +349,12 @@ bool transmitFrame(Flow*                    flow,
 bool handleNetPerfMeterData(const bool               isActiveMode,
                             const unsigned long long now,
                             const int                protocol,
-                            const int                sd)
+                            const int                sd,
+                            bool*                    receivedMessage)
 {
+   if(receivedMessage != nullptr) {
+      *receivedMessage = false;
+   }
    char            inputBuffer[MAXIMUM_MESSAGE_SIZE];
    sockaddr_union  from;
    socklen_t       fromlen  = sizeof(from);
@@ -373,6 +377,9 @@ bool handleNetPerfMeterData(const bool               isActiveMode,
 
    // ====== Handle data ====================================================
    if(received > 0) {
+      if(receivedMessage != nullptr) {
+         *receivedMessage = true;
+      }
 #if defined(HAVE_SCTP)
       if(flags & MSG_NOTIFICATION) {
          const sctp_notification* notification = (const sctp_notification*)&inputBuffer;
