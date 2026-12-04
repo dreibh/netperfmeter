@@ -1,3 +1,167 @@
+commit 2c67d066b70fd2ccd6c26567b6a487135f86719f
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Dec 4 14:57:10 2026 +0100
+
+    Further data handling improvements.
+
+commit dd5c0d50709b779fe596b9ec691b7cad924952c8
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Dec 4 11:55:48 2026 +0100
+
+    Data handling improvements.
+
+commit c0773bbf718f344bc91bda60ee6c66126e154fb8
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Dec 3 10:45:28 2026 +0100
+
+    Removed auto-generated CMake file.
+
+commit 90b0f8220b6b092ad189ac1ce5061d3b753695b7
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 2 21:31:29 2026 +0100
+
+    Another workflow update.
+
+commit 7cfb8e5a24533ac1b7f81531f45f0c9c861f46f6
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 2 20:48:46 2026 +0100
+
+    Improved workflows.
+
+commit 7e6e12ddab86b092a3dd1350a08f7dbb0f6dd8eb
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 2 20:20:13 2026 +0100
+
+    Some clean-ups.
+
+commit 52716fdb0a6b8cb3af046d1d93bf82e61c718125
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 2 19:52:09 2026 +0100
+
+    Some testing.
+
+commit 5fe27edffcb560cd07077e3da41f943ea0dd4721
+Merge: f7b5a95 4c9ce09
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 2 19:41:42 2026 +0100
+
+    Merge branch 'master' of github.com:dreibh/netperfmeter
+
+commit f7b5a95e34d03e249883b8bc2848449e834a95db
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 2 19:40:52 2026 +0100
+
+    Some workflow testing.
+
+commit bee2187703699c6108224eb98be26298d5b49163
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 2 19:32:41 2026 +0100
+
+    Updated workflows.
+
+commit 4c9ce092d4a2b67643775ef9b0327a6ef70dcc57
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 2 16:50:45 2026 +0100
+
+    Updated tests.
+
+commit f9e5e5d56c7facc17327c259049b1e231bee5f77
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 2 16:10:13 2026 +0100
+
+    Updated tests.
+
+commit 3ee89e4257764767c26eb3b7f26847d72decc15a
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 2 14:19:45 2026 +0100
+
+    Backported fixes.
+
+commit 10c735a84b31f790cf4d8c974c8fdcc4ff4aa5df
+Merge: caf5de0 78be861
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Dec 1 16:54:56 2026 +0100
+
+    Merge branch 'master' of github.com:dreibh/netperfmeter
+
+commit caf5de0d8dcdd40bc6e33995b7ead5119293594d
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Dec 1 16:54:29 2026 +0100
+
+    Bugfix: Modules lookup fix.
+
+commit 78be861168565ff72866e16c4a7d546545278b5e
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Nov 28 21:15:12 2026 +0100
+
+    Compatibility fixes.
+
+commit 599184bf9780735fb0f19ca010a9b6d8fb0a16a5
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Nov 28 13:50:52 2026 +0100
+
+    Backport of fixes and improvements.
+
+commit f2210b6642a0b43becfd80696bc81b0593d5a9af
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 27 22:19:54 2026 +0100
+
+    Bugfix: ExtractVectors parsing fix.
+
+commit 862c08c09113e8e7196976928f8de1c5d93344c3
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 27 22:01:10 2026 +0100
+
+    Bugfix: CreateSummary/CombinedSummary separator handling fix.
+
+commit adfaf6988f5fefe8816df4d6f3b4dc4cab177b04
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 27 17:17:57 2026 +0100
+
+    Bugfix: SCTP multi-streaming flow clean-up fix.
+
+commit 1dc045aac7e8f3ac273ebee808e2f8067c2ecb41
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 27 12:41:43 2026 +0100
+
+    CMakeLists.txt update.
+
+commit de9143c0530eb392f0a0273866ce839b1f390516
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 27 12:05:14 2026 +0100
+
+    QUIC improvement: Check TLS files immediately on startup, to ensure they are readable during the handshake. This prevents TLS errors later when a file is not existing or not readable (permissions).
+
+commit b18cf2c1f85013ff9292c50d53d7a27391cfd8ef
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 27 11:07:19 2026 +0100
+
+    Improved helper scripts for QUIC tests.
+
+commit 5339e7afe1362bd58af534951c89bde9f5252758
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Nov 26 13:15:48 2026 +0100
+
+    Updated workflow.
+
+commit c6c6dbb385e0e2efbe9cae6d81170d807a5b6d2d
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Nov 26 12:50:57 2026 +0100
+
+    Updated workflows.
+
+commit c3a027b7038ee0bfb0cd9ee621f2b556057f041d
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Nov 26 12:34:35 2026 +0100
+
+    Packaging updates.
+
+commit 4b685cabc839e293bfe15e92d29a4f9de1940e0a
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Nov 26 12:22:05 2026 +0100
+
+    New release netperfmeter-2.0.18.
+
 commit c83c489ef3ddda902999e1955fccd3d6536a9964
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Thu Nov 26 11:17:18 2026 +0100
