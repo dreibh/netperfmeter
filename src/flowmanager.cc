@@ -1151,15 +1151,11 @@ void FlowManager::run()
                   //       It may be another stream of the same SCTP/QUIC assoc!
                   bool dataOkay = !socketBroken;
                   if(dataOkay) {
-                     unsigned int rxBurst    = 0;
-                     bool         gotMessage = false;
                      do {
-                        dataOkay = handleNetPerfMeterData(isActiveFlow, now, protocol, polledSD, &gotMessage);
-                        rxBurst++;
+                        dataOkay = handleNetPerfMeterData(isActiveFlow, now, protocol, polledSD);
                      } while(dataOkay &&
                              (FlowSet[i]->InputStatus != Flow::Off) &&
-                             (rxBurst < 64) &&
-                             (gotMessage || Reader.hasReadyMessage(polledSD)));
+                             Reader.hasReadyMessage(polledSD));
                   }
 
                   if(!dataOkay) {

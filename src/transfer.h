@@ -41,7 +41,6 @@ bool transmitFrame(Flow*                    flow,
 bool handleNetPerfMeterData(const bool               isActiveMode,
                             const unsigned long long now,
                             const int                protocol,
-                            const int                sd,
-                            bool*                    receivedMessage = nullptr);
+                            const int                sd);
 
 #endif

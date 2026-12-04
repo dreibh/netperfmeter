@@ -78,6 +78,8 @@ static void fillPayload(unsigned char* payload,
 
 // ###### Send NETPERFMETER_DATA message ####################################
 static ssize_t sendNetPerfMeterData(Flow*                    flow,
+                                    int&                     sd,
+                                    const unsigned long long baseTransmittedBytes,
                                     const uint32_t           frameID,
                                     const bool               isFrameBegin,
                                     const bool               isFrameEnd,
@@ -85,9 +87,6 @@ static ssize_t sendNetPerfMeterData(Flow*                    flow,
                                     const size_t             byteOffset,
                                     size_t                   bytesToSend)
 {
-   flow->lock();
-   int sd = flow->getSocketDescriptor();
-   flow->unlock();
    if(sd < 0) {
       return -1;
    }
@@ -116,7 +115,7 @@ static ssize_t sendNetPerfMeterData(Flow*                    flow,
    dataMsg->Padding       = 0x0000;
    dataMsg->FrameID       = htobe32(frameID);
    dataMsg->SeqNumber     = htobe64(flow->nextOutboundSeqNumber());
-   dataMsg->ByteSeqNumber = htobe64(flow->getCurrentBandwidthStats().TransmittedBytes + byteOffset);
+   dataMsg->ByteSeqNumber = htobe64(baseTransmittedBytes + byteOffset);
    dataMsg->TimeStamp     = htobe64(now);
 
    // ------ Create payload data pattern ------------------
@@ -266,24 +265,29 @@ static ssize_t sendNetPerfMeterData(Flow*                    flow,
        (errno != EAGAIN) &&
        (errno != EWOULDBLOCK) &&
        (!flow->isAcceptedIncomingFlow()) &&
-       (flow->getTrafficSpec().ErrorOnAbort) &&
-       (flow->getOutputStatus() == Flow::On) &&
-       (!flow->isStopping()) ) {
+       (flow->getTrafficSpec().ErrorOnAbort) ) {
       const int savedErrno = errno;
-      const std::string peerStr =
-         FlowManager::getFlowManager()->getMessageReader()->formatSocketEndpoint(
-            sd, flow->isRemoteAddressValid() ? flow->getRemoteAddress() : nullptr);
-      LOG_ERROR
-      stdlog << format("Flow #%u on %s socket %d to %s has been aborted: %s!",
-                       flow->getFlowID(),
-                       getProtocolName(flow->getTrafficSpec().Protocol),
-                       sd,
-                       peerStr.c_str(),
-                       strerror(savedErrno)) << "\n";
-      LOG_END
+      flow->lock();
+      const bool reportAbort =
+         (flow->getOutputStatus() == Flow::On) && (!flow->isStopping());
+      flow->unlock();
       errno = savedErrno;
-      flow->stop();
-      sendBreak(true);
+      if(reportAbort) {
+         const std::string peerStr =
+            FlowManager::getFlowManager()->getMessageReader()->formatSocketEndpoint(
+               sd, flow->isRemoteAddressValid() ? flow->getRemoteAddress() : nullptr);
+         LOG_ERROR
+         stdlog << format("Flow #%u on %s socket %d to %s has been aborted: %s!",
+                          flow->getFlowID(),
+                          getProtocolName(flow->getTrafficSpec().Protocol),
+                          sd,
+                          peerStr.c_str(),
+                          strerror(savedErrno)) << "\n";
+         LOG_END
+         errno = savedErrno;
+         flow->stop();
+         sendBreak(true);
+      }
    }
 
    return sent;
@@ -302,19 +306,28 @@ bool transmitFrame(Flow*                    flow,
    unsigned long long packetsSent = 0;
    unsigned long long framesSent  = 0;
    if(bytesToSend > 0) {
-      const uint32_t frameID = flow->nextOutboundFrameID();
-      bool           success = true;
+      flow->lock();
+      int                      sd                   = flow->getSocketDescriptor();
+      const unsigned long long baseTransmittedBytes = flow->getCurrentBandwidthStats().TransmittedBytes;
+      const uint32_t           frameID              = (sd >= 0) ? flow->nextOutboundFrameID() : 0;
+      flow->unlock();
+      if(sd < 0) {
+         errno = EBADF;
+         return false;
+      }
+
+      bool success = true;
       while(bytesSent < bytesToSend) {
          // ====== Send message =============================================
          ssize_t chunkSize = std::min(bytesToSend - bytesSent,
                                       std::min((ssize_t)flow->getTrafficSpec().MaxMsgSize,
                                                (ssize_t)MAXIMUM_MESSAGE_SIZE));
          const ssize_t sent =
-            sendNetPerfMeterData(flow, frameID,
+            sendNetPerfMeterData(flow, sd, baseTransmittedBytes, frameID,
                                  (bytesSent == 0),                       // Is frame begin?
                                  (bytesSent + chunkSize >= bytesToSend), // Is frame end?
                                  now,
-                                 (unsigned long long)bytesSent,
+                                 (size_t)bytesSent,
                                  (size_t)chunkSize);
 
          // ====== Update statistics ========================================
@@ -337,10 +350,12 @@ bool transmitFrame(Flow*                    flow,
    }
 
    // ====== Update statistics ==============================================
-   flow->updateTransmissionStatistics(now,
-                                      framesSent,
-                                      packetsSent,
-                                      (size_t)bytesSent);
+   if(bytesSent > 0) {
+      flow->updateTransmissionStatistics(now,
+                                         framesSent,
+                                         packetsSent,
+                                         (size_t)bytesSent);
+   }
    return (bytesSent >= bytesToSend);
 }
 
@@ -349,12 +364,8 @@ bool transmitFrame(Flow*                    flow,
 bool handleNetPerfMeterData(const bool               isActiveMode,
                             const unsigned long long now,
                             const int                protocol,
-                            const int                sd,
-                            bool*                    receivedMessage)
+                            const int                sd)
 {
-   if(receivedMessage != nullptr) {
-      *receivedMessage = false;
-   }
    char            inputBuffer[MAXIMUM_MESSAGE_SIZE];
    sockaddr_union  from;
    socklen_t       fromlen  = sizeof(from);
@@ -377,9 +388,6 @@ bool handleNetPerfMeterData(const bool               isActiveMode,
 
    // ====== Handle data ====================================================
    if(received > 0) {
-      if(receivedMessage != nullptr) {
-         *receivedMessage = true;
-      }
 #if defined(HAVE_SCTP)
       if(flags & MSG_NOTIFICATION) {
          const sctp_notification* notification = (const sctp_notification*)&inputBuffer;
