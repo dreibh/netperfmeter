@@ -1,8 +1,8 @@
 class Netperfmeter < Formula
   desc "Network Performance Meter"
   homepage "https://www.nntb.no/~dreibh/netperfmeter/"
-  url "https://www.nntb.no/~dreibh/netperfmeter/download/netperfmeter-2.0.19.tar.xz"
-  sha256 "457bec428f9793d95d74c4de627faf5a4292c39d30a1f9d7bf0ef34501508ab7"
+  url "https://www.nntb.no/~dreibh/netperfmeter/download/netperfmeter-2.0.20.tar.xz"
+  sha256 "d166ab9570071a6056791cd6c45cf15facdfb3e55a5c6105a34891ff77e1079a"
   license "GPL-3.0-or-later"
 
   # Options ON by default (matching FreeBSD OPTIONS_DEFAULT)
