@@ -945,7 +945,7 @@ case "${SCENARIO}" in
         stop_and_check_server
         ;;
 
-    # 5b. Mid-measurement 3-stream SCTP data EOF while control stays open (poll-spin regression)
+# 5b. Mid-measurement 3-stream SCTP data EOF while control stays open (poll-spin regression)
     multistream_sctp_data_eof_no_spin)
         # Bind SCTP data on 127.0.0.1:PORT and TCP control on [::1]:(PORT+1) so a
         # delayed-close TCP proxy on 127.0.0.1:(PORT+1) can hold the server's control
@@ -962,9 +962,29 @@ case "${SCENARIO}" in
             exit 1
         fi
 
-        perl -MIO::Socket::IP -MIO::Select -MTime::HiRes=time -e '
+        perl -MIO::Socket::IP -MIO::Select -MErrno -MTime::HiRes=time -e '
             use strict;
             use warnings;
+
+            sub write_all {
+                my ($sock, $data) = @_;
+                my $len = length($data);
+                my $off = 0;
+                my $wsel = IO::Select->new($sock);
+                while ($off < $len) {
+                    my $w = syswrite($sock, $data, $len - $off, $off);
+                    if (defined $w) {
+                        $off += $w;
+                    } elsif ($!{EINTR}) {
+                        next;
+                    } elsif ($!{EAGAIN} || $!{EWOULDBLOCK}) {
+                        last unless $wsel->can_write(5.0);
+                    } else {
+                        return 0;
+                    }
+                }
+                return 1;
+            }
 
             my ($ctrl_port) = @ARGV;
             my $ctrl_srv = IO::Socket::IP->new(
@@ -1006,7 +1026,10 @@ case "${SCENARIO}" in
                         my $srv = $cli_to_srv{$fh};
                         my $buf = "";
                         my $n = sysread($fh, $buf, 65536);
-                        if (!defined($n) || $n <= 0) {
+                        if (!defined($n)) {
+                            next if $!{EINTR} || $!{EAGAIN} || $!{EWOULDBLOCK};
+                        }
+                        if (!defined($n) || $n == 0) {
                             # Hold server control connection open for 2.0s while 3-stream SCTP socket is at EOF!
                             $sel->remove($fh);
                             delete $cli_to_srv{$fh};
@@ -1015,29 +1038,26 @@ case "${SCENARIO}" in
                             push @delayed_close, [$srv, $now + 2.0];
                             next;
                         }
-                        my $off = 0;
-                        while ($off < length($buf)) {
-                            my $w = syswrite($srv, $buf, length($buf) - $off, $off);
-                            last unless defined $w;
-                            $off += $w;
+                        if (!write_all($srv, $buf)) {
+                            $sel->remove($fh, $srv);
+                            delete $cli_to_srv{$fh};
+                            delete $srv_to_cli{$srv};
+                            close($fh); close($srv);
                         }
                     }
                     elsif (exists $srv_to_cli{$fh}) {
                         my $cli = $srv_to_cli{$fh};
                         my $buf = "";
                         my $n = sysread($fh, $buf, 65536);
-                        if (!defined($n) || $n <= 0) {
+                        if (!defined($n)) {
+                            next if $!{EINTR} || $!{EAGAIN} || $!{EWOULDBLOCK};
+                        }
+                        if (!defined($n) || $n == 0 || !write_all($cli, $buf)) {
                             $sel->remove($fh, $cli);
                             delete $srv_to_cli{$fh};
                             delete $cli_to_srv{$cli};
                             close($fh); close($cli);
                             next;
-                        }
-                        my $off = 0;
-                        while ($off < length($buf)) {
-                            my $w = syswrite($cli, $buf, length($buf) - $off, $off);
-                            last unless defined $w;
-                            $off += $w;
                         }
                     }
                 }
@@ -1049,7 +1069,7 @@ case "${SCENARIO}" in
             exit 1
         fi
 
-        "${NETPERFMETER}" "127.0.0.1:${PORT}" -control-over-tcp -runtime=15 \
+        "${NETPERFMETER}" "127.0.0.1:${PORT}" -control-over-tcp --loglevel 2 -runtime=15 \
             -sctp const10:const1000:const10:const1000 \
                   const10:const500:const10:const500 \
                   const10:const500:const10:const500 \
@@ -1058,7 +1078,7 @@ case "${SCENARIO}" in
 
         _waited=0
         while [ "${_waited}" -lt 5 ]; do
-            if [ -s "${TMP_DIR}/client.log" ] && grep -q "Starting measurement" "${TMP_DIR}/client.log"; then
+            if grep -q "Starting measurement" "${TMP_DIR}/server.log" "${TMP_DIR}/client.log" 2>/dev/null; then
                 break
             fi
             sleep 1
@@ -1074,14 +1094,22 @@ case "${SCENARIO}" in
         sleep 3
 
         # Verify server survived with zero poll-loop spin, and can serve a second 2-stream SCTP run
+        CLIENT2_RC=0
         "${NETPERFMETER}" "127.0.0.1:${PORT}" -control-over-tcp -runtime=2 \
             -scalar="${TMP_DIR}/post_eof.sca" \
             -sctp const10:const500:const10:const500 const10:const500:const10:const500 \
-            >"${TMP_DIR}/client2.log" 2>&1
+            >"${TMP_DIR}/client2.log" 2>&1 || CLIENT2_RC=$?
 
-        if [ ! -s "${TMP_DIR}/post_eof-passive.sca" ]; then
-            echo "FAIL: Subsequent 2-stream SCTP run failed after multi-stream EOF." >&2
-            cat "${TMP_DIR}/client2.log" >&2
+        if [ "${CLIENT2_RC}" -ne 0 ] || [ ! -s "${TMP_DIR}/post_eof-passive.sca" ]; then
+            echo "FAIL: Subsequent 2-stream SCTP run failed after multi-stream EOF (rc=${CLIENT2_RC})." >&2
+            echo "--- client2.log ---" >&2
+            cat "${TMP_DIR}/client2.log" >&2 || true
+            echo "--- client.log ---" >&2
+            cat "${TMP_DIR}/client.log" >&2 || true
+            echo "--- relay.log ---" >&2
+            cat "${TMP_DIR}/relay.log" >&2 || true
+            echo "--- server.log ---" >&2
+            tail -n 80 "${TMP_DIR}/server.log" >&2 || true
             exit 1
         fi
 
