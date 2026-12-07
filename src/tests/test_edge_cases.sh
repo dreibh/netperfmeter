@@ -335,6 +335,8 @@ case "${SCENARIO}" in
             use strict;
             use warnings;
 
+            $SIG{PIPE} = "IGNORE";
+
             my ($host, $udp_lport, $udp_tport, $sctp_lport, $sctp_tport) = @ARGV;
             my $proto_sctp = 132; # IPPROTO_SCTP
 
@@ -345,12 +347,12 @@ case "${SCENARIO}" in
 
             my $udp_srv = IO::Socket::IP->new(
                 LocalHost => $host, LocalPort => $udp_lport,
-                Proto => "udp", ReuseAddr => 1
+                Proto => "udp", ReuseAddr => 1, GetAddrInfoFlags => 0
             ) or die "udp listen: $!";
 
             my $udp_dst = IO::Socket::IP->new(
                 PeerHost => $host, PeerPort => $udp_tport,
-                Proto => "udp"
+                Proto => "udp", GetAddrInfoFlags => 0
             ) or die "udp connect: $!";
 
             $sctp_srv->blocking(0);
@@ -472,21 +474,23 @@ case "${SCENARIO}" in
             use strict;
             use warnings;
 
+            $SIG{PIPE} = "IGNORE";
+
             my ($host, $udp_lport, $udp_tport, $tcp_lport, $tcp_tport) = @ARGV;
 
             my $tcp_srv = IO::Socket::IP->new(
                 LocalHost => $host, LocalPort => $tcp_lport,
-                Proto => "tcp", Listen => 5, ReuseAddr => 1
+                Proto => "tcp", Listen => 5, ReuseAddr => 1, GetAddrInfoFlags => 0
             ) or die "tcp listen: $!";
 
             my $udp_srv = IO::Socket::IP->new(
                 LocalHost => $host, LocalPort => $udp_lport,
-                Proto => "udp", ReuseAddr => 1
+                Proto => "udp", ReuseAddr => 1, GetAddrInfoFlags => 0
             ) or die "udp listen: $!";
 
             my $udp_dst = IO::Socket::IP->new(
                 PeerHost => $host, PeerPort => $udp_tport,
-                Proto => "udp"
+                Proto => "udp", GetAddrInfoFlags => 0
             ) or die "udp connect: $!";
 
             $tcp_srv->blocking(0);
@@ -516,7 +520,7 @@ case "${SCENARIO}" in
                         next unless $cli;
                         my $dst = IO::Socket::IP->new(
                             PeerHost => $host, PeerPort => $tcp_tport,
-                            Proto => "tcp"
+                            Proto => "tcp", GetAddrInfoFlags => 0
                         );
                         if (!$dst) {
                             close($cli);
@@ -847,15 +851,17 @@ case "${SCENARIO}" in
             use strict;
             use warnings;
 
+            $SIG{PIPE} = "IGNORE";
+
             my ($host, $data_lport, $data_tport, $ctrl_lport, $ctrl_tport) = @ARGV;
 
             my $ctrl_srv = IO::Socket::IP->new(
                 LocalHost => $host, LocalPort => $ctrl_lport,
-                Proto => "tcp", Listen => 5, ReuseAddr => 1
+                Proto => "tcp", Listen => 5, ReuseAddr => 1, GetAddrInfoFlags => 0
             ) or die "ctrl listen: $!";
             my $data_srv = IO::Socket::IP->new(
                 LocalHost => $host, LocalPort => $data_lport,
-                Proto => "tcp", Listen => 5, ReuseAddr => 1
+                Proto => "tcp", Listen => 5, ReuseAddr => 1, GetAddrInfoFlags => 0
             ) or die "data listen: $!";
 
             $ctrl_srv->blocking(0);
@@ -888,7 +894,7 @@ case "${SCENARIO}" in
                         my $dst = IO::Socket::IP->new(
                             PeerHost => $host,
                             PeerPort => ($is_d ? $data_tport : $ctrl_tport),
-                            Proto    => "tcp"
+                            Proto    => "tcp", GetAddrInfoFlags => 0
                         );
                         if (!$dst) { close($cli); next; }
                         $cli->blocking(0);
@@ -962,15 +968,38 @@ case "${SCENARIO}" in
             exit 1
         fi
 
-        perl -MIO::Socket::IP -MIO::Select -MTime::HiRes=time -e '
+        perl -MIO::Socket::IP -MIO::Select -MErrno -MTime::HiRes=time -e '
             use strict;
             use warnings;
+
+            $SIG{PIPE} = "IGNORE";
+
+            sub write_all {
+                my ($sock, $data) = @_;
+                my $len = length($data);
+                my $off = 0;
+                my $wsel = IO::Select->new($sock);
+                while ($off < $len) {
+                    my $w = syswrite($sock, $data, $len - $off, $off);
+                    if (defined $w) {
+                        $off += $w;
+                    } elsif ($!{EINTR}) {
+                        next;
+                    } elsif ($!{EAGAIN} || $!{EWOULDBLOCK}) {
+                        last unless $wsel->can_write(5.0);
+                    } else {
+                        return 0;
+                    }
+                }
+                return ($off == $len);
+            }
 
             my ($ctrl_port) = @ARGV;
             my $ctrl_srv = IO::Socket::IP->new(
                 LocalHost => "127.0.0.1", LocalPort => $ctrl_port,
-                Proto => "tcp", Listen => 5, ReuseAddr => 1
-            ) or die "ctrl listen: $!";
+                Proto => "tcp", Listen => 5, ReuseAddr => 1,
+                GetAddrInfoFlags => 0
+            ) or die "ctrl listen: $@ ($!)";
             $ctrl_srv->blocking(0);
 
             my $sel = IO::Select->new($ctrl_srv);
@@ -993,9 +1022,14 @@ case "${SCENARIO}" in
                         my $cli = $ctrl_srv->accept();
                         next unless $cli;
                         my $srv = IO::Socket::IP->new(
-                            PeerHost => "::1", PeerPort => $ctrl_port, Proto => "tcp"
+                            PeerHost => "::1", PeerPort => $ctrl_port,
+                            Proto => "tcp", GetAddrInfoFlags => 0
                         );
-                        if (!$srv) { close($cli); next; }
+                        if (!$srv) {
+                            warn "connect [::1]:$ctrl_port failed: $@ ($!)\n";
+                            close($cli);
+                            next;
+                        }
                         $cli->blocking(0);
                         $srv->blocking(0);
                         $cli_to_srv{$cli} = $srv;
@@ -1006,7 +1040,10 @@ case "${SCENARIO}" in
                         my $srv = $cli_to_srv{$fh};
                         my $buf = "";
                         my $n = sysread($fh, $buf, 65536);
-                        if (!defined($n) || $n <= 0) {
+                        if (!defined($n)) {
+                            next if $!{EINTR} || $!{EAGAIN} || $!{EWOULDBLOCK};
+                        }
+                        if (!defined($n) || $n == 0) {
                             # Hold server control connection open for 2.0s while 3-stream SCTP socket is at EOF!
                             $sel->remove($fh);
                             delete $cli_to_srv{$fh};
@@ -1015,29 +1052,26 @@ case "${SCENARIO}" in
                             push @delayed_close, [$srv, $now + 2.0];
                             next;
                         }
-                        my $off = 0;
-                        while ($off < length($buf)) {
-                            my $w = syswrite($srv, $buf, length($buf) - $off, $off);
-                            last unless defined $w;
-                            $off += $w;
+                        if (!write_all($srv, $buf)) {
+                            $sel->remove($fh, $srv);
+                            delete $cli_to_srv{$fh};
+                            delete $srv_to_cli{$srv};
+                            close($fh); close($srv);
                         }
                     }
                     elsif (exists $srv_to_cli{$fh}) {
                         my $cli = $srv_to_cli{$fh};
                         my $buf = "";
                         my $n = sysread($fh, $buf, 65536);
-                        if (!defined($n) || $n <= 0) {
+                        if (!defined($n)) {
+                            next if $!{EINTR} || $!{EAGAIN} || $!{EWOULDBLOCK};
+                        }
+                        if (!defined($n) || $n == 0 || !write_all($cli, $buf)) {
                             $sel->remove($fh, $cli);
                             delete $srv_to_cli{$fh};
                             delete $cli_to_srv{$cli};
                             close($fh); close($cli);
                             next;
-                        }
-                        my $off = 0;
-                        while ($off < length($buf)) {
-                            my $w = syswrite($cli, $buf, length($buf) - $off, $off);
-                            last unless defined $w;
-                            $off += $w;
                         }
                     }
                 }
@@ -1049,7 +1083,7 @@ case "${SCENARIO}" in
             exit 1
         fi
 
-        "${NETPERFMETER}" "127.0.0.1:${PORT}" -control-over-tcp -runtime=15 \
+        "${NETPERFMETER}" "127.0.0.1:${PORT}" -control-over-tcp --loglevel 2 -runtime=15 \
             -sctp const10:const1000:const10:const1000 \
                   const10:const500:const10:const500 \
                   const10:const500:const10:const500 \
@@ -1058,7 +1092,7 @@ case "${SCENARIO}" in
 
         _waited=0
         while [ "${_waited}" -lt 5 ]; do
-            if [ -s "${TMP_DIR}/client.log" ] && grep -q "Starting measurement" "${TMP_DIR}/client.log"; then
+            if grep -q "Starting measurement" "${TMP_DIR}/server.log" "${TMP_DIR}/client.log" 2>/dev/null; then
                 break
             fi
             sleep 1
@@ -1074,14 +1108,22 @@ case "${SCENARIO}" in
         sleep 3
 
         # Verify server survived with zero poll-loop spin, and can serve a second 2-stream SCTP run
+        CLIENT2_RC=0
         "${NETPERFMETER}" "127.0.0.1:${PORT}" -control-over-tcp -runtime=2 \
             -scalar="${TMP_DIR}/post_eof.sca" \
             -sctp const10:const500:const10:const500 const10:const500:const10:const500 \
-            >"${TMP_DIR}/client2.log" 2>&1
+            >"${TMP_DIR}/client2.log" 2>&1 || CLIENT2_RC=$?
 
-        if [ ! -s "${TMP_DIR}/post_eof-passive.sca" ]; then
-            echo "FAIL: Subsequent 2-stream SCTP run failed after multi-stream EOF." >&2
-            cat "${TMP_DIR}/client2.log" >&2
+        if [ "${CLIENT2_RC}" -ne 0 ] || [ ! -s "${TMP_DIR}/post_eof-passive.sca" ]; then
+            echo "FAIL: Subsequent 2-stream SCTP run failed after multi-stream EOF (rc=${CLIENT2_RC})." >&2
+            echo "--- client2.log ---" >&2
+            cat "${TMP_DIR}/client2.log" >&2 || true
+            echo "--- client.log ---" >&2
+            cat "${TMP_DIR}/client.log" >&2 || true
+            echo "--- relay.log ---" >&2
+            cat "${TMP_DIR}/relay.log" >&2 || true
+            echo "--- server.log ---" >&2
+            tail -n 80 "${TMP_DIR}/server.log" >&2 || true
             exit 1
         fi
 
@@ -1115,13 +1157,17 @@ case "${SCENARIO}" in
             use strict;
             use warnings;
 
+            $SIG{PIPE} = "IGNORE";
+
             my ($host, $data_lport, $data_tport, $ctrl_lport, $ctrl_tport, $ready_file) = @ARGV;
 
             my $ctrl_listen = IO::Socket::IP->new(
-                LocalHost => $host, LocalPort => $ctrl_lport, Proto => "udp", ReuseAddr => 1
+                LocalHost => $host, LocalPort => $ctrl_lport, Proto => "udp", ReuseAddr => 1,
+                GetAddrInfoFlags => 0
             ) or die "udp ctrl listen: $!";
             my $data_listen = IO::Socket::IP->new(
-                LocalHost => $host, LocalPort => $data_lport, Proto => "udp", ReuseAddr => 1
+                LocalHost => $host, LocalPort => $data_lport, Proto => "udp", ReuseAddr => 1,
+                GetAddrInfoFlags => 0
             ) or die "udp data listen: $!";
 
             $ctrl_listen->blocking(0);
@@ -1152,7 +1198,7 @@ case "${SCENARIO}" in
                             $up = IO::Socket::IP->new(
                                 PeerHost => $host,
                                 PeerPort => ($is_c ? $ctrl_tport : $data_tport),
-                                Proto    => "udp"
+                                Proto    => "udp", GetAddrInfoFlags => 0
                             ) or next;
                             $up->blocking(0);
                             $cli_to_up{$key} = $up;
@@ -1210,6 +1256,7 @@ case "${SCENARIO}" in
 
         # Allow passive server's 1.2s QUIC idle timeout to fire as well, then verify a fresh direct run
         sleep 2
+        CLIENT2_RC=0
         "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-quic \
             --control-hbinterval 5000 --control-hbassocmaxrtx 2 \
             --tls-hostname localhost \
@@ -1218,11 +1265,12 @@ case "${SCENARIO}" in
             --tls-cert "${TMP_DIR}/qbh_cli.crt" \
             -runtime=2 -scalar="${TMP_DIR}/qbh_post.sca" \
             -udp const10:const500:const10:const500 \
-            >"${TMP_DIR}/client2.log" 2>&1
+            >"${TMP_DIR}/client2.log" 2>&1 || CLIENT2_RC=$?
 
-        if [ ! -s "${TMP_DIR}/qbh_post-passive.sca" ]; then
-            echo "FAIL: Server failed to handle fresh QUIC control session after blackhole timeout." >&2
-            cat "${TMP_DIR}/client2.log" >&2
+        if [ "${CLIENT2_RC}" -ne 0 ] || [ ! -s "${TMP_DIR}/qbh_post-passive.sca" ]; then
+            echo "FAIL: Server failed to handle fresh QUIC control session after blackhole timeout (rc=${CLIENT2_RC})." >&2
+            cat "${TMP_DIR}/client2.log" >&2 || true
+            tail -n 80 "${TMP_DIR}/server.log" >&2 || true
             exit 1
         fi
 
@@ -1250,22 +1298,44 @@ case "${SCENARIO}" in
         PROXY_CTRL_PORT=$((PROXY_BASE_PORT + 1))
         SERVER_QUIC_PORT=$((PORT - 1))
 
-        # Relay TCP control throughout the 5s run, and blackhole QUIC 3-stream data
+        # Relay TCP control throughout the 9s run, and blackhole QUIC 3-stream data
         # after 1.0s so the 1.2s QUIC data max_idle_timeout fires mid-measurement!
-        perl -MIO::Socket::IP -MIO::Select -MTime::HiRes=time -e '
+        perl -MIO::Socket::IP -MIO::Select -MErrno -MTime::HiRes=time -e '
             use strict;
             use warnings;
+
+            $SIG{PIPE} = "IGNORE";
+
+            sub write_all {
+                my ($sock, $data) = @_;
+                my $len = length($data);
+                my $off = 0;
+                my $wsel = IO::Select->new($sock);
+                while ($off < $len) {
+                    my $w = syswrite($sock, $data, $len - $off, $off);
+                    if (defined $w) {
+                        $off += $w;
+                    } elsif ($!{EINTR}) {
+                        next;
+                    } elsif ($!{EAGAIN} || $!{EWOULDBLOCK}) {
+                        last unless $wsel->can_write(5.0);
+                    } else {
+                        return 0;
+                    }
+                }
+                return ($off == $len);
+            }
 
             my ($host, $q_lport, $q_tport, $c_lport, $c_tport) = @ARGV;
 
             my $ctrl_srv = IO::Socket::IP->new(
                 LocalHost => $host, LocalPort => $c_lport,
-                Proto => "tcp", Listen => 5, ReuseAddr => 1
-            ) or die "tcp listen: $!";
+                Proto => "tcp", Listen => 5, ReuseAddr => 1, GetAddrInfoFlags => 0
+            ) or die "tcp listen: $@ ($!)";
             my $quic_listen = IO::Socket::IP->new(
                 LocalHost => $host, LocalPort => $q_lport,
-                Proto => "udp", ReuseAddr => 1
-            ) or die "udp quic listen: $!";
+                Proto => "udp", ReuseAddr => 1, GetAddrInfoFlags => 0
+            ) or die "udp quic listen: $@ ($!)";
 
             $ctrl_srv->blocking(0);
             $quic_listen->blocking(0);
@@ -1284,9 +1354,14 @@ case "${SCENARIO}" in
                         my $cli = $ctrl_srv->accept();
                         next unless $cli;
                         my $dst = IO::Socket::IP->new(
-                            PeerHost => $host, PeerPort => $c_tport, Proto => "tcp"
+                            PeerHost => $host, PeerPort => $c_tport,
+                            Proto => "tcp", GetAddrInfoFlags => 0
                         );
-                        if (!$dst) { close($cli); next; }
+                        if (!$dst) {
+                            warn "connect $host:$c_tport failed: $@ ($!)\n";
+                            close($cli);
+                            next;
+                        }
                         $cli->blocking(0);
                         $dst->blocking(0);
                         $tcp_peer{$cli} = $dst;
@@ -1297,17 +1372,14 @@ case "${SCENARIO}" in
                         my $dst = $tcp_peer{$fh};
                         my $buf = "";
                         my $n = sysread($fh, $buf, 65536);
-                        if (!defined($n) || $n <= 0) {
+                        if (!defined($n)) {
+                            next if $!{EINTR} || $!{EAGAIN} || $!{EWOULDBLOCK};
+                        }
+                        if (!defined($n) || $n == 0 || !write_all($dst, $buf)) {
                             $sel->remove($fh, $dst);
                             delete $tcp_peer{$fh}; delete $tcp_peer{$dst};
                             close($fh); close($dst);
                             next;
-                        }
-                        my $off = 0;
-                        while ($off < length($buf)) {
-                            my $w = syswrite($dst, $buf, length($buf) - $off, $off);
-                            last unless defined $w;
-                            $off += $w;
                         }
                     }
                     elsif ($fh == $quic_listen) {
@@ -1317,7 +1389,8 @@ case "${SCENARIO}" in
                         my $up = $cli_to_up{$sender};
                         if (!$up) {
                             $up = IO::Socket::IP->new(
-                                PeerHost => $host, PeerPort => $q_tport, Proto => "udp"
+                                PeerHost => $host, PeerPort => $q_tport,
+                                Proto => "udp", GetAddrInfoFlags => 0
                             ) or next;
                             $up->blocking(0);
                             $cli_to_up{$sender} = $up;
@@ -1357,7 +1430,12 @@ case "${SCENARIO}" in
 
         if [ "${CLIENT_RC}" -ne 0 ]; then
             echo "FAIL: Client failed with error_on_abort=off after 3-stream QUIC data timeout (rc=${CLIENT_RC})." >&2
-            cat "${TMP_DIR}/client.log" >&2
+            echo "--- client.log ---" >&2
+            cat "${TMP_DIR}/client.log" >&2 || true
+            echo "--- relay.log ---" >&2
+            cat "${TMP_DIR}/relay.log" >&2 || true
+            echo "--- server.log ---" >&2
+            tail -n 80 "${TMP_DIR}/server.log" >&2 || true
             exit 1
         fi
 
@@ -1421,6 +1499,7 @@ case "${SCENARIO}" in
         sleep 6
 
         # Verify server stayed alive without poll-loop spin and handles a fresh run cleanly
+        CLIENT2_RC=0
         "${NETPERFMETER}" "${TARGET}:${PORT}" --control-over-quic \
             --control-hbinterval 5000 --control-hbassocmaxrtx 2 \
             --tls-hostname localhost \
@@ -1429,11 +1508,12 @@ case "${SCENARIO}" in
             --tls-cert "${TMP_DIR}/nornet_cli.crt" \
             -runtime=2 -scalar="${TMP_DIR}/nornet2.sca" -vector="${TMP_DIR}/nornet2.vec" \
             --sctp const10:const500:const10:const500 const10:const500:const10:const500 \
-            >"${TMP_DIR}/client2.log" 2>&1
+            >"${TMP_DIR}/client2.log" 2>&1 || CLIENT2_RC=$?
 
-        if [ ! -s "${TMP_DIR}/nornet2-passive.sca" ] || [ ! -s "${TMP_DIR}/nornet2-passive.vec" ]; then
-            echo "FAIL: Follow-up run after NorNet abort scenario did not produce passive outputs." >&2
-            cat "${TMP_DIR}/client2.log" >&2
+        if [ "${CLIENT2_RC}" -ne 0 ] || [ ! -s "${TMP_DIR}/nornet2-passive.sca" ] || [ ! -s "${TMP_DIR}/nornet2-passive.vec" ]; then
+            echo "FAIL: Follow-up run after NorNet abort scenario failed or missed passive outputs (rc=${CLIENT2_RC})." >&2
+            cat "${TMP_DIR}/client2.log" >&2 || true
+            tail -n 80 "${TMP_DIR}/server.log" >&2 || true
             exit 1
         fi
 
@@ -1505,15 +1585,16 @@ case "${SCENARIO}" in
         sleep 1
 
         # Verify server remained healthy by running a normal TCP+UDP measurement
+        CLIENT_RC=0
         "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp -runtime=1 \
             -scalar="${TMP_DIR}/scan_ok.sca" \
             -tcp const10:const500:const10:const500 \
             -udp const10:const500:const10:const500 \
-            >"${TMP_DIR}/client.log" 2>&1
+            >"${TMP_DIR}/client.log" 2>&1 || CLIENT_RC=$?
 
-        if [ ! -s "${TMP_DIR}/scan_ok-passive.sca" ]; then
-            echo "FAIL: Server failed normal measurement after port-scan probes." >&2
-            cat "${TMP_DIR}/client.log" >&2
+        if [ "${CLIENT_RC}" -ne 0 ] || [ ! -s "${TMP_DIR}/scan_ok-passive.sca" ]; then
+            echo "FAIL: Server failed normal measurement after port-scan probes (rc=${CLIENT_RC})." >&2
+            cat "${TMP_DIR}/client.log" >&2 || true
             exit 1
         fi
 
@@ -1574,15 +1655,17 @@ case "${SCENARIO}" in
             use strict;
             use warnings;
 
+            $SIG{PIPE} = "IGNORE";
+
             my ($host, $data_lport, $data_tport, $ctrl_lport, $ctrl_tport) = @ARGV;
 
             my $ctrl_srv = IO::Socket::IP->new(
                 LocalHost => $host, LocalPort => $ctrl_lport,
-                Proto => "tcp", Listen => 5, ReuseAddr => 1
+                Proto => "tcp", Listen => 5, ReuseAddr => 1, GetAddrInfoFlags => 0
             ) or die "ctrl listen: $!";
             my $data_srv = IO::Socket::IP->new(
                 LocalHost => $host, LocalPort => $data_lport,
-                Proto => "tcp", Listen => 5, ReuseAddr => 1
+                Proto => "tcp", Listen => 5, ReuseAddr => 1, GetAddrInfoFlags => 0
             ) or die "data listen: $!";
 
             $ctrl_srv->blocking(0);
@@ -1615,7 +1698,7 @@ case "${SCENARIO}" in
                         my $dst = IO::Socket::IP->new(
                             PeerHost => $host,
                             PeerPort => ($is_d ? $data_tport : $ctrl_tport),
-                            Proto    => "tcp"
+                            Proto    => "tcp", GetAddrInfoFlags => 0
                         );
                         if (!$dst) { close($cli); next; }
                         my $dk = fileno($dst);
@@ -1740,15 +1823,17 @@ case "${SCENARIO}" in
             use strict;
             use warnings;
 
+            $SIG{PIPE} = "IGNORE";
+
             my ($host, $data_lport, $data_tport, $ctrl_lport, $ctrl_tport) = @ARGV;
 
             my $ctrl_srv = IO::Socket::IP->new(
                 LocalHost => $host, LocalPort => $ctrl_lport,
-                Proto => "tcp", Listen => 5, ReuseAddr => 1
+                Proto => "tcp", Listen => 5, ReuseAddr => 1, GetAddrInfoFlags => 0
             ) or die "ctrl listen: $!";
             my $data_srv = IO::Socket::IP->new(
                 LocalHost => $host, LocalPort => $data_lport,
-                Proto => "tcp", Listen => 5, ReuseAddr => 1
+                Proto => "tcp", Listen => 5, ReuseAddr => 1, GetAddrInfoFlags => 0
             ) or die "data listen: $!";
 
             $ctrl_srv->blocking(0);
@@ -1770,7 +1855,7 @@ case "${SCENARIO}" in
                         my $dst = IO::Socket::IP->new(
                             PeerHost => $host,
                             PeerPort => ($is_d ? $data_tport : $ctrl_tport),
-                            Proto    => "tcp"
+                            Proto    => "tcp", GetAddrInfoFlags => 0
                         );
                         if (!$dst) { close($cli); next; }
                         my $dk = fileno($dst);
@@ -1892,15 +1977,17 @@ case "${SCENARIO}" in
             use strict;
             use warnings;
 
+            $SIG{PIPE} = "IGNORE";
+
             my ($host, $data_lport, $data_tport, $ctrl_lport, $ctrl_tport) = @ARGV;
 
             my $ctrl_srv = IO::Socket::IP->new(
                 LocalHost => $host, LocalPort => $ctrl_lport,
-                Proto => "tcp", Listen => 5, ReuseAddr => 1
+                Proto => "tcp", Listen => 5, ReuseAddr => 1, GetAddrInfoFlags => 0
             ) or die "ctrl listen: $!";
             my $data_srv = IO::Socket::IP->new(
                 LocalHost => $host, LocalPort => $data_lport,
-                Proto => "tcp", Listen => 5, ReuseAddr => 1
+                Proto => "tcp", Listen => 5, ReuseAddr => 1, GetAddrInfoFlags => 0
             ) or die "data listen: $!";
 
             $ctrl_srv->blocking(0);
@@ -1919,7 +2006,7 @@ case "${SCENARIO}" in
                         my $dst = IO::Socket::IP->new(
                             PeerHost => $host,
                             PeerPort => ($is_d ? $data_tport : $ctrl_tport),
-                            Proto    => "tcp"
+                            Proto    => "tcp", GetAddrInfoFlags => 0
                         );
                         if (!$dst) { close($cli); next; }
                         if ($is_d) {
@@ -2036,14 +2123,15 @@ case "${SCENARIO}" in
         sleep 1
 
         # Part C: Verify passive server did not hang in removeAllMeasurements()
+        CLIENT3_RC=0
         "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp \
             -runtime=1 -scalar="${TMP_DIR}/dl3.sca" \
             -tcp const10:const500:const10:const500 \
-            >"${TMP_DIR}/client3.log" 2>&1
+            >"${TMP_DIR}/client3.log" 2>&1 || CLIENT3_RC=$?
 
-        if [ ! -s "${TMP_DIR}/dl3-passive.sca" ]; then
-            echo "FAIL: Server failed follow-up measurement after stalled download SIGKILL." >&2
-            cat "${TMP_DIR}/client3.log" >&2
+        if [ "${CLIENT3_RC}" -ne 0 ] || [ ! -s "${TMP_DIR}/dl3-passive.sca" ]; then
+            echo "FAIL: Server failed follow-up measurement after stalled download SIGKILL (rc=${CLIENT3_RC})." >&2
+            cat "${TMP_DIR}/client3.log" >&2 || true
             exit 1
         fi
 
@@ -2073,12 +2161,14 @@ case "${SCENARIO}" in
             use strict;
             use warnings;
 
+            $SIG{PIPE} = "IGNORE";
+
             my ($host, $data_lport, $data_tport, $ctrl_lport, $ctrl_tport) = @ARGV;
             my $proto_sctp = 132; # IPPROTO_SCTP
 
             my $ctrl_srv = IO::Socket::IP->new(
                 LocalHost => $host, LocalPort => $ctrl_lport,
-                Proto => "tcp", Listen => 5, ReuseAddr => 1
+                Proto => "tcp", Listen => 5, ReuseAddr => 1, GetAddrInfoFlags => 0
             ) or die "ctrl listen: $!";
             $ctrl_srv->blocking(0);
 
@@ -2110,7 +2200,8 @@ case "${SCENARIO}" in
                         my $cli = $ctrl_srv->accept();
                         next unless $cli;
                         my $dst = IO::Socket::IP->new(
-                            PeerHost => $host, PeerPort => $ctrl_tport, Proto => "tcp"
+                            PeerHost => $host, PeerPort => $ctrl_tport, Proto => "tcp",
+                            GetAddrInfoFlags => 0
                         );
                         if (!$dst) { close($cli); next; }
                         my ($k, $dk) = (fileno($cli), fileno($dst));
@@ -2248,15 +2339,17 @@ case "${SCENARIO}" in
             use strict;
             use warnings;
 
+            $SIG{PIPE} = "IGNORE";
+
             my ($host, $q_lport, $q_tport, $c_lport, $c_tport) = @ARGV;
 
             my $ctrl_srv = IO::Socket::IP->new(
                 LocalHost => $host, LocalPort => $c_lport,
-                Proto => "tcp", Listen => 5, ReuseAddr => 1
+                Proto => "tcp", Listen => 5, ReuseAddr => 1, GetAddrInfoFlags => 0
             ) or die "tcp listen: $!";
             my $quic_listen = IO::Socket::IP->new(
                 LocalHost => $host, LocalPort => $q_lport,
-                Proto => "udp", ReuseAddr => 1
+                Proto => "udp", ReuseAddr => 1, GetAddrInfoFlags => 0
             ) or die "udp quic listen: $!";
 
             $ctrl_srv->blocking(0);
@@ -2276,7 +2369,8 @@ case "${SCENARIO}" in
                         my $cli = $ctrl_srv->accept();
                         next unless $cli;
                         my $dst = IO::Socket::IP->new(
-                            PeerHost => $host, PeerPort => $c_tport, Proto => "tcp"
+                            PeerHost => $host, PeerPort => $c_tport, Proto => "tcp",
+                            GetAddrInfoFlags => 0
                         );
                         if (!$dst) { close($cli); next; }
                         my ($k, $dk) = (fileno($cli), fileno($dst));
@@ -2293,7 +2387,8 @@ case "${SCENARIO}" in
                         my $up = $cli_to_up{$sender};
                         if (!$up) {
                             $up = IO::Socket::IP->new(
-                                PeerHost => $host, PeerPort => $q_tport, Proto => "udp"
+                                PeerHost => $host, PeerPort => $q_tport, Proto => "udp",
+                                GetAddrInfoFlags => 0
                             ) or next;
                             $up->blocking(0);
                             $cli_to_up{$sender}        = $up;
@@ -2421,12 +2516,14 @@ case "${SCENARIO}" in
             use strict;
             use warnings;
 
+            $SIG{PIPE} = "IGNORE";
+
             my ($host, $mode, $id_need, $data_lport, $data_tport, $ctrl_lport, $ctrl_tport, $injected_file) = @ARGV;
             my $proto_sctp = 132;
 
             my $ctrl_srv = IO::Socket::IP->new(
                 LocalHost => $host, LocalPort => $ctrl_lport,
-                Proto => "tcp", Listen => 5, ReuseAddr => 1
+                Proto => "tcp", Listen => 5, ReuseAddr => 1, GetAddrInfoFlags => 0
             ) or die "ctrl listen: $!";
             $ctrl_srv->blocking(0);
 
@@ -2440,7 +2537,7 @@ case "${SCENARIO}" in
             } else {
                 $data_srv = IO::Socket::IP->new(
                     LocalHost => $host, LocalPort => $data_lport,
-                    Proto => "tcp", Listen => 5, ReuseAddr => 1
+                    Proto => "tcp", Listen => 5, ReuseAddr => 1, GetAddrInfoFlags => 0
                 ) or die "tcp data listen: $!";
                 $data_srv->blocking(0);
             }
@@ -2466,7 +2563,8 @@ case "${SCENARIO}" in
                         my $cli = $ctrl_srv->accept();
                         next unless $cli;
                         my $dst = IO::Socket::IP->new(
-                            PeerHost => $host, PeerPort => $ctrl_tport, Proto => "tcp"
+                            PeerHost => $host, PeerPort => $ctrl_tport, Proto => "tcp",
+                            GetAddrInfoFlags => 0
                         );
                         if (!$dst) { close($cli); next; }
                         my ($k, $dk) = (fileno($cli), fileno($dst));
@@ -2491,7 +2589,8 @@ case "${SCENARIO}" in
                             $cli = $data_srv->accept();
                             next unless $cli;
                             $dst = IO::Socket::IP->new(
-                                PeerHost => $host, PeerPort => $data_tport, Proto => "tcp"
+                                PeerHost => $host, PeerPort => $data_tport, Proto => "tcp",
+                                GetAddrInfoFlags => 0
                             );
                             if (!$dst) { close($cli); next; }
                         }
@@ -2683,15 +2782,17 @@ case "${SCENARIO}" in
             use strict;
             use warnings;
 
+            $SIG{PIPE} = "IGNORE";
+
             my ($host, $fault_mode, $data_lport, $data_tport, $ctrl_lport, $ctrl_tport) = @ARGV;
 
             my $ctrl_srv = IO::Socket::IP->new(
                 LocalHost => $host, LocalPort => $ctrl_lport,
-                Proto => "tcp", Listen => 5, ReuseAddr => 1
+                Proto => "tcp", Listen => 5, ReuseAddr => 1, GetAddrInfoFlags => 0
             ) or die "ctrl listen: $!";
             my $data_srv = IO::Socket::IP->new(
                 LocalHost => $host, LocalPort => $data_lport,
-                Proto => "tcp", Listen => 5, ReuseAddr => 1
+                Proto => "tcp", Listen => 5, ReuseAddr => 1, GetAddrInfoFlags => 0
             ) or die "data listen: $!";
 
             $ctrl_srv->blocking(0);
@@ -2709,7 +2810,7 @@ case "${SCENARIO}" in
                         my $dst = IO::Socket::IP->new(
                             PeerHost => $host,
                             PeerPort => ($is_c ? $ctrl_tport : $data_tport),
-                            Proto    => "tcp"
+                            Proto    => "tcp", GetAddrInfoFlags => 0
                         );
                         if (!$dst) { close($cli); next; }
                         my ($k, $dk) = (fileno($cli), fileno($dst));
@@ -2848,14 +2949,15 @@ case "${SCENARIO}" in
         fi
 
         # Verify passive server remained healthy and serves a follow-up session
+        CLIENT2_RC=0
         "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp \
             -runtime=1 -scalar="${TMP_DIR}/ok.sca" \
             -tcp const10:const500:const10:const500 \
-            >"${TMP_DIR}/client2.log" 2>&1
+            >"${TMP_DIR}/client2.log" 2>&1 || CLIENT2_RC=$?
 
-        if [ ! -s "${TMP_DIR}/ok-passive.sca" ]; then
-            echo "FAIL: Passive server failed follow-up session after ${SCENARIO}." >&2
-            cat "${TMP_DIR}/client2.log" >&2
+        if [ "${CLIENT2_RC}" -ne 0 ] || [ ! -s "${TMP_DIR}/ok-passive.sca" ]; then
+            echo "FAIL: Passive server failed follow-up session after ${SCENARIO} (rc=${CLIENT2_RC})." >&2
+            cat "${TMP_DIR}/client2.log" >&2 || true
             exit 1
         fi
 
@@ -2896,11 +2998,11 @@ case "${SCENARIO}" in
 
             my $ctrl_srv = IO::Socket::IP->new(
                 LocalHost => $host, LocalPort => $ctrl_lport,
-                Proto => "tcp", Listen => 5, ReuseAddr => 1
+                Proto => "tcp", Listen => 5, ReuseAddr => 1, GetAddrInfoFlags => 0
             ) or die "ctrl listen: $!";
             my $data_srv = IO::Socket::IP->new(
                 LocalHost => $host, LocalPort => $data_lport,
-                Proto => "tcp", Listen => 5, ReuseAddr => 1
+                Proto => "tcp", Listen => 5, ReuseAddr => 1, GetAddrInfoFlags => 0
             ) or die "data listen: $!";
 
             $ctrl_srv->blocking(0);
@@ -3009,7 +3111,8 @@ case "${SCENARIO}" in
                             }
                         } else {
                             $dst = IO::Socket::IP->new(
-                                PeerHost => $host, PeerPort => $data_tport, Proto => "tcp"
+                                PeerHost => $host, PeerPort => $data_tport, Proto => "tcp",
+                                GetAddrInfoFlags => 0
                             );
                             if (!$dst) { close($cli); next; }
                         }
@@ -3163,12 +3266,16 @@ case "${SCENARIO}" in
             use strict;
             use warnings;
 
+            $SIG{PIPE} = "IGNORE";
+
             my ($host, $lport, $tport, $ready_file, $fwd_file) = @ARGV;
             my $srv = IO::Socket::IP->new(
-                LocalHost => $host, LocalPort => $lport, Proto => "udp", ReuseAddr => 1
+                LocalHost => $host, LocalPort => $lport, Proto => "udp", ReuseAddr => 1,
+                GetAddrInfoFlags => 0
             ) or die "udp listen: $!";
             my $up = IO::Socket::IP->new(
-                PeerHost => $host, PeerPort => $tport, Proto => "udp"
+                PeerHost => $host, PeerPort => $tport, Proto => "udp",
+                GetAddrInfoFlags => 0
             ) or die "udp upstream: $!";
 
             if (open(my $rf, ">", $ready_file)) { print $rf "1\n"; close($rf); }

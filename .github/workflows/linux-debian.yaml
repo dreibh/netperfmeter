@@ -41,10 +41,6 @@ jobs:
             image: debian:trixie
             cc: gcc
             cxx: g++
-          - label: "Debian 12 (Bookworm) with GCC"
-            image: debian:bookworm
-            cc: gcc
-            cxx: g++
 
     # ###### Build commands #################################################
     name: ${{ matrix.label }}
@@ -72,11 +68,6 @@ jobs:
       matrix:
         include:
           # ====== Debian Linux =============================================
-          - label: "Debian 13 (Trixie) with GCC/i386"
-            arch: i386
-            distro: trixie
-            cc: gcc
-            cxx: g++
           - label: "Debian 13 (Trixie) with Clang/ARMv7"
             arch: arm32v7
             distro: trixie

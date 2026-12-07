@@ -1133,7 +1133,7 @@ brew trust dreibh/tap
 For the complete NetPerfMeter (including plotting scripts and examples):
 
 ```bash
-brew install netperfmeter
+brew install dreibh/tap/netperfmeter
 ```
 
 

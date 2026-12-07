@@ -1,3 +1,69 @@
+commit 2265163317713f5849b12221987efb7a20324e7d
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Dec 7 12:33:33 2026 +0100
+
+    Further tests improvements.
+
+commit 89ab375c83ff3978599239bbeec33394aeb9ad23
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Dec 7 10:58:47 2026 +0100
+
+    Improved tests.
+
+commit 50c57807276ca28e152b4dcaaa95005663cf4f29
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Dec 7 09:53:17 2026 +0100
+
+    Improved logging.
+
+commit 33fac26beea613e40a33726d247691c113734f3e
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Dec 6 22:49:44 2026 +0100
+
+    Packaging improvement.
+
+commit ed1eb2b0d587c8cd150531765a56236985283a34
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Dec 5 09:50:34 2026 +0100
+
+    Upgraded debian/watch format version.
+
+commit 8f9377b99ccdb337bbba169a0d85c24dd1f703f1
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Dec 4 22:36:12 2026 +0100
+
+    Updated workflows.
+
+commit b428d07b48771b28ae000ff8df343d54304c9452
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Dec 4 17:17:42 2026 +0100
+
+    RPM spec update.
+
+commit deff5341f0fac9d56a60070b3c8843bbf4aec0bc
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Dec 4 17:03:15 2026 +0100
+
+    Updated build helper script.
+
+commit 6045197c713c5a4de6c149bd91c47f15158e5958
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Dec 4 17:03:12 2026 +0100
+
+    Updated CI scripts
+
+commit 8e084475abf784c6b161828f1df740625b78aa5d
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Dec 4 16:41:26 2026 +0100
+
+    Packaging updates.
+
+commit 1393346d6daade47785a458c9a4c2f30bcd903a2
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Dec 4 16:33:55 2026 +0100
+
+    New release netperfmeter-2.0.19.
+
 commit 2c67d066b70fd2ccd6c26567b6a487135f86719f
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Fri Dec 4 14:57:10 2026 +0100

@@ -1,5 +1,5 @@
 Name: netperfmeter
-Version: 2.0.19
+Version: 2.0.20
 Release: 1
 Summary: Network performance meter for the UDP, TCP, MPTCP, SCTP, DCCP and QUIC protocols
 License: GPL-3.0-or-later
@@ -27,6 +27,8 @@ BuildRequires: perl-PDF-API2
 BuildRequires: (procps-ng or procps)
 BuildRequires: qpdf
 %if !0%{?suse_version}
+# Fedora does not provide R packages for i386:
+ExcludeArch: %{ix86}
 BuildRequires: R-core
 BuildRequires: R-data.table
 BuildRequires: R-dplyr
@@ -372,6 +374,8 @@ This metapackage installs all sub-packages of NetPerfMeter.
 
 
 %changelog
+* Mon Dec 07 2026 Thomas Dreibholz <dreibh@simula.no> - 2.0.20-1
+- New upstream release.
 * Fri Dec 04 2026 Thomas Dreibholz <dreibh@simula.no> - 2.0.19-1
 - New upstream release.
 * Thu Nov 26 2026 Thomas Dreibholz <dreibh@simula.no> - 2.0.18-1
