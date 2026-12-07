@@ -339,7 +339,7 @@ void CPUStatus::update()
                                 &processorInfoArray, &infoCount)) != KERN_SUCCESS) {
       LOG_FATAL
       // TRANSLATORS: Fatal error when macOS host_processor_info() fails. Placeholder: {} is error code.
-      stdlog << formatText(gettext("host_processor_info() failed with error code {}"), kr) << "\n";
+      stdlog << formatText(gettext("host_processor_info() failed with error code {}!"), kr) << "\n";
       LOG_END_FATAL
    }
    const processor_cpu_load_info_t cpuLoadInfo =

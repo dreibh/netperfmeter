@@ -405,7 +405,7 @@ static bool downloadOutputFile(MessageReader* messageReader,
       }
       LOG_ERROR
       // TRANSLATORS: Error message when downloading results from a socket fails. Placeholders: {} 1: protocol name, 2: socket descriptor, 3: strerror() message.
-      stdlog << formatText(gettext("Unable to download results from {} socket {} (errno={})!"),
+      stdlog << formatText(gettext("Unable to download results from {} socket {}: {}!"),
                            ctrlProto, controlSocket, strerror(savedErrno)) << "\n";
       LOG_END
    }
@@ -1167,7 +1167,7 @@ static bool uploadOutputFile(MessageReader*    messageReader,
       const int savedErrno = errno;
       LOG_WARNING
       // TRANSLATORS: Warning message when uploading results fails. Placeholders: {} 1: protocol name, 2: socket descriptor, 3: strerror() message.
-      stdlog << formatText(gettext("Unable to upload results on {} socket {} (errno={})!"),
+      stdlog << formatText(gettext("Unable to upload results on {} socket {}: {}!"),
                            ctrlProto, controlSocket, strerror(savedErrno)) << "\n";
       LOG_END
       ext_shutdown(controlSocket, SHUT_RDWR);
@@ -1384,7 +1384,7 @@ static bool handleNetPerfMeterRemoveFlow(MessageReader*                       me
    if((flow == nullptr) || (flow->getControlSocketDescriptor() != controlSocket)) {
       LOG_WARNING
       // TRANSLATORS: Warning message when REMOVE_FLOW references a non-existent flow. Placeholders: {} 1: protocol name, 2: socket descriptor.
-      stdlog << formatText(gettext("NETPERFMETER_REMOVE_FLOW tried to remove not-existing flow on {} socket {}!"),
+      stdlog << formatText(gettext("NETPERFMETER_REMOVE_FLOW tried to remove non-existent flow on {} socket {}!"),
                            ctrlProto, controlSocket) << "\n";
       LOG_END
       return(sendNetPerfMeterAcknowledge(controlSocket,
@@ -1626,7 +1626,7 @@ bool handleNetPerfMeterControlMessage(MessageReader* messageReader,
       else if((received > 0) || messageReader->hasPartialMessage(controlSocket)) {
          LOG_WARNING
          // TRANSLATORS: Warning when a remote peer sends an incomplete or non-TLV payload on a control socket and disconnects. Placeholders: {} 1: protocol name, 2: socket descriptor, 3: remote endpoint.
-         stdlog << formatText(gettext("Truncated or unrecognized control message on {} socket {} from {}!"),
+         stdlog << formatText(gettext("Truncated or unrecognised control message on {} socket {} from {}!"),
                               ctrlProto, controlSocket, peerStr) << "\n";
          LOG_END
          ext_shutdown(controlSocket, SHUT_RDWR);

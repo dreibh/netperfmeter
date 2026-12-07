@@ -531,7 +531,7 @@ bool handleNetPerfMeterData(const bool               isActiveMode,
                const std::string peerStr = messageReader->formatSocketEndpoint(sd, &from.sa);
                LOG_WARNING
                // TRANSLATORS: Warning message when handling flow identification fails. Placeholders: {} 1: protocol name, 2: socket descriptor, 3: remote endpoint.
-               stdlog << formatText(gettext("Failed handling NETPERFMETER_IDENTIFY on {} socket {} from {}!"),
+               stdlog << formatText(gettext("Failed handling NETPERFMETER_IDENTIFY_FLOW on {} socket {} from {}!"),
                                     getProtocolName(protocol), sd, peerStr) << "\n";
                LOG_END
                if(protocol != IPPROTO_UDP) {

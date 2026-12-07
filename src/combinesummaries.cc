@@ -336,13 +336,13 @@ static void usage(const char* program, const int exitCode)
                               std::string(PROJECT_HOMEPAGE_URL) +
                               "\a" + std::string(PROJECT_HOMEPAGE_URL) + "\a" +
                               std::string("\x1b]8;;\a\x1b[0m]") +
-                              (rtl ? std::string("\xe2\x80\x8f") : std::string("")) );
+                              (rtl ? std::string("\xe2\x80\x8f") : std::string("")));
    const std::string repository((rtl ? std::string("\xe2\x80\x8e") : std::string("")) +
                                 std::string("[\x1b[1m\x1b]8;;") +
                                 std::string(PROJECT_SOURCE_URL) +
                                 "\a" + std::string(PROJECT_SOURCE_URL) + "\a" +
                                 std::string("\x1b]8;;\a\x1b[0m]") +
-                                (rtl ? std::string("\xe2\x80\x8f") : std::string("")) );
+                                (rtl ? std::string("\xe2\x80\x8f") : std::string("")));
 
    // TRANSLATORS: Command-line syntax message prefix:
    // "Usage: <program> [options]".
@@ -353,7 +353,8 @@ static void usage(const char* program, const int exitCode)
                    ENTRY(OPT("-s") " " ARG("separator") PIPE OPT("--separator") " " ARG("separator"))
                    ENTRY(OPT("-l") PIPE OPT("--line-numbers") PIPE OPT("-n") PIPE OPT("--no-line-numbers"))
                    ENTRY(OPT("-q") PIPE OPT("--quiet"))
-                   "\t" ARG("output_file") " " SYN("[") ARG("variable_names") SYN("]") "\n"
+                   "\t" ARG("output_file") "\n"
+                   ENTRY(ARG("variable_names"))
              << CMD(program) << "\n"
                    ENTRY(OPT("-h") PIPE OPT("--help"))
              << CMD(program) << "\n"
@@ -534,8 +535,8 @@ int main(int argc, char** argv)
       formatter.add(1,
                     // TRANSLATORS: Status label for output line numbering.
                     gettext("Line Numbers"),
-                    withLineNumbers ? /* TRANSLATORS: Boolean state label ("yes"). */ gettext("yes")
-                                    : /* TRANSLATORS: Boolean state label ("no"). */  gettext("no"));
+                    withLineNumbers ? /* TRANSLATORS: Boolean state label when an option is enabled. */  gettext("on")
+                                    : /* TRANSLATORS: Boolean state label when an option is disabled. */ gettext("off"));
       std::cout << formatter << "\n";
    }
 

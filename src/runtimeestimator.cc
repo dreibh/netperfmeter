@@ -143,13 +143,13 @@ static void usage(const char* program, const int exitCode)
                               std::string(PROJECT_HOMEPAGE_URL) +
                               "\a" + std::string(PROJECT_HOMEPAGE_URL) + "\a" +
                               std::string("\x1b]8;;\a\x1b[0m]") +
-                              (rtl ? std::string("\xe2\x80\x8f") : std::string("")) );
+                              (rtl ? std::string("\xe2\x80\x8f") : std::string("")));
    const std::string repository((rtl ? std::string("\xe2\x80\x8e") : std::string("")) +
                                 std::string("[\x1b[1m\x1b]8;;") +
                                 std::string(PROJECT_SOURCE_URL) +
                                 "\a" + std::string(PROJECT_SOURCE_URL) + "\a" +
                                 std::string("\x1b]8;;\a\x1b[0m]") +
-                                (rtl ? std::string("\xe2\x80\x8f") : std::string("")) );
+                                (rtl ? std::string("\xe2\x80\x8f") : std::string("")));
 
    // TRANSLATORS: Command-line syntax message prefix:
    // "Usage: <program> [options]".
@@ -275,8 +275,8 @@ int main(int argc, char** argv)
          std::cerr << formatText(gettext("ERROR: Unable to write timestamp to file <{}>!"), startFileName) << "\n";
          std::exit(1);
       }
-      // TRANSLATORS: Runtime estimation status line on initial run 0. {} is total_runs.
       std::cout << "\x1b[34m##### "
+                // TRANSLATORS: Runtime estimation status line on initial run 0. {} is total_runs.
                 << formatText(gettext("ESTIMATION: - [0 of {} - 0.00%]"), totalRuns)
                 << "\x1b[0m\n";
    }
@@ -331,8 +331,8 @@ int main(int argc, char** argv)
          std::chrono::duration_cast<std::chrono::duration<double, std::ratio<60>>>(estimatedRuntime).count()
       );
 
-      // TRANSLATORS: Runtime estimation status line. Placeholders: {} 1: date/time string, 2: sub-second fraction (4 digits), 3: remaining minutes, 4: current run, 5: total runs, 6: percentage complete.
       std::cout << "\x1b[34m##### "
+                // TRANSLATORS: Runtime estimation status line. Placeholders: {} 1: date/time string, {:04} 2: sub-second fraction (4 digits), {:.2f} 3: remaining minutes, {} 4: current run, {} 5: total runs, {:.2f} 6: percentage complete.
                 << formatText(gettext("ESTIMATION: {}.{:04} (in {:.2f} minutes)  [{} of {} - {:.2f}%]"),
                               std::string_view(str),
                               static_cast<unsigned int>((estimatedEndTimeUs % 1000000ULL) / 100ULL),

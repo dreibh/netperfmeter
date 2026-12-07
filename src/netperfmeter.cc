@@ -209,13 +209,13 @@ static void usage(const char* program, const int exitCode)
                               std::string(PROJECT_HOMEPAGE_URL) +
                               "\a" + std::string(PROJECT_HOMEPAGE_URL) + "\a" +
                               std::string("\x1b]8;;\a\x1b[0m]") +
-                              (rtl ? std::string("\xe2\x80\x8f") : std::string("")) );
+                              (rtl ? std::string("\xe2\x80\x8f") : std::string("")));
    const std::string repository((rtl ? std::string("\xe2\x80\x8e") : std::string("")) +
                                 std::string("[\x1b[1m\x1b]8;;") +
                                 std::string(PROJECT_SOURCE_URL) +
                                 "\a" + std::string(PROJECT_SOURCE_URL) + "\a" +
                                 std::string("\x1b]8;;\a\x1b[0m]") +
-                                (rtl ? std::string("\xe2\x80\x8f") : std::string("")) );
+                                (rtl ? std::string("\xe2\x80\x8f") : std::string("")));
 
    // TRANSLATORS: Command-line syntax message prefix:
    // "Usage: <program> [options]".
@@ -1457,7 +1457,7 @@ static Flow* createFlow(Flow*                 previousFlow,
       }
       if(socketDescriptor < 0) {
          // TRANSLATORS: Error message on socket() failure. Placeholders: {} 1: protocol name, 2: strerror() message.
-         std::cerr << formatText(gettext("ERROR: Unable to create {} socket - {}!"), getProtocolName(trafficSpec.Protocol), strerror(errno)) << "\n";
+         std::cerr << formatText(gettext("ERROR: Unable to create {} socket: {}!"), getProtocolName(trafficSpec.Protocol), strerror(errno)) << "\n";
          exit(1);
       }
 
@@ -2454,7 +2454,7 @@ static void passiveMode(const uint16_t localPort)
    if(gUDPSocket < 0) {
       LOG_FATAL
       // TRANSLATORS: Fatal error when binding UDP socket. Placeholders: {} 1: port number, 2: strerror() message.
-      stdlog << formatText(gettext("ERROR: Unable to create and bind UDP socket on port {} - {}!"),
+      stdlog << formatText(gettext("Unable to create and bind UDP socket on port {}: {}!"),
                            localPort, strerror(errno)) << "\n";
       LOG_END_FATAL
    }
@@ -2470,7 +2470,7 @@ static void passiveMode(const uint16_t localPort)
       if(gUDP6Socket < 0) {
          LOG_FATAL
          // TRANSLATORS: Fatal error when binding IPv6 UDP socket. Placeholders: {} 1: port number, 2: strerror() message.
-         stdlog << formatText(gettext("ERROR: Unable to create and bind UDP6 socket on port {} - {}!"),
+         stdlog << formatText(gettext("Unable to create and bind UDP6 socket on port {}: {}!"),
                               localPort, strerror(errno)) << "\n";
          LOG_END_FATAL
       }
@@ -2985,7 +2985,7 @@ static void activeMode(const char* remoteEndpoint)
                            controlProtocol, strerror(errno)) << "\n";
       if(gActiveControlProtocol == IPPROTO_SCTP) {
          // TRANSLATORS: Troubleshooting suggestion for SCTP connection failures behind NAT/firewalls.
-         stdlog << gettext("Note: Try -y|--control-over-tcp for control over TCP in case of NAT traversal or restrictive firewalls!") << "\n";
+         stdlog << gettext("NOTE: Try -y|--control-over-tcp for control over TCP in case of NAT traversal or restrictive firewalls!") << "\n";
       }
       LOG_END_FATAL
    }
@@ -3138,7 +3138,7 @@ static void activeMode(const char* remoteEndpoint)
       }
       LOG_FATAL
       // TRANSLATORS: Fatal error when STOP command or result retrieval fails.
-      stdlog << gettext("Unable to stop measurement and download the results!") << "\n";
+      stdlog << gettext("ERROR: Unable to stop measurement and download the results!") << "\n";
       LOG_END_FATAL
    }
 

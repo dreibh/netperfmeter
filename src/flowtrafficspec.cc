@@ -62,8 +62,8 @@ void FlowTrafficSpec::showEntry(std::ostream& os,
          os << formatText(gettext("mean={:1.6f} (neg. exp.)"), valueArray[0]) << " ";
          break;
       case RANDOM_UNIFORM:
-         // TRANSLATORS: Random distribution parameter: uniform distribution interval. Placeholders: {:1.6f} 1: lower bound, {:1.3f} 2: upper bound.
-         os << formatText(gettext("interval=[{:1.6f}, {:1.3f}) (uniform)"), valueArray[0], valueArray[1]) << " ";
+         // TRANSLATORS: Random distribution parameter: uniform distribution interval. Placeholders: {:1.6f} 1: lower bound, {:1.6f} 2: upper bound.
+         os << formatText(gettext("interval=[{:1.6f}, {:1.6f}) (uniform)"), valueArray[0], valueArray[1]) << " ";
          break;
       case RANDOM_PARETO:
          // TRANSLATORS: Random distribution parameter: Pareto distribution. Placeholders: {:1.6f} 1: location parameter, {:1.6f} 2: shape parameter.
@@ -158,7 +158,9 @@ void FlowTrafficSpec::print(PropertyFormatter& formatter, const size_t level) co
       formatter.add(level, gettext("On/Off"), "{ *0 }");
    }
    // TRANSLATORS: Parameter label for repeating on/off traffic pattern.
-   formatter.add(level, gettext("Repeat On/Off"), RepeatOnOff ? gettext("yes") : gettext("no"));
+   formatter.add(level, gettext("Repeat On/Off"),
+                 RepeatOnOff ? /* TRANSLATORS: Boolean state label ("yes"). */ gettext("yes")
+                             : /* TRANSLATORS: Boolean state label ("no"). */  gettext("no"));
    // TRANSLATORS: Error on abort configuration parameter label.
    formatter.add(level, gettext("Error on Abort"), ErrorOnAbort ? gettext("yes") : gettext("no"));
 

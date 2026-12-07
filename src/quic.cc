@@ -165,14 +165,14 @@ void logQuicConnectionClose(const int sd, const bool toStdErr)
       closeInfo.phrase[sizeof(closeInfo.phrase) - 1] = 0x00;
       if(toStdErr) {
          // TRANSLATORS: Error details when a QUIC connection is closed during handshake. Placeholders: {} 1: error code, 2: frame type, 3: reason phrase.
-         std::cerr << formatText(gettext("ERROR: QUIC connection closed: errcode={}, frame={}, phrase=\"{}\""),
+         std::cerr << formatText(gettext("ERROR: QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"),
                                  closeInfo.errcode,
                                  static_cast<unsigned int>(closeInfo.frame),
                                  reinterpret_cast<const char*>(closeInfo.phrase)) << "\n";
       }
       else {
          // TRANSLATORS: Error details when a QUIC connection is closed during handshake. Placeholders: {} 1: error code, 2: frame type, 3: reason phrase.
-         stdlog << formatText(gettext("QUIC connection closed: errcode={}, frame={}, phrase=\"{}\""),
+         stdlog << formatText(gettext("QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"),
                               closeInfo.errcode,
                               static_cast<unsigned int>(closeInfo.frame),
                               reinterpret_cast<const char*>(closeInfo.phrase)) << "\n";
@@ -199,7 +199,7 @@ int quicServerHandshake(const int sd, const QuicTlsConfig& config)
    if(error < 0) {
       LOG_ERROR
       // TRANSLATORS: Error message when TLS setup fails. {} is the GnuTLS error string.
-      stdlog << formatText(gettext("TLS setup failed: {}"), safeGnutlsStrerror(error)) << "\n";
+      stdlog << formatText(gettext("TLS setup failed: {}!"), safeGnutlsStrerror(error)) << "\n";
       LOG_END
       return error;
    }
@@ -212,7 +212,7 @@ int quicServerHandshake(const int sd, const QuicTlsConfig& config)
       if(loadedCAs <= 0) {
          LOG_ERROR
          // TRANSLATORS: Error message when TLS CA certificate fails to load. {} is the file path.
-         stdlog << formatText(gettext("Loading CA certificate from {} failed"), config.caFile) << "\n";
+         stdlog << formatText(gettext("Loading CA certificate from {} failed!"), config.caFile) << "\n";
          LOG_END
          return -1;
       }
@@ -224,7 +224,7 @@ int quicServerHandshake(const int sd, const QuicTlsConfig& config)
    if(error < 0) {
       LOG_ERROR
       // TRANSLATORS: Error message when TLS server certificate/key fails to load. Placeholders: {} 1: cert path, 2: key path, 3: GnuTLS error string.
-      stdlog << formatText(gettext("Loading server certificate from {} and key from {} failed: {}"),
+      stdlog << formatText(gettext("Loading server certificate from {} and key from {} failed: {}!"),
                            config.certFile, config.keyFile, safeGnutlsStrerror(error)) << "\n";
       LOG_END
       return error;
@@ -239,7 +239,7 @@ int quicServerHandshake(const int sd, const QuicTlsConfig& config)
    if(error < 0) {
       LOG_ERROR
       // TRANSLATORS: Error message when TLS setup fails. {} is the GnuTLS error string.
-      stdlog << formatText(gettext("TLS setup failed: {}"), safeGnutlsStrerror(error)) << "\n";
+      stdlog << formatText(gettext("TLS setup failed: {}!"), safeGnutlsStrerror(error)) << "\n";
       LOG_END
       return error;
    }
@@ -281,7 +281,7 @@ int quicServerHandshake(const int sd, const QuicTlsConfig& config)
    if(error != 0) {
       LOG_ERROR
       // TRANSLATORS: Error message when TLS setup fails. {} is the GnuTLS error string.
-      stdlog << formatText(gettext("TLS setup failed: {}"), safeGnutlsStrerror(error)) << "\n";
+      stdlog << formatText(gettext("TLS setup failed: {}!"), safeGnutlsStrerror(error)) << "\n";
       if(error < 0) {
          logQuicConnectionClose(sd, false);
       }
@@ -298,7 +298,7 @@ int quicClientHandshake(const int sd, const QuicTlsConfig& config)
    int error = gnutls_certificate_allocate_credentials(&rawCred);
    if(error < 0) {
       // TRANSLATORS: Error message when TLS setup fails. {} is the GnuTLS error string.
-      std::cerr << formatText(gettext("ERROR: TLS setup failed: {}"), safeGnutlsStrerror(error)) << "\n";
+      std::cerr << formatText(gettext("ERROR: TLS setup failed: {}!"), safeGnutlsStrerror(error)) << "\n";
       return error;
    }
    CredentialsPtr credentials(rawCred);
@@ -309,7 +309,7 @@ int quicClientHandshake(const int sd, const QuicTlsConfig& config)
                                                 config.caFile, GNUTLS_X509_FMT_PEM);
       if(loadedCAs <= 0) {
          // TRANSLATORS: Error message when TLS CA certificate fails to load. {} is the file path.
-         std::cerr << formatText(gettext("ERROR: Loading CA certificate from {} failed"), config.caFile) << "\n";
+         std::cerr << formatText(gettext("ERROR: Loading CA certificate from {} failed!"), config.caFile) << "\n";
          return -1;
       }
    }
@@ -317,7 +317,7 @@ int quicClientHandshake(const int sd, const QuicTlsConfig& config)
       const int loadedCAs = gnutls_certificate_set_x509_system_trust(credentials.get());
       if(loadedCAs < 0) {
          // TRANSLATORS: Error message when system CA certificates fail to load. {} is the GnuTLS error string.
-         std::cerr << formatText(gettext("ERROR: Loading system CA certificates failed: {}"),
+         std::cerr << formatText(gettext("ERROR: Loading system CA certificates failed: {}!"),
                                  safeGnutlsStrerror(loadedCAs)) << "\n";
          return loadedCAs;
       }
@@ -329,7 +329,7 @@ int quicClientHandshake(const int sd, const QuicTlsConfig& config)
                                                    GNUTLS_X509_FMT_PEM);
       if(error < 0) {
          // TRANSLATORS: Error message when TLS client certificate/key fails to load. Placeholders: {} 1: cert path, 2: key path, 3: GnuTLS error string.
-         std::cerr << formatText(gettext("ERROR: Loading client certificate from {} and key from {} failed: {}"),
+         std::cerr << formatText(gettext("ERROR: Loading client certificate from {} and key from {} failed: {}!"),
                                  config.certFile, config.keyFile, safeGnutlsStrerror(error)) << "\n";
          return error;
       }
@@ -342,7 +342,7 @@ int quicClientHandshake(const int sd, const QuicTlsConfig& config)
                        GNUTLS_NO_END_OF_EARLY_DATA);
    if(error < 0) {
       // TRANSLATORS: Error message when TLS setup fails. {} is the GnuTLS error string.
-      std::cerr << formatText(gettext("ERROR: TLS setup failed: {}"), safeGnutlsStrerror(error)) << "\n";
+      std::cerr << formatText(gettext("ERROR: TLS setup failed: {}!"), safeGnutlsStrerror(error)) << "\n";
       return error;
    }
    SessionPtr session(rawSession);
@@ -378,7 +378,7 @@ int quicClientHandshake(const int sd, const QuicTlsConfig& config)
 
    if(error != 0) {
       // TRANSLATORS: Error message when TLS setup fails. {} is the GnuTLS error string.
-      std::cerr << formatText(gettext("ERROR: TLS setup failed: {}"), safeGnutlsStrerror(error)) << "\n";
+      std::cerr << formatText(gettext("ERROR: TLS setup failed: {}!"), safeGnutlsStrerror(error)) << "\n";
       if(error < 0) {
          logQuicConnectionClose(sd, true);
       }

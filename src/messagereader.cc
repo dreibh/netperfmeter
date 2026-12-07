@@ -657,7 +657,7 @@ ssize_t MessageReader::receiveMessage(const int  sd,
                                      socket->RemoteAddressIsValid ? &socket->RemoteAddress.sa : nullptr);
                LOG_WARNING
                // TRANSLATORS: Warning when TLV message boundary does not align with SCTP message boundary. Placeholders: {} 1: protocol name, 2: socket descriptor, 3: remote endpoint.
-               stdlog << formatText(gettext("TLV message end does not match with SCTP message end in message on {} socket {} from {}!"),
+               stdlog << formatText(gettext("TLV message end does not match SCTP message end in message on {} socket {} from {}!"),
                                     getProtocolName(socket->Protocol),
                                     socket->SocketDescriptor,
                                     peerStr) << "\n";
@@ -688,7 +688,7 @@ ssize_t MessageReader::receiveMessage(const int  sd,
                                      socket->RemoteAddressIsValid ? &socket->RemoteAddress.sa : nullptr);
                LOG_WARNING
                // TRANSLATORS: Warning when TLV message boundary does not align with SCTP message boundary. Placeholders: {} 1: protocol name, 2: socket descriptor, 3: remote endpoint.
-               stdlog << formatText(gettext("TLV message end does not match with SCTP message end in message on {} socket {} from {}!"),
+               stdlog << formatText(gettext("TLV message end does not match SCTP message end in message on {} socket {} from {}!"),
                                     getProtocolName(socket->Protocol),
                                     socket->SocketDescriptor,
                                     peerStr) << "\n";
