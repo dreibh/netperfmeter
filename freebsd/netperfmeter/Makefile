@@ -34,6 +34,7 @@ SHEBANG_FILES=	src/netperfmeter-module-loader \
 MAKE_ENV=	OMP_NUM_THREADS=1
 
 OPTIONS_DEFINE=			ICONS \
+				NLS \
 				PLOT_PROGRAMS \
 				EXAMPLE_SCRIPTS \
 				EXAMPLE_RESULTS
@@ -54,6 +55,9 @@ ICONS_BUILD_DEPENDS=		gm:graphics/GraphicsMagick \
 				pdf2svg:graphics/pdf2svg
 ICONS_USES=			ghostscript:build
 ICONS_CMAKE_BOOL=		WITH_ICONS
+
+NLS_USES=			gettext-runtime gettext-tools
+NLS_CMAKE_BOOL=			WITH_I18N
 
 PLOT_PROGRAMS_RUN_DEPENDS=	R-cran-data.table>0:devel/R-cran-data.table \
 				R-cran-dplyr>0:math/R-cran-dplyr \
