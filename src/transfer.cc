@@ -240,7 +240,11 @@ static ssize_t sendNetPerfMeterData(Flow*                    flow,
 
                sent = ext_sendmsg(sd, &msg, 0);
                if((sent < 0) &&
-                  ((errno == EINVAL) || (errno == ENOPROTOOPT) || (errno == EOPNOTSUPP)) &&
+                  ((errno == EINVAL) || (errno == ENOPROTOOPT) || (errno == EOPNOTSUPP)
+#if defined(__GNU__)
+                   || (errno == EPERM) || (errno == EACCES)
+#endif
+                  ) &&
                   (msg.msg_controllen > 0)) {
                   static bool warnedCmsgUnsupported = false;
                   if(!warnedCmsgUnsupported) {
@@ -253,6 +257,10 @@ static ssize_t sendNetPerfMeterData(Flow*                    flow,
                   }
                   msg.msg_control    = nullptr;
                   msg.msg_controllen = 0;
+                  sent = ext_sendmsg(sd, &msg, 0);
+               }
+               if((sent < 0) && (errno == EINVAL) && isNativeIPv6 && (dst.in6.sin6_flowinfo != 0)) {
+                  dst.in6.sin6_flowinfo = 0;
                   sent = ext_sendmsg(sd, &msg, 0);
                }
             }

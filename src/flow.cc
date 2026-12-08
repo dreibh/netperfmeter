@@ -627,7 +627,11 @@ bool setTrafficClass(const int sd, const int protocol, const uint8_t trafficClas
             LOG_END
             return true;
          }
-         if(savedErrno == EOPNOTSUPP) {
+         if((savedErrno == EOPNOTSUPP) || (savedErrno == ENOPROTOOPT)
+#if defined(__GNU__)
+            || (savedErrno == EPERM) || (savedErrno == EACCES)
+#endif
+           ) {
             LOG_WARNING
             // TRANSLATORS: Warning when setsockopt(IP_TOS) is unsupported on socket. Placeholders: {:02x} 1: hex TC value, {} 2: protocol name, 3: socket fd, 4: strerror() message.
             stdlog << formatText(gettext("Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on {} socket {}: {}!"),
@@ -659,7 +663,11 @@ bool setTrafficClass(const int sd, const int protocol, const uint8_t trafficClas
                                  static_cast<unsigned int>(tc), protoName, sd, strerror(errno)) << "\n";
             LOG_END
          }
-         else if(errno == EOPNOTSUPP) {
+         else if((errno == EOPNOTSUPP) || (errno == ENOPROTOOPT)
+#if defined(__GNU__)
+                 || (errno == EPERM) || (errno == EACCES)
+#endif
+                ) {
             LOG_WARNING
             // TRANSLATORS: Warning when setsockopt(IPV6_TCLASS) is unsupported on socket. Placeholders: {:02x} 1: hex TC value, {} 2: protocol name, 3: socket fd, 4: strerror() message.
             stdlog << formatText(gettext("Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on {} socket {}: {}!"),
@@ -688,7 +696,11 @@ bool setTrafficClass(const int sd, const int protocol, const uint8_t trafficClas
       socklen_t v6onlyLen = sizeof(v6only);
       if((ext_getsockopt(sd, IPPROTO_IPV6, IPV6_V6ONLY, &v6only, &v6onlyLen) == 0) && (v6only == 0)) {
          if(ext_setsockopt(sd, IPPROTO_IP, IP_TOS, &tc, sizeof(tc)) < 0) {
-            if((errno != ENOPROTOOPT) && (errno != EINVAL) && (errno != EAFNOSUPPORT) && (errno != EOPNOTSUPP)) {
+            if((errno != ENOPROTOOPT) && (errno != EINVAL) && (errno != EAFNOSUPPORT) && (errno != EOPNOTSUPP)
+#if defined(__GNU__)
+               && (errno != EPERM) && (errno != EACCES)
+#endif
+              ) {
                LOG_WARNING
                // TRANSLATORS: Warning when setting IP_TOS on a dual-stack IPv6 socket fails. Placeholders: {:02x} 1: hex TC value, {} 2: protocol name, 3: socket fd, 4: strerror() message.
                stdlog << formatText(gettext("Unable to configure IPv4 Traffic Class 0x{:02x} (IP_TOS option) on dual-stack {} socket {}: {}!"),
