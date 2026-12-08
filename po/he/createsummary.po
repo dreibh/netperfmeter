@@ -1,0 +1,159 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2026 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 15:05+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Hebrew\n"
+"Language: he\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n == 1) ? 0 : ((n == 2) ? 1 : ((n > 10 && n % 10 == 0) ? 2 : 3));\n"
+
+msgid "Skipping entry {}"
+msgstr "מדלג על הרשומה {}"
+
+msgid "ERROR: File \"{}\", line {} - Object name expected for \"scalar\"!"
+msgstr "שגיאה: קובץ \"{}\", שורה {} - נדרש שם עצם עבור \"scalar\"!"
+
+msgid "ERROR: File \"{}\", line {} - Statistics name expected for \"scalar\"!"
+msgstr "שגיאה: קובץ \"{}\", שורה {} - נדרש שם סטטיסטיקה עבור \"scalar\"!"
+
+msgid "ERROR: File \"{}\", line {} - Value expected!"
+msgstr "שגיאה: קובץ \"{}\", שורה {} - נדרש ערך!"
+
+msgid "ERROR: File \"{}\", line {} - \"field\" without \"statistic\"!"
+msgstr "שגיאה: קובץ \"{}\", שורה {} - מופיע \"field\" ללא \"statistic\"!"
+
+msgid "ERROR: File \"{}\", line {} - Statistics name expected for \"statistic\"!"
+msgstr "שגיאה: קובץ \"{}\", שורה {} - נדרש שם סטטיסטיקה עבור \"statistic\"!"
+
+msgid "ERROR: File \"{}\", line {} - Object name expected for \"statistic\"!"
+msgstr "שגיאה: קובץ \"{}\", שורה {} - נדרש שם עצם עבור \"statistic\"!"
+
+msgid "NOTE: {}:{} - Ignoring line \"{}\""
+msgstr "הערה: {}:{} - מתעלם מהשורה \"{}\""
+
+msgid "{} lines"
+msgstr "{} שורות"
+
+msgid "Statistics \"{}\" ..."
+msgstr "סטטיסטיקה \"{}\" ..."
+
+msgid "Wrote {} lines into {} files"
+msgstr "נכתבו {} שורות אל {} קבצים"
+
+msgid "LTR"
+msgstr "RTL"
+
+msgid "Usage:"
+msgstr "שימוש:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "למידע נוסף, עיינו בדף המדריך של {0}, קראו את התיעוד בכתובת {1}, בחנו את קוד המקור בכתובת {2}, או התייעצו עם מודל השפה הגדול (LLM) המועדף עליכם."
+
+msgid "ERROR: Invalid output format \"{}\"!"
+msgstr "שגיאה: תסדיר פלט לא חוקי \"{}\"!"
+
+msgid "Allowed formats: plain, bz2, gzip, xz, lzma, zstd"
+msgstr "תסדירים מותרים: plain, bz2, gzip, xz, lzma, zstd"
+
+msgid "ERROR: Compression level {} is invalid for format {}!"
+msgstr "שגיאה: רמת הדחיסה {} אינה חוקית עבור התסדיר {}!"
+
+msgid "Compression level for Plain format must be 0."
+msgstr "רמת הדחיסה עבור התסדיר Plain חייבת להיות 0."
+
+msgid "Allowed range: {} to {}"
+msgstr "טווח מותר: {} עד {}"
+
+msgid "ERROR: Invalid quotation in variable names string!"
+msgstr "שגיאה: מירכאות לא תקינות במחרוזת שמות המשתנים!"
+
+msgid "ERROR: Invalid option {}!"
+msgstr "שגיאה: אפשרות לא חוקית {}!"
+
+msgid "Interactive Mode"
+msgstr "מצב אינטראקטיבי"
+
+msgid "on"
+msgstr "פעיל"
+
+msgid "off"
+msgstr "כבוי"
+
+msgid "Output Format"
+msgstr "תסדיר פלט"
+
+msgid "Compression Level"
+msgstr "רמת דחיסה"
+
+msgid "Separator"
+msgstr "מפריד"
+
+msgid "Line Numbers"
+msgstr "מספרי שורות"
+
+msgid "Scalar Splitting"
+msgstr "פיצול סקלרי"
+
+msgid "Processing input ..."
+msgstr "מעבד קלט ..."
+
+msgid "ERROR: Invalid quotation in variable values string!"
+msgstr "שגיאה: מירכאות לא תקינות במחרוזת ערכי המשתנים!"
+
+msgid "ERROR: No values given (parameter --values=...)!"
+msgstr "שגיאה: לא סופקו ערכים (הפרמטר --values=...)!"
+
+msgid " => see logfile {}"
+msgstr " => ראו קובץ יומן {}"
+
+msgid "Removing status file; restart simulation to re-create this run!"
+msgstr "מסיר את קובץ המצב; הפעילו מחדש את הסימולציה כדי ליצור מחדש הרצה זו!"
+
+msgid "ERROR: Invalid command \"{}\"!"
+msgstr "שגיאה: פקודה לא חוקית \"{}\"!"
+
+msgid "Examples:"
+msgstr "דוגמאות:"
+
+msgid "ERROR: Not all scalar files have been read -> aborting!"
+msgstr "שגיאה: לא כל הקבצים הסקלריים נקראו -> מבטל!"
+
+msgid "WARNING: Not all scalar files have been read -> continuing!"
+msgstr "אזהרה: לא כל הקבצים הסקלריים נקראו -> ממשיך!"
+
+msgid "Writing scalar files ..."
+msgstr "כותב קבצים סקלריים ..."

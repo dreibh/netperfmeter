@@ -1,0 +1,1095 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2026 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 15:28+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Unable to create file {}: {}!"
+msgstr "¡No se puede crear el archivo {}: {}!"
+
+msgid "Received unexpected message type ${:02x} on {} socket {}!"
+msgstr "¡Se recibió un tipo de mensaje inesperado ${:02x} en el socket {} {}!"
+
+msgid "Received malformed NETPERFMETER_RESULTS message!"
+msgstr "¡Se recibió un mensaje NETPERFMETER_RESULTS mal formado!"
+
+msgid "Unable to write results to file {}: {}!"
+msgstr "¡No se pueden escribir los resultados en el archivo {}: {}!"
+
+msgid "No results received for file {} from {} socket {}!"
+msgstr "¡No se recibieron resultados para el archivo {} desde el socket {} {}!"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_RESULTS [{}] on {} socket {} from {}!"
+msgstr "¡Tiempo de espera agotado ({} ms) esperando NETPERFMETER_RESULTS [{}] en el socket {} {} desde {}!"
+
+msgid "Unable to download results from {} socket {}: {}!"
+msgstr "¡No se pueden descargar los resultados desde el socket {} {}: {}!"
+
+msgid "ERROR: Failed to transform downloaded BZip2 file <{}> to target format: {}!"
+msgstr "ERROR: ¡Fallo al convertir el archivo BZip2 descargado <{}> al formato de destino: {}!"
+
+msgid "Downloading results [{}] from {} socket {}"
+msgstr "Descargando resultados [{}] desde el socket {} {}"
+
+msgid "Sending message failed on {} socket {}: {}!"
+msgstr "¡Falló el envío del mensaje en el socket {} {}: {}!"
+
+msgid "Receiving message failed on {} socket {}: {}!"
+msgstr "¡Falló la recepción del mensaje en el socket {} {}: {}!"
+
+msgid "Unable to create config file {}: {}!"
+msgstr "¡No se puede crear el archivo de configuración {}: {}!"
+
+msgid "Starting measurement ${:x} on {} socket {} ..."
+msgstr "Iniciando la medición ${:x} en el socket {} {} ..."
+
+msgid "ERROR: Failed to finish vector file <{}>: {}!"
+msgstr "ERROR: ¡Fallo al finalizar el archivo de vectores <{}>: {}!"
+
+msgid "Stopping measurement on {} socket {} ..."
+msgstr "Deteniendo la medición en el socket {} {} ..."
+
+msgid "Downloading vector results [{}] from {} socket {}"
+msgstr "Descargando resultados vectoriales [{}] desde el socket {} {}"
+
+msgid "Downloading scalar results [{}] from {} socket {}"
+msgstr "Descargando resultados escalares [{}] desde el socket {} {}"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_ACKNOWLEDGE on {} socket {} from {}!"
+msgstr "¡Tiempo de espera agotado ({} ms) esperando NETPERFMETER_ACKNOWLEDGE en el socket {} {} desde {}!"
+
+msgid "Received message type ${:02x} instead of NETPERFMETER_ACKNOWLEDGE on {} socket {}!"
+msgstr "¡Se recibió el tipo de mensaje ${:02x} en lugar de NETPERFMETER_ACKNOWLEDGE en el socket {} {}!"
+
+msgid "Received NETPERFMETER_ACKNOWLEDGE for wrong measurement/flow/stream on {} socket {}!"
+msgstr "¡Se recibió NETPERFMETER_ACKNOWLEDGE para una medición/flujo/secuencia incorrectos en el socket {} {}!"
+
+msgid "Uploading results on {} socket {} ..."
+msgstr "Subiendo resultados en el socket {} {} ..."
+
+msgid "Unable to read results from {}: {}!"
+msgstr "¡No se pueden leer los resultados desde {}: {}!"
+
+msgid "Timeout ({} ms) uploading results on {} socket {} to {}!"
+msgstr "¡Tiempo de espera agotado ({} ms) al subir los resultados en el socket {} {} hacia {}!"
+
+msgid "Unable to upload results on {} socket {}: {}!"
+msgstr "¡No se pueden subir los resultados en el socket {} {}: {}!"
+
+msgid "Received malformed NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "¡Se recibió un mensaje de control NETPERFMETER_ADD_FLOW mal formado en el socket {} {} desde {}!"
+
+msgid "Too few start/stop entries in NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "¡Muy pocas entradas de inicio/parada en el mensaje de control NETPERFMETER_ADD_FLOW en el socket {} {} desde {}!"
+
+msgid "NETPERFMETER_ADD_FLOW tried to add already-existing flow on {} socket {}!"
+msgstr "¡NETPERFMETER_ADD_FLOW intentó añadir un flujo ya existente en el socket {} {}!"
+
+msgid "Received malformed NETPERFMETER_REMOVE_FLOW control message on {} socket {} from {}!"
+msgstr "¡Se recibió un mensaje de control NETPERFMETER_REMOVE_FLOW mal formado en el socket {} {} desde {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW tried to remove non-existent flow on {} socket {}!"
+msgstr "¡NETPERFMETER_REMOVE_FLOW intentó eliminar un flujo inexistente en el socket {} {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW received while measurement is still running on {} socket {} from {}!"
+msgstr "¡Se recibió NETPERFMETER_REMOVE_FLOW mientras la medición aún está en curso en el socket {} {} desde {}!"
+
+msgid "Received malformed NETPERFMETER_START control message on {} socket {} from {}!"
+msgstr "¡Se recibió un mensaje de control NETPERFMETER_START mal formado en el socket {} {} desde {}!"
+
+msgid "Received malformed NETPERFMETER_STOP control message on {} socket {} from {}!"
+msgstr "¡Se recibió un mensaje de control NETPERFMETER_STOP mal formado en el socket {} {} desde {}!"
+
+msgid "Stopping measurement ${:x} on {} socket {} ..."
+msgstr "Deteniendo la medición ${:x} en el socket {} {} ..."
+
+msgid "ERROR: Failed to finish measurement output files: {}!"
+msgstr "ERROR: ¡Fallo al finalizar los archivos de salida de la medición: {}!"
+
+msgid "Control connection is broken on {} socket {} from {}!"
+msgstr "¡La conexión de control está interrumpida en el socket {} {} desde {}!"
+
+msgid "Truncated or unrecognised control message on {} socket {} from {}!"
+msgstr "¡Mensaje de control truncado o no reconocido en el socket {} {} desde {}!"
+
+msgid "End of input on {} control socket {} from {}."
+msgstr "Fin de entrada en el socket de control {} {} desde {}."
+
+msgid "Received malformed control message on {} socket {} from {}: expected length {}, but received length {}!"
+msgstr "¡Se recibió un mensaje de control mal formado en el socket {} {} desde {}: longitud esperada {}, pero longitud recibida {}!"
+
+msgid "Received invalid control message of type ${:02x} on {} socket {} from {}!"
+msgstr "¡Se recibió un mensaje de control no válido de tipo ${:02x} en el socket {} {} desde {}!"
+
+msgid "NETPERFMETER_IDENTIFY_FLOW message for unknown flow on {} socket {} from {}!"
+msgstr "¡Mensaje NETPERFMETER_IDENTIFY_FLOW para un flujo desconocido en el socket {} {} desde {}!"
+
+msgid "Unable to open /proc/stat!"
+msgstr "¡No se puede abrir /proc/stat!"
+
+msgid "mach_host_self() failed!"
+msgstr "¡Falló mach_host_self()!"
+
+msgid "host_info() failed with error code {}!"
+msgstr "¡Falló host_info() con el código de error {}!"
+
+msgid "Unable to read from /proc/stat!"
+msgstr "¡No se puede leer desde /proc/stat!"
+
+msgid "Bad input format in /proc/stat!"
+msgstr "¡Formato de entrada incorrecto en /proc/stat!"
+
+msgid "Unable to obtain kern.cp_times!"
+msgstr "¡No se puede obtener kern.cp_times!"
+
+msgid "Unable to obtain per-core KERN_CPTIME2 for core {}!"
+msgstr "¡No se puede obtener KERN_CPTIME2 por núcleo para el núcleo {}!"
+
+msgid "Unable to open kstat!"
+msgstr "¡No se puede abrir kstat!"
+
+msgid "host_processor_info() failed with error code {}!"
+msgstr "¡Falló host_processor_info() con el código de error {}!"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Duration"
+msgstr "Duración"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "Bytes"
+msgstr "Bytes"
+
+msgid "{} B"
+msgstr "{} B"
+
+msgid "{} B/s"
+msgstr "{} B/s"
+
+msgid "Bits"
+msgstr "Bits"
+
+msgid "{} bit"
+msgstr "{} bit"
+
+msgid "{} bit/s"
+msgstr "{} bit/s"
+
+msgid "Packets"
+msgstr "Paquetes"
+
+msgid "{} packets"
+msgstr "{} paquetes"
+
+msgid "{} packets/s"
+msgstr "{} paquetes/s"
+
+msgid "Frames"
+msgstr "Tramas"
+
+msgid "{} frames"
+msgstr "{} tramas"
+
+msgid "{} frames/s"
+msgstr "{} tramas/s"
+
+msgid "{} -> {}"
+msgstr "{} -> {}"
+
+msgid "Transmission:"
+msgstr "Transmisión:"
+
+msgid "Reception:"
+msgstr "Recepción:"
+
+msgid "Loss:"
+msgstr "Pérdidas:"
+
+msgid "+ {} Flow (Flow #{} \"{}\" of Measurement ${:x}):"
+msgstr "+ Flujo {} (Flujo #{} \"{}\" de la medición ${:x}):"
+
+msgid "+ {} Flow (of Measurement ${:x}):"
+msgstr "+ Flujo {} (de la medición ${:x}):"
+
+msgid "Stream #{} (Flow ID #{} \"{}\" of Measurement ${:x}):"
+msgstr "Secuencia #{} (ID de flujo #{} \"{}\" de la medición ${:x}):"
+
+msgid "Unable to configure send timeout (SO_SNDTIMEO option) on SCTP socket {}: {}!"
+msgstr "¡No se puede configurar el tiempo límite de envío (opción SO_SNDTIMEO) en el socket SCTP {}: {}!"
+
+msgid "Schedule is more than 10s behind clock time! Check on/off parameters!"
+msgstr "¡La planificación lleva más de 10 s de retraso respecto al reloj! ¡Compruebe los parámetros de activación/desactivación (on/off)!"
+
+msgid "Unable to determine address family of {} socket {}: {}!"
+msgstr "¡No se puede determinar la familia de direcciones del socket {} {}: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on {} socket {}: {}!"
+msgstr "¡No se puede configurar la clase de tráfico 0x{:02x} (opción IPV6_TCLASS) en el socket {} {}: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on {} socket {}: {}!"
+msgstr "¡No se puede configurar la clase de tráfico 0x{:02x} (opción IP_TOS) en el socket {} {}: {}!"
+
+msgid "IP_TOS socket option is not supported on this platform!"
+msgstr "¡La opción de socket IP_TOS no está soportada en esta plataforma!"
+
+msgid "IPV6_TCLASS socket option is not supported on this platform!"
+msgstr "¡La opción de socket IPV6_TCLASS no está soportada en esta plataforma!"
+
+msgid "Unable to configure IPv4 Traffic Class 0x{:02x} (IP_TOS option) on dual-stack {} socket {}: {}!"
+msgstr "¡No se puede configurar la clase de tráfico IPv4 0x{:02x} (opción IP_TOS) en el socket {} de doble pila {}: {}!"
+
+msgid "IPv6 Flow Label ignored on non-IPv6 {} socket {}!"
+msgstr "¡Se ignoró la etiqueta de flujo IPv6 en el socket {} no IPv6 {}!"
+
+msgid "IPv6 Flow Label ignored for IPv4 peer on {} socket {}!"
+msgstr "¡Se ignoró la etiqueta de flujo IPv6 para un par IPv4 en el socket {} {}!"
+
+msgid "Unable to enable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "¡No se puede activar IPV6_AUTOFLOWLABEL en el socket {} {}: {}!"
+
+msgid "IPV6_AUTOFLOWLABEL is not supported on this platform!"
+msgstr "¡IPV6_AUTOFLOWLABEL no está soportado en esta plataforma!"
+
+msgid "Unable to enable IPv6 Flow Label reflection on {} socket {}: {}!"
+msgstr "¡No se puede activar la reflexión de etiqueta de flujo IPv6 en el socket {} {}: {}!"
+
+msgid "IPv6 Flow Label reflection is not supported on this platform!"
+msgstr "¡La reflexión de etiqueta de flujo IPv6 no está soportada en esta plataforma!"
+
+msgid "Unable to disable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "¡No se puede desactivar IPV6_AUTOFLOWLABEL en el socket {} {}: {}!"
+
+msgid "Custom IPv6 Flow Label 0x{:05x} cannot be applied to accepted {} socket {} on this OS!"
+msgstr "¡La etiqueta de flujo IPv6 personalizada 0x{:05x} no se puede aplicar al socket {} aceptado {} en este sistema operativo!"
+
+msgid "Unable to enable IPV6_FLOWINFO_SEND on {} socket {}: {}!"
+msgstr "¡No se puede activar IPV6_FLOWINFO_SEND en el socket {} {}: {}!"
+
+msgid "Unable to acquire IPv6 Flow Label 0x{:05x} (IPV6_FLOWLABEL_MGR) on {} socket {}: {}!"
+msgstr "¡No se puede adquirir la etiqueta de flujo IPv6 0x{:05x} (IPV6_FLOWLABEL_MGR) en el socket {} {}: {}!"
+
+msgid "IPv6 Flow Label configuration is not supported on this platform ({} socket {})!"
+msgstr "¡La configuración de etiqueta de flujo IPv6 no está soportada en esta plataforma (socket {} {})!"
+
+msgid "Unable to disable SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "¡No se puede desactivar SO_KEEPALIVE en el socket {} {}: {}!"
+
+msgid "Unable to set SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "¡No se puede establecer SO_KEEPALIVE en el socket {} {}: {}!"
+
+msgid "TCP keep-alive uses whole seconds; rounding {} ms on {} socket {}!"
+msgstr "¡El keep-alive de TCP usa segundos enteros; redondeando {} ms en el socket {} {}!"
+
+msgid "Unable to set TCP_KEEPIDLE on {} socket {}: {}!"
+msgstr "¡No se puede establecer TCP_KEEPIDLE en el socket {} {}: {}!"
+
+msgid "Unable to set TCP_KEEPALIVE on {} socket {}: {}!"
+msgstr "¡No se puede establecer TCP_KEEPALIVE en el socket {} {}: {}!"
+
+msgid "TCP_KEEPIDLE option is not supported on this platform ({} socket {}); using system default."
+msgstr "La opción TCP_KEEPIDLE no está soportada en esta plataforma (socket {} {}); usando el valor predeterminado del sistema."
+
+msgid "Unable to set TCP_KEEPINTVL on {} socket {}: {}!"
+msgstr "¡No se puede establecer TCP_KEEPINTVL en el socket {} {}: {}!"
+
+msgid "TCP_KEEPINTVL option is not supported on this platform ({} socket {}); using system default."
+msgstr "La opción TCP_KEEPINTVL no está soportada en esta plataforma (socket {} {}); usando el valor predeterminado del sistema."
+
+msgid "TCP_KEEPIDLE/TCP_KEEPINTVL options are not supported on this platform ({} socket {}); using system defaults."
+msgstr "Las opciones TCP_KEEPIDLE/TCP_KEEPINTVL no están soportadas en esta plataforma (socket {} {}); usando los valores predeterminados del sistema."
+
+msgid "Unable to set TCP_KEEPCNT on {} socket {}: {}!"
+msgstr "¡No se puede establecer TCP_KEEPCNT en el socket {} {}: {}!"
+
+msgid "TCP_KEEPCNT option is not supported on this platform ({} socket {}); using system default."
+msgstr "La opción TCP_KEEPCNT no está soportada en esta plataforma (socket {} {}); usando el valor predeterminado del sistema."
+
+msgid "Unable to configure heartbeats (SCTP_PEER_ADDR_PARAMS option) on SCTP socket {}: {}!"
+msgstr "¡No se pueden configurar los latidos (opción SCTP_PEER_ADDR_PARAMS) en el socket SCTP {}: {}!"
+
+msgid "Unable to configure retransmissions (SCTP_ASSOCINFO option) on SCTP socket {}: {}!"
+msgstr "¡No se pueden configurar las retransmisiones (opción SCTP_ASSOCINFO) en el socket SCTP {}: {}!"
+
+msgid "Unable to configure Nagle algorithm (TCP_NODELAY option) on {} socket {}: {}!"
+msgstr "¡No se puede configurar el algoritmo de Nagle (opción TCP_NODELAY) en el socket {} {}: {}!"
+
+msgid "Unable to configure congestion control {} (TCP_CONGESTION option) on {} socket {}: {}!"
+msgstr "¡No se puede configurar el control de congestión {} (opción TCP_CONGESTION) en el socket {} {}: {}!"
+
+msgid "Congestion control configuration to {} is not supported by {} socket {}!":
+msgstr "¡La configuración del control de congestión en {} no está soportada por el socket {} {}!"
+
+msgid "hbassocmaxrtx is not applicable to {} socket {}!"
+msgstr "¡hbassocmaxrtx no es aplicable al socket {} {}!"
+
+msgid "Unable to configure Nagle algorithm (SCTP_NODELAY option) on SCTP socket {}: {}!"
+msgstr "¡No se puede configurar el algoritmo de Nagle (opción SCTP_NODELAY) en el socket SCTP {}: {}!"
+
+msgid "Unable to configure CMT usage (SCTP_CMT_ON_OFF option) on SCTP socket {}: {}!"
+msgstr "¡No se puede configurar el uso de CMT (opción SCTP_CMT_ON_OFF) en el socket SCTP {}: {}!"
+
+msgid "CMT usage on SCTP socket {} configured, but not supported by this system!"
+msgstr "¡Se configuró el uso de CMT en el socket SCTP {}, pero este sistema no lo soporta!"
+
+msgid "Unable to configure CCID {} (DCCP_SOCKOPT_CCID option) on DCCP socket {}: {}!"
+msgstr "¡No se puede configurar el CCID {} (opción DCCP_SOCKOPT_CCID) en el socket DCCP {}: {}!"
+
+msgid "Unable to configure DCCP service code {} (DCCP_SOCKOPT_SERVICE option) on DCCP socket {}: {}!"
+msgstr "¡No se puede configurar el código de servicio DCCP {} (opción DCCP_SOCKOPT_SERVICE) en el socket DCCP {}: {}!"
+
+msgid "Unable to configure DCCP TX queue length {} (DCCP_SOCKOPT_QPOLICY_TXQLEN option) on DCCP socket {}: {}!"
+msgstr "¡No se puede configurar la longitud de cola de envío DCCP {} (opción DCCP_SOCKOPT_QPOLICY_TXQLEN) en el socket DCCP {}: {}!"
+
+msgid "Unable to obtain configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "¡No se puede obtener la configuración (opción QUIC_SOCKOPT_CONFIG) en el socket QUIC {}: {}!"
+
+msgid "Invalid congestion control {} for QUIC requested on QUIC socket {}!"
+msgstr "¡Se solicitó un control de congestión {} no válido para QUIC en el socket QUIC {}!"
+
+msgid "QUIC keep-alive minimum probe interval is 5000 ms; clamping {} ms on QUIC socket {}!"
+msgstr "¡El intervalo mínimo de sondeo keep-alive de QUIC es de 5000 ms; ajustando {} ms en el socket QUIC {}!"
+
+msgid "Unable to set configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "¡No se puede establecer la configuración (opción QUIC_SOCKOPT_CONFIG) en el socket QUIC {}: {}!"
+
+msgid "Unable to configure QUIC idle timeout on QUIC socket {}: {}!"
+msgstr "¡No se puede configurar el tiempo límite de inactividad de QUIC en el socket QUIC {}: {}!"
+
+msgid "Heartbeat/keep-alive options are not supported for {} socket {}!"
+msgstr "¡Las opciones de latidos/keep-alive no están soportadas para el socket {} {}!"
+
+msgid "FlowManager:"
+msgstr "Gestor de flujos:"
+
+msgid "ERROR: Failed to prepare output files for measurement ${:x}: {}!"
+msgstr "ERROR: ¡Fallo al preparar los archivos de salida para la medición ${:x}: {}!"
+
+msgid "ERROR: Failed to prepare measurement ${:x}: {}!"
+msgstr "ERROR: ¡Fallo al preparar la medición ${:x}: {}!"
+
+msgid "Prepared measurement ${:x} on {} socket {}:"
+msgstr "Medición ${:x} preparada en el socket {} {}:"
+
+msgid "Stopped measurement ${:x} on {} socket {}"
+msgstr "Medición ${:x} detenida en el socket {} {}"
+
+msgid "Measurements:"
+msgstr "Mediciones:"
+
+msgid "Closing disconnected {} socket {} from {}!"
+msgstr "¡Cerrando el socket {} desconectado {} desde {}!"
+
+msgid "Shutdown of still unidentified incoming connection on {} socket {} from {}!"
+msgstr "¡Cierre de conexión entrante aún sin identificar en el socket {} {} desde {}!"
+
+msgid "Unable to configure send buffer size {} (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "¡No se puede configurar el tamaño del búfer de envío {} (opción SO_SNDBUF) en el socket {} {}: {}!"
+
+msgid "Unable to obtain send buffer size (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "¡No se puede obtener el tamaño del búfer de envío (opción SO_SNDBUF) en el socket {} {}: {}!"
+
+msgid "Actual send buffer size {} < configured send buffer size {} on {} socket {}!"
+msgstr "¡El tamaño real del búfer de envío {} < tamaño configurado {} en el socket {} {}!"
+
+msgid "Unable to configure receive buffer size {} (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "¡No se puede configurar el tamaño del búfer de recepción {} (opción SO_RCVBUF) en el socket {} {}: {}!"
+
+msgid "Unable to obtain receive buffer size (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "¡No se puede obtener el tamaño del búfer de recepción (opción SO_RCVBUF) en el socket {} {}: {}!"
+
+msgid "Actual receive buffer size {} < configured receive buffer size {} on {} socket {}!"
+msgstr "¡El tamaño real del búfer de recepción {} < tamaño configurado {} en el socket {} {}!"
+
+msgid "Unable to configure socket reuse (SO_REUSEADDR option) on {} socket {}: {}!"
+msgstr "¡No se puede configurar la reutilización del socket (opción SO_REUSEADDR) en el socket {} {}: {}!"
+
+msgid "{:1.6f} (constant)"
+msgstr "{:1.6f} (constante)"
+
+msgid "mean={:1.6f} (neg. exp.)"
+msgstr "media={:1.6f} (exp. neg.)"
+
+msgid "interval=[{:1.6f}, {:1.6f}) (uniform)"
+msgstr "intervalo=[{:1.6f}, {:1.6f}) (uniforme)"
+
+msgid "location={:1.6f}, shape={:1.6f} (pareto)"
+msgstr "ubicación={:1.6f}, forma={:1.6f} (Pareto)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (normal)"
+msgstr "media={:1.6f}, desv. est.={:1.6f} (normal)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (truncated normal)"
+msgstr "media={:1.6f}, desv. est.={:1.6f} (normal truncada)"
+
+msgid "unknown?!"
+msgstr "¡¿desconocido?!"
+
+msgid "Receive Buffer Size"
+msgstr "Tamaño del búfer de recepción"
+
+msgid "Send Buffer Size"
+msgstr "Tamaño del búfer de envío"
+
+msgid "Max. Message Size"
+msgstr "Tamaño máx. de mensaje"
+
+msgid "Defragment Timeout"
+msgstr "Tiempo límite de desfragmentación"
+
+msgid "{} ms"
+msgstr "{} ms"
+
+msgid "Outbound Frame Rate"
+msgstr "Tasa de tramas salientes"
+
+msgid "Outbound Frame Size"
+msgstr "Tamaño de trama saliente"
+
+msgid "Inbound Frame Rate"
+msgstr "Tasa de tramas entrantes"
+
+msgid "Inbound Frame Size"
+msgstr "Tamaño de trama entrante"
+
+msgid "Ordered Mode"
+msgstr "Modo ordenado"
+
+msgid "{:1.3f}%"
+msgstr "{:1.3f}%"
+
+msgid "Reliable Mode"
+msgstr "Modo fiable"
+
+msgid "unlimited"
+msgstr "ilimitado"
+
+msgid "{} trials"
+msgstr "{} intentos"
+
+msgid "Retransmissions"
+msgstr "Retransmisiones"
+
+msgid "On/Off"
+msgstr "Activo/Inactivo"
+
+msgid "🟢on"
+msgstr "🟢activo"
+
+msgid "🔴off"
+msgstr "🔴inactivo"
+
+msgid "Repeat On/Off"
+msgstr "Repetir activo/inactivo"
+
+msgid "yes"
+msgstr "sí"
+
+msgid "no"
+msgstr "no"
+
+msgid "Error on Abort"
+msgstr "Error al abortar"
+
+msgid "No Delay"
+msgstr "Sin retardo (No Delay)"
+
+msgid "Congestion Control"
+msgstr "Control de congestión"
+
+msgid "(off)"
+msgstr "(desactivado)"
+
+msgid "CMT"
+msgstr "CMT"
+
+msgid "#{}"
+msgstr "#{}"
+
+msgid "#{} {}"
+msgstr "#{} {}"
+
+msgid "CCID"
+msgstr "CCID"
+
+msgid "Traffic Class"
+msgstr "Clase de tráfico"
+
+msgid "Flow Label"
+msgstr "Etiqueta de flujo"
+
+msgid "default"
+msgstr "predeterminado"
+
+msgid "disabled"
+msgstr "desactivado"
+
+msgid "Heartbeats"
+msgstr "Latidos"
+
+msgid "{} per path / {} per association / {}"
+msgstr "{} por ruta / {} por asociación / {}"
+
+msgid "Logging started, log level is {}."
+msgstr "Registro iniciado, el nivel de registro es {}."
+
+msgid "Logging finished."
+msgstr "Registro finalizado."
+
+msgid "FATAL ERROR - ABORTING!"
+msgstr "¡ERROR FATAL - ABORTANDO!"
+
+msgid "Message size < TLV size in message on {} socket {} from {}!"
+msgstr "¡Tamaño del mensaje < tamaño TLV en el mensaje del socket {} {} desde {}!"
+
+msgid "Message too large to fit buffer for message on {} socket {} from {}!"
+msgstr "¡El mensaje es demasiado grande para caber en el búfer en el socket {} {} desde {}!"
+
+msgid "Buffer size is too small (buffer {}, message {}) for message on {} socket {} from {}!"
+msgstr "¡El tamaño del búfer es demasiado pequeño (búfer {}, mensaje {}) para el mensaje en el socket {} {} desde {}!"
+
+msgid "{} socket {} should be new, but MessageReader already has a state!"
+msgstr "¡El socket {} {} debería ser nuevo, pero MessageReader ya tiene un estado!"
+
+msgid "SCTP message end before TLV message end (read {}, expected {}) for message on {} socket {} from {}!"
+msgstr "¡Fin de mensaje SCTP antes del fin de mensaje TLV (leídos {}, esperados {}) para el mensaje en el socket {} {} desde {}!"
+
+msgid "TLV message end does not match SCTP message end in message on {} socket {} from {}!"
+msgstr "¡El fin de mensaje TLV no coincide con el fin de mensaje SCTP en el socket {} {} desde {}!"
+
+msgid "Invalid socket {}!"
+msgstr "¡Socket {} no válido!"
+
+msgid "Usage:"
+msgstr "Uso:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "Para más información, consulte la página de manual de {0}, lea la documentación en {1}, examine el código fuente en {2} o consulte a su LLM favorito."
+
+msgid "ERROR: Unable to read {} file \"{}\": {}!"
+msgstr "ERROR: ¡No se puede leer el archivo {} \"{}\": {}!"
+
+msgid "ERROR: Unable to stat {} file \"{}\": {}!"
+msgstr "ERROR: ¡No se puede obtener el estado (stat) del archivo {} \"{}\": {}!"
+
+msgid "ERROR: Invalid {} file \"{}\": {}!"
+msgstr "ERROR: ¡Archivo {} \"{}\" no válido: {}!"
+
+msgid "ERROR: SCTP support is not compiled in!"
+msgstr "ERROR: ¡El soporte para SCTP no está compilado!"
+
+msgid "ERROR: MPTCP support is not compiled in!"
+msgstr "ERROR: ¡El soporte para MPTCP no está compilado!"
+
+msgid "ERROR: QUIC support is not compiled in!"
+msgstr "ERROR: ¡El soporte para QUIC no está compilado!"
+
+msgid "ERROR: Bad address {} for local data endpoint! Use format <address:port>."
+msgstr "ERROR: ¡Dirección {} incorrecta para el extremo local de datos! Use el formato <dirección:puerto>."
+
+msgid "ERROR: Bad address {} for local control endpoint! Use format <address:port>."
+msgstr "ERROR: ¡Dirección {} incorrecta para el extremo local de control! Use el formato <dirección:puerto>."
+
+msgid "ERROR: Invalid flow count {}!"
+msgstr "ERROR: ¡Número de flujos {} no válido!"
+
+msgid "ERROR: DCCP support is not compiled in!"
+msgstr "ERROR: ¡El soporte para DCCP no está compilado!"
+
+msgid "ERROR: Unable to initialise log file {}!"
+msgstr "ERROR: ¡No se puede inicializar el archivo de registro {}!"
+
+msgid "ERROR: Invalid Traffic Class \"{}\" for --control-tc!"
+msgstr "ERROR: ¡Clase de tráfico \"{}\" no válida para --control-tc!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in --control-tc \"{}\" (using 0x{:02x})!"
+msgstr "ADVERTENCIA: ¡Se borraron los 2 bits ECN inferiores en --control-tc \"{}\" (usando 0x{:02x})!"
+
+msgid "ERROR: Invalid IPv6 Flow Label \"{}\" for --control-fl!"
+msgstr "ERROR: ¡Etiqueta de flujo IPv6 \"{}\" no válida para --control-fl!"
+
+msgid "ERROR: At least one control channel protocol must be enabled!"
+msgstr "ERROR: ¡Debe habilitarse al menos un protocolo de canal de control!"
+
+msgid "ERROR: Both --tls-cert and --tls-key must be specified together!"
+msgstr "ERROR: ¡--tls-cert y --tls-key deben especificarse juntos!"
+
+msgid "(any)"
+msgstr "(cualquiera)"
+
+msgid "Global Parameters:"
+msgstr "Parámetros globales:"
+
+msgid "until manual stop"
+msgstr "hasta detención manual"
+
+msgid "Runtime"
+msgstr "Tiempo de ejecución"
+
+msgid "Minimum Logging Level"
+msgstr "Nivel mínimo de registro"
+
+msgid "Active Node Name"
+msgstr "Nombre del nodo activo"
+
+msgid "Passive Node Name"
+msgstr "Nombre del nodo pasivo"
+
+msgid "Local Data Address(es)"
+msgstr "Dirección(es) local(es) de datos"
+
+msgid "Local Control Address(es)"
+msgstr "Dirección(es) local(es) de control"
+
+msgid "Control Traffic Class"
+msgstr "Clase de tráfico de control"
+
+msgid "Control Flow Label"
+msgstr "Etiqueta de flujo de control"
+
+msgid "Control Heartbeats"
+msgstr "Latidos de control"
+
+msgid "ERROR: Invalid parameters {}!"
+msgstr "ERROR: ¡Parámetros {} no válidos!"
+
+msgid "ERROR: Bad probability for \"ordered\" option in {}!"
+msgstr "ERROR: ¡Probabilidad incorrecta para la opción \"ordered\" en {}!"
+
+msgid "ERROR: Bad probability for \"unordered\" option in {}!"
+msgstr "ERROR: ¡Probabilidad incorrecta para la opción \"unordered\" en {}!"
+
+msgid "ERROR: Bad probability for \"reliable\" option in {}!"
+msgstr "ERROR: ¡Probabilidad incorrecta para la opción \"reliable\" en {}!"
+
+msgid "ERROR: Bad probability for \"unreliable\" option in {}!"
+msgstr "ERROR: ¡Probabilidad incorrecta para la opción \"unreliable\" en {}!"
+
+msgid "ERROR: Invalid \"cmt\" setting: {}!"
+msgstr "ERROR: ¡Configuración de \"cmt\" no válida: {}!"
+
+msgid "ERROR: Invalid \"ccid\" setting: {}!"
+msgstr "ERROR: ¡Configuración de \"ccid\" no válida: {}!"
+
+msgid "ERROR: Invalid \"error_on_abort\" setting: {}!"
+msgstr "ERROR: ¡Configuración de \"error_on_abort\" no válida: {}!"
+
+msgid "ERROR: Repeated on/off traffic needs even number of events!"
+msgstr "ERROR: ¡El tráfico activo/inactivo repetido requiere un número par de eventos!"
+
+msgid "ERROR: Repeated on/off traffic needs relative times!"
+msgstr "ERROR: ¡El tráfico activo/inactivo repetido requiere tiempos relativos!"
+
+msgid "ERROR: Invalid \"nodelay\" setting: {}!"
+msgstr "ERROR: ¡Configuración de \"nodelay\" no válida: {}!"
+
+msgid "ERROR: Invalid \"debug\" setting: {}!"
+msgstr "ERROR: ¡Configuración de \"debug\" no válida: {}!"
+
+msgid "ERROR: Invalid \"cc\" setting: {} - name too long!"
+msgstr "ERROR: ¡Configuración de \"cc\" no válida: {} - nombre demasiado largo!"
+
+msgid "ERROR: Invalid \"tc\" setting: {}!"
+msgstr "ERROR: ¡Configuración de \"tc\" no válida: {}!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in \"tc={}\" (using 0x{:02x})!"
+msgstr "ADVERTENCIA: ¡Se borraron los 2 bits ECN inferiores en \"tc={}\" (usando 0x{:02x})!"
+
+msgid "ERROR: Invalid \"fl\" setting: {}!"
+msgstr "ERROR: ¡Configuración de \"fl\" no válida: {}!"
+
+msgid "ERROR: Invalid option \"{}\"!"
+msgstr "ERROR: ¡Opción \"{}\" no válida!"
+
+msgid "Flow {}"
+msgstr "Flujo {}"
+
+msgid "ERROR: Invalid \"cmt\" setting ({}) for MPTCP!"
+msgstr "ERROR: ¡Configuración de \"cmt\" ({}) no válida para MPTCP!"
+
+msgid "ERROR: Different Traffic Class settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "ERROR: ¡Configuraciones de clase de tráfico diferentes ({} frente a {}) en flujos que comparten el mismo socket {}!"
+
+msgid "ERROR: Different Flow Label settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "ERROR: ¡Configuraciones de etiqueta de flujo diferentes ({} frente a {}) en flujos que comparten el mismo socket {}!"
+
+msgid "ERROR: Different heartbeat/keep-alive settings on flows sharing the same {} socket!"
+msgstr "ERROR: ¡Configuraciones de latidos/keep-alive diferentes en flujos que comparten el mismo socket {}!"
+
+msgid "ERROR: Flow ID {} is used twice. Ensure correct id=<ID> parameters!"
+msgstr "ERROR: El ID de flujo {} se usa dos veces. ¡Asegúrese de que los parámetros id=<ID> sean correctos!"
+
+msgid "Flow #{}: connecting {} socket to "
+msgstr "Flujo #{}: conectando el socket {} a "
+
+msgid " from "
+msgstr " desde "
+
+msgid "Flow #{}: connected {} socket {}"
+msgstr "Flujo #{}: socket {} {} conectado"
+
+msgid "ERROR: Unable to create {} socket - {}!"
+msgstr "ERROR: ¡No se puede crear el socket {} - {}!"
+
+msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
+msgstr "¡No se puede activar PR-SCTP (opción SCTP_PRSCTP) en el socket SCTP {}: {}!"
+
+msgid "ERROR: Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "ERROR: ¡No se pueden configurar los parámetros INIT (opción SCTP_INITMSG) en el socket SCTP {}: {}!"
+
+msgid "ERROR: Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "ERROR: ¡No se pueden configurar los eventos (opción SCTP_EVENTS) en el socket SCTP {}: {}!"
+
+msgid "ERROR: Unable to connect {} socket {}: {}!"
+msgstr "ERROR: ¡No se puede conectar el socket {} {}: {}!"
+
+msgid "Unable to set TCP_NODELAY on {} control socket {}: {}!"
+msgstr "¡No se puede establecer TCP_NODELAY en el socket de control {} {}: {}!"
+
+msgid "Accept on SCTP control socket {} -> new SCTP control connection {} from {}"
+msgstr "Aceptación en el socket de control SCTP {} -> nueva conexión de control SCTP {} desde {}"
+
+msgid "Unable to configure default send parameters (SCTP_DEFAULT_SEND_PARAM option) on SCTP control socket {}: {}!"
+msgstr "¡No se pueden configurar los parámetros de envío predeterminados (opción SCTP_DEFAULT_SEND_PARAM) en el socket de control SCTP {}: {}!"
+
+msgid "Accept on SCTP control socket {} failed: {}!"
+msgstr "¡Falló la aceptación en el socket de control SCTP {}: {}!"
+
+msgid "Accept on {} control socket {} -> new {} control connection {} from {}"
+msgstr "Aceptación en el socket de control {} {} -> nueva conexión de control {} {} desde {}"
+
+msgid "Accept on {} control socket {} failed: {}!"
+msgstr "¡Falló la aceptación en el socket de control {} {}: {}!"
+
+msgid "Accept on TCP6 control socket {} -> new TCP6 control connection {} from {}"
+msgstr "Aceptación en el socket de control TCP6 {} -> nueva conexión de control TCP6 {} desde {}"
+
+msgid "Accept on TCP6 control socket {} failed: {}!"
+msgstr "¡Falló la aceptación en el socket de control TCP6 {}: {}!"
+
+msgid "Accept on QUIC control socket {} -> new QUIC control connection {} from {}"
+msgstr "Aceptación en el socket de control QUIC {} -> nueva conexión de control QUIC {} desde {}"
+
+msgid "QUIC handshake failed on incoming QUIC control socket {} from {}!"
+msgstr "¡Falló la negociación QUIC en el socket de control QUIC entrante {} desde {}!"
+
+msgid "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+msgstr "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+
+msgid "Accept on QUIC control socket {} failed: {}!"
+msgstr "¡Falló la aceptación en el socket de control QUIC {}: {}!"
+
+msgid "Accept on TCP data socket {} -> new TCP data connection {} from {}"
+msgstr "Aceptación en el socket de datos TCP {} -> nueva conexión de datos TCP {} desde {}"
+
+msgid "Accept on TCP6 data socket {} -> new TCP6 data connection {} from {}"
+msgstr "Aceptación en el socket de datos TCP6 {} -> nueva conexión de datos TCP6 {} desde {}"
+
+msgid "Accept on MPTCP data socket {} -> new MPTCP data connection {} from {}"
+msgstr "Aceptación en el socket de datos MPTCP {} -> nueva conexión de datos MPTCP {} desde {}"
+
+msgid "Accept on SCTP data socket {} -> new SCTP data connection {} from {}"
+msgstr "Aceptación en el socket de datos SCTP {} -> nueva conexión de datos SCTP {} desde {}"
+
+msgid "Accept on DCCP data socket {} -> new DCCP data connection {} from {}"
+msgstr "Aceptación en el socket de datos DCCP {} -> nueva conexión de datos DCCP {} desde {}"
+
+msgid "Accept on QUIC data socket {} -> new QUIC data connection {} from {}"
+msgstr "Aceptación en el socket de datos QUIC {} -> nueva conexión de datos QUIC {} desde {}"
+
+msgid "QUIC handshake failed on incoming QUIC data socket {} from {}!"
+msgstr "¡Falló la negociación QUIC en el socket de datos QUIC entrante {} desde {}!"
+
+msgid "WARNING: This machine seems to have an interface with address 172.17.0.1! This is typically used by Docker setups. If you connect from another machine having the same configuration, in an environment with only private addresses SCTP may try to use this address -> OOTB ABORT."
+msgstr "ADVERTENCIA: ¡Este equipo parece tener una interfaz con la dirección 172.17.0.1! Normalmente la utilizan las configuraciones de Docker. Si se conecta desde otro equipo con la misma configuración en un entorno que solo usa direcciones privadas, SCTP podría intentar usar esta dirección -> OOTB ABORT."
+
+msgid "Unable to set SCTP_NODELAY on SCTP control socket {}: {}!"
+msgstr "¡No se puede establecer SCTP_NODELAY en el socket de control SCTP {}: {}!"
+
+msgid "Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "¡No se pueden configurar los eventos (opción SCTP_EVENTS) en el socket SCTP {}: {}!"
+
+msgid "Unable to create and bind SCTP control socket on port {}: {}!"
+msgstr "¡No se puede crear y enlazar el socket de control SCTP en el puerto {}: {}!"
+
+msgid "SCTP is not available => Try -y|--control-over-tcp for control over TCP!"
+msgstr "SCTP no está disponible => ¡Pruebe -y|--control-over-tcp para el control sobre TCP!"
+
+msgid "WARNING: SCTP is not available => no control connections via SCTP possible!"
+msgstr "ADVERTENCIA: ¡SCTP no está disponible => no son posibles las conexiones de control mediante SCTP!"
+
+msgid "SCTP can be disabled by -X|--no-control-over-sctp."
+msgstr "SCTP se puede desactivar mediante -X|--no-control-over-sctp."
+
+msgid "Unable to create and bind {} control socket on port {}: {}!"
+msgstr "¡No se puede crear y enlazar el socket de control {} en el puerto {}: {}!"
+
+msgid "Unable to create and bind TCP6 control socket on port {}: {}!"
+msgstr "¡No se puede crear y enlazar el socket de control TCP6 en el puerto {}: {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC control socket {}: {}!"
+msgstr "¡No se puede configurar el ALPN de QUIC (opción QUIC_SOCKOPT_ALPN) en el socket de control QUIC {}: {}!"
+
+msgid "Unable to enable listening on QUIC control socket {}: {}!"
+msgstr "¡No se puede activar la escucha en el socket de control QUIC {}: {}!"
+
+msgid "Unable to create and bind QUIC control socket on port {}: {}!"
+msgstr "¡No se puede crear y enlazar el socket de control QUIC en el puerto {}: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC control socket on port {}!"
+msgstr "¡QUIC no está disponible ({}); desactivando el socket de control QUIC en el puerto {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC control socket on port {}!"
+msgstr "¡QUIC requiere --tls-cert y --tls-key; desactivando el socket de control QUIC en el puerto {}!"
+
+msgid "No control channel socket is available!"
+msgstr "¡No hay ningún socket de canal de control disponible!"
+
+msgid "Unable to create and bind TCP socket on port {}: {}!"
+msgstr "¡No se puede crear y enlazar el socket TCP en el puerto {}: {}!"
+
+msgid "Unable to configure buffer sizes on TCP socket {}: {}!"
+msgstr "¡No se pueden configurar los tamaños de búfer en el socket TCP {}: {}!"
+
+msgid "Unable to create and bind TCP6 socket on port {}: {}!"
+msgstr "¡No se puede crear y enlazar el socket TCP6 en el puerto {}: {}!"
+
+msgid "Unable to configure buffer sizes on TCP6 socket {}: {}!"
+msgstr "¡No se pueden configurar los tamaños de búfer en el socket TCP6 {}: {}!"
+
+msgid "MPTCP is unavailable ({}); disabling MPTCP socket on port {}!"
+msgstr "¡MPTCP no está disponible ({}); desactivando el socket MPTCP en el puerto {}!"
+
+msgid "Unable to configure buffer sizes on MPTCP socket {}: {}!"
+msgstr "¡No se pueden configurar los tamaños de búfer en el socket MPTCP {}: {}!"
+
+msgid "Unable to create and bind UDP socket on port {}: {}!"
+msgstr "¡No se puede crear y enlazar el socket UDP en el puerto {}: {}!"
+
+msgid "Unable to create and bind UDP6 socket on port {}: {}!"
+msgstr "¡No se puede crear y enlazar el socket UDP6 en el puerto {}: {}!"
+
+msgid "DCCP is unavailable ({}); disabling DCCP socket on port {}!"
+msgstr "¡DCCP no está disponible ({}); desactivando el socket DCCP en el puerto {}!"
+
+msgid "Unable to configure buffer sizes on DCCP socket {}: {}!"
+msgstr "¡No se pueden configurar los tamaños de búfer en el socket DCCP {}: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC socket on port {}!"
+msgstr "¡QUIC no está disponible ({}); desactivando el socket QUIC en el puerto {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC socket {}: {}!"
+msgstr "¡No se puede configurar el ALPN de QUIC (opción QUIC_SOCKOPT_ALPN) en el socket QUIC {}: {}!"
+
+msgid "Unable to configure buffer sizes on QUIC socket {}: {}!"
+msgstr "¡No se pueden configurar los tamaños de búfer en el socket QUIC {}: {}!"
+
+msgid "Unable to enable listening on QUIC socket {}: {}!"
+msgstr "¡No se puede activar la escucha en el socket QUIC {}: {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC socket on port {}!"
+msgstr "¡QUIC requiere --tls-cert y --tls-key; desactivando el socket QUIC en el puerto {}!"
+
+msgid "Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "¡No se pueden configurar los parámetros INIT (opción SCTP_INITMSG) en el socket SCTP {}: {}!"
+
+msgid "Unable to configure buffer sizes on SCTP socket {}: {}!"
+msgstr "¡No se pueden configurar los tamaños de búfer en el socket SCTP {}: {}!"
+
+msgid "Unable to enable listening on SCTP socket {}: {}!"
+msgstr "¡No se puede activar la escucha en el socket SCTP {}: {}!"
+
+msgid "Unable to create and bind SCTP socket on port {}: {}!"
+msgstr "¡No se puede crear y enlazar el socket SCTP en el puerto {}: {}!"
+
+msgid ", and {} on port {}"
+msgstr ", y {} en el puerto {}"
+
+msgid "Passive Mode: Waiting for incoming connections:"
+msgstr "Modo pasivo: Esperando conexiones entrantes:"
+
+msgid "Control Channel"
+msgstr "Canal de control"
+
+msgid "{} on port {}"
+msgstr "{} en el puerto {}"
+
+msgid "Data Channel"
+msgstr "Canal de datos"
+
+msgid "{} on port {}{}"
+msgstr "{} en el puerto {}{}"
+
+msgid "ERROR: Invalid remote address {}!"
+msgstr "ERROR: ¡Dirección remota {} no válida!"
+
+msgid "Active Mode:"
+msgstr "Modo activo:"
+
+msgid "Measurement ID"
+msgstr "ID de medición"
+
+msgid "${:x}"
+msgstr "${:x}"
+
+msgid "Remote Address"
+msgstr "Dirección remota"
+
+msgid " - connecting via {} ..."
+msgstr " - conectando mediante {} ..."
+
+msgid "Control Address"
+msgstr "Dirección de control"
+
+msgid "Unable to create and bind {} control socket: {}!"
+msgstr "¡No se puede crear y enlazar el socket de control {}: {}!"
+
+msgid "Unable to establish {} control association: {}!"
+msgstr "¡No se puede establecer la asociación de control {}: {}!"
+
+msgid "NOTE: Try -y|--control-over-tcp for control over TCP in case of NAT traversal or restrictive firewalls!"
+msgstr "NOTA: ¡Pruebe -y|--control-over-tcp para el control sobre TCP en caso de atravesamiento de NAT o cortafuegos restrictivos!"
+
+msgid "Unable to complete QUIC handshake on control connection!"
+msgstr "¡No se puede completar la negociación QUIC en la conexión de control!"
+
+msgid "ERROR: Unable to add flow to remote node!"
+msgstr "ERROR: ¡No se puede añadir el flujo al nodo remoto!"
+
+msgid "ERROR: Unable to start measurement!"
+msgstr "ERROR: ¡No se puede iniciar la medición!"
+
+msgid "*** Aborted ***"
+msgstr "*** Abortado ***"
+
+msgid "Shutdown"
+msgstr "Cierre"
+
+msgid "ERROR: Unable to stop measurement and download the results!"
+msgstr "ERROR: ¡No se puede detener la medición y descargar los resultados!"
+
+msgid "ERROR: No flows specified!"
+msgstr "ERROR: ¡No se especificaron flujos!"
+
+msgid "Network Performance Meter {} in {}"
+msgstr "Network Performance Meter {} ({})"
+
+msgid "Passive Mode"
+msgstr "Modo pasivo"
+
+msgid "Active Mode"
+msgstr "Modo activo"
+
+msgid "ERROR: QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "ERROR: ¡Conexión QUIC cerrada: código={}, trama={}, motivo=\"{}\"!"
+
+msgid "QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "¡Conexión QUIC cerrada: código={}, trama={}, motivo=\"{}\"!"
+
+msgid "Server certificate and private key are required for QUIC!"
+msgstr "¡Se requieren el certificado del servidor y la clave privada para QUIC!"
+
+msgid "TLS setup failed: {}!"
+msgstr "¡Falló la configuración de TLS: {}!"
+
+msgid "Loading CA certificate from {} failed!"
+msgstr "¡Falló la carga del certificado de CA desde {}!"
+
+msgid "Loading server certificate from {} and key from {} failed: {}!"
+msgstr "¡Falló la carga del certificado del servidor desde {} y de la clave desde {}: {}!"
+
+msgid "ERROR: TLS setup failed: {}!"
+msgstr "ERROR: ¡Falló la configuración de TLS: {}!"
+
+msgid "ERROR: Loading CA certificate from {} failed!"
+msgstr "ERROR: ¡Falló la carga del certificado de CA desde {}!"
+
+msgid "ERROR: Loading system CA certificates failed: {}!"
+msgstr "ERROR: ¡Falló la carga de los certificados de CA del sistema: {}!"
+
+msgid "ERROR: Loading client certificate from {} and key from {} failed: {}!"
+msgstr "ERROR: ¡Falló la carga del certificado del cliente desde {} y de la clave desde {}: {}!"
+
+msgid "Unable to start new thread: {}!"
+msgstr "¡No se puede iniciar un nuevo hilo: {}!"
+
+msgid "Thread is already running!"
+msgstr "¡El hilo ya está en ejecución!"
+
+msgid "(unspecified)"
+msgstr "(sin especificar)"
+
+msgid "(invalid!)"
+msgstr "(¡no válido!)"
+
+msgid "(unknown)"
+msgstr "(desconocido)"
+
+msgid "WARNING: Currently, MPTCP does not support TCP_MULTIPATH_ADD. Binding to ANY address instead ..."
+msgstr "ADVERTENCIA: Actualmente, MPTCP no soporta TCP_MULTIPATH_ADD. Enlazando a cualquier dirección (ANY) en su lugar ..."
+
+msgid "*** Break ***    Signal #{}"
+msgstr "*** Interrupción ***    Señal #{}"
+
+msgid "Per-packet UDP Traffic Class via sendmsg() is unsupported on this OS ({}); falling back to plain send!"
+msgstr "¡La clase de tráfico UDP por paquete mediante sendmsg() no está soportada en este sistema operativo ({}); recurriendo al envío estándar!"
+
+msgid "SCTP option SCTP_PR_SCTP_RTX is not supported on this platform; sending reliably!"
+msgstr "¡La opción SCTP SCTP_PR_SCTP_RTX no está soportada en esta plataforma; enviando en modo fiable!"
+
+msgid "Flow #{} on {} socket {} to {} has been aborted: {}!"
+msgstr "¡El flujo #{} en el socket {} {} hacia {} ha sido abortado: {}!"
+
+msgid "End of input for flow #{} on {} socket {} from {}!"
+msgstr "¡Fin de entrada para el flujo #{} en el socket {} {} desde {}!"
+
+msgid "End of input for unidentified flow on {} socket {} from {}!"
+msgstr "¡Fin de entrada para un flujo no identificado en el socket {} {} desde {}!"
+
+msgid "Failed handling NETPERFMETER_IDENTIFY_FLOW on {} socket {} from {}!"
+msgstr "¡Falló el procesamiento de NETPERFMETER_IDENTIFY_FLOW en el socket {} {} desde {}!"
+
+msgid "Received NETPERFMETER_DATA for unknown flow on {} socket {} from {}!"
+msgstr "¡Se recibió NETPERFMETER_DATA para un flujo desconocido en el socket {} {} desde {}!"
+
+msgid "Received garbage on {} socket {} from {}!"
+msgstr "¡Se recibieron datos no válidos en el socket {} {} desde {}!"

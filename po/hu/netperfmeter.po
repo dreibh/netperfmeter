@@ -1,0 +1,1095 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2026 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 16:36+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Hungarian\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Unable to create file {}: {}!"
+msgstr "Nem sikerült létrehozni a fájlt ({}): {}!"
+
+msgid "Received unexpected message type ${:02x} on {} socket {}!"
+msgstr "Váratlan üzenettípus (${:02x}) érkezett ({} foglalat, #{})!"
+
+msgid "Received malformed NETPERFMETER_RESULTS message!"
+msgstr "Hibás formátumú NETPERFMETER_RESULTS üzenet érkezett!"
+
+msgid "Unable to write results to file {}: {}!"
+msgstr "Nem sikerült kiírni az eredményeket a fájlba ({}): {}!"
+
+msgid "No results received for file {} from {} socket {}!"
+msgstr "Nem érkezett eredmény a fájlhoz ({}) innen: {} foglalat (#{})!"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_RESULTS [{}] on {} socket {} from {}!"
+msgstr "Időtúllépés ({} ms) a NETPERFMETER_RESULTS [{}] várakozása közben ({} foglalat, #{}, forrás: {})!"
+
+msgid "Unable to download results from {} socket {}: {}!"
+msgstr "Nem sikerült letölteni az eredményeket ({} foglalat, #{}): {}!"
+
+msgid "ERROR: Failed to transform downloaded BZip2 file <{}> to target format: {}!"
+msgstr "HIBA: Nem sikerült átalakítani a letöltött BZip2-fájlt (<{}>) a célformátumba: {}!"
+
+msgid "Downloading results [{}] from {} socket {}"
+msgstr "Eredmények [{}] letöltése ({} foglalat, #{})"
+
+msgid "Sending message failed on {} socket {}: {}!"
+msgstr "Az üzenet küldése meghiúsult ({} foglalat, #{}): {}!"
+
+msgid "Receiving message failed on {} socket {}: {}!"
+msgstr "Az üzenet fogadása meghiúsult ({} foglalat, #{}): {}!"
+
+msgid "Unable to create config file {}: {}!"
+msgstr "Nem sikerült létrehozni a konfigurációs fájlt ({}): {}!"
+
+msgid "Starting measurement ${:x} on {} socket {} ..."
+msgstr "Mérés (${:x}) indítása ({} foglalat, #{}) ..."
+
+msgid "ERROR: Failed to finish vector file <{}>: {}!"
+msgstr "HIBA: Nem sikerült lezárni a vektorfájlt (<{}>): {}!"
+
+msgid "Stopping measurement on {} socket {} ..."
+msgstr "Mérés leállítása ({} foglalat, #{}) ..."
+
+msgid "Downloading vector results [{}] from {} socket {}"
+msgstr "Vektoreredmények [{}] letöltése ({} foglalat, #{})"
+
+msgid "Downloading scalar results [{}] from {} socket {}"
+msgstr "Skaláreredmények [{}] letöltése ({} foglalat, #{})"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_ACKNOWLEDGE on {} socket {} from {}!"
+msgstr "Időtúllépés ({} ms) a NETPERFMETER_ACKNOWLEDGE várakozása közben ({} foglalat, #{}, forrás: {})!"
+
+msgid "Received message type ${:02x} instead of NETPERFMETER_ACKNOWLEDGE on {} socket {}!"
+msgstr "NETPERFMETER_ACKNOWLEDGE helyett ${:02x} típusú üzenet érkezett ({} foglalat, #{})!"
+
+msgid "Received NETPERFMETER_ACKNOWLEDGE for wrong measurement/flow/stream on {} socket {}!"
+msgstr "Hibás méréshez/folyamhoz/adatfolyamhoz tartozó NETPERFMETER_ACKNOWLEDGE érkezett ({} foglalat, #{})!"
+
+msgid "Uploading results on {} socket {} ..."
+msgstr "Eredmények feltöltése ({} foglalat, #{}) ..."
+
+msgid "Unable to read results from {}: {}!"
+msgstr "Nem sikerült beolvasni az eredményeket innen ({}): {}!"
+
+msgid "Timeout ({} ms) uploading results on {} socket {} to {}!"
+msgstr "Időtúllépés ({} ms) az eredmények feltöltése közben ({} foglalat, #{}, cél: {})!"
+
+msgid "Unable to upload results on {} socket {}: {}!"
+msgstr "Nem sikerült feltölteni az eredményeket ({} foglalat, #{}): {}!"
+
+msgid "Received malformed NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "Hibás formátumú NETPERFMETER_ADD_FLOW vezérlőüzenet érkezett ({} foglalat, #{}, forrás: {})!"
+
+msgid "Too few start/stop entries in NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "Túl kevés indítási/leállítási bejegyzés a NETPERFMETER_ADD_FLOW vezérlőüzenetben ({} foglalat, #{}, forrás: {})!"
+
+msgid "NETPERFMETER_ADD_FLOW tried to add already-existing flow on {} socket {}!"
+msgstr "A NETPERFMETER_ADD_FLOW már létező folyamot próbált hozzáadni ({} foglalat, #{})!"
+
+msgid "Received malformed NETPERFMETER_REMOVE_FLOW control message on {} socket {} from {}!"
+msgstr "Hibás formátumú NETPERFMETER_REMOVE_FLOW vezérlőüzenet érkezett ({} foglalat, #{}, forrás: {})!"
+
+msgid "NETPERFMETER_REMOVE_FLOW tried to remove non-existent flow on {} socket {}!"
+msgstr "A NETPERFMETER_REMOVE_FLOW nem létező folyamot próbált eltávolítani ({} foglalat, #{})!"
+
+msgid "NETPERFMETER_REMOVE_FLOW received while measurement is still running on {} socket {} from {}!"
+msgstr "NETPERFMETER_REMOVE_FLOW érkezett még futó mérés közben ({} foglalat, #{}, forrás: {})!"
+
+msgid "Received malformed NETPERFMETER_START control message on {} socket {} from {}!"
+msgstr "Hibás formátumú NETPERFMETER_START vezérlőüzenet érkezett ({} foglalat, #{}, forrás: {})!"
+
+msgid "Received malformed NETPERFMETER_STOP control message on {} socket {} from {}!"
+msgstr "Hibás formátumú NETPERFMETER_STOP vezérlőüzenet érkezett ({} foglalat, #{}, forrás: {})!"
+
+msgid "Stopping measurement ${:x} on {} socket {} ..."
+msgstr "Mérés (${:x}) leállítása ({} foglalat, #{}) ..."
+
+msgid "ERROR: Failed to finish measurement output files: {}!"
+msgstr "HIBA: Nem sikerült lezárni a mérés kimeneti fájljait: {}!"
+
+msgid "Control connection is broken on {} socket {} from {}!"
+msgstr "Megszakadt a vezérlőkapcsolat ({} foglalat, #{}, forrás: {})!"
+
+msgid "Truncated or unrecognised control message on {} socket {} from {}!"
+msgstr "Csonka vagy felismerhetetlen vezérlőüzenet ({} foglalat, #{}, forrás: {})!"
+
+msgid "End of input on {} control socket {} from {}."
+msgstr "Bemenet vége a vezérlőfoglalaton ({} foglalat, #{}, forrás: {})."
+
+msgid "Received malformed control message on {} socket {} from {}: expected length {}, but received length {}!"
+msgstr "Hibás formátumú vezérlőüzenet érkezett ({} foglalat, #{}, forrás: {}): várt hossz: {}, kapott hossz: {}!"
+
+msgid "Received invalid control message of type ${:02x} on {} socket {} from {}!"
+msgstr "Érvénytelen, ${:02x} típusú vezérlőüzenet érkezett ({} foglalat, #{}, forrás: {})!"
+
+msgid "NETPERFMETER_IDENTIFY_FLOW message for unknown flow on {} socket {} from {}!"
+msgstr "Ismeretlen folyamhoz tartozó NETPERFMETER_IDENTIFY_FLOW üzenet ({} foglalat, #{}, forrás: {})!"
+
+msgid "Unable to open /proc/stat!"
+msgstr "Nem sikerült megnyitni a /proc/stat fájlt!"
+
+msgid "mach_host_self() failed!"
+msgstr "A mach_host_self() hívás meghiúsult!"
+
+msgid "host_info() failed with error code {}!"
+msgstr "A host_info() hívás meghiúsult (hibakód: {})!"
+
+msgid "Unable to read from /proc/stat!"
+msgstr "Nem sikerült olvasni a /proc/stat fájlból!"
+
+msgid "Bad input format in /proc/stat!"
+msgstr "Hibás bemeneti formátum a /proc/stat fájlban!"
+
+msgid "Unable to obtain kern.cp_times!"
+msgstr "Nem sikerült lekérdezni a kern.cp_times értéket!"
+
+msgid "Unable to obtain per-core KERN_CPTIME2 for core {}!"
+msgstr "Nem sikerült lekérdezni a magonkénti KERN_CPTIME2 értéket (mag: #{})!"
+
+msgid "Unable to open kstat!"
+msgstr "Nem sikerült megnyitni a kstat felületet!"
+
+msgid "host_processor_info() failed with error code {}!"
+msgstr "A host_processor_info() hívás meghiúsult (hibakód: {})!"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Duration"
+msgstr "Időtartam"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "Bytes"
+msgstr "Bájtok"
+
+msgid "{} B"
+msgstr "{} B"
+
+msgid "{} B/s"
+msgstr "{} B/s"
+
+msgid "Bits"
+msgstr "Bitek"
+
+msgid "{} bit"
+msgstr "{} bit"
+
+msgid "{} bit/s"
+msgstr "{} bit/s"
+
+msgid "Packets"
+msgstr "Csomagok"
+
+msgid "{} packets"
+msgstr "{} csomag"
+
+msgid "{} packets/s"
+msgstr "{} csomag/s"
+
+msgid "Frames"
+msgstr "Keretek"
+
+msgid "{} frames"
+msgstr "{} keret"
+
+msgid "{} frames/s"
+msgstr "{} keret/s"
+
+msgid "{} -> {}"
+msgstr "{} -> {}"
+
+msgid "Transmission:"
+msgstr "Küldés:"
+
+msgid "Reception:"
+msgstr "Fogadás:"
+
+msgid "Loss:"
+msgstr "Veszteség:"
+
+msgid "+ {} Flow (Flow #{} \"{}\" of Measurement ${:x}):"
+msgstr "+ {}-folyam (Folyam #{} \"{}\", mérés: ${:x}):"
+
+msgid "+ {} Flow (of Measurement ${:x}):"
+msgstr "+ {}-folyam (mérés: ${:x}):"
+
+msgid "Stream #{} (Flow ID #{} \"{}\" of Measurement ${:x}):"
+msgstr "Adatfolyam #{} (folyamazonosító: #{} \"{}\", mérés: ${:x}):"
+
+msgid "Unable to configure send timeout (SO_SNDTIMEO option) on SCTP socket {}: {}!"
+msgstr "Nem sikerült beállítani a küldési időkorlátot (SO_SNDTIMEO opció) az SCTP-foglalaton (#{}): {}!"
+
+msgid "Schedule is more than 10s behind clock time! Check on/off parameters!"
+msgstr "Az ütemezés több mint 10 s késésben van a rendszerórához képest! Ellenőrizze a be/ki (on/off) paramétereket!"
+
+msgid "Unable to determine address family of {} socket {}: {}!"
+msgstr "Nem sikerült meghatározni a címcsaládot ({} foglalat, #{}): {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on {} socket {}: {}!"
+msgstr "Nem sikerült beállítani a forgalmi osztályt (0x{:02x}, IPV6_TCLASS opció) ezen a foglalaton ({} foglalat, #{}): {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on {} socket {}: {}!"
+msgstr "Nem sikerült beállítani a forgalmi osztályt (0x{:02x}, IP_TOS opció) ezen a foglalaton ({} foglalat, #{}): {}!"
+
+msgid "IP_TOS socket option is not supported on this platform!"
+msgstr "Az IP_TOS foglalatopció nem támogatott ezen a platformon!"
+
+msgid "IPV6_TCLASS socket option is not supported on this platform!"
+msgstr "Az IPV6_TCLASS foglalatopció nem támogatott ezen a platformon!"
+
+msgid "Unable to configure IPv4 Traffic Class 0x{:02x} (IP_TOS option) on dual-stack {} socket {}: {}!"
+msgstr "Nem sikerült beállítani az IPv4 forgalmi osztályt (0x{:02x}, IP_TOS opció) a kettős protokollvermű foglalaton ({} foglalat, #{}): {}!"
+
+msgid "IPv6 Flow Label ignored on non-IPv6 {} socket {}!"
+msgstr "Az IPv6-folyamcímke figyelmen kívül hagyva a nem IPv6-os foglalaton ({} foglalat, #{})!"
+
+msgid "IPv6 Flow Label ignored for IPv4 peer on {} socket {}!"
+msgstr "Az IPv6-folyamcímke figyelmen kívül hagyva IPv4-partner esetén ({} foglalat, #{})!"
+
+msgid "Unable to enable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "Nem sikerült engedélyezni az IPV6_AUTOFLOWLABEL opciót ({} foglalat, #{}): {}!"
+
+msgid "IPV6_AUTOFLOWLABEL is not supported on this platform!"
+msgstr "Az IPV6_AUTOFLOWLABEL nem támogatott ezen a platformon!"
+
+msgid "Unable to enable IPv6 Flow Label reflection on {} socket {}: {}!"
+msgstr "Nem sikerült engedélyezni az IPv6-folyamcímke tükrözését ({} foglalat, #{}): {}!"
+
+msgid "IPv6 Flow Label reflection is not supported on this platform!"
+msgstr "Az IPv6-folyamcímke tükrözése nem támogatott ezen a platformon!"
+
+msgid "Unable to disable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "Nem sikerült letiltani az IPV6_AUTOFLOWLABEL opciót ({} foglalat, #{}): {}!"
+
+msgid "Custom IPv6 Flow Label 0x{:05x} cannot be applied to accepted {} socket {} on this OS!"
+msgstr "Az egyéni IPv6-folyamcímke (0x{:05x}) ezen az operációs rendszeren nem alkalmazható az elfogadott foglalatra ({} foglalat, #{})!"
+
+msgid "Unable to enable IPV6_FLOWINFO_SEND on {} socket {}: {}!"
+msgstr "Nem sikerült engedélyezni az IPV6_FLOWINFO_SEND opciót ({} foglalat, #{}): {}!"
+
+msgid "Unable to acquire IPv6 Flow Label 0x{:05x} (IPV6_FLOWLABEL_MGR) on {} socket {}: {}!"
+msgstr "Nem sikerült lefoglalni az IPv6-folyamcímkét (0x{:05x}, IPV6_FLOWLABEL_MGR) ezen a foglalaton ({} foglalat, #{}): {}!"
+
+msgid "IPv6 Flow Label configuration is not supported on this platform ({} socket {})!"
+msgstr "Az IPv6-folyamcímke beállítása nem támogatott ezen a platformon ({} foglalat, #{})!"
+
+msgid "Unable to disable SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "SO_KEEPALIVE opció letiltása sikertelen ({} foglalat, #{}): {}!"
+
+msgid "Unable to set SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "SO_KEEPALIVE opció beállítása sikertelen ({} foglalat, #{}): {}!"
+
+msgid "TCP keep-alive uses whole seconds; rounding {} ms on {} socket {}!"
+msgstr "A TCP keep-alive egész másodperceket használ; {} ms kerekítése ({} foglalat, #{})!"
+
+msgid "Unable to set TCP_KEEPIDLE on {} socket {}: {}!"
+msgstr "Nem sikerült beállítani a TCP_KEEPIDLE opciót ({} foglalat, #{}): {}!"
+
+msgid "Unable to set TCP_KEEPALIVE on {} socket {}: {}!"
+msgstr "Nem sikerült beállítani a TCP_KEEPALIVE opciót ({} foglalat, #{}): {}!"
+
+msgid "TCP_KEEPIDLE option is not supported on this platform ({} socket {}); using system default."
+msgstr "A TCP_KEEPIDLE opció nem támogatott ezen a platformon ({} foglalat, #{}); a rendszer alapértelmezése lesz használva."
+
+msgid "Unable to set TCP_KEEPINTVL on {} socket {}: {}!"
+msgstr "Nem sikerült beállítani a TCP_KEEPINTVL opciót ({} foglalat, #{}): {}!"
+
+msgid "TCP_KEEPINTVL option is not supported on this platform ({} socket {}); using system default."
+msgstr "A TCP_KEEPINTVL opció nem támogatott ezen a platformon ({} foglalat, #{}); a rendszer alapértelmezése lesz használva."
+
+msgid "TCP_KEEPIDLE/TCP_KEEPINTVL options are not supported on this platform ({} socket {}); using system defaults."
+msgstr "A TCP_KEEPIDLE/TCP_KEEPINTVL opciók nem támogatottak ezen a platformon ({} foglalat, #{}); a rendszer alapértelmezései lesznek használva."
+
+msgid "Unable to set TCP_KEEPCNT on {} socket {}: {}!"
+msgstr "Nem sikerült beállítani a TCP_KEEPCNT opciót ({} foglalat, #{}): {}!"
+
+msgid "TCP_KEEPCNT option is not supported on this platform ({} socket {}); using system default."
+msgstr "A TCP_KEEPCNT opció nem támogatott ezen a platformon ({} foglalat, #{}); a rendszer alapértelmezése lesz használva."
+
+msgid "Unable to configure heartbeats (SCTP_PEER_ADDR_PARAMS option) on SCTP socket {}: {}!"
+msgstr "Nem sikerült beállítani az életjeleket (SCTP_PEER_ADDR_PARAMS opció) az SCTP-foglalaton (#{}): {}!"
+
+msgid "Unable to configure retransmissions (SCTP_ASSOCINFO option) on SCTP socket {}: {}!"
+msgstr "Nem sikerült beállítani az újraküldéseket (SCTP_ASSOCINFO opció) az SCTP-foglalaton (#{}): {}!"
+
+msgid "Unable to configure Nagle algorithm (TCP_NODELAY option) on {} socket {}: {}!"
+msgstr "Nem sikerült beállítani a Nagle-algoritmust (TCP_NODELAY opció) ezen a foglalaton ({} foglalat, #{}): {}!"
+
+msgid "Unable to configure congestion control {} (TCP_CONGESTION option) on {} socket {}: {}!"
+msgstr "Nem sikerült beállítani a torlódásvezérlést ({}, TCP_CONGESTION opció) ezen a foglalaton ({} foglalat, #{}): {}!"
+
+msgid "Congestion control configuration to {} is not supported by {} socket {}!"
+msgstr "A torlódásvezérlés beállítása erre az értékre ({}) nem támogatott ({} foglalat, #{})!"
+
+msgid "hbassocmaxrtx is not applicable to {} socket {}!"
+msgstr "A hbassocmaxrtx paraméter nem alkalmazható erre a foglalatra ({} foglalat, #{})!"
+
+msgid "Unable to configure Nagle algorithm (SCTP_NODELAY option) on SCTP socket {}: {}!"
+msgstr "Nem sikerült beállítani a Nagle-algoritmust (SCTP_NODELAY opció) az SCTP-foglalaton (#{}): {}!"
+
+msgid "Unable to configure CMT usage (SCTP_CMT_ON_OFF option) on SCTP socket {}: {}!"
+msgstr "Nem sikerült beállítani a CMT használatát (SCTP_CMT_ON_OFF opció) az SCTP-foglalaton (#{}): {}!"
+
+msgid "CMT usage on SCTP socket {} configured, but not supported by this system!"
+msgstr "A CMT használata be van állítva az SCTP-foglalaton (#{}), de ez a rendszer nem támogatja!"
+
+msgid "Unable to configure CCID {} (DCCP_SOCKOPT_CCID option) on DCCP socket {}: {}!"
+msgstr "Nem sikerült beállítani a CCID értéket ({}, DCCP_SOCKOPT_CCID opció) a DCCP-foglalaton (#{}): {}!"
+
+msgid "Unable to configure DCCP service code {} (DCCP_SOCKOPT_SERVICE option) on DCCP socket {}: {}!"
+msgstr "Nem sikerült beállítani a DCCP-szolgáltatáskódot ({}, DCCP_SOCKOPT_SERVICE opció) a DCCP-foglalaton (#{}): {}!"
+
+msgid "Unable to configure DCCP TX queue length {} (DCCP_SOCKOPT_QPOLICY_TXQLEN option) on DCCP socket {}: {}!"
+msgstr "Nem sikerült beállítani a DCCP küldési sorhosszt ({}, DCCP_SOCKOPT_QPOLICY_TXQLEN opció) a DCCP-foglalaton (#{}): {}!"
+
+msgid "Unable to obtain configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "Nem sikerült lekérdezni a konfigurációt (QUIC_SOCKOPT_CONFIG opció) a QUIC-foglalaton (#{}): {}!"
+
+msgid "Invalid congestion control {} for QUIC requested on QUIC socket {}!"
+msgstr "Érvénytelen QUIC-torlódásvezérlés ({}) lett kérve a QUIC-foglalaton (#{})!"
+
+msgid "QUIC keep-alive minimum probe interval is 5000 ms; clamping {} ms on QUIC socket {}!"
+msgstr "A QUIC keep-alive legkisebb vizsgálati időköze 5000 ms; {} ms korlátozása a QUIC-foglalaton (#{})!"
+
+msgid "Unable to set configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "Nem sikerült beállítani a konfigurációt (QUIC_SOCKOPT_CONFIG opció) a QUIC-foglalaton (#{}): {}!"
+
+msgid "Unable to configure QUIC idle timeout on QUIC socket {}: {}!"
+msgstr "Nem sikerült beállítani a QUIC üresjárati időkorlátját a QUIC-foglalaton (#{}): {}!"
+
+msgid "Heartbeat/keep-alive options are not supported for {} socket {}!"
+msgstr "Az életjel/keep-alive opciók nem támogatottak ezen a foglalaton ({} foglalat, #{})!"
+
+msgid "FlowManager:"
+msgstr "Folyamkezelő:"
+
+msgid "ERROR: Failed to prepare output files for measurement ${:x}: {}!"
+msgstr "HIBA: Nem sikerült előkészíteni a kimeneti fájlokat a méréshez (${:x}): {}!"
+
+msgid "ERROR: Failed to prepare measurement ${:x}: {}!"
+msgstr "HIBA: Nem sikerült előkészíteni a mérést (${:x}): {}!"
+
+msgid "Prepared measurement ${:x} on {} socket {}:"
+msgstr "Mérés (${:x}) előkészítve ({} foglalat, #{}):"
+
+msgid "Stopped measurement ${:x} on {} socket {}"
+msgstr "Mérés (${:x}) leállítva ({} foglalat, #{})"
+
+msgid "Measurements:"
+msgstr "Mérések:"
+
+msgid "Closing disconnected {} socket {} from {}!"
+msgstr "A leválasztott foglalat bezárása ({} foglalat, #{}, forrás: {})!"
+
+msgid "Shutdown of still unidentified incoming connection on {} socket {} from {}!"
+msgstr "Még azonosítatlan bejövő kapcsolat leállítása ({} foglalat, #{}, forrás: {})!"
+
+msgid "Unable to configure send buffer size {} (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "Nem sikerült beállítani a küldési pufferméretet ({}, SO_SNDBUF opció) ezen a foglalaton ({} foglalat, #{}): {}!"
+
+msgid "Unable to obtain send buffer size (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "Nem sikerült lekérdezni a küldési pufferméretet (SO_SNDBUF opció) ezen a foglalaton ({} foglalat, #{}): {}!"
+
+msgid "Actual send buffer size {} < configured send buffer size {} on {} socket {}!"
+msgstr "A tényleges küldési pufferméret ({}) < a beállított küldési pufferméret ({}) ({} foglalat, #{})!"
+
+msgid "Unable to configure receive buffer size {} (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "Nem sikerült beállítani a fogadási pufferméretet ({}, SO_RCVBUF opció) ezen a foglalaton ({} foglalat, #{}): {}!"
+
+msgid "Unable to obtain receive buffer size (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "Nem sikerült lekérdezni a fogadási pufferméretet (SO_RCVBUF opció) ezen a foglalaton ({} foglalat, #{}): {}!"
+
+msgid "Actual receive buffer size {} < configured receive buffer size {} on {} socket {}!"
+msgstr "A tényleges fogadási pufferméret ({}) < a beállított fogadási pufferméret ({}) ({} foglalat, #{})!"
+
+msgid "Unable to configure socket reuse (SO_REUSEADDR option) on {} socket {}: {}!"
+msgstr "Nem sikerült beállítani a foglalat újrahasználatát (SO_REUSEADDR opció) ezen a foglalaton ({} foglalat, #{}): {}!"
+
+msgid "{:1.6f} (constant)"
+msgstr "{:1.6f} (állandó)"
+
+msgid "mean={:1.6f} (neg. exp.)"
+msgstr "átlag={:1.6f} (neg. exp.)"
+
+msgid "interval=[{:1.6f}, {:1.6f}) (uniform)"
+msgstr "intervallum=[{:1.6f}, {:1.6f}) (egyenletes)"
+
+msgid "location={:1.6f}, shape={:1.6f} (pareto)"
+msgstr "hely={:1.6f}, alak={:1.6f} (Pareto)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (normal)"
+msgstr "átlag={:1.6f}, szórás={:1.6f} (normális)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (truncated normal)"
+msgstr "átlag={:1.6f}, szórás={:1.6f} (csonkolt normális)"
+
+msgid "unknown?!"
+msgstr "ismeretlen?!"
+
+msgid "Receive Buffer Size"
+msgstr "Fogadási pufferméret"
+
+msgid "Send Buffer Size"
+msgstr "Küldési pufferméret"
+
+msgid "Max. Message Size"
+msgstr "Max. üzenetméret"
+
+msgid "Defragment Timeout"
+msgstr "Újraösszeállítási időkorlát"
+
+msgid "{} ms"
+msgstr "{} ms"
+
+msgid "Outbound Frame Rate"
+msgstr "Kimenő keretsebesség"
+
+msgid "Outbound Frame Size"
+msgstr "Kimenő keretméret"
+
+msgid "Inbound Frame Rate"
+msgstr "Bejövő keretsebesség"
+
+msgid "Inbound Frame Size"
+msgstr "Bejövő keretméret"
+
+msgid "Ordered Mode"
+msgstr "Sorrendtartó mód"
+
+msgid "{:1.3f}%"
+msgstr "{:1.3f}%"
+
+msgid "Reliable Mode"
+msgstr "Megbízható mód"
+
+msgid "unlimited"
+msgstr "korlátlan"
+
+msgid "{} trials"
+msgstr "{} kísérlet"
+
+msgid "Retransmissions"
+msgstr "Újraküldések"
+
+msgid "On/Off"
+msgstr "Be/Ki"
+
+msgid "🟢on"
+msgstr "🟢be"
+
+msgid "🔴off"
+msgstr "🔴ki"
+
+msgid "Repeat On/Off"
+msgstr "Be/Ki ismétlése"
+
+msgid "yes"
+msgstr "igen"
+
+msgid "no"
+msgstr "nem"
+
+msgid "Error on Abort"
+msgstr "Hiba megszakításkor"
+
+msgid "No Delay"
+msgstr "Késleltetés nélkül (No Delay)"
+
+msgid "Congestion Control"
+msgstr "Torlódásvezérlés"
+
+msgid "(off)"
+msgstr "(ki)"
+
+msgid "CMT"
+msgstr "CMT"
+
+msgid "#{}"
+msgstr "#{}"
+
+msgid "#{} {}"
+msgstr "#{} {}"
+
+msgid "CCID"
+msgstr "CCID"
+
+msgid "Traffic Class"
+msgstr "Forgalmi osztály"
+
+msgid "Flow Label"
+msgstr "Folyamcímke"
+
+msgid "default"
+msgstr "alapértelmezett"
+
+msgid "disabled"
+msgstr "letiltva"
+
+msgid "Heartbeats"
+msgstr "Életjelek"
+
+msgid "{} per path / {} per association / {}"
+msgstr "{} útvonalanként / {} társításonként / {}"
+
+msgid "Logging started, log level is {}."
+msgstr "A naplózás elindult, a naplózási szint: {}."
+
+msgid "Logging finished."
+msgstr "A naplózás befejeződött."
+
+msgid "FATAL ERROR - ABORTING!"
+msgstr "VÉGZETES HIBA - MEGSZAKÍTÁS!"
+
+msgid "Message size < TLV size in message on {} socket {} from {}!"
+msgstr "Az üzenetméret < TLV-méret az üzenetben ({} foglalat, #{}, forrás: {})!"
+
+msgid "Message too large to fit buffer for message on {} socket {} from {}!"
+msgstr "Az üzenet túl nagy a pufferhez ({} foglalat, #{}, forrás: {})!"
+
+msgid "Buffer size is too small (buffer {}, message {}) for message on {} socket {} from {}!"
+msgstr "A pufferméret túl kicsi (puffer: {}, üzenet: {}) az üzenethez ({} foglalat, #{}, forrás: {})!"
+
+msgid "{} socket {} should be new, but MessageReader already has a state!"
+msgstr "A foglalatnak ({} foglalat, #{}) újnak kellene lennie, de a MessageReader már tárol hozzá állapotot!"
+
+msgid "SCTP message end before TLV message end (read {}, expected {}) for message on {} socket {} from {}!"
+msgstr "Az SCTP-üzenet vége megelőzte a TLV-üzenet végét (olvasva: {}, várt: {}) az üzenetnél ({} foglalat, #{}, forrás: {})!"
+
+msgid "TLV message end does not match SCTP message end in message on {} socket {} from {}!"
+msgstr "A TLV-üzenet vége nem egyezik az SCTP-üzenet végével az üzenetben ({} foglalat, #{}, forrás: {})!"
+
+msgid "Invalid socket {}!"
+msgstr "Érvénytelen foglalat: #{}!"
+
+msgid "Usage:"
+msgstr "Használat:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "További információkért tekintse meg a kézikönyvoldalt ({0}), olvassa el a dokumentációt itt: {1}, vizsgálja meg a forráskódot itt: {2}, vagy kérdezze meg kedvenc LLM-jét."
+
+msgid "ERROR: Unable to read {} file \"{}\": {}!"
+msgstr "HIBA: Nem sikerült olvasni a fájlt ({}, \"{}\"): {}!"
+
+msgid "ERROR: Unable to stat {} file \"{}\": {}!"
+msgstr "HIBA: Nem sikerült lekérdezni a fájl állapotát (stat, {}, \"{}\"): {}!"
+
+msgid "ERROR: Invalid {} file \"{}\": {}!"
+msgstr "HIBA: Érvénytelen {} fájl (\"{}\"): {}!"
+
+msgid "ERROR: SCTP support is not compiled in!"
+msgstr "HIBA: Az SCTP-támogatás nincs belefordítva!"
+
+msgid "ERROR: MPTCP support is not compiled in!"
+msgstr "HIBA: Az MPTCP-támogatás nincs belefordítva!"
+
+msgid "ERROR: QUIC support is not compiled in!"
+msgstr "HIBA: A QUIC-támogatás nincs belefordítva!"
+
+msgid "ERROR: Bad address {} for local data endpoint! Use format <address:port>."
+msgstr "HIBA: Hibás cím ({}) a helyi adatvégponthoz! Használja a <cím:port> formátumot."
+
+msgid "ERROR: Bad address {} for local control endpoint! Use format <address:port>."
+msgstr "HIBA: Hibás cím ({}) a helyi vezérlővégponthoz! Használja a <cím:port> formátumot."
+
+msgid "ERROR: Invalid flow count {}!"
+msgstr "HIBA: Érvénytelen folyamszám: {}!"
+
+msgid "ERROR: DCCP support is not compiled in!"
+msgstr "HIBA: A DCCP-támogatás nincs belefordítva!"
+
+msgid "ERROR: Unable to initialise log file {}!"
+msgstr "HIBA: Nem sikerült inicializálni a naplófájlt: {}!"
+
+msgid "ERROR: Invalid Traffic Class \"{}\" for --control-tc!"
+msgstr "HIBA: Érvénytelen forgalmi osztály (\"{}\") a --control-tc kapcsolóhoz!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in --control-tc \"{}\" (using 0x{:02x})!"
+msgstr "FIGYELMEZTETÉS: Az alsó 2 ECN-bit törölve a --control-tc \"{}\" értékéből (használt érték: 0x{:02x})!"
+
+msgid "ERROR: Invalid IPv6 Flow Label \"{}\" for --control-fl!"
+msgstr "HIBA: Érvénytelen IPv6-folyamcímke (\"{}\") a --control-fl kapcsolóhoz!"
+
+msgid "ERROR: At least one control channel protocol must be enabled!"
+msgstr "HIBA: Legalább egy vezérlőcsatorna-protokollt engedélyezni kell!"
+
+msgid "ERROR: Both --tls-cert and --tls-key must be specified together!"
+msgstr "HIBA: A --tls-cert és a --tls-key kapcsolót együtt kell megadni!"
+
+msgid "(any)"
+msgstr "(bármely)"
+
+msgid "Global Parameters:"
+msgstr "Globális paraméterek:"
+
+msgid "until manual stop"
+msgstr "kézi leállításig"
+
+msgid "Runtime"
+msgstr "Futásidő"
+
+msgid "Minimum Logging Level"
+msgstr "Minimális naplózási szint"
+
+msgid "Active Node Name"
+msgstr "Aktív csomópont neve"
+
+msgid "Passive Node Name"
+msgstr "Passzív csomópont neve"
+
+msgid "Local Data Address(es)"
+msgstr "Helyi adatcím(ek)"
+
+msgid "Local Control Address(es)"
+msgstr "Helyi vezérlőcím(ek)"
+
+msgid "Control Traffic Class"
+msgstr "Vezérlési forgalmi osztály"
+
+msgid "Control Flow Label"
+msgstr "Vezérlési folyamcímke"
+
+msgid "Control Heartbeats"
+msgstr "Vezérlési életjelek"
+
+msgid "ERROR: Invalid parameters {}!"
+msgstr "HIBA: Érvénytelen paraméterek: {}!"
+
+msgid "ERROR: Bad probability for \"ordered\" option in {}!"
+msgstr "HIBA: Hibás valószínűségi érték az \"ordered\" opcióhoz itt: {}!"
+
+msgid "ERROR: Bad probability for \"unordered\" option in {}!"
+msgstr "HIBA: Hibás valószínűségi érték az \"unordered\" opcióhoz itt: {}!"
+
+msgid "ERROR: Bad probability for \"reliable\" option in {}!"
+msgstr "HIBA: Hibás valószínűségi érték a \"reliable\" opcióhoz itt: {}!"
+
+msgid "ERROR: Bad probability for \"unreliable\" option in {}!"
+msgstr "HIBA: Hibás valószínűségi érték az \"unreliable\" opcióhoz itt: {}!"
+
+msgid "ERROR: Invalid \"cmt\" setting: {}!"
+msgstr "HIBA: Érvénytelen \"cmt\" beállítás: {}!"
+
+msgid "ERROR: Invalid \"ccid\" setting: {}!"
+msgstr "HIBA: Érvénytelen \"ccid\" beállítás: {}!"
+
+msgid "ERROR: Invalid \"error_on_abort\" setting: {}!"
+msgstr "HIBA: Érvénytelen \"error_on_abort\" beállítás: {}!"
+
+msgid "ERROR: Repeated on/off traffic needs even number of events!"
+msgstr "HIBA: Az ismétlődő be/ki forgalomhoz páros számú esemény szükséges!"
+
+msgid "ERROR: Repeated on/off traffic needs relative times!"
+msgstr "HIBA: Az ismétlődő be/ki forgalomhoz relatív időpontok szükségesek!"
+
+msgid "ERROR: Invalid \"nodelay\" setting: {}!"
+msgstr "HIBA: Érvénytelen \"nodelay\" beállítás: {}!"
+
+msgid "ERROR: Invalid \"debug\" setting: {}!"
+msgstr "HIBA: Érvénytelen \"debug\" beállítás: {}!"
+
+msgid "ERROR: Invalid \"cc\" setting: {} - name too long!"
+msgstr "HIBA: Érvénytelen \"cc\" beállítás: {} - túl hosszú név!"
+
+msgid "ERROR: Invalid \"tc\" setting: {}!"
+msgstr "HIBA: Érvénytelen \"tc\" beállítás: {}!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in \"tc={}\" (using 0x{:02x})!"
+msgstr "FIGYELMEZTETÉS: Az alsó 2 ECN-bit törölve a \"tc={}\" beállításból (használt érték: 0x{:02x})!"
+
+msgid "ERROR: Invalid \"fl\" setting: {}!"
+msgstr "HIBA: Érvénytelen \"fl\" beállítás: {}!"
+
+msgid "ERROR: Invalid option \"{}\"!"
+msgstr "HIBA: Érvénytelen opció: \"{}\"!"
+
+msgid "Flow {}"
+msgstr "Folyam #{}"
+
+msgid "ERROR: Invalid \"cmt\" setting ({}) for MPTCP!"
+msgstr "HIBA: Érvénytelen \"cmt\" beállítás ({}) MPTCP-hez!"
+
+msgid "ERROR: Different Traffic Class settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "HIBA: Eltérő forgalmi osztály beállítások ({} és {}) ugyanazon {} foglalaton osztozó folyamoknál!"
+
+msgid "ERROR: Different Flow Label settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "HIBA: Eltérő folyamcímke-beállítások ({} és {}) ugyanazon {} foglalaton osztozó folyamoknál!"
+
+msgid "ERROR: Different heartbeat/keep-alive settings on flows sharing the same {} socket!"
+msgstr "HIBA: Eltérő életjel/keep-alive beállítások ugyanazon {} foglalaton osztozó folyamoknál!"
+
+msgid "ERROR: Flow ID {} is used twice. Ensure correct id=<ID> parameters!"
+msgstr "HIBA: Kétszer szerepel ugyanez a folyamazonosító ({}). Ellenőrizze az id=<ID> paramétereket!"
+
+msgid "Flow #{}: connecting {} socket to "
+msgstr "Folyam #{}: {} foglalat csatlakoztatása ide: "
+
+msgid " from "
+msgstr " innen: "
+
+msgid "Flow #{}: connected {} socket {}"
+msgstr "Folyam #{}: {} foglalat csatlakoztatva (#{})"
+
+msgid "ERROR: Unable to create {} socket - {}!"
+msgstr "HIBA: Nem sikerült létrehozni a foglalatot ({}) - {}!"
+
+msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
+msgstr "Nem sikerült engedélyezni a PR-SCTP funkciót (SCTP_PRSCTP opció) az SCTP-foglalaton (#{}): {}!"
+
+msgid "ERROR: Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "HIBA: Nem sikerült beállítani az INIT paramétereket (SCTP_INITMSG opció) az SCTP-foglalaton (#{}): {}!"
+
+msgid "ERROR: Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "HIBA: Nem sikerült beállítani az eseményeket (SCTP_EVENTS opció) az SCTP-foglalaton (#{}): {}!"
+
+msgid "ERROR: Unable to connect {} socket {}: {}!"
+msgstr "HIBA: Nem sikerült csatlakoztatni a foglalatot ({} foglalat, #{}): {}!"
+
+msgid "Unable to set TCP_NODELAY on {} control socket {}: {}!"
+msgstr "Nem sikerült beállítani a TCP_NODELAY opciót a vezérlőfoglalaton ({} foglalat, #{}): {}!"
+
+msgid "Accept on SCTP control socket {} -> new SCTP control connection {} from {}"
+msgstr "Kapcsolatfelvétel elfogadva az SCTP-vezérlőfoglalaton (#{}) -> új SCTP-vezérlőkapcsolat (#{}) innen: {}"
+
+msgid "Unable to configure default send parameters (SCTP_DEFAULT_SEND_PARAM option) on SCTP control socket {}: {}!"
+msgstr "Nem sikerült beállítani az alapértelmezett küldési paramétereket (SCTP_DEFAULT_SEND_PARAM opció) az SCTP-vezérlőfoglalaton (#{}): {}!"
+
+msgid "Accept on SCTP control socket {} failed: {}!"
+msgstr "Kapcsolatfelvétel elfogadása sikertelen az SCTP-vezérlőfoglalaton (#{}): {}!"
+
+msgid "Accept on {} control socket {} -> new {} control connection {} from {}"
+msgstr "Kapcsolatfelvétel elfogadva a vezérlőfoglalaton ({} foglalat, #{}) -> új vezérlőkapcsolat ({}, #{}) innen: {}"
+
+msgid "Accept on {} control socket {} failed: {}!"
+msgstr "Kapcsolatfelvétel elfogadása sikertelen a vezérlőfoglalaton ({} foglalat, #{}): {}!"
+
+msgid "Accept on TCP6 control socket {} -> new TCP6 control connection {} from {}"
+msgstr "Kapcsolatfelvétel elfogadva a TCP6-vezérlőfoglalaton (#{}) -> új TCP6-vezérlőkapcsolat (#{}) innen: {}"
+
+msgid "Accept on TCP6 control socket {} failed: {}!"
+msgstr "Kapcsolatfelvétel elfogadása sikertelen a TCP6-vezérlőfoglalaton (#{}): {}!"
+
+msgid "Accept on QUIC control socket {} -> new QUIC control connection {} from {}"
+msgstr "Kapcsolatfelvétel elfogadva a QUIC-vezérlőfoglalaton (#{}) -> új QUIC-vezérlőkapcsolat (#{}) innen: {}"
+
+msgid "QUIC handshake failed on incoming QUIC control socket {} from {}!"
+msgstr "A QUIC-kézfogás meghiúsult a bejövő QUIC-vezérlőfoglalaton (#{}, forrás: {})!"
+
+msgid "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+msgstr "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+
+msgid "Accept on QUIC control socket {} failed: {}!"
+msgstr "Kapcsolatfelvétel elfogadása sikertelen a QUIC-vezérlőfoglalaton (#{}): {}!"
+
+msgid "Accept on TCP data socket {} -> new TCP data connection {} from {}"
+msgstr "Kapcsolatfelvétel elfogadva a TCP-adatfoglalaton (#{}) -> új TCP-adatkapcsolat (#{}) innen: {}"
+
+msgid "Accept on TCP6 data socket {} -> new TCP6 data connection {} from {}"
+msgstr "Kapcsolatfelvétel elfogadva a TCP6-adatfoglalaton (#{}) -> új TCP6-adatkapcsolat (#{}) innen: {}"
+
+msgid "Accept on MPTCP data socket {} -> new MPTCP data connection {} from {}"
+msgstr "Kapcsolatfelvétel elfogadva az MPTCP-adatfoglalaton (#{}) -> új MPTCP-adatkapcsolat (#{}) innen: {}"
+
+msgid "Accept on SCTP data socket {} -> new SCTP data connection {} from {}"
+msgstr "Kapcsolatfelvétel elfogadva az SCTP-adatfoglalaton (#{}) -> új SCTP-adatkapcsolat (#{}) innen: {}"
+
+msgid "Accept on DCCP data socket {} -> new DCCP data connection {} from {}"
+msgstr "Kapcsolatfelvétel elfogadva a DCCP-adatfoglalaton (#{}) -> új DCCP-adatkapcsolat (#{}) innen: {}"
+
+msgid "Accept on QUIC data socket {} -> new QUIC data connection {} from {}"
+msgstr "Kapcsolatfelvétel elfogadva a QUIC-adatfoglalaton (#{}) -> új QUIC-adatkapcsolat (#{}) innen: {}"
+
+msgid "QUIC handshake failed on incoming QUIC data socket {} from {}!"
+msgstr "A QUIC-kézfogás meghiúsult a bejövő QUIC-adatfoglalaton (#{}, forrás: {})!"
+
+msgid "WARNING: This machine seems to have an interface with address 172.17.0.1! This is typically used by Docker setups. If you connect from another machine having the same configuration, in an environment with only private addresses SCTP may try to use this address -> OOTB ABORT."
+msgstr "FIGYELMEZTETÉS: Úgy tűnik, ezen a gépen található egy 172.17.0.1 című hálózati csatoló! Ezt jellemzően Docker-környezetek használják. Ha egy másik, azonos konfigurációjú gépről csatlakozik egy kizárólag privát címeket használó környezetben, az SCTP megpróbálhatja használni ezt a címet -> OOTB ABORT."
+
+msgid "Unable to set SCTP_NODELAY on SCTP control socket {}: {}!"
+msgstr "Nem sikerült beállítani az SCTP_NODELAY opciót az SCTP-vezérlőfoglalaton (#{}): {}!"
+
+msgid "Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "Nem sikerült beállítani az eseményeket (SCTP_EVENTS opció) az SCTP-foglalaton (#{}): {}!"
+
+msgid "Unable to create and bind SCTP control socket on port {}: {}!"
+msgstr "Nem sikerült létrehozni és kötni az SCTP-vezérlőfoglalatot (port: {}): {}!"
+
+msgid "SCTP is not available => Try -y|--control-over-tcp for control over TCP!"
+msgstr "Az SCTP nem érhető el => Próbálja a -y|--control-over-tcp kapcsolót a TCP feletti vezérléshez!"
+
+msgid "WARNING: SCTP is not available => no control connections via SCTP possible!"
+msgstr "FIGYELMEZTETÉS: Az SCTP nem érhető el => nem lehetségesek az SCTP-alapú vezérlőkapcsolatok!"
+
+msgid "SCTP can be disabled by -X|--no-control-over-sctp."
+msgstr "Az SCTP letiltható ezzel a kapcsolóval: -X|--no-control-over-sctp."
+
+msgid "Unable to create and bind {} control socket on port {}: {}!"
+msgstr "Nem sikerült létrehozni és kötni a vezérlőfoglalatot ({}, port: {}): {}!"
+
+msgid "Unable to create and bind TCP6 control socket on port {}: {}!"
+msgstr "Nem sikerült létrehozni és kötni a TCP6-vezérlőfoglalatot (port: {}): {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC control socket {}: {}!"
+msgstr "Nem sikerült beállítani a QUIC ALPN értéket (QUIC_SOCKOPT_ALPN opció) a QUIC-vezérlőfoglalaton (#{}): {}!"
+
+msgid "Unable to enable listening on QUIC control socket {}: {}!"
+msgstr "Nem sikerült engedélyezni a figyelést a QUIC-vezérlőfoglalaton (#{}): {}!"
+
+msgid "Unable to create and bind QUIC control socket on port {}: {}!"
+msgstr "Nem sikerült létrehozni és kötni a QUIC-vezérlőfoglalatot (port: {}): {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC control socket on port {}!"
+msgstr "A QUIC nem érhető el ({}); a QUIC-vezérlőfoglalat letiltása (port: {})!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC control socket on port {}!"
+msgstr "A QUIC használatához a --tls-cert és a --tls-key szükséges; a QUIC-vezérlőfoglalat letiltása (port: {})!"
+
+msgid "No control channel socket is available!"
+msgstr "Nem áll rendelkezésre vezérlőcsatorna-foglalat!"
+
+msgid "Unable to create and bind TCP socket on port {}: {}!"
+msgstr "Nem sikerült létrehozni és kötni a TCP-foglalatot (port: {}): {}!"
+
+msgid "Unable to configure buffer sizes on TCP socket {}: {}!"
+msgstr "Nem sikerült beállítani a pufferméreteket a TCP-foglalaton (#{}): {}!"
+
+msgid "Unable to create and bind TCP6 socket on port {}: {}!"
+msgstr "Nem sikerült létrehozni és kötni a TCP6-foglalatot (port: {}): {}!"
+
+msgid "Unable to configure buffer sizes on TCP6 socket {}: {}!"
+msgstr "Nem sikerült beállítani a pufferméreteket a TCP6-foglalaton (#{}): {}!"
+
+msgid "MPTCP is unavailable ({}); disabling MPTCP socket on port {}!"
+msgstr "Az MPTCP nem érhető el ({}); az MPTCP-foglalat letiltása (port: {})!"
+
+msgid "Unable to configure buffer sizes on MPTCP socket {}: {}!"
+msgstr "Nem sikerült beállítani a pufferméreteket az MPTCP-foglalaton (#{}): {}!"
+
+msgid "Unable to create and bind UDP socket on port {}: {}!"
+msgstr "Nem sikerült létrehozni és kötni az UDP-foglalatot (port: {}): {}!"
+
+msgid "Unable to create and bind UDP6 socket on port {}: {}!"
+msgstr "Nem sikerült létrehozni és kötni az UDP6-foglalatot (port: {}): {}!"
+
+msgid "DCCP is unavailable ({}); disabling DCCP socket on port {}!"
+msgstr "A DCCP nem érhető el ({}); a DCCP-foglalat letiltása (port: {})!"
+
+msgid "Unable to configure buffer sizes on DCCP socket {}: {}!"
+msgstr "Nem sikerült beállítani a pufferméreteket a DCCP-foglalaton (#{}): {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC socket on port {}!"
+msgstr "A QUIC nem érhető el ({}); a QUIC-foglalat letiltása (port: {})!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC socket {}: {}!"
+msgstr "Nem sikerült beállítani a QUIC ALPN értéket (QUIC_SOCKOPT_ALPN opció) a QUIC-foglalaton (#{}): {}!"
+
+msgid "Unable to configure buffer sizes on QUIC socket {}: {}!"
+msgstr "Nem sikerült beállítani a pufferméreteket a QUIC-foglalaton (#{}): {}!"
+
+msgid "Unable to enable listening on QUIC socket {}: {}!"
+msgstr "Nem sikerült engedélyezni a figyelést a QUIC-foglalaton (#{}): {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC socket on port {}!"
+msgstr "A QUIC használatához a --tls-cert és a --tls-key szükséges; a QUIC-foglalat letiltása (port: {})!"
+
+msgid "Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "Nem sikerült beállítani az INIT paramétereket (SCTP_INITMSG opció) az SCTP-foglalaton (#{}): {}!"
+
+msgid "Unable to configure buffer sizes on SCTP socket {}: {}!"
+msgstr "Nem sikerült beállítani a pufferméreteket az SCTP-foglalaton (#{}): {}!"
+
+msgid "Unable to enable listening on SCTP socket {}: {}!"
+msgstr "Nem sikerült engedélyezni a figyelést az SCTP-foglalaton (#{}): {}!"
+
+msgid "Unable to create and bind SCTP socket on port {}: {}!"
+msgstr "Nem sikerült létrehozni és kötni az SCTP-foglalatot (port: {}): {}!"
+
+msgid ", and {} on port {}"
+msgstr ", valamint {} (port: {})"
+
+msgid "Passive Mode: Waiting for incoming connections:"
+msgstr "Passzív mód: várakozás bejövő kapcsolatokra:"
+
+msgid "Control Channel"
+msgstr "Vezérlőcsatorna"
+
+msgid "{} on port {}"
+msgstr "{} (port: {})"
+
+msgid "Data Channel"
+msgstr "Adatcsatorna"
+
+msgid "{} on port {}{}"
+msgstr "{} (port: {}){}"
+
+msgid "ERROR: Invalid remote address {}!"
+msgstr "HIBA: Érvénytelen távoli cím: {}!"
+
+msgid "Active Mode:"
+msgstr "Aktív mód:"
+
+msgid "Measurement ID"
+msgstr "Mérésazonosító"
+
+msgid "${:x}"
+msgstr "${:x}"
+
+msgid "Remote Address"
+msgstr "Távoli cím"
+
+msgid " - connecting via {} ..."
+msgstr " - csatlakozás ezen keresztül: {} ..."
+
+msgid "Control Address"
+msgstr "Vezérlőcím"
+
+msgid "Unable to create and bind {} control socket: {}!"
+msgstr "Nem sikerült létrehozni és kötni a vezérlőfoglalatot ({}): {}!"
+
+msgid "Unable to establish {} control association: {}!"
+msgstr "Nem sikerült létrehozni a vezérlőtársítást ({}): {}!"
+
+msgid "NOTE: Try -y|--control-over-tcp for control over TCP in case of NAT traversal or restrictive firewalls!"
+msgstr "MEGJEGYZÉS: NAT-átjárás vagy szigorú tűzfalak esetén próbálja a -y|--control-over-tcp kapcsolót a TCP feletti vezérléshez!"
+
+msgid "Unable to complete QUIC handshake on control connection!"
+msgstr "Nem sikerült befejezni a QUIC-kézfogást a vezérlőkapcsolaton!"
+
+msgid "ERROR: Unable to add flow to remote node!"
+msgstr "HIBA: Nem sikerült folyamot hozzáadni a távoli csomóponthoz!"
+
+msgid "ERROR: Unable to start measurement!"
+msgstr "HIBA: Nem sikerült elindítani a mérést!"
+
+msgid "*** Aborted ***"
+msgstr "*** Megszakítva ***"
+
+msgid "Shutdown"
+msgstr "Leállítás"
+
+msgid "ERROR: Unable to stop measurement and download the results!"
+msgstr "HIBA: Nem sikerült leállítani a mérést és letölteni az eredményeket!"
+
+msgid "ERROR: No flows specified!"
+msgstr "HIBA: Nincsenek megadva folyamok!"
+
+msgid "Network Performance Meter {} in {}"
+msgstr "Network Performance Meter {} ({})"
+
+msgid "Passive Mode"
+msgstr "Passzív mód"
+
+msgid "Active Mode"
+msgstr "Aktív mód"
+
+msgid "ERROR: QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "HIBA: A QUIC-kapcsolat lezárult: hibakód={}, keret={}, ok=\"{}\"!"
+
+msgid "QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "A QUIC-kapcsolat lezárult: hibakód={}, keret={}, ok=\"{}\"!"
+
+msgid "Server certificate and private key are required for QUIC!"
+msgstr "A QUIC használatához kiszolgálótanúsítvány és privát kulcs szükséges!"
+
+msgid "TLS setup failed: {}!"
+msgstr "A TLS beállítása meghiúsult: {}!"
+
+msgid "Loading CA certificate from {} failed!"
+msgstr "A CA-tanúsítvány betöltése meghiúsult innen: {}!"
+
+msgid "Loading server certificate from {} and key from {} failed: {}!"
+msgstr "A kiszolgálótanúsítvány ({}) és a kulcs ({}) betöltése meghiúsult: {}!"
+
+msgid "ERROR: TLS setup failed: {}!"
+msgstr "HIBA: A TLS beállítása meghiúsult: {}!"
+
+msgid "ERROR: Loading CA certificate from {} failed!"
+msgstr "HIBA: A CA-tanúsítvány betöltése meghiúsult innen: {}!"
+
+msgid "ERROR: Loading system CA certificates failed: {}!"
+msgstr "HIBA: A rendszer CA-tanúsítványainak betöltése meghiúsult: {}!"
+
+msgid "ERROR: Loading client certificate from {} and key from {} failed: {}!"
+msgstr "HIBA: Az ügyféltanúsítvány ({}) és a kulcs ({}) betöltése meghiúsult: {}!"
+
+msgid "Unable to start new thread: {}!"
+msgstr "Nem sikerült új szálat indítani: {}!"
+
+msgid "Thread is already running!"
+msgstr "A szál már fut!"
+
+msgid "(unspecified)"
+msgstr "(nincs megadva)"
+
+msgid "(invalid!)"
+msgstr "(érvénytelen!)"
+
+msgid "(unknown)"
+msgstr "(ismeretlen)"
+
+msgid "WARNING: Currently, MPTCP does not support TCP_MULTIPATH_ADD. Binding to ANY address instead ..."
+msgstr "FIGYELMEZTETÉS: Jelenleg az MPTCP nem támogatja a TCP_MULTIPATH_ADD opciót. Kötés bármely címhez (ANY) ..."
+
+msgid "*** Break ***    Signal #{}"
+msgstr "*** Megszakítás ***    Szignál #{}"
+
+msgid "Per-packet UDP Traffic Class via sendmsg() is unsupported on this OS ({}); falling back to plain send!"
+msgstr "A csomagonkénti UDP forgalmi osztály sendmsg() híváson keresztül nem támogatott ezen az operációs rendszeren ({}); visszatérés az egyszerű küldéshez!"
+
+msgid "SCTP option SCTP_PR_SCTP_RTX is not supported on this platform; sending reliably!"
+msgstr "Az SCTP_PR_SCTP_RTX SCTP-opció nem támogatott ezen a platformon; küldés megbízható módban!"
+
+msgid "Flow #{} on {} socket {} to {} has been aborted: {}!"
+msgstr "A folyam (#{}, {} foglalat, #{}, cél: {}) megszakadt: {}!"
+
+msgid "End of input for flow #{} on {} socket {} from {}!"
+msgstr "Bemenet vége a folyamnál (#{}, {} foglalat, #{}, forrás: {})!"
+
+msgid "End of input for unidentified flow on {} socket {} from {}!"
+msgstr "Bemenet vége egy azonosítatlan folyamnál ({} foglalat, #{}, forrás: {})!"
+
+msgid "Failed handling NETPERFMETER_IDENTIFY_FLOW on {} socket {} from {}!"
+msgstr "A NETPERFMETER_IDENTIFY_FLOW feldolgozása meghiúsult ({} foglalat, #{}, forrás: {})!"
+
+msgid "Received NETPERFMETER_DATA for unknown flow on {} socket {} from {}!"
+msgstr "Ismeretlen folyamhoz tartozó NETPERFMETER_DATA érkezett ({} foglalat, #{}, forrás: {})!"
+
+msgid "Received garbage on {} socket {} from {}!"
+msgstr "Érvénytelen adatok érkeztek ({} foglalat, #{}, forrás: {})!"

@@ -1,0 +1,1095 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2026 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 12:38+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Korean\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Unable to create file {}: {}!"
+msgstr "{} 파일을 생성할 수 없습니다: {}!"
+
+msgid "Received unexpected message type ${:02x} on {} socket {}!"
+msgstr "예기치 않은 메시지 유형 ${:02x} 수신 ({} 소켓 {})!"
+
+msgid "Received malformed NETPERFMETER_RESULTS message!"
+msgstr "형식이 잘못된 NETPERFMETER_RESULTS 메시지를 수신했습니다!"
+
+msgid "Unable to write results to file {}: {}!"
+msgstr "측정 결과를 {} 파일에 기록할 수 없습니다: {}!"
+
+msgid "No results received for file {} from {} socket {}!"
+msgstr "{} 파일에 대한 측정 결과를 {} 소켓 {}에서 수신하지 못했습니다!"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_RESULTS [{}] on {} socket {} from {}!"
+msgstr "시간 초과 ({} ms): NETPERFMETER_RESULTS [{}] 대기 중 ({} 소켓 {}, 송신측: {})!"
+
+msgid "Unable to download results from {} socket {}: {}!"
+msgstr "{} 소켓 {}에서 측정 결과를 다운로드할 수 없습니다: {}!"
+
+msgid "ERROR: Failed to transform downloaded BZip2 file <{}> to target format: {}!"
+msgstr "오류: 다운로드한 BZip2 파일 <{}>을(를) 대상 형식으로 변환하지 못했습니다: {}!"
+
+msgid "Downloading results [{}] from {} socket {}"
+msgstr "측정 결과 [{}] 다운로드 중 ({} 소켓 {})"
+
+msgid "Sending message failed on {} socket {}: {}!"
+msgstr "{} 소켓 {}에서 메시지 전송에 실패했습니다: {}!"
+
+msgid "Receiving message failed on {} socket {}: {}!"
+msgstr "{} 소켓 {}에서 메시지 수신에 실패했습니다: {}!"
+
+msgid "Unable to create config file {}: {}!"
+msgstr "설정 파일 {}을(를) 생성할 수 없습니다: {}!"
+
+msgid "Starting measurement ${:x} on {} socket {} ..."
+msgstr "측정 ${:x} 시작 중 ({} 소켓 {}) ..."
+
+msgid "ERROR: Failed to finish vector file <{}>: {}!"
+msgstr "오류: 벡터 파일 <{}> 마무리에 실패했습니다: {}!"
+
+msgid "Stopping measurement on {} socket {} ..."
+msgstr "{} 소켓 {}에서 측정을 중지하는 중 ..."
+
+msgid "Downloading vector results [{}] from {} socket {}"
+msgstr "벡터 결과 [{}] 다운로드 중 ({} 소켓 {})"
+
+msgid "Downloading scalar results [{}] from {} socket {}"
+msgstr "스칼라 결과 [{}] 다운로드 중 ({} 소켓 {})"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_ACKNOWLEDGE on {} socket {} from {}!"
+msgstr "시간 초과 ({} ms): NETPERFMETER_ACKNOWLEDGE 대기 중 ({} 소켓 {}, 송신측: {})!"
+
+msgid "Received message type ${:02x} instead of NETPERFMETER_ACKNOWLEDGE on {} socket {}!"
+msgstr "메시지 유형 ${:02x} 수신 (NETPERFMETER_ACKNOWLEDGE 대신, {} 소켓 {})!"
+
+msgid "Received NETPERFMETER_ACKNOWLEDGE for wrong measurement/flow/stream on {} socket {}!"
+msgstr "잘못된 측정/플로우/스트림에 대한 NETPERFMETER_ACKNOWLEDGE를 {} 소켓 {}에서 수신했습니다!"
+
+msgid "Uploading results on {} socket {} ..."
+msgstr "{} 소켓 {}에서 측정 결과를 업로드하는 중 ..."
+
+msgid "Unable to read results from {}: {}!"
+msgstr "{}에서 측정 결과를 읽을 수 없습니다: {}!"
+
+msgid "Timeout ({} ms) uploading results on {} socket {} to {}!"
+msgstr "시간 초과 ({} ms): {} 소켓 {}에서 {} 쪽으로 측정 결과 업로드 중!"
+
+msgid "Unable to upload results on {} socket {}: {}!"
+msgstr "{} 소켓 {}에서 측정 결과를 업로드할 수 없습니다: {}!"
+
+msgid "Received malformed NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "형식이 잘못된 NETPERFMETER_ADD_FLOW 제어 메시지를 {} 소켓 {}에서 수신했습니다 (송신측: {})!"
+
+msgid "Too few start/stop entries in NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "NETPERFMETER_ADD_FLOW 제어 메시지의 시작/중지 항목이 너무 적습니다 ({} 소켓 {}, 송신측: {})!"
+
+msgid "NETPERFMETER_ADD_FLOW tried to add already-existing flow on {} socket {}!"
+msgstr "NETPERFMETER_ADD_FLOW가 이미 존재하는 플로우를 {} 소켓 {}에 추가하려고 시도했습니다!"
+
+msgid "Received malformed NETPERFMETER_REMOVE_FLOW control message on {} socket {} from {}!"
+msgstr "형식이 잘못된 NETPERFMETER_REMOVE_FLOW 제어 메시지를 {} 소켓 {}에서 수신했습니다 (송신측: {})!"
+
+msgid "NETPERFMETER_REMOVE_FLOW tried to remove non-existent flow on {} socket {}!"
+msgstr "NETPERFMETER_REMOVE_FLOW가 존재하지 않는 플로우를 {} 소켓 {}에서 제거하려고 시도했습니다!"
+
+msgid "NETPERFMETER_REMOVE_FLOW received while measurement is still running on {} socket {} from {}!"
+msgstr "측정이 아직 실행 중일 때 NETPERFMETER_REMOVE_FLOW를 {} 소켓 {}에서 수신했습니다 (송신측: {})!"
+
+msgid "Received malformed NETPERFMETER_START control message on {} socket {} from {}!"
+msgstr "형식이 잘못된 NETPERFMETER_START 제어 메시지를 {} 소켓 {}에서 수신했습니다 (송신측: {})!"
+
+msgid "Received malformed NETPERFMETER_STOP control message on {} socket {} from {}!"
+msgstr "형식이 잘못된 NETPERFMETER_STOP 제어 메시지를 {} 소켓 {}에서 수신했습니다 (송신측: {})!"
+
+msgid "Stopping measurement ${:x} on {} socket {} ..."
+msgstr "측정 ${:x} 중지 중 ({} 소켓 {}) ..."
+
+msgid "ERROR: Failed to finish measurement output files: {}!"
+msgstr "오류: 측정 출력 파일 마무리에 실패했습니다: {}!"
+
+msgid "Control connection is broken on {} socket {} from {}!"
+msgstr "{} 소켓 {}의 제어 연결이 끊어졌습니다 (송신측: {})!"
+
+msgid "Truncated or unrecognised control message on {} socket {} from {}!"
+msgstr "잘렸거나 인식할 수 없는 제어 메시지를 {} 소켓 {}에서 수신했습니다 (송신측: {})!"
+
+msgid "End of input on {} control socket {} from {}."
+msgstr "{} 제어 소켓 {}에서 입력 끝에 도달했습니다 (송신측: {})."
+
+msgid "Received malformed control message on {} socket {} from {}: expected length {}, but received length {}!"
+msgstr "{} 소켓 {}에서 {}로부터 형식이 잘못된 제어 메시지를 수신했습니다: 예상 길이 {}, 수신된 길이 {}!"
+
+msgid "Received invalid control message of type ${:02x} on {} socket {} from {}!"
+msgstr "유형 ${:02x}의 잘못된 제어 메시지를 {} 소켓 {}에서 수신했습니다 (송신측: {})!"
+
+msgid "NETPERFMETER_IDENTIFY_FLOW message for unknown flow on {} socket {} from {}!"
+msgstr "알 수 없는 플로우에 대한 NETPERFMETER_IDENTIFY_FLOW 메시지를 {} 소켓 {}에서 수신했습니다 (송신측: {})!"
+
+msgid "Unable to open /proc/stat!"
+msgstr "/proc/stat을 열 수 없습니다!"
+
+msgid "mach_host_self() failed!"
+msgstr "mach_host_self() 호출에 실패했습니다!"
+
+msgid "host_info() failed with error code {}!"
+msgstr "host_info() 호출이 오류 코드 {}번으로 실패했습니다!"
+
+msgid "Unable to read from /proc/stat!"
+msgstr "/proc/stat에서 읽을 수 없습니다!"
+
+msgid "Bad input format in /proc/stat!"
+msgstr "/proc/stat의 입력 형식이 잘못되었습니다!"
+
+msgid "Unable to obtain kern.cp_times!"
+msgstr "kern.cp_times를 가져올 수 없습니다!"
+
+msgid "Unable to obtain per-core KERN_CPTIME2 for core {}!"
+msgstr "CPU 코어 {}의 코어별 KERN_CPTIME2를 가져올 수 없습니다!"
+
+msgid "Unable to open kstat!"
+msgstr "kstat을 열 수 없습니다!"
+
+msgid "host_processor_info() failed with error code {}!"
+msgstr "host_processor_info() 호출이 오류 코드 {}번으로 실패했습니다!"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Duration"
+msgstr "측정 시간"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "Bytes"
+msgstr "바이트"
+
+msgid "{} B"
+msgstr "{} B"
+
+msgid "{} B/s"
+msgstr "{} B/s"
+
+msgid "Bits"
+msgstr "비트"
+
+msgid "{} bit"
+msgstr "{} bit"
+
+msgid "{} bit/s"
+msgstr "{} bit/s"
+
+msgid "Packets"
+msgstr "패킷"
+
+msgid "{} packets"
+msgstr "{} 패킷"
+
+msgid "{} packets/s"
+msgstr "{} 패킷/s"
+
+msgid "Frames"
+msgstr "프레임"
+
+msgid "{} frames"
+msgstr "{} 프레임"
+
+msgid "{} frames/s"
+msgstr "{} 프레임/s"
+
+msgid "{} -> {}"
+msgstr "{} -> {}"
+
+msgid "Transmission:"
+msgstr "송신:"
+
+msgid "Reception:"
+msgstr "수신:"
+
+msgid "Loss:"
+msgstr "손실:"
+
+msgid "+ {} Flow (Flow #{} \"{}\" of Measurement ${:x}):"
+msgstr "+ {} 플로우 (플로우 #{} \"{}\" / 측정 ${:x}):"
+
+msgid "+ {} Flow (of Measurement ${:x}):"
+msgstr "+ {} 플로우 (측정 ${:x}):"
+
+msgid "Stream #{} (Flow ID #{} \"{}\" of Measurement ${:x}):"
+msgstr "스트림 #{} (플로우 ID #{} \"{}\" / 측정 ${:x}):"
+
+msgid "Unable to configure send timeout (SO_SNDTIMEO option) on SCTP socket {}: {}!"
+msgstr "SCTP 소켓 {}에 송신 제한 시간(SO_SNDTIMEO 옵션)을 설정할 수 없습니다: {}!"
+
+msgid "Schedule is more than 10s behind clock time! Check on/off parameters!"
+msgstr "스케줄이 시스템 시각보다 10초 이상 뒤처졌습니다! 켜짐/꺼짐(on/off) 매개변수를 확인하십시오!"
+
+msgid "Unable to determine address family of {} socket {}: {}!"
+msgstr "{} 소켓 {}의 주소 패밀리를 확인할 수 없습니다: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on {} socket {}: {}!"
+msgstr "트래픽 클래스 0x{:02x} 값(IPV6_TCLASS 옵션)을 {} 소켓 {}에 설정할 수 없습니다: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on {} socket {}: {}!"
+msgstr "트래픽 클래스 0x{:02x} 값(IP_TOS 옵션)을 {} 소켓 {}에 설정할 수 없습니다: {}!"
+
+msgid "IP_TOS socket option is not supported on this platform!"
+msgstr "이 플랫폼에서는 소켓 옵션 IP_TOS를 지원하지 않습니다!"
+
+msgid "IPV6_TCLASS socket option is not supported on this platform!"
+msgstr "이 플랫폼에서는 소켓 옵션 IPV6_TCLASS를 지원하지 않습니다!"
+
+msgid "Unable to configure IPv4 Traffic Class 0x{:02x} (IP_TOS option) on dual-stack {} socket {}: {}!"
+msgstr "IPv4 트래픽 클래스 0x{:02x} 값(IP_TOS 옵션)을 듀얼 스택 {} 소켓 {}에 설정할 수 없습니다: {}!"
+
+msgid "IPv6 Flow Label ignored on non-IPv6 {} socket {}!"
+msgstr "IPv6가 아닌 {} 소켓 {}에서는 IPv6 플로우 레이블이 무시됩니다!"
+
+msgid "IPv6 Flow Label ignored for IPv4 peer on {} socket {}!"
+msgstr "{} 소켓 {}의 IPv4 상대 노드에 대해서는 IPv6 플로우 레이블이 무시됩니다!"
+
+msgid "Unable to enable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "{} 소켓 {}에서 IPV6_AUTOFLOWLABEL을 활성화할 수 없습니다: {}!"
+
+msgid "IPV6_AUTOFLOWLABEL is not supported on this platform!"
+msgstr "이 플랫폼에서는 IPV6_AUTOFLOWLABEL을 지원하지 않습니다!"
+
+msgid "Unable to enable IPv6 Flow Label reflection on {} socket {}: {}!"
+msgstr "{} 소켓 {}에서 IPv6 플로우 레이블 반사(reflection)를 활성화할 수 없습니다: {}!"
+
+msgid "IPv6 Flow Label reflection is not supported on this platform!"
+msgstr "이 플랫폼에서는 IPv6 플로우 레이블 반사(reflection)를 지원하지 않습니다!"
+
+msgid "Unable to disable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "{} 소켓 {}에서 IPV6_AUTOFLOWLABEL을 비활성화할 수 없습니다: {}!"
+
+msgid "Custom IPv6 Flow Label 0x{:05x} cannot be applied to accepted {} socket {} on this OS!"
+msgstr "사용자 지정 IPv6 플로우 레이블 0x{:05x}은(는) 이 OS에서 수락된 {} 소켓 {}에 적용할 수 없습니다!"
+
+msgid "Unable to enable IPV6_FLOWINFO_SEND on {} socket {}: {}!"
+msgstr "{} 소켓 {}에서 IPV6_FLOWINFO_SEND를 활성화할 수 없습니다: {}!"
+
+msgid "Unable to acquire IPv6 Flow Label 0x{:05x} (IPV6_FLOWLABEL_MGR) on {} socket {}: {}!"
+msgstr "IPv6 플로우 레이블 0x{:05x} 값(IPV6_FLOWLABEL_MGR)을 {} 소켓 {}에서 획득할 수 없습니다: {}!"
+
+msgid "IPv6 Flow Label configuration is not supported on this platform ({} socket {})!"
+msgstr "이 플랫폼에서는 IPv6 플로우 레이블 설정을 지원하지 않습니다 ({} 소켓 {})!"
+
+msgid "Unable to disable SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "{} 소켓 {}에서 SO_KEEPALIVE를 비활성화할 수 없습니다: {}!"
+
+msgid "Unable to set SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "{} 소켓 {}에서 SO_KEEPALIVE를 설정할 수 없습니다: {}!"
+
+msgid "TCP keep-alive uses whole seconds; rounding {} ms on {} socket {}!"
+msgstr "TCP 연결 유지(keep-alive)는 초 단위를 사용하므로 {} ms 값을 반올림합니다 ({} 소켓 {})!"
+
+msgid "Unable to set TCP_KEEPIDLE on {} socket {}: {}!"
+msgstr "{} 소켓 {}에서 TCP_KEEPIDLE을 설정할 수 없습니다: {}!"
+
+msgid "Unable to set TCP_KEEPALIVE on {} socket {}: {}!"
+msgstr "{} 소켓 {}에서 TCP_KEEPALIVE를 설정할 수 없습니다: {}!"
+
+msgid "TCP_KEEPIDLE option is not supported on this platform ({} socket {}); using system default."
+msgstr "이 플랫폼에서는 TCP_KEEPIDLE 옵션을 지원하지 않습니다 ({} 소켓 {}). 시스템 기본값을 사용합니다."
+
+msgid "Unable to set TCP_KEEPINTVL on {} socket {}: {}!"
+msgstr "{} 소켓 {}에서 TCP_KEEPINTVL을 설정할 수 없습니다: {}!"
+
+msgid "TCP_KEEPINTVL option is not supported on this platform ({} socket {}); using system default."
+msgstr "이 플랫폼에서는 TCP_KEEPINTVL 옵션을 지원하지 않습니다 ({} 소켓 {}). 시스템 기본값을 사용합니다."
+
+msgid "TCP_KEEPIDLE/TCP_KEEPINTVL options are not supported on this platform ({} socket {}); using system defaults."
+msgstr "이 플랫폼에서는 TCP_KEEPIDLE/TCP_KEEPINTVL 옵션을 지원하지 않습니다 ({} 소켓 {}). 시스템 기본값을 사용합니다."
+
+msgid "Unable to set TCP_KEEPCNT on {} socket {}: {}!"
+msgstr "{} 소켓 {}에서 TCP_KEEPCNT를 설정할 수 없습니다: {}!"
+
+msgid "TCP_KEEPCNT option is not supported on this platform ({} socket {}); using system default."
+msgstr "이 플랫폼에서는 TCP_KEEPCNT 옵션을 지원하지 않습니다 ({} 소켓 {}). 시스템 기본값을 사용합니다."
+
+msgid "Unable to configure heartbeats (SCTP_PEER_ADDR_PARAMS option) on SCTP socket {}: {}!"
+msgstr "SCTP 소켓 {}에 하트비트(SCTP_PEER_ADDR_PARAMS 옵션)를 설정할 수 없습니다: {}!"
+
+msgid "Unable to configure retransmissions (SCTP_ASSOCINFO option) on SCTP socket {}: {}!"
+msgstr "SCTP 소켓 {}에 재전송(SCTP_ASSOCINFO 옵션)을 설정할 수 없습니다: {}!"
+
+msgid "Unable to configure Nagle algorithm (TCP_NODELAY option) on {} socket {}: {}!"
+msgstr "{} 소켓 {}에 Nagle 알고리즘(TCP_NODELAY 옵션)을 설정할 수 없습니다: {}!"
+
+msgid "Unable to configure congestion control {} (TCP_CONGESTION option) on {} socket {}: {}!"
+msgstr "혼잡 제어 {} 알고리즘(TCP_CONGESTION 옵션)을 {} 소켓 {}에 설정할 수 없습니다: {}!"
+
+msgid "Congestion control configuration to {} is not supported by {} socket {}!"
+msgstr "혼잡 제어 {} 설정은 {} 소켓 {}에서 지원되지 않습니다!"
+
+msgid "hbassocmaxrtx is not applicable to {} socket {}!"
+msgstr "hbassocmaxrtx는 {} 소켓 {}에 적용할 수 없습니다!"
+
+msgid "Unable to configure Nagle algorithm (SCTP_NODELAY option) on SCTP socket {}: {}!"
+msgstr "SCTP 소켓 {}에 Nagle 알고리즘(SCTP_NODELAY 옵션)을 설정할 수 없습니다: {}!"
+
+msgid "Unable to configure CMT usage (SCTP_CMT_ON_OFF option) on SCTP socket {}: {}!"
+msgstr "SCTP 소켓 {}에 CMT 사용(SCTP_CMT_ON_OFF 옵션)을 설정할 수 없습니다: {}!"
+
+msgid "CMT usage on SCTP socket {} configured, but not supported by this system!"
+msgstr "SCTP 소켓 {}에 CMT 사용이 설정되었으나 이 시스템에서는 지원되지 않습니다!"
+
+msgid "Unable to configure CCID {} (DCCP_SOCKOPT_CCID option) on DCCP socket {}: {}!"
+msgstr "CCID {} 값(DCCP_SOCKOPT_CCID 옵션)을 DCCP 소켓 {}에 설정할 수 없습니다: {}!"
+
+msgid "Unable to configure DCCP service code {} (DCCP_SOCKOPT_SERVICE option) on DCCP socket {}: {}!"
+msgstr "DCCP 서비스 코드 {} 값(DCCP_SOCKOPT_SERVICE 옵션)을 DCCP 소켓 {}에 설정할 수 없습니다: {}!"
+
+msgid "Unable to configure DCCP TX queue length {} (DCCP_SOCKOPT_QPOLICY_TXQLEN option) on DCCP socket {}: {}!"
+msgstr "DCCP 송신 큐 길이 {} 값(DCCP_SOCKOPT_QPOLICY_TXQLEN 옵션)을 DCCP 소켓 {}에 설정할 수 없습니다: {}!"
+
+msgid "Unable to obtain configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "QUIC 소켓 {}에서 설정(QUIC_SOCKOPT_CONFIG 옵션)을 가져올 수 없습니다: {}!"
+
+msgid "Invalid congestion control {} for QUIC requested on QUIC socket {}!"
+msgstr "QUIC에 대해 잘못된 혼잡 제어 {} 알고리즘이 QUIC 소켓 {}에서 요청되었습니다!"
+
+msgid "QUIC keep-alive minimum probe interval is 5000 ms; clamping {} ms on QUIC socket {}!"
+msgstr "QUIC 연결 유지 최소 프로브 간격은 5000 ms이므로 {} ms 값을 하한값으로 조정합니다 (QUIC 소켓 {})!"
+
+msgid "Unable to set configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "QUIC 소켓 {}에 설정(QUIC_SOCKOPT_CONFIG 옵션)을 적용할 수 없습니다: {}!"
+
+msgid "Unable to configure QUIC idle timeout on QUIC socket {}: {}!"
+msgstr "QUIC 소켓 {}에 QUIC 유휴 제한 시간을 설정할 수 없습니다: {}!"
+
+msgid "Heartbeat/keep-alive options are not supported for {} socket {}!"
+msgstr "{} 소켓 {}에서는 하트비트/연결 유지 옵션을 지원하지 않습니다!"
+
+msgid "FlowManager:"
+msgstr "플로우 관리자:"
+
+msgid "ERROR: Failed to prepare output files for measurement ${:x}: {}!"
+msgstr "오류: 측정 ${:x}의 출력 파일을 준비하지 못했습니다: {}!"
+
+msgid "ERROR: Failed to prepare measurement ${:x}: {}!"
+msgstr "오류: 측정 ${:x} 준비에 실패했습니다: {}!"
+
+msgid "Prepared measurement ${:x} on {} socket {}:"
+msgstr "측정 ${:x} 준비 완료 ({} 소켓 {}):"
+
+msgid "Stopped measurement ${:x} on {} socket {}"
+msgstr "측정 ${:x} 중지됨 ({} 소켓 {})"
+
+msgid "Measurements:"
+msgstr "측정 목록:"
+
+msgid "Closing disconnected {} socket {} from {}!"
+msgstr "연결이 끊어진 {} 소켓 {} 닫는 중 (송신측: {})!"
+
+msgid "Shutdown of still unidentified incoming connection on {} socket {} from {}!"
+msgstr "아직 식별되지 않은 수신 연결을 종료합니다 ({} 소켓 {}, 송신측: {})!"
+
+msgid "Unable to configure send buffer size {} (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "송신 버퍼 크기 {} 값(SO_SNDBUF 옵션)을 {} 소켓 {}에 설정할 수 없습니다: {}!"
+
+msgid "Unable to obtain send buffer size (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "{} 소켓 {}에서 송신 버퍼 크기(SO_SNDBUF 옵션)를 가져올 수 없습니다: {}!"
+
+msgid "Actual send buffer size {} < configured send buffer size {} on {} socket {}!"
+msgstr "실제 송신 버퍼 크기 {} < 설정된 송신 버퍼 크기 {} ({} 소켓 {})!"
+
+msgid "Unable to configure receive buffer size {} (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "수신 버퍼 크기 {} 값(SO_RCVBUF 옵션)을 {} 소켓 {}에 설정할 수 없습니다: {}!"
+
+msgid "Unable to obtain receive buffer size (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "{} 소켓 {}에서 수신 버퍼 크기(SO_RCVBUF 옵션)를 가져올 수 없습니다: {}!"
+
+msgid "Actual receive buffer size {} < configured receive buffer size {} on {} socket {}!"
+msgstr "실제 수신 버퍼 크기 {} < 설정된 수신 버퍼 크기 {} ({} 소켓 {})!"
+
+msgid "Unable to configure socket reuse (SO_REUSEADDR option) on {} socket {}: {}!"
+msgstr "{} 소켓 {}에서 소켓 재사용(SO_REUSEADDR 옵션)을 설정할 수 없습니다: {}!"
+
+msgid "{:1.6f} (constant)"
+msgstr "{:1.6f} (상수)"
+
+msgid "mean={:1.6f} (neg. exp.)"
+msgstr "평균={:1.6f} (음지수 분포)"
+
+msgid "interval=[{:1.6f}, {:1.6f}) (uniform)"
+msgstr "구간=[{:1.6f}, {:1.6f}) (균등 분포)"
+
+msgid "location={:1.6f}, shape={:1.6f} (pareto)"
+msgstr "위치={:1.6f}, 형상={:1.6f} (파레토 분포)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (normal)"
+msgstr "평균={:1.6f}, 표준편차={:1.6f} (정규 분포)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (truncated normal)"
+msgstr "평균={:1.6f}, 표준편차={:1.6f} (절단 정규 분포)"
+
+msgid "unknown?!"
+msgstr "알 수 없음?!"
+
+msgid "Receive Buffer Size"
+msgstr "수신 버퍼 크기"
+
+msgid "Send Buffer Size"
+msgstr "송신 버퍼 크기"
+
+msgid "Max. Message Size"
+msgstr "최대 메시지 크기"
+
+msgid "Defragment Timeout"
+msgstr "단편 재조립 제한 시간"
+
+msgid "{} ms"
+msgstr "{} ms"
+
+msgid "Outbound Frame Rate"
+msgstr "송신 프레임 속도"
+
+msgid "Outbound Frame Size"
+msgstr "송신 프레임 크기"
+
+msgid "Inbound Frame Rate"
+msgstr "수신 프레임 속도"
+
+msgid "Inbound Frame Size"
+msgstr "수신 프레임 크기"
+
+msgid "Ordered Mode"
+msgstr "순서 보장 모드"
+
+msgid "{:1.3f}%"
+msgstr "{:1.3f}%"
+
+msgid "Reliable Mode"
+msgstr "신뢰성 모드"
+
+msgid "unlimited"
+msgstr "무제한"
+
+msgid "{} trials"
+msgstr "{}회 시도"
+
+msgid "Retransmissions"
+msgstr "재전송"
+
+msgid "On/Off"
+msgstr "켜짐/꺼짐"
+
+msgid "🟢on"
+msgstr "🟢켜짐"
+
+msgid "🔴off"
+msgstr "🔴꺼짐"
+
+msgid "Repeat On/Off"
+msgstr "켜짐/꺼짐 반복"
+
+msgid "yes"
+msgstr "예"
+
+msgid "no"
+msgstr "아니오"
+
+msgid "Error on Abort"
+msgstr "중단 시 오류 처리"
+
+msgid "No Delay"
+msgstr "지연 없음 (No Delay)"
+
+msgid "Congestion Control"
+msgstr "혼잡 제어"
+
+msgid "(off)"
+msgstr "(꺼짐)"
+
+msgid "CMT"
+msgstr "동시 다중 경로 전송 (CMT)"
+
+msgid "#{}"
+msgstr "#{}"
+
+msgid "#{} {}"
+msgstr "#{} {}"
+
+msgid "CCID"
+msgstr "CCID"
+
+msgid "Traffic Class"
+msgstr "트래픽 클래스"
+
+msgid "Flow Label"
+msgstr "플로우 레이블"
+
+msgid "default"
+msgstr "기본값"
+
+msgid "disabled"
+msgstr "비활성화됨"
+
+msgid "Heartbeats"
+msgstr "하트비트"
+
+msgid "{} per path / {} per association / {}"
+msgstr "경로당 {} / 어소시에이션당 {} / {}"
+
+msgid "Logging started, log level is {}."
+msgstr "로깅을 시작했습니다. 로그 수준은 {}입니다."
+
+msgid "Logging finished."
+msgstr "로깅을 종료했습니다."
+
+msgid "FATAL ERROR - ABORTING!"
+msgstr "치명적인 오류 - 중단합니다!"
+
+msgid "Message size < TLV size in message on {} socket {} from {}!"
+msgstr "메시지 크기 < TLV 크기 ({} 소켓 {}, 송신측: {}의 메시지)!"
+
+msgid "Message too large to fit buffer for message on {} socket {} from {}!"
+msgstr "메시지가 너무 커서 버퍼에 담을 수 없습니다 ({} 소켓 {}, 송신측: {}의 메시지)!"
+
+msgid "Buffer size is too small (buffer {}, message {}) for message on {} socket {} from {}!"
+msgstr "버퍼 크기가 너무 작습니다 (버퍼 {}, 메시지 {}): {} 소켓 {} (송신측: {})의 메시지!"
+
+msgid "{} socket {} should be new, but MessageReader already has a state!"
+msgstr "{} 소켓 {}번은 새 소켓이어야 하지만 MessageReader에 이미 상태가 존재합니다!"
+
+msgid "SCTP message end before TLV message end (read {}, expected {}) for message on {} socket {} from {}!"
+msgstr "TLV 메시지 끝 이전에 SCTP 메시지가 종료되었습니다 (읽음 {}, 예상 {}): {} 소켓 {} (송신측: {})의 메시지!"
+
+msgid "TLV message end does not match SCTP message end in message on {} socket {} from {}!"
+msgstr "TLV 메시지 끝이 SCTP 메시지 끝과 일치하지 않습니다 ({} 소켓 {}, 송신측: {}의 메시지)!"
+
+msgid "Invalid socket {}!"
+msgstr "잘못된 소켓 {}입니다!"
+
+msgid "Usage:"
+msgstr "사용법:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "자세한 내용은 {0} 매뉴얼 페이지를 참조하거나, {1}의 문서를 읽거나, {2}의 소스 코드를 살펴보거나, 선호하는 LLM에 문의하십시오."
+
+msgid "ERROR: Unable to read {} file \"{}\": {}!"
+msgstr "오류: {} 파일 \"{}\"을(를) 읽을 수 없습니다: {}!"
+
+msgid "ERROR: Unable to stat {} file \"{}\": {}!"
+msgstr "오류: {} 파일 \"{}\"의 상태를 확인할 수 없습니다: {}!"
+
+msgid "ERROR: Invalid {} file \"{}\": {}!"
+msgstr "오류: 잘못된 {} 파일 \"{}\"입니다: {}!"
+
+msgid "ERROR: SCTP support is not compiled in!"
+msgstr "오류: SCTP 지원이 컴파일에 포함되지 않았습니다!"
+
+msgid "ERROR: MPTCP support is not compiled in!"
+msgstr "오류: MPTCP 지원이 컴파일에 포함되지 않았습니다!"
+
+msgid "ERROR: QUIC support is not compiled in!"
+msgstr "오류: QUIC 지원이 컴파일에 포함되지 않았습니다!"
+
+msgid "ERROR: Bad address {} for local data endpoint! Use format <address:port>."
+msgstr "오류: 로컬 데이터 엔드포인트 주소 {}이(가) 잘못되었습니다! <주소:포트> 형식을 사용하십시오."
+
+msgid "ERROR: Bad address {} for local control endpoint! Use format <address:port>."
+msgstr "오류: 로컬 제어 엔드포인트 주소 {}이(가) 잘못되었습니다! <주소:포트> 형식을 사용하십시오."
+
+msgid "ERROR: Invalid flow count {}!"
+msgstr "오류: 잘못된 플로우 개수 {}입니다!"
+
+msgid "ERROR: DCCP support is not compiled in!"
+msgstr "오류: DCCP 지원이 컴파일에 포함되지 않았습니다!"
+
+msgid "ERROR: Unable to initialise log file {}!"
+msgstr "오류: 로그 파일 {}을(를) 초기화할 수 없습니다!"
+
+msgid "ERROR: Invalid Traffic Class \"{}\" for --control-tc!"
+msgstr "오류: --control-tc에 대한 트래픽 클래스 \"{}\"이(가) 잘못되었습니다!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in --control-tc \"{}\" (using 0x{:02x})!"
+msgstr "경고: --control-tc \"{}\"의 하위 2개 ECN 비트를 지웠습니다 (0x{:02x} 사용)!"
+
+msgid "ERROR: Invalid IPv6 Flow Label \"{}\" for --control-fl!"
+msgstr "오류: --control-fl에 대한 IPv6 플로우 레이블 \"{}\"이(가) 잘못되었습니다!"
+
+msgid "ERROR: At least one control channel protocol must be enabled!"
+msgstr "오류: 적어도 하나의 제어 채널 프로토콜이 활성화되어야 합니다!"
+
+msgid "ERROR: Both --tls-cert and --tls-key must be specified together!"
+msgstr "오류: --tls-cert와 --tls-key를 함께 지정해야 합니다!"
+
+msgid "(any)"
+msgstr "(임의)"
+
+msgid "Global Parameters:"
+msgstr "전역 매개변수:"
+
+msgid "until manual stop"
+msgstr "수동 중지 시까지"
+
+msgid "Runtime"
+msgstr "실행 시간"
+
+msgid "Minimum Logging Level"
+msgstr "최소 로그 수준"
+
+msgid "Active Node Name"
+msgstr "능동 노드 이름"
+
+msgid "Passive Node Name"
+msgstr "수동 노드 이름"
+
+msgid "Local Data Address(es)"
+msgstr "로컬 데이터 주소"
+
+msgid "Local Control Address(es)"
+msgstr "로컬 제어 주소"
+
+msgid "Control Traffic Class"
+msgstr "제어 트래픽 클래스"
+
+msgid "Control Flow Label"
+msgstr "제어 플로우 레이블"
+
+msgid "Control Heartbeats"
+msgstr "제어 하트비트"
+
+msgid "ERROR: Invalid parameters {}!"
+msgstr "오류: 잘못된 매개변수 {}입니다!"
+
+msgid "ERROR: Bad probability for \"ordered\" option in {}!"
+msgstr "오류: {}의 \"ordered\" 옵션 확률 값이 잘못되었습니다!"
+
+msgid "ERROR: Bad probability for \"unordered\" option in {}!"
+msgstr "오류: {}의 \"unordered\" 옵션 확률 값이 잘못되었습니다!"
+
+msgid "ERROR: Bad probability for \"reliable\" option in {}!"
+msgstr "오류: {}의 \"reliable\" 옵션 확률 값이 잘못되었습니다!"
+
+msgid "ERROR: Bad probability for \"unreliable\" option in {}!"
+msgstr "오류: {}의 \"unreliable\" 옵션 확률 값이 잘못되었습니다!"
+
+msgid "ERROR: Invalid \"cmt\" setting: {}!"
+msgstr "오류: 잘못된 \"cmt\" 설정입니다: {}!"
+
+msgid "ERROR: Invalid \"ccid\" setting: {}!"
+msgstr "오류: 잘못된 \"ccid\" 설정입니다: {}!"
+
+msgid "ERROR: Invalid \"error_on_abort\" setting: {}!"
+msgstr "오류: 잘못된 \"error_on_abort\" 설정입니다: {}!"
+
+msgid "ERROR: Repeated on/off traffic needs even number of events!"
+msgstr "오류: 반복되는 켜짐/꺼짐 트래픽에는 짝수 개의 이벤트가 필요합니다!"
+
+msgid "ERROR: Repeated on/off traffic needs relative times!"
+msgstr "오류: 반복되는 켜짐/꺼짐 트래픽에는 상대 시간이 필요합니다!"
+
+msgid "ERROR: Invalid \"nodelay\" setting: {}!"
+msgstr "오류: 잘못된 \"nodelay\" 설정입니다: {}!"
+
+msgid "ERROR: Invalid \"debug\" setting: {}!"
+msgstr "오류: 잘못된 \"debug\" 설정입니다: {}!"
+
+msgid "ERROR: Invalid \"cc\" setting: {} - name too long!"
+msgstr "오류: 잘못된 \"cc\" 설정입니다: {} - 이름이 너무 깁니다!"
+
+msgid "ERROR: Invalid \"tc\" setting: {}!"
+msgstr "오류: 잘못된 \"tc\" 설정입니다: {}!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in \"tc={}\" (using 0x{:02x})!"
+msgstr "경고: \"tc={}\"의 하위 2개 ECN 비트를 지웠습니다 (0x{:02x} 사용)!"
+
+msgid "ERROR: Invalid \"fl\" setting: {}!"
+msgstr "오류: 잘못된 \"fl\" 설정입니다: {}!"
+
+msgid "ERROR: Invalid option \"{}\"!"
+msgstr "오류: 잘못된 옵션 \"{}\"입니다!"
+
+msgid "Flow {}"
+msgstr "플로우 {}"
+
+msgid "ERROR: Invalid \"cmt\" setting ({}) for MPTCP!"
+msgstr "오류: MPTCP에 대해 잘못된 \"cmt\" 설정({})입니다!"
+
+msgid "ERROR: Different Traffic Class settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "오류: 서로 다른 트래픽 클래스 설정({} 대 {})이 동일한 {} 소켓을 공유하는 플로우에 지정되었습니다!"
+
+msgid "ERROR: Different Flow Label settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "오류: 서로 다른 플로우 레이블 설정({} 대 {})이 동일한 {} 소켓을 공유하는 플로우에 지정되었습니다!"
+
+msgid "ERROR: Different heartbeat/keep-alive settings on flows sharing the same {} socket!"
+msgstr "오류: 동일한 {} 소켓을 공유하는 플로우에 서로 다른 하트비트/연결 유지 설정이 지정되었습니다!"
+
+msgid "ERROR: Flow ID {} is used twice. Ensure correct id=<ID> parameters!"
+msgstr "오류: 플로우 ID {}번이 두 번 사용되었습니다. id=<ID> 매개변수가 올바른지 확인하십시오!"
+
+msgid "Flow #{}: connecting {} socket to "
+msgstr "플로우 #{}: {} 소켓 연결 중 - 대상: "
+
+msgid " from "
+msgstr " / 출발지: "
+
+msgid "Flow #{}: connected {} socket {}"
+msgstr "플로우 #{}: {} 소켓 {} 연결됨"
+
+msgid "ERROR: Unable to create {} socket - {}!"
+msgstr "오류: {} 소켓을 생성할 수 없습니다 - {}!"
+
+msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
+msgstr "SCTP 소켓 {}에서 PR-SCTP(SCTP_PRSCTP 옵션)를 활성화할 수 없습니다: {}!"
+
+msgid "ERROR: Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "오류: SCTP 소켓 {}에 INIT 매개변수(SCTP_INITMSG 옵션)를 설정할 수 없습니다: {}!"
+
+msgid "ERROR: Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "오류: SCTP 소켓 {}에 이벤트(SCTP_EVENTS 옵션)를 설정할 수 없습니다: {}!"
+
+msgid "ERROR: Unable to connect {} socket {}: {}!"
+msgstr "오류: {} 소켓 {}에 연결할 수 없습니다: {}!"
+
+msgid "Unable to set TCP_NODELAY on {} control socket {}: {}!"
+msgstr "{} 제어 소켓 {}에서 TCP_NODELAY를 설정할 수 없습니다: {}!"
+
+msgid "Accept on SCTP control socket {} -> new SCTP control connection {} from {}"
+msgstr "SCTP 제어 소켓 {}에서 연결 수락 -> 새 SCTP 제어 연결 {} (송신측: {})"
+
+msgid "Unable to configure default send parameters (SCTP_DEFAULT_SEND_PARAM option) on SCTP control socket {}: {}!"
+msgstr "SCTP 제어 소켓 {}에 기본 송신 매개변수(SCTP_DEFAULT_SEND_PARAM 옵션)를 설정할 수 없습니다: {}!"
+
+msgid "Accept on SCTP control socket {} failed: {}!"
+msgstr "SCTP 제어 소켓 {}에서 연결 수락에 실패했습니다: {}!"
+
+msgid "Accept on {} control socket {} -> new {} control connection {} from {}"
+msgstr "{} 제어 소켓 {}에서 연결 수락 -> 새 {} 제어 연결 {} (송신측: {})"
+
+msgid "Accept on {} control socket {} failed: {}!"
+msgstr "{} 제어 소켓 {}에서 연결 수락에 실패했습니다: {}!"
+
+msgid "Accept on TCP6 control socket {} -> new TCP6 control connection {} from {}"
+msgstr "TCP6 제어 소켓 {}에서 연결 수락 -> 새 TCP6 제어 연결 {} (송신측: {})"
+
+msgid "Accept on TCP6 control socket {} failed: {}!"
+msgstr "TCP6 제어 소켓 {}에서 연결 수락에 실패했습니다: {}!"
+
+msgid "Accept on QUIC control socket {} -> new QUIC control connection {} from {}"
+msgstr "QUIC 제어 소켓 {}에서 연결 수락 -> 새 QUIC 제어 연결 {} (송신측: {})"
+
+msgid "QUIC handshake failed on incoming QUIC control socket {} from {}!"
+msgstr "수신된 QUIC 제어 소켓 {} (송신측: {})에서 QUIC 핸드셰이크에 실패했습니다!"
+
+msgid "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+msgstr "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+
+msgid "Accept on QUIC control socket {} failed: {}!"
+msgstr "QUIC 제어 소켓 {}에서 연결 수락에 실패했습니다: {}!"
+
+msgid "Accept on TCP data socket {} -> new TCP data connection {} from {}"
+msgstr "TCP 데이터 소켓 {}에서 연결 수락 -> 새 TCP 데이터 연결 {} (송신측: {})"
+
+msgid "Accept on TCP6 data socket {} -> new TCP6 data connection {} from {}"
+msgstr "TCP6 데이터 소켓 {}에서 연결 수락 -> 새 TCP6 데이터 연결 {} (송신측: {})"
+
+msgid "Accept on MPTCP data socket {} -> new MPTCP data connection {} from {}"
+msgstr "MPTCP 데이터 소켓 {}에서 연결 수락 -> 새 MPTCP 데이터 연결 {} (송신측: {})"
+
+msgid "Accept on SCTP data socket {} -> new SCTP data connection {} from {}"
+msgstr "SCTP 데이터 소켓 {}에서 연결 수락 -> 새 SCTP 데이터 연결 {} (송신측: {})"
+
+msgid "Accept on DCCP data socket {} -> new DCCP data connection {} from {}"
+msgstr "DCCP 데이터 소켓 {}에서 연결 수락 -> 새 DCCP 데이터 연결 {} (송신측: {})"
+
+msgid "Accept on QUIC data socket {} -> new QUIC data connection {} from {}"
+msgstr "QUIC 데이터 소켓 {}에서 연결 수락 -> 새 QUIC 데이터 연결 {} (송신측: {})"
+
+msgid "QUIC handshake failed on incoming QUIC data socket {} from {}!"
+msgstr "수신된 QUIC 데이터 소켓 {} (송신측: {})에서 QUIC 핸드셰이크에 실패했습니다!"
+
+msgid "WARNING: This machine seems to have an interface with address 172.17.0.1! This is typically used by Docker setups. If you connect from another machine having the same configuration, in an environment with only private addresses SCTP may try to use this address -> OOTB ABORT."
+msgstr "경고: 이 시스템에 주소가 172.17.0.1인 네트워크 인터페이스가 있는 것으로 보입니다! 이 주소는 일반적으로 Docker 환경에서 사용됩니다. 동일한 구성을 가진 다른 시스템에서 사설 주소만 있는 환경을 통해 연결할 경우, SCTP가 이 주소를 사용하려다 OOTB ABORT가 발생할 수 있습니다."
+
+msgid "Unable to set SCTP_NODELAY on SCTP control socket {}: {}!"
+msgstr "SCTP 제어 소켓 {}에서 SCTP_NODELAY를 설정할 수 없습니다: {}!"
+
+msgid "Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "SCTP 소켓 {}에 이벤트(SCTP_EVENTS 옵션)를 설정할 수 없습니다: {}!"
+
+msgid "Unable to create and bind SCTP control socket on port {}: {}!"
+msgstr "포트 {}에서 SCTP 제어 소켓을 생성하고 바인딩할 수 없습니다: {}!"
+
+msgid "SCTP is not available => Try -y|--control-over-tcp for control over TCP!"
+msgstr "SCTP를 사용할 수 없습니다 => TCP 기반 제어를 위해 -y|--control-over-tcp 옵션을 시도해 보십시오!"
+
+msgid "WARNING: SCTP is not available => no control connections via SCTP possible!"
+msgstr "경고: SCTP를 사용할 수 없습니다 => SCTP를 통한 제어 연결이 불가능합니다!"
+
+msgid "SCTP can be disabled by -X|--no-control-over-sctp."
+msgstr "SCTP는 -X|--no-control-over-sctp 옵션으로 비활성화할 수 있습니다."
+
+msgid "Unable to create and bind {} control socket on port {}: {}!"
+msgstr "{} 제어 소켓을 포트 {}에서 생성하고 바인딩할 수 없습니다: {}!"
+
+msgid "Unable to create and bind TCP6 control socket on port {}: {}!"
+msgstr "포트 {}에서 TCP6 제어 소켓을 생성하고 바인딩할 수 없습니다: {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC control socket {}: {}!"
+msgstr "QUIC 제어 소켓 {}에 QUIC ALPN(QUIC_SOCKOPT_ALPN 옵션)을 설정할 수 없습니다: {}!"
+
+msgid "Unable to enable listening on QUIC control socket {}: {}!"
+msgstr "QUIC 제어 소켓 {}에서 수신 대기(listen)를 활성화할 수 없습니다: {}!"
+
+msgid "Unable to create and bind QUIC control socket on port {}: {}!"
+msgstr "포트 {}에서 QUIC 제어 소켓을 생성하고 바인딩할 수 없습니다: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC control socket on port {}!"
+msgstr "QUIC을 사용할 수 없습니다 ({}). 포트 {}의 QUIC 제어 소켓을 비활성화합니다!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC control socket on port {}!"
+msgstr "QUIC에는 --tls-cert와 --tls-key가 필요합니다. 포트 {}의 QUIC 제어 소켓을 비활성화합니다!"
+
+msgid "No control channel socket is available!"
+msgstr "사용 가능한 제어 채널 소켓이 없습니다!"
+
+msgid "Unable to create and bind TCP socket on port {}: {}!"
+msgstr "포트 {}에서 TCP 소켓을 생성하고 바인딩할 수 없습니다: {}!"
+
+msgid "Unable to configure buffer sizes on TCP socket {}: {}!"
+msgstr "TCP 소켓 {}에 버퍼 크기를 설정할 수 없습니다: {}!"
+
+msgid "Unable to create and bind TCP6 socket on port {}: {}!"
+msgstr "포트 {}에서 TCP6 소켓을 생성하고 바인딩할 수 없습니다: {}!"
+
+msgid "Unable to configure buffer sizes on TCP6 socket {}: {}!"
+msgstr "TCP6 소켓 {}에 버퍼 크기를 설정할 수 없습니다: {}!"
+
+msgid "MPTCP is unavailable ({}); disabling MPTCP socket on port {}!"
+msgstr "MPTCP를 사용할 수 없습니다 ({}). 포트 {}의 MPTCP 소켓을 비활성화합니다!"
+
+msgid "Unable to configure buffer sizes on MPTCP socket {}: {}!"
+msgstr "MPTCP 소켓 {}에 버퍼 크기를 설정할 수 없습니다: {}!"
+
+msgid "Unable to create and bind UDP socket on port {}: {}!"
+msgstr "포트 {}에서 UDP 소켓을 생성하고 바인딩할 수 없습니다: {}!"
+
+msgid "Unable to create and bind UDP6 socket on port {}: {}!"
+msgstr "포트 {}에서 UDP6 소켓을 생성하고 바인딩할 수 없습니다: {}!"
+
+msgid "DCCP is unavailable ({}); disabling DCCP socket on port {}!"
+msgstr "DCCP를 사용할 수 없습니다 ({}). 포트 {}의 DCCP 소켓을 비활성화합니다!"
+
+msgid "Unable to configure buffer sizes on DCCP socket {}: {}!"
+msgstr "DCCP 소켓 {}에 버퍼 크기를 설정할 수 없습니다: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC socket on port {}!"
+msgstr "QUIC을 사용할 수 없습니다 ({}). 포트 {}의 QUIC 소켓을 비활성화합니다!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC socket {}: {}!"
+msgstr "QUIC 소켓 {}에 QUIC ALPN(QUIC_SOCKOPT_ALPN 옵션)을 설정할 수 없습니다: {}!"
+
+msgid "Unable to configure buffer sizes on QUIC socket {}: {}!"
+msgstr "QUIC 소켓 {}에 버퍼 크기를 설정할 수 없습니다: {}!"
+
+msgid "Unable to enable listening on QUIC socket {}: {}!"
+msgstr "QUIC 소켓 {}에서 수신 대기(listen)를 활성화할 수 없습니다: {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC socket on port {}!"
+msgstr "QUIC에는 --tls-cert와 --tls-key가 필요합니다. 포트 {}의 QUIC 소켓을 비활성화합니다!"
+
+msgid "Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "SCTP 소켓 {}에 INIT 매개변수(SCTP_INITMSG 옵션)를 설정할 수 없습니다: {}!"
+
+msgid "Unable to configure buffer sizes on SCTP socket {}: {}!"
+msgstr "SCTP 소켓 {}에 버퍼 크기를 설정할 수 없습니다: {}!"
+
+msgid "Unable to enable listening on SCTP socket {}: {}!"
+msgstr "SCTP 소켓 {}에서 수신 대기(listen)를 활성화할 수 없습니다: {}!"
+
+msgid "Unable to create and bind SCTP socket on port {}: {}!"
+msgstr "포트 {}에서 SCTP 소켓을 생성하고 바인딩할 수 없습니다: {}!"
+
+msgid ", and {} on port {}"
+msgstr ", 그리고 {} (포트 {})"
+
+msgid "Passive Mode: Waiting for incoming connections:"
+msgstr "수동 모드: 수신 연결 대기 중:"
+
+msgid "Control Channel"
+msgstr "제어 채널"
+
+msgid "{} on port {}"
+msgstr "{} (포트 {})"
+
+msgid "Data Channel"
+msgstr "데이터 채널"
+
+msgid "{} on port {}{}"
+msgstr "{} (포트 {}){}"
+
+msgid "ERROR: Invalid remote address {}!"
+msgstr "오류: 잘못된 원격 주소 {}입니다!"
+
+msgid "Active Mode:"
+msgstr "능동 모드:"
+
+msgid "Measurement ID"
+msgstr "측정 ID"
+
+msgid "${:x}"
+msgstr "${:x}"
+
+msgid "Remote Address"
+msgstr "원격 주소"
+
+msgid " - connecting via {} ..."
+msgstr " - {} 프로토콜로 연결 중 ..."
+
+msgid "Control Address"
+msgstr "제어 주소"
+
+msgid "Unable to create and bind {} control socket: {}!"
+msgstr "{} 제어 소켓을 생성하고 바인딩할 수 없습니다: {}!"
+
+msgid "Unable to establish {} control association: {}!"
+msgstr "{} 제어 연결을 설정할 수 없습니다: {}!"
+
+msgid "NOTE: Try -y|--control-over-tcp for control over TCP in case of NAT traversal or restrictive firewalls!"
+msgstr "참고: NAT 통과 또는 제한적인 방화벽 환경에서는 TCP 기반 제어를 위해 -y|--control-over-tcp 옵션을 시도해 보십시오!"
+
+msgid "Unable to complete QUIC handshake on control connection!"
+msgstr "제어 연결에서 QUIC 핸드셰이크를 완료할 수 없습니다!"
+
+msgid "ERROR: Unable to add flow to remote node!"
+msgstr "오류: 원격 노드에 플로우를 추가할 수 없습니다!"
+
+msgid "ERROR: Unable to start measurement!"
+msgstr "오류: 측정을 시작할 수 없습니다!"
+
+msgid "*** Aborted ***"
+msgstr "*** 중단됨 ***"
+
+msgid "Shutdown"
+msgstr "종료"
+
+msgid "ERROR: Unable to stop measurement and download the results!"
+msgstr "오류: 측정을 중지하고 측정 결과를 다운로드할 수 없습니다!"
+
+msgid "ERROR: No flows specified!"
+msgstr "오류: 지정된 플로우가 없습니다!"
+
+msgid "Network Performance Meter {} in {}"
+msgstr "Network Performance Meter {} ({})"
+
+msgid "Passive Mode"
+msgstr "수동 모드"
+
+msgid "Active Mode"
+msgstr "능동 모드"
+
+msgid "ERROR: QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "오류: QUIC 연결이 닫혔습니다: 오류 코드={}, 프레임={}, 사유=\"{}\"!"
+
+msgid "QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "QUIC 연결이 닫혔습니다: 오류 코드={}, 프레임={}, 사유=\"{}\"!"
+
+msgid "Server certificate and private key are required for QUIC!"
+msgstr "QUIC을 사용하려면 서버 인증서와 개인 키가 필요합니다!"
+
+msgid "TLS setup failed: {}!"
+msgstr "TLS 설정에 실패했습니다: {}!"
+
+msgid "Loading CA certificate from {} failed!"
+msgstr "{}에서 CA 인증서를 불러오지 못했습니다!"
+
+msgid "Loading server certificate from {} and key from {} failed: {}!"
+msgstr "{}에서 서버 인증서를, {}에서 개인 키를 불러오지 못했습니다: {}!"
+
+msgid "ERROR: TLS setup failed: {}!"
+msgstr "오류: TLS 설정에 실패했습니다: {}!"
+
+msgid "ERROR: Loading CA certificate from {} failed!"
+msgstr "오류: {}에서 CA 인증서를 불러오지 못했습니다!"
+
+msgid "ERROR: Loading system CA certificates failed: {}!"
+msgstr "오류: 시스템 CA 인증서를 불러오지 못했습니다: {}!"
+
+msgid "ERROR: Loading client certificate from {} and key from {} failed: {}!"
+msgstr "오류: {}에서 클라이언트 인증서를, {}에서 개인 키를 불러오지 못했습니다: {}!"
+
+msgid "Unable to start new thread: {}!"
+msgstr "새 스레드를 시작할 수 없습니다: {}!"
+
+msgid "Thread is already running!"
+msgstr "스레드가 이미 실행 중입니다!"
+
+msgid "(unspecified)"
+msgstr "(지정되지 않음)"
+
+msgid "(invalid!)"
+msgstr "(잘못됨!)"
+
+msgid "(unknown)"
+msgstr "(알 수 없음)"
+
+msgid "WARNING: Currently, MPTCP does not support TCP_MULTIPATH_ADD. Binding to ANY address instead ..."
+msgstr "경고: 현재 MPTCP는 TCP_MULTIPATH_ADD를 지원하지 않습니다. 대신 임의 주소(ANY)에 바인딩합니다 ..."
+
+msgid "*** Break ***    Signal #{}"
+msgstr "*** 중단 ***    시그널 #{}"
+
+msgid "Per-packet UDP Traffic Class via sendmsg() is unsupported on this OS ({}); falling back to plain send!"
+msgstr "이 OS에서는 sendmsg()를 통한 패킷별 UDP 트래픽 클래스 지정을 지원하지 않습니다 ({}). 일반 전송으로 대체합니다!"
+
+msgid "SCTP option SCTP_PR_SCTP_RTX is not supported on this platform; sending reliably!"
+msgstr "이 플랫폼에서는 SCTP 옵션 SCTP_PR_SCTP_RTX를 지원하지 않습니다. 신뢰성 모드로 전송합니다!"
+
+msgid "Flow #{} on {} socket {} to {} has been aborted: {}!"
+msgstr "플로우 #{}번 ({} 소켓 {}, 대상: {})이 중단되었습니다: {}!"
+
+msgid "End of input for flow #{} on {} socket {} from {}!"
+msgstr "플로우 #{}의 입력 끝에 도달했습니다 ({} 소켓 {}, 송신측: {})!"
+
+msgid "End of input for unidentified flow on {} socket {} from {}!"
+msgstr "식별되지 않은 플로우의 입력 끝에 도달했습니다 ({} 소켓 {}, 송신측: {})!"
+
+msgid "Failed handling NETPERFMETER_IDENTIFY_FLOW on {} socket {} from {}!"
+msgstr "{} 소켓 {} (송신측: {})에서 NETPERFMETER_IDENTIFY_FLOW 처리에 실패했습니다!"
+
+msgid "Received NETPERFMETER_DATA for unknown flow on {} socket {} from {}!"
+msgstr "알 수 없는 플로우에 대한 NETPERFMETER_DATA를 {} 소켓 {}에서 수신했습니다 (송신측: {})!"
+
+msgid "Received garbage on {} socket {} from {}!"
+msgstr "{} 소켓 {} (송신측: {})에서 잘못된 데이터를 수신했습니다!"

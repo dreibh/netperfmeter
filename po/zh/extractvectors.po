@@ -1,0 +1,105 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2026 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 12:15+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Chinese\n"
+"Language: zh\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "ERROR: Got unknown version number {} (expected 2)!"
+msgstr "错误: 遇到未知版本号 {} (预期为 2)!"
+
+msgid "ERROR: Missing \"version\" entry in input file!"
+msgstr "错误: 输入文件中缺少 \"version\" 条目!"
+
+msgid "Adding vector \"{}\", split \"{}\" of object {} ..."
+msgstr "正在添加向量 \"{}\" (拆分项 \"{}\"，所属对象 {}) ..."
+
+msgid "Adding vector \"{}\" of object {} ..."
+msgstr "正在添加向量 \"{}\" (所属对象 {}) ..."
+
+msgid "ERROR: Unexpected vector definition on input line {}!"
+msgstr "错误: 输入第 {} 行出现意外的向量定义!"
+
+msgid "WARNING: Found only {} of {} specified!"
+msgstr "警告: 仅找到 {} 个 (共指定 {} 个)!"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Usage:"
+msgstr "用法:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "如需更多信息，请参阅 {0} 的手册页、阅读 {1} 处的文档、查看 {2} 处的源代码，或咨询您偏好的大语言模型 (LLM)。"
+
+msgid "ERROR: Compression level {} is invalid for format {}!"
+msgstr "错误: 压缩级别 {} 对于格式 {} 无效!"
+
+msgid "Compression level for Plain format must be 0."
+msgstr "Plain 格式的压缩级别必须为 0。"
+
+msgid "Allowed range: {} to {}"
+msgstr "允许范围: {} 至 {}"
+
+msgid "Vector Splitting"
+msgstr "向量拆分"
+
+msgid "on"
+msgstr "开启"
+
+msgid "off"
+msgstr "关闭"
+
+msgid "Input Format"
+msgstr "输入格式"
+
+msgid "Output Format"
+msgstr "输出格式"
+
+msgid "Compression Level"
+msgstr "压缩级别"
+
+msgid "Separator"
+msgstr "分隔符"
+
+msgid "Line Numbers"
+msgstr "行号"
+
+msgid "Wrote {} lines"
+msgstr "已写入 {} 行"

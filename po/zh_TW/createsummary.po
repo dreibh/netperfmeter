@@ -1,0 +1,159 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2026 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 12:22+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Chinese (Traditional)\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Skipping entry {}"
+msgstr "正在略過項目 {}"
+
+msgid "ERROR: File \"{}\", line {} - Object name expected for \"scalar\"!"
+msgstr "錯誤: 檔案 \"{}\"，第 {} 行 - \"scalar\" 需要物件名稱!"
+
+msgid "ERROR: File \"{}\", line {} - Statistics name expected for \"scalar\"!"
+msgstr "錯誤: 檔案 \"{}\"，第 {} 行 - \"scalar\" 需要統計項目名稱!"
+
+msgid "ERROR: File \"{}\", line {} - Value expected!"
+msgstr "錯誤: 檔案 \"{}\"，第 {} 行 - 需要數值!"
+
+msgid "ERROR: File \"{}\", line {} - \"field\" without \"statistic\"!"
+msgstr "錯誤: 檔案 \"{}\"，第 {} 行 - 出現沒有對應 \"statistic\" 的 \"field\"!"
+
+msgid "ERROR: File \"{}\", line {} - Statistics name expected for \"statistic\"!"
+msgstr "錯誤: 檔案 \"{}\"，第 {} 行 - \"statistic\" 需要統計項目名稱!"
+
+msgid "ERROR: File \"{}\", line {} - Object name expected for \"statistic\"!"
+msgstr "錯誤: 檔案 \"{}\"，第 {} 行 - \"statistic\" 需要物件名稱!"
+
+msgid "NOTE: {}:{} - Ignoring line \"{}\""
+msgstr "注意: {}:{} - 已忽略該行 \"{}\""
+
+msgid "{} lines"
+msgstr "{} 行"
+
+msgid "Statistics \"{}\" ..."
+msgstr "統計項目 \"{}\" ..."
+
+msgid "Wrote {} lines into {} files"
+msgstr "已將 {} 行寫入 {} 個檔案"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Usage:"
+msgstr "用法:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "如需更多資訊，請參閱 {0} 的線上手冊、閱讀 {1} 的文件、檢視 {2} 的原始碼，或諮詢您慣用的大型語言模型 (LLM)。"
+
+msgid "ERROR: Invalid output format \"{}\"!"
+msgstr "錯誤: 無效的輸出格式 \"{}\"!"
+
+msgid "Allowed formats: plain, bz2, gzip, xz, lzma, zstd"
+msgstr "允許的格式: plain, bz2, gzip, xz, lzma, zstd"
+
+msgid "ERROR: Compression level {} is invalid for format {}!"
+msgstr "錯誤: 壓縮等級 {} 對格式 {} 無效!"
+
+msgid "Compression level for Plain format must be 0."
+msgstr "Plain 格式的壓縮等級必須為 0。"
+
+msgid "Allowed range: {} to {}"
+msgstr "允許範圍: {} 至 {}"
+
+msgid "ERROR: Invalid quotation in variable names string!"
+msgstr "錯誤: 變數名稱字串中的引號無效!"
+
+msgid "ERROR: Invalid option {}!"
+msgstr "錯誤: 無效的選項 {}!"
+
+msgid "Interactive Mode"
+msgstr "互動模式"
+
+msgid "on"
+msgstr "開啟"
+
+msgid "off"
+msgstr "關閉"
+
+msgid "Output Format"
+msgstr "輸出格式"
+
+msgid "Compression Level"
+msgstr "壓縮等級"
+
+msgid "Separator"
+msgstr "分隔符號"
+
+msgid "Line Numbers"
+msgstr "行號"
+
+msgid "Scalar Splitting"
+msgstr "純量分割"
+
+msgid "Processing input ..."
+msgstr "正在處理輸入 ..."
+
+msgid "ERROR: Invalid quotation in variable values string!"
+msgstr "錯誤: 變數值字串中的引號無效!"
+
+msgid "ERROR: No values given (parameter --values=...)!"
+msgstr "錯誤: 未提供任何數值 (參數 --values=...)!"
+
+msgid " => see logfile {}"
+msgstr " => 請參閱記錄檔 {}"
+
+msgid "Removing status file; restart simulation to re-create this run!"
+msgstr "正在移除狀態檔；請重新啟動模擬以重新產生此次執行!"
+
+msgid "ERROR: Invalid command \"{}\"!"
+msgstr "錯誤: 無效的指令 \"{}\"!"
+
+msgid "Examples:"
+msgstr "範例:"
+
+msgid "ERROR: Not all scalar files have been read -> aborting!"
+msgstr "錯誤: 未能讀取所有純量檔案 -> 正在中止!"
+
+msgid "WARNING: Not all scalar files have been read -> continuing!"
+msgstr "警告: 未能讀取所有純量檔案 -> 繼續執行!"
+
+msgid "Writing scalar files ..."
+msgstr "正在寫入純量檔案 ..."

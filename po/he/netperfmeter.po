@@ -1,0 +1,1095 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2026 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 15:05+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Hebrew\n"
+"Language: he\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n == 1) ? 0 : ((n == 2) ? 1 : ((n > 10 && n % 10 == 0) ? 2 : 3));\n"
+
+msgid "Unable to create file {}: {}!"
+msgstr "לא ניתן ליצור את הקובץ {}: {}!"
+
+msgid "Received unexpected message type ${:02x} on {} socket {}!"
+msgstr "התקבל סוג הודעה בלתי צפוי ${:02x} בשקע {} מס' {}!"
+
+msgid "Received malformed NETPERFMETER_RESULTS message!"
+msgstr "התקבלה הודעת NETPERFMETER_RESULTS פגומה!"
+
+msgid "Unable to write results to file {}: {}!"
+msgstr "לא ניתן לכתוב תוצאות מדידה לקובץ {}: {}!"
+
+msgid "No results received for file {} from {} socket {}!"
+msgstr "לא התקבלו תוצאות מדידה עבור הקובץ {} משקע {} מס' {}!"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_RESULTS [{}] on {} socket {} from {}!"
+msgstr "חריגת זמן ({} מילישניות) בהמתנה אל NETPERFMETER_RESULTS [{}] בשקע {} מס' {} מאת {}!"
+
+msgid "Unable to download results from {} socket {}: {}!"
+msgstr "לא ניתן להוריד תוצאות מדידה משקע {} מס' {}: {}!"
+
+msgid "ERROR: Failed to transform downloaded BZip2 file <{}> to target format: {}!"
+msgstr "שגיאה: המרת קובץ ה-BZip2 שהורד <{}> לתסדיר היעד נכשלה: {}!"
+
+msgid "Downloading results [{}] from {} socket {}"
+msgstr "מוריד תוצאות מדידה [{}] משקע {} מס' {}"
+
+msgid "Sending message failed on {} socket {}: {}!"
+msgstr "שליחת הודעה נכשלה בשקע {} מס' {}: {}!"
+
+msgid "Receiving message failed on {} socket {}: {}!"
+msgstr "קבלת הודעה נכשלה בשקע {} מס' {}: {}!"
+
+msgid "Unable to create config file {}: {}!"
+msgstr "לא ניתן ליצור את קובץ התצורה {}: {}!"
+
+msgid "Starting measurement ${:x} on {} socket {} ..."
+msgstr "מתחיל מדידה ${:x} בשקע {} מס' {} ..."
+
+msgid "ERROR: Failed to finish vector file <{}>: {}!"
+msgstr "שגיאה: סיום קובץ הווקטורים <{}> נכשל: {}!"
+
+msgid "Stopping measurement on {} socket {} ..."
+msgstr "עוצר מדידה בשקע {} מס' {} ..."
+
+msgid "Downloading vector results [{}] from {} socket {}"
+msgstr "מוריד תוצאות וקטוריות [{}] משקע {} מס' {}"
+
+msgid "Downloading scalar results [{}] from {} socket {}"
+msgstr "מוריד תוצאות סקלריות [{}] משקע {} מס' {}"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_ACKNOWLEDGE on {} socket {} from {}!"
+msgstr "חריגת זמן ({} מילישניות) בהמתנה אל NETPERFMETER_ACKNOWLEDGE בשקע {} מס' {} מאת {}!"
+
+msgid "Received message type ${:02x} instead of NETPERFMETER_ACKNOWLEDGE on {} socket {}!"
+msgstr "התקבל סוג הודעה ${:02x} במקום NETPERFMETER_ACKNOWLEDGE בשקע {} מס' {}!"
+
+msgid "Received NETPERFMETER_ACKNOWLEDGE for wrong measurement/flow/stream on {} socket {}!"
+msgstr "התקבל אישור NETPERFMETER_ACKNOWLEDGE עבור מדידה/זרימה/זרם שגויים בשקע {} מס' {}!"
+
+msgid "Uploading results on {} socket {} ..."
+msgstr "מעלה תוצאות מדידה בשקע {} מס' {} ..."
+
+msgid "Unable to read results from {}: {}!"
+msgstr "לא ניתן לקרוא תוצאות מדידה מתוך {}: {}!"
+
+msgid "Timeout ({} ms) uploading results on {} socket {} to {}!"
+msgstr "חריגת זמן ({} מילישניות) בהעלאת תוצאות מדידה בשקע {} מס' {} אל {}!"
+
+msgid "Unable to upload results on {} socket {}: {}!"
+msgstr "לא ניתן להעלות תוצאות מדידה בשקע {} מס' {}: {}!"
+
+msgid "Received malformed NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "התקבלה הודעת בקרה NETPERFMETER_ADD_FLOW פגומה בשקע {} מס' {} מאת {}!"
+
+msgid "Too few start/stop entries in NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "מעט מדי רשומות התחלה/עצירה בהודעת הבקרה NETPERFMETER_ADD_FLOW בשקע {} מס' {} מאת {}!"
+
+msgid "NETPERFMETER_ADD_FLOW tried to add already-existing flow on {} socket {}!"
+msgstr "הודעת NETPERFMETER_ADD_FLOW ניסתה להוסיף זרימה שכבר קיימת בשקע {} מס' {}!"
+
+msgid "Received malformed NETPERFMETER_REMOVE_FLOW control message on {} socket {} from {}!"
+msgstr "התקבלה הודעת בקרה NETPERFMETER_REMOVE_FLOW פגומה בשקע {} מס' {} מאת {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW tried to remove non-existent flow on {} socket {}!"
+msgstr "הודעת NETPERFMETER_REMOVE_FLOW ניסתה להסיר זרימה שאינה קיימת בשקע {} מס' {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW received while measurement is still running on {} socket {} from {}!"
+msgstr "התקבלה הודעת NETPERFMETER_REMOVE_FLOW בעוד המדידה עדיין פעילה בשקע {} מס' {} מאת {}!"
+
+msgid "Received malformed NETPERFMETER_START control message on {} socket {} from {}!"
+msgstr "התקבלה הודעת בקרה NETPERFMETER_START פגומה בשקע {} מס' {} מאת {}!"
+
+msgid "Received malformed NETPERFMETER_STOP control message on {} socket {} from {}!"
+msgstr "התקבלה הודעת בקרה NETPERFMETER_STOP פגומה בשקע {} מס' {} מאת {}!"
+
+msgid "Stopping measurement ${:x} on {} socket {} ..."
+msgstr "עוצר מדידה ${:x} בשקע {} מס' {} ..."
+
+msgid "ERROR: Failed to finish measurement output files: {}!"
+msgstr "שגיאה: סיום קובצי הפלט של המדידה נכשל: {}!"
+
+msgid "Control connection is broken on {} socket {} from {}!"
+msgstr "חיבור הבקרה נותק בשקע {} מס' {} מאת {}!"
+
+msgid "Truncated or unrecognised control message on {} socket {} from {}!"
+msgstr "הודעת בקרה קטועה או לא מזוהה בשקע {} מס' {} מאת {}!"
+
+msgid "End of input on {} control socket {} from {}."
+msgstr "סוף קלט בשקע בקרה {} מס' {} מאת {}."
+
+msgid "Received malformed control message on {} socket {} from {}: expected length {}, but received length {}!"
+msgstr "התקבלה הודעת בקרה פגומה בשקע {} מס' {} מאת {}: אורך צפוי {}, אך התקבל אורך {}!"
+
+msgid "Received invalid control message of type ${:02x} on {} socket {} from {}!"
+msgstr "התקבלה הודעת בקרה לא חוקית מסוג ${:02x} בשקע {} מס' {} מאת {}!"
+
+msgid "NETPERFMETER_IDENTIFY_FLOW message for unknown flow on {} socket {} from {}!"
+msgstr "הודעת NETPERFMETER_IDENTIFY_FLOW עבור זרימה לא מוכרת בשקע {} מס' {} מאת {}!"
+
+msgid "Unable to open /proc/stat!"
+msgstr "לא ניתן לפתוח את /proc/stat!"
+
+msgid "mach_host_self() failed!"
+msgstr "הקריאה אל mach_host_self() נכשלה!"
+
+msgid "host_info() failed with error code {}!"
+msgstr "הקריאה אל host_info() נכשלה עם קוד שגיאה {}!"
+
+msgid "Unable to read from /proc/stat!"
+msgstr "לא ניתן לקרוא מתוך /proc/stat!"
+
+msgid "Bad input format in /proc/stat!"
+msgstr "תסדיר קלט שגוי בתוך /proc/stat!"
+
+msgid "Unable to obtain kern.cp_times!"
+msgstr "לא ניתן לקבל את kern.cp_times!"
+
+msgid "Unable to obtain per-core KERN_CPTIME2 for core {}!"
+msgstr "לא ניתן לקבל את KERN_CPTIME2 עבור ליבה {}!"
+
+msgid "Unable to open kstat!"
+msgstr "לא ניתן לפתוח את kstat!"
+
+msgid "host_processor_info() failed with error code {}!"
+msgstr "הקריאה אל host_processor_info() נכשלה עם קוד שגיאה {}!"
+
+msgid "LTR"
+msgstr "RTL"
+
+msgid "Duration"
+msgstr "משך זמן"
+
+msgid "{} s"
+msgstr "{} שניות"
+
+msgid "Bytes"
+msgstr "בתים"
+
+msgid "{} B"
+msgstr "{} בתים"
+
+msgid "{} B/s"
+msgstr "{} בתים/שנייה"
+
+msgid "Bits"
+msgstr "סיביות"
+
+msgid "{} bit"
+msgstr "{} סיביות"
+
+msgid "{} bit/s"
+msgstr "{} סיביות/שנייה"
+
+msgid "Packets"
+msgstr "חבילות"
+
+msgid "{} packets"
+msgstr "{} חבילות"
+
+msgid "{} packets/s"
+msgstr "{} חבילות/שנייה"
+
+msgid "Frames"
+msgstr "מסגרות"
+
+msgid "{} frames"
+msgstr "{} מסגרות"
+
+msgid "{} frames/s"
+msgstr "{} מסגרות/שנייה"
+
+msgid "{} -> {}"
+msgstr "{} -> {}"
+
+msgid "Transmission:"
+msgstr "שידור:"
+
+msgid "Reception:"
+msgstr "קבלה:"
+
+msgid "Loss:"
+msgstr "אובדן:"
+
+msgid "+ {} Flow (Flow #{} \"{}\" of Measurement ${:x}):"
+msgstr "+ זרימת {} (זרימה #{} \"{}\" של מדידה ${:x}):"
+
+msgid "+ {} Flow (of Measurement ${:x}):"
+msgstr "+ זרימת {} (של מדידה ${:x}):"
+
+msgid "Stream #{} (Flow ID #{} \"{}\" of Measurement ${:x}):"
+msgstr "זרם #{} (מזהה זרימה #{} \"{}\" של מדידה ${:x}):"
+
+msgid "Unable to configure send timeout (SO_SNDTIMEO option) on SCTP socket {}: {}!"
+msgstr "לא ניתן להגדיר פסק זמן לשליחה (האפשרות SO_SNDTIMEO) בשקע SCTP מס' {}: {}!"
+
+msgid "Schedule is more than 10s behind clock time! Check on/off parameters!"
+msgstr "לוח הזמנים מפגר ביותר מ-10 שניות אחר שעון המערכת! בדקו את פרמטרי ההפעלה/כיבוי (on/off)!"
+
+msgid "Unable to determine address family of {} socket {}: {}!"
+msgstr "לא ניתן לקבוע את משפחת הכתובות של שקע {} מס' {}: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on {} socket {}: {}!"
+msgstr "לא ניתן להגדיר מחלקת תעבורה 0x{:02x} (האפשרות IPV6_TCLASS) בשקע {} מס' {}: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on {} socket {}: {}!"
+msgstr "לא ניתן להגדיר מחלקת תעבורה 0x{:02x} (האפשרות IP_TOS) בשקע {} מס' {}: {}!"
+
+msgid "IP_TOS socket option is not supported on this platform!"
+msgstr "אפשרות השקע IP_TOS אינה נתמכת בפלטפורמה זו!"
+
+msgid "IPV6_TCLASS socket option is not supported on this platform!"
+msgstr "אפשרות השקע IPV6_TCLASS אינה נתמכת בפלטפורמה זו!"
+
+msgid "Unable to configure IPv4 Traffic Class 0x{:02x} (IP_TOS option) on dual-stack {} socket {}: {}!"
+msgstr "לא ניתן להגדיר מחלקת תעבורה IPv4 בערך 0x{:02x} (האפשרות IP_TOS) בשקע {} דו-מחסניתי מס' {}: {}!"
+
+msgid "IPv6 Flow Label ignored on non-IPv6 {} socket {}!"
+msgstr "תווית זרימה של IPv6 נזנחה בשקע {} שאינו IPv6 מס' {}!"
+
+msgid "IPv6 Flow Label ignored for IPv4 peer on {} socket {}!"
+msgstr "תווית זרימה של IPv6 נזנחה עבור עמית IPv4 בשקע {} מס' {}!"
+
+msgid "Unable to enable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "לא ניתן להפעיל IPV6_AUTOFLOWLABEL בשקע {} מס' {}: {}!"
+
+msgid "IPV6_AUTOFLOWLABEL is not supported on this platform!"
+msgstr "האפשרות IPV6_AUTOFLOWLABEL אינה נתמכת בפלטפורמה זו!"
+
+msgid "Unable to enable IPv6 Flow Label reflection on {} socket {}: {}!"
+msgstr "לא ניתן להפעיל שיקוף תווית זרימה של IPv6 בשקע {} מס' {}: {}!"
+
+msgid "IPv6 Flow Label reflection is not supported on this platform!"
+msgstr "שיקוף תווית זרימה של IPv6 אינו נתמך בפלטפורמה זו!"
+
+msgid "Unable to disable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "לא ניתן להשבית IPV6_AUTOFLOWLABEL בשקע {} מס' {}: {}!"
+
+msgid "Custom IPv6 Flow Label 0x{:05x} cannot be applied to accepted {} socket {} on this OS!"
+msgstr "לא ניתן להחיל תווית זרימה מותאמת אישית של IPv6 בערך 0x{:05x} על שקע {} שהתקבל מס' {} במערכת הפעלה זו!"
+
+msgid "Unable to enable IPV6_FLOWINFO_SEND on {} socket {}: {}!"
+msgstr "לא ניתן להפעיל IPV6_FLOWINFO_SEND בשקע {} מס' {}: {}!"
+
+msgid "Unable to acquire IPv6 Flow Label 0x{:05x} (IPV6_FLOWLABEL_MGR) on {} socket {}: {}!"
+msgstr "לא ניתן להקצות תווית זרימה של IPv6 בערך 0x{:05x} (IPV6_FLOWLABEL_MGR) בשקע {} מס' {}: {}!"
+
+msgid "IPv6 Flow Label configuration is not supported on this platform ({} socket {})!"
+msgstr "הגדרת תווית זרימה של IPv6 אינה נתמכת בפלטפורמה זו (שקע {} מס' {})!"
+
+msgid "Unable to disable SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "לא ניתן להשבית SO_KEEPALIVE בשקע {} מס' {}: {}!"
+
+msgid "Unable to set SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "לא ניתן להגדיר SO_KEEPALIVE בשקע {} מס' {}: {}!"
+
+msgid "TCP keep-alive uses whole seconds; rounding {} ms on {} socket {}!"
+msgstr "מנגנון שמירת החיבור של TCP משתמש בשניות שלמות; מעגל {} מילישניות בשקע {} מס' {}!"
+
+msgid "Unable to set TCP_KEEPIDLE on {} socket {}: {}!"
+msgstr "לא ניתן להגדיר TCP_KEEPIDLE בשקע {} מס' {}: {}!"
+
+msgid "Unable to set TCP_KEEPALIVE on {} socket {}: {}!"
+msgstr "לא ניתן להגדיר TCP_KEEPALIVE בשקע {} מס' {}: {}!"
+
+msgid "TCP_KEEPIDLE option is not supported on this platform ({} socket {}); using system default."
+msgstr "האפשרות TCP_KEEPIDLE אינה נתמכת בפלטפורמה זו (שקע {} מס' {}); נעשה שימוש בברירת המחדל של המערכת."
+
+msgid "Unable to set TCP_KEEPINTVL on {} socket {}: {}!"
+msgstr "לא ניתן להגדיר TCP_KEEPINTVL בשקע {} מס' {}: {}!"
+
+msgid "TCP_KEEPINTVL option is not supported on this platform ({} socket {}); using system default."
+msgstr "האפשרות TCP_KEEPINTVL אינה נתמכת בפלטפורמה זו (שקע {} מס' {}); נעשה שימוש בברירת המחדל של המערכת."
+
+msgid "TCP_KEEPIDLE/TCP_KEEPINTVL options are not supported on this platform ({} socket {}); using system defaults."
+msgstr "האפשרויות TCP_KEEPIDLE/TCP_KEEPINTVL אינן נתמכות בפלטפורמה זו (שקע {} מס' {}); נעשה שימוש בברירות המחדל של המערכת."
+
+msgid "Unable to set TCP_KEEPCNT on {} socket {}: {}!"
+msgstr "לא ניתן להגדיר TCP_KEEPCNT בשקע {} מס' {}: {}!"
+
+msgid "TCP_KEEPCNT option is not supported on this platform ({} socket {}); using system default."
+msgstr "האפשרות TCP_KEEPCNT אינה נתמכת בפלטפורמה זו (שקע {} מס' {}); נעשה שימוש בברירת המחדל של המערכת."
+
+msgid "Unable to configure heartbeats (SCTP_PEER_ADDR_PARAMS option) on SCTP socket {}: {}!"
+msgstr "לא ניתן להגדיר אותות חיים (האפשרות SCTP_PEER_ADDR_PARAMS) בשקע SCTP מס' {}: {}!"
+
+msgid "Unable to configure retransmissions (SCTP_ASSOCINFO option) on SCTP socket {}: {}!"
+msgstr "לא ניתן להגדיר שידורים חוזרים (האפשרות SCTP_ASSOCINFO) בשקע SCTP מס' {}: {}!"
+
+msgid "Unable to configure Nagle algorithm (TCP_NODELAY option) on {} socket {}: {}!"
+msgstr "לא ניתן להגדיר את אלגוריתם Nagle (האפשרות TCP_NODELAY) בשקע {} מס' {}: {}!"
+
+msgid "Unable to configure congestion control {} (TCP_CONGESTION option) on {} socket {}: {}!"
+msgstr "לא ניתן להגדיר בקרת גודש {} (האפשרות TCP_CONGESTION) בשקע {} מס' {}: {}!"
+
+msgid "Congestion control configuration to {} is not supported by {} socket {}!"
+msgstr "הגדרת בקרת גודש לערך {} אינה נתמכת בשקע {} מס' {}!"
+
+msgid "hbassocmaxrtx is not applicable to {} socket {}!"
+msgstr "הפרמטר hbassocmaxrtx אינו ישים עבור שקע {} מס' {}!"
+
+msgid "Unable to configure Nagle algorithm (SCTP_NODELAY option) on SCTP socket {}: {}!"
+msgstr "לא ניתן להגדיר את אלגוריתם Nagle (האפשרות SCTP_NODELAY) בשקע SCTP מס' {}: {}!"
+
+msgid "Unable to configure CMT usage (SCTP_CMT_ON_OFF option) on SCTP socket {}: {}!"
+msgstr "לא ניתן להגדיר שימוש ב-CMT (האפשרות SCTP_CMT_ON_OFF) בשקע SCTP מס' {}: {}!"
+
+msgid "CMT usage on SCTP socket {} configured, but not supported by this system!"
+msgstr "שימוש ב-CMT הוגדר בשקע SCTP מס' {}, אך אינו נתמך במערכת זו!"
+
+msgid "Unable to configure CCID {} (DCCP_SOCKOPT_CCID option) on DCCP socket {}: {}!"
+msgstr "לא ניתן להגדיר CCID {} (האפשרות DCCP_SOCKOPT_CCID) בשקע DCCP מס' {}: {}!"
+
+msgid "Unable to configure DCCP service code {} (DCCP_SOCKOPT_SERVICE option) on DCCP socket {}: {}!"
+msgstr "לא ניתן להגדיר קוד שירות DCCP בערך {} (האפשרות DCCP_SOCKOPT_SERVICE) בשקע DCCP מס' {}: {}!"
+
+msgid "Unable to configure DCCP TX queue length {} (DCCP_SOCKOPT_QPOLICY_TXQLEN option) on DCCP socket {}: {}!"
+msgstr "לא ניתן להגדיר אורך תור שידור של DCCP לערך {} (האפשרות DCCP_SOCKOPT_QPOLICY_TXQLEN) בשקע DCCP מס' {}: {}!"
+
+msgid "Unable to obtain configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "לא ניתן לקבל תצורה (האפשרות QUIC_SOCKOPT_CONFIG) בשקע QUIC מס' {}: {}!"
+
+msgid "Invalid congestion control {} for QUIC requested on QUIC socket {}!"
+msgstr "התבקשה בקרת גודש לא חוקית {} עבור QUIC בשקע QUIC מס' {}!"
+
+msgid "QUIC keep-alive minimum probe interval is 5000 ms; clamping {} ms on QUIC socket {}!"
+msgstr "מרווח הבדיקה המזערי לשמירת חיבור ב-QUIC הוא 5000 מילישניות; מגביל {} מילישניות בשקע QUIC מס' {}!"
+
+msgid "Unable to set configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "לא ניתן להחיל תצורה (האפשרות QUIC_SOCKOPT_CONFIG) בשקע QUIC מס' {}: {}!"
+
+msgid "Unable to configure QUIC idle timeout on QUIC socket {}: {}!"
+msgstr "לא ניתן להגדיר פסק זמן לחוסר פעילות של QUIC בשקע QUIC מס' {}: {}!"
+
+msgid "Heartbeat/keep-alive options are not supported for {} socket {}!"
+msgstr "אפשרויות אותות חיים/שמירת חיבור אינן נתמכות עבור שקע {} מס' {}!"
+
+msgid "FlowManager:"
+msgstr "מנהל זרימות:"
+
+msgid "ERROR: Failed to prepare output files for measurement ${:x}: {}!"
+msgstr "שגיאה: הכנת קובצי הפלט עבור מדידה ${:x} נכשלה: {}!"
+
+msgid "ERROR: Failed to prepare measurement ${:x}: {}!"
+msgstr "שגיאה: הכנת מדידה ${:x} נכשלה: {}!"
+
+msgid "Prepared measurement ${:x} on {} socket {}:"
+msgstr "הוכנה מדידה ${:x} בשקע {} מס' {}:"
+
+msgid "Stopped measurement ${:x} on {} socket {}"
+msgstr "הופסקה מדידה ${:x} בשקע {} מס' {}"
+
+msgid "Measurements:"
+msgstr "מדידות:"
+
+msgid "Closing disconnected {} socket {} from {}!"
+msgstr "סוגר שקע {} מנותק מס' {} מאת {}!"
+
+msgid "Shutdown of still unidentified incoming connection on {} socket {} from {}!"
+msgstr "סגירת חיבור נכנס שטרם זוהה בשקע {} מס' {} מאת {}!"
+
+msgid "Unable to configure send buffer size {} (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "לא ניתן להגדיר גודל חוצץ שליחה {} (האפשרות SO_SNDBUF) בשקע {} מס' {}: {}!"
+
+msgid "Unable to obtain send buffer size (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "לא ניתן לקבל את גודל חוצץ השליחה (האפשרות SO_SNDBUF) בשקע {} מס' {}: {}!"
+
+msgid "Actual send buffer size {} < configured send buffer size {} on {} socket {}!"
+msgstr "גודל חוצץ השליחה בפועל {} < גודל חוצץ השליחה שהוגדר {} בשקע {} מס' {}!"
+
+msgid "Unable to configure receive buffer size {} (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "לא ניתן להגדיר גודל חוצץ קבלה {} (האפשרות SO_RCVBUF) בשקע {} מס' {}: {}!"
+
+msgid "Unable to obtain receive buffer size (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "לא ניתן לקבל את גודל חוצץ הקבלה (האפשרות SO_RCVBUF) בשקע {} מס' {}: {}!"
+
+msgid "Actual receive buffer size {} < configured receive buffer size {} on {} socket {}!"
+msgstr "גודל חוצץ הקבלה בפועל {} < גודל חוצץ הקבלה שהוגדר {} בשקע {} מס' {}!"
+
+msgid "Unable to configure socket reuse (SO_REUSEADDR option) on {} socket {}: {}!"
+msgstr "לא ניתן להגדיר שימוש חוזר בשקע (האפשרות SO_REUSEADDR) בשקע {} מס' {}: {}!"
+
+msgid "{:1.6f} (constant)"
+msgstr "{:1.6f} (קבוע)"
+
+msgid "mean={:1.6f} (neg. exp.)"
+msgstr "ממוצע={:1.6f} (מעריכית שלילית)"
+
+msgid "interval=[{:1.6f}, {:1.6f}) (uniform)"
+msgstr "תחום=[{:1.6f}, {:1.6f}) (אחידה)"
+
+msgid "location={:1.6f}, shape={:1.6f} (pareto)"
+msgstr "מיקום={:1.6f}, צורה={:1.6f} (פארטו)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (normal)"
+msgstr "ממוצע={:1.6f}, סטיית תקן={:1.6f} (נורמלית)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (truncated normal)"
+msgstr "ממוצע={:1.6f}, סטיית תקן={:1.6f} (נורמלית קטומה)"
+
+msgid "unknown?!"
+msgstr "לא ידוע?!"
+
+msgid "Receive Buffer Size"
+msgstr "גודל חוצץ קבלה"
+
+msgid "Send Buffer Size"
+msgstr "גודל חוצץ שליחה"
+
+msgid "Max. Message Size"
+msgstr "גודל הודעה מרבי"
+
+msgid "Defragment Timeout"
+msgstr "פסק זמן לאיחוי מקטעים"
+
+msgid "{} ms"
+msgstr "{} מילישניות"
+
+msgid "Outbound Frame Rate"
+msgstr "קצב מסגרות יוצאות"
+
+msgid "Outbound Frame Size"
+msgstr "גודל מסגרת יוצאת"
+
+msgid "Inbound Frame Rate"
+msgstr "קצב מסגרות נכנסות"
+
+msgid "Inbound Frame Size"
+msgstr "גודל מסגרת נכנסת"
+
+msgid "Ordered Mode"
+msgstr "מצב סדור"
+
+msgid "{:1.3f}%"
+msgstr "{:1.3f}%"
+
+msgid "Reliable Mode"
+msgstr "מצב אמין"
+
+msgid "unlimited"
+msgstr "ללא הגבלה"
+
+msgid "{} trials"
+msgstr "{} ניסיונות"
+
+msgid "Retransmissions"
+msgstr "שידורים חוזרים"
+
+msgid "On/Off"
+msgstr "פעיל/כבוי"
+
+msgid "🟢on"
+msgstr "🟢פעיל"
+
+msgid "🔴off"
+msgstr "🔴כבוי"
+
+msgid "Repeat On/Off"
+msgstr "חזרה על פעיל/כבוי"
+
+msgid "yes"
+msgstr "כן"
+
+msgid "no"
+msgstr "לא"
+
+msgid "Error on Abort"
+msgstr "שגיאה בעת ניתוק"
+
+msgid "No Delay"
+msgstr "ללא השהיה (No Delay)"
+
+msgid "Congestion Control"
+msgstr "בקרת גודש"
+
+msgid "(off)"
+msgstr "(כבוי)"
+
+msgid "CMT"
+msgstr "העברה מקבילית מרובת-נתיבים (CMT)"
+
+msgid "#{}"
+msgstr "#{}"
+
+msgid "#{} {}"
+msgstr "#{} {}"
+
+msgid "CCID"
+msgstr "CCID"
+
+msgid "Traffic Class"
+msgstr "מחלקת תעבורה"
+
+msgid "Flow Label"
+msgstr "תווית זרימה"
+
+msgid "default"
+msgstr "ברירת מחדל"
+
+msgid "disabled"
+msgstr "מושבת"
+
+msgid "Heartbeats"
+msgstr "אותות חיים"
+
+msgid "{} per path / {} per association / {}"
+msgstr "{} לנתיב / {} לשיוך / {}"
+
+msgid "Logging started, log level is {}."
+msgstr "רישום היומן החל, רמת היומן היא {}."
+
+msgid "Logging finished."
+msgstr "רישום היומן הסתיים."
+
+msgid "FATAL ERROR - ABORTING!"
+msgstr "שגיאה קריטית - מבטל!"
+
+msgid "Message size < TLV size in message on {} socket {} from {}!"
+msgstr "גודל ההודעה < גודל TLV בהודעה בשקע {} מס' {} מאת {}!"
+
+msgid "Message too large to fit buffer for message on {} socket {} from {}!"
+msgstr "ההודעה גדולה מדי מכדי להיכנס לחוצץ עבור הודעה בשקע {} מס' {} מאת {}!"
+
+msgid "Buffer size is too small (buffer {}, message {}) for message on {} socket {} from {}!"
+msgstr "גודל החוצץ קטן מדי (חוצץ {}, הודעה {}) עבור הודעה בשקע {} מס' {} מאת {}!"
+
+msgid "{} socket {} should be new, but MessageReader already has a state!"
+msgstr "שקע {} מס' {} אמור להיות חדש, אך ל-MessageReader כבר קיים מצב עבורו!"
+
+msgid "SCTP message end before TLV message end (read {}, expected {}) for message on {} socket {} from {}!"
+msgstr "סוף הודעת SCTP לפני סוף הודעת TLV (נקראו {}, צפויים {}) עבור הודעה בשקע {} מס' {} מאת {}!"
+
+msgid "TLV message end does not match SCTP message end in message on {} socket {} from {}!"
+msgstr "סוף הודעת TLV אינו תואם לסוף הודעת SCTP בהודעה בשקע {} מס' {} מאת {}!"
+
+msgid "Invalid socket {}!"
+msgstr "שקע לא חוקי {}!"
+
+msgid "Usage:"
+msgstr "שימוש:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "למידע נוסף, עיינו בדף המדריך של {0}, קראו את התיעוד בכתובת {1}, בחנו את קוד המקור בכתובת {2}, או התייעצו עם מודל השפה הגדול (LLM) המועדף עליכם."
+
+msgid "ERROR: Unable to read {} file \"{}\": {}!"
+msgstr "שגיאה: לא ניתן לקרוא קובץ {} בשם \"{}\": {}!"
+
+msgid "ERROR: Unable to stat {} file \"{}\": {}!"
+msgstr "שגיאה: לא ניתן לקבל מידע (stat) על קובץ {} בשם \"{}\": {}!"
+
+msgid "ERROR: Invalid {} file \"{}\": {}!"
+msgstr "שגיאה: קובץ {} לא חוקי \"{}\": {}!"
+
+msgid "ERROR: SCTP support is not compiled in!"
+msgstr "שגיאה: תמיכה ב-SCTP לא הוכללה בהידור!"
+
+msgid "ERROR: MPTCP support is not compiled in!"
+msgstr "שגיאה: תמיכה ב-MPTCP לא הוכללה בהידור!"
+
+msgid "ERROR: QUIC support is not compiled in!"
+msgstr "שגיאה: תמיכה ב-QUIC לא הוכללה בהידור!"
+
+msgid "ERROR: Bad address {} for local data endpoint! Use format <address:port>."
+msgstr "שגיאה: כתובת שגויה {} עבור נקודת קצה מקומית לנתונים! השתמשו בתבנית <address:port>."
+
+msgid "ERROR: Bad address {} for local control endpoint! Use format <address:port>."
+msgstr "שגיאה: כתובת שגויה {} עבור נקודת קצה מקומית לבקרה! השתמשו בתבנית <address:port>."
+
+msgid "ERROR: Invalid flow count {}!"
+msgstr "שגיאה: מספר זרימות לא חוקי {}!"
+
+msgid "ERROR: DCCP support is not compiled in!"
+msgstr "שגיאה: תמיכה ב-DCCP לא הוכללה בהידור!"
+
+msgid "ERROR: Unable to initialise log file {}!"
+msgstr "שגיאה: לא ניתן לאתחל את קובץ היומן {}!"
+
+msgid "ERROR: Invalid Traffic Class \"{}\" for --control-tc!"
+msgstr "שגיאה: מחלקת תעבורה לא חוקית \"{}\" עבור --control-tc!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in --control-tc \"{}\" (using 0x{:02x})!"
+msgstr "אזהרה: 2 סיביות ה-ECN התחתונות אופסו באפשרות --control-tc \"{}\" (נעשה שימוש ב-0x{:02x})!"
+
+msgid "ERROR: Invalid IPv6 Flow Label \"{}\" for --control-fl!"
+msgstr "שגיאה: תווית זרימה לא חוקית של IPv6 בערך \"{}\" עבור --control-fl!"
+
+msgid "ERROR: At least one control channel protocol must be enabled!"
+msgstr "שגיאה: יש להפעיל לפחות פרוטוקול ערוץ בקרה אחד!"
+
+msgid "ERROR: Both --tls-cert and --tls-key must be specified together!"
+msgstr "שגיאה: יש לציין את --tls-cert ואת --tls-key יחד!"
+
+msgid "(any)"
+msgstr "(כל כתובת)"
+
+msgid "Global Parameters:"
+msgstr "פרמטרים גלובליים:"
+
+msgid "until manual stop"
+msgstr "עד עצירה ידנית"
+
+msgid "Runtime"
+msgstr "זמן ריצה"
+
+msgid "Minimum Logging Level"
+msgstr "רמת יומן מזערית"
+
+msgid "Active Node Name"
+msgstr "שם הצומת הפעיל"
+
+msgid "Passive Node Name"
+msgstr "שם הצומת הסביל"
+
+msgid "Local Data Address(es)"
+msgstr "כתובות נתונים מקומיות"
+
+msgid "Local Control Address(es)"
+msgstr "כתובות בקרה מקומיות"
+
+msgid "Control Traffic Class"
+msgstr "מחלקת תעבורה לבקרה"
+
+msgid "Control Flow Label"
+msgstr "תווית זרימה לבקרה"
+
+msgid "Control Heartbeats"
+msgstr "אותות חיים לבקרה"
+
+msgid "ERROR: Invalid parameters {}!"
+msgstr "שגיאה: פרמטרים לא חוקיים {}!"
+
+msgid "ERROR: Bad probability for \"ordered\" option in {}!"
+msgstr "שגיאה: הסתברות שגויה עבור האפשרות \"ordered\" בתוך {}!"
+
+msgid "ERROR: Bad probability for \"unordered\" option in {}!"
+msgstr "שגיאה: הסתברות שגויה עבור האפשרות \"unordered\" בתוך {}!"
+
+msgid "ERROR: Bad probability for \"reliable\" option in {}!"
+msgstr "שגיאה: הסתברות שגויה עבור האפשרות \"reliable\" בתוך {}!"
+
+msgid "ERROR: Bad probability for \"unreliable\" option in {}!"
+msgstr "שגיאה: הסתברות שגויה עבור האפשרות \"unreliable\" בתוך {}!"
+
+msgid "ERROR: Invalid \"cmt\" setting: {}!"
+msgstr "שגיאה: הגדרת \"cmt\" לא חוקית: {}!"
+
+msgid "ERROR: Invalid \"ccid\" setting: {}!"
+msgstr "שגיאה: הגדרת \"ccid\" לא חוקית: {}!"
+
+msgid "ERROR: Invalid \"error_on_abort\" setting: {}!"
+msgstr "שגיאה: הגדרת \"error_on_abort\" לא חוקית: {}!"
+
+msgid "ERROR: Repeated on/off traffic needs even number of events!"
+msgstr "שגיאה: תעבורת פעיל/כבוי חוזרת מחייבת מספר זוגי של אירועים!"
+
+msgid "ERROR: Repeated on/off traffic needs relative times!"
+msgstr "שגיאה: תעבורת פעיל/כבוי חוזרת מחייבת זמנים יחסיים!"
+
+msgid "ERROR: Invalid \"nodelay\" setting: {}!"
+msgstr "שגיאה: הגדרת \"nodelay\" לא חוקית: {}!"
+
+msgid "ERROR: Invalid \"debug\" setting: {}!"
+msgstr "שגיאה: הגדרת \"debug\" לא חוקית: {}!"
+
+msgid "ERROR: Invalid \"cc\" setting: {} - name too long!"
+msgstr "שגיאה: הגדרת \"cc\" לא חוקית: {} - השם ארוך מדי!"
+
+msgid "ERROR: Invalid \"tc\" setting: {}!"
+msgstr "שגיאה: הגדרת \"tc\" לא חוקית: {}!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in \"tc={}\" (using 0x{:02x})!"
+msgstr "אזהרה: 2 סיביות ה-ECN התחתונות אופסו בהגדרה \"tc={}\" (נעשה שימוש ב-0x{:02x})!"
+
+msgid "ERROR: Invalid \"fl\" setting: {}!"
+msgstr "שגיאה: הגדרת \"fl\" לא חוקית: {}!"
+
+msgid "ERROR: Invalid option \"{}\"!"
+msgstr "שגיאה: אפשרות לא חוקית \"{}\"!"
+
+msgid "Flow {}"
+msgstr "זרימה {}"
+
+msgid "ERROR: Invalid \"cmt\" setting ({}) for MPTCP!"
+msgstr "שגיאה: הגדרת \"cmt\" לא חוקית ({}) עבור MPTCP!"
+
+msgid "ERROR: Different Traffic Class settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "שגיאה: הגדרות מחלקת תעבורה שונות ({} לעומת {}) בזרימות החולקות את אותו שקע {}!"
+
+msgid "ERROR: Different Flow Label settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "שגיאה: הגדרות תווית זרימה שונות ({} לעומת {}) בזרימות החולקות את אותו שקע {}!"
+
+msgid "ERROR: Different heartbeat/keep-alive settings on flows sharing the same {} socket!"
+msgstr "שגיאה: הגדרות אותות חיים/שמירת חיבור שונות בזרימות החולקות את אותו שקע {}!"
+
+msgid "ERROR: Flow ID {} is used twice. Ensure correct id=<ID> parameters!"
+msgstr "שגיאה: מזהה הזרימה {} נמצא בשימוש פעמיים. ודאו שפרמטרי id=<ID> תקינים!"
+
+msgid "Flow #{}: connecting {} socket to "
+msgstr "זרימה #{}: מחבר שקע {} אל "
+
+msgid " from "
+msgstr " מאת "
+
+msgid "Flow #{}: connected {} socket {}"
+msgstr "זרימה #{}: חובר שקע {} מס' {}"
+
+msgid "ERROR: Unable to create {} socket - {}!"
+msgstr "שגיאה: לא ניתן ליצור שקע {} - {}!"
+
+msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
+msgstr "לא ניתן להפעיל PR-SCTP (האפשרות SCTP_PRSCTP) בשקע SCTP מס' {}: {}!"
+
+msgid "ERROR: Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "שגיאה: לא ניתן להגדיר פרמטרי INIT (האפשרות SCTP_INITMSG) בשקע SCTP מס' {}: {}!"
+
+msgid "ERROR: Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "שגיאה: לא ניתן להגדיר אירועים (האפשרות SCTP_EVENTS) בשקע SCTP מס' {}: {}!"
+
+msgid "ERROR: Unable to connect {} socket {}: {}!"
+msgstr "שגיאה: לא ניתן לחבר שקע {} מס' {}: {}!"
+
+msgid "Unable to set TCP_NODELAY on {} control socket {}: {}!"
+msgstr "לא ניתן להגדיר TCP_NODELAY בשקע בקרה {} מס' {}: {}!"
+
+msgid "Accept on SCTP control socket {} -> new SCTP control connection {} from {}"
+msgstr "קבלת חיבור בשקע בקרה SCTP מס' {} -> חיבור בקרה SCTP חדש {} מאת {}"
+
+msgid "Unable to configure default send parameters (SCTP_DEFAULT_SEND_PARAM option) on SCTP control socket {}: {}!"
+msgstr "לא ניתן להגדיר פרמטרי שליחה כברירת מחדל (האפשרות SCTP_DEFAULT_SEND_PARAM) בשקע בקרה SCTP מס' {}: {}!"
+
+msgid "Accept on SCTP control socket {} failed: {}!"
+msgstr "קבלת חיבור בשקע בקרה SCTP מס' {} נכשלה: {}!"
+
+msgid "Accept on {} control socket {} -> new {} control connection {} from {}"
+msgstr "קבלת חיבור בשקע בקרה {} מס' {} -> חיבור בקרה {} חדש {} מאת {}"
+
+msgid "Accept on {} control socket {} failed: {}!"
+msgstr "קבלת חיבור בשקע בקרה {} מס' {} נכשלה: {}!"
+
+msgid "Accept on TCP6 control socket {} -> new TCP6 control connection {} from {}"
+msgstr "קבלת חיבור בשקע בקרה TCP6 מס' {} -> חיבור בקרה TCP6 חדש {} מאת {}"
+
+msgid "Accept on TCP6 control socket {} failed: {}!"
+msgstr "קבלת חיבור בשקע בקרה TCP6 מס' {} נכשלה: {}!"
+
+msgid "Accept on QUIC control socket {} -> new QUIC control connection {} from {}"
+msgstr "קבלת חיבור בשקע בקרה QUIC מס' {} -> חיבור בקרה QUIC חדש {} מאת {}"
+
+msgid "QUIC handshake failed on incoming QUIC control socket {} from {}!"
+msgstr "לחיצת יד של QUIC נכשלה בשקע בקרה QUIC נכנס מס' {} מאת {}!"
+
+msgid "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+msgstr "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+
+msgid "Accept on QUIC control socket {} failed: {}!"
+msgstr "קבלת חיבור בשקע בקרה QUIC מס' {} נכשלה: {}!"
+
+msgid "Accept on TCP data socket {} -> new TCP data connection {} from {}"
+msgstr "קבלת חיבור בשקע נתונים TCP מס' {} -> חיבור נתונים TCP חדש {} מאת {}"
+
+msgid "Accept on TCP6 data socket {} -> new TCP6 data connection {} from {}"
+msgstr "קבלת חיבור בשקע נתונים TCP6 מס' {} -> חיבור נתונים TCP6 חדש {} מאת {}"
+
+msgid "Accept on MPTCP data socket {} -> new MPTCP data connection {} from {}"
+msgstr "קבלת חיבור בשקע נתונים MPTCP מס' {} -> חיבור נתונים MPTCP חדש {} מאת {}"
+
+msgid "Accept on SCTP data socket {} -> new SCTP data connection {} from {}"
+msgstr "קבלת חיבור בשקע נתונים SCTP מס' {} -> חיבור נתונים SCTP חדש {} מאת {}"
+
+msgid "Accept on DCCP data socket {} -> new DCCP data connection {} from {}"
+msgstr "קבלת חיבור בשקע נתונים DCCP מס' {} -> חיבור נתונים DCCP חדש {} מאת {}"
+
+msgid "Accept on QUIC data socket {} -> new QUIC data connection {} from {}"
+msgstr "קבלת חיבור בשקע נתונים QUIC מס' {} -> חיבור נתונים QUIC חדש {} מאת {}"
+
+msgid "QUIC handshake failed on incoming QUIC data socket {} from {}!"
+msgstr "לחיצת יד של QUIC נכשלה בשקע נתונים QUIC נכנס מס' {} מאת {}!"
+
+msgid "WARNING: This machine seems to have an interface with address 172.17.0.1! This is typically used by Docker setups. If you connect from another machine having the same configuration, in an environment with only private addresses SCTP may try to use this address -> OOTB ABORT."
+msgstr "אזהרה: נראה שלמחשב זה יש ממשק רשת עם הכתובת 172.17.0.1! כתובת זו משמשת בדרך כלל בסביבות Docker. אם תתחברו ממחשב אחר בעל אותה תצורה בסביבה עם כתובות פרטיות בלבד, פרוטוקול SCTP עלול לנסות להשתמש בכתובת זו -> OOTB ABORT."
+
+msgid "Unable to set SCTP_NODELAY on SCTP control socket {}: {}!"
+msgstr "לא ניתן להגדיר SCTP_NODELAY בשקע בקרה SCTP מס' {}: {}!"
+
+msgid "Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "לא ניתן להגדיר אירועים (האפשרות SCTP_EVENTS) בשקע SCTP מס' {}: {}!"
+
+msgid "Unable to create and bind SCTP control socket on port {}: {}!"
+msgstr "לא ניתן ליצור ולקשור שקע בקרה SCTP בפתחה {}: {}!"
+
+msgid "SCTP is not available => Try -y|--control-over-tcp for control over TCP!"
+msgstr "פרוטוקול SCTP אינו זמין => נסו -y|--control-over-tcp לבקרה על גבי TCP!"
+
+msgid "WARNING: SCTP is not available => no control connections via SCTP possible!"
+msgstr "אזהרה: פרוטוקול SCTP אינו זמין => לא ניתן ליצור חיבורי בקרה באמצעות SCTP!"
+
+msgid "SCTP can be disabled by -X|--no-control-over-sctp."
+msgstr "ניתן להשבית את SCTP באמצעות -X|--no-control-over-sctp."
+
+msgid "Unable to create and bind {} control socket on port {}: {}!"
+msgstr "לא ניתן ליצור ולקשור שקע בקרה {} בפתחה {}: {}!"
+
+msgid "Unable to create and bind TCP6 control socket on port {}: {}!"
+msgstr "לא ניתן ליצור ולקשור שקע בקרה TCP6 בפתחה {}: {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC control socket {}: {}!"
+msgstr "לא ניתן להגדיר QUIC ALPN (האפשרות QUIC_SOCKOPT_ALPN) בשקע בקרה QUIC מס' {}: {}!"
+
+msgid "Unable to enable listening on QUIC control socket {}: {}!"
+msgstr "לא ניתן להפעיל האזנה בשקע בקרה QUIC מס' {}: {}!"
+
+msgid "Unable to create and bind QUIC control socket on port {}: {}!"
+msgstr "לא ניתן ליצור ולקשור שקע בקרה QUIC בפתחה {}: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC control socket on port {}!"
+msgstr "פרוטוקול QUIC אינו זמין ({}); משבית שקע בקרה QUIC בפתחה {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC control socket on port {}!"
+msgstr "פרוטוקול QUIC מחייב את --tls-cert ואת --tls-key; משבית שקע בקרה QUIC בפתחה {}!"
+
+msgid "No control channel socket is available!"
+msgstr "אין אף שקע זמין לערוץ הבקרה!"
+
+msgid "Unable to create and bind TCP socket on port {}: {}!"
+msgstr "לא ניתן ליצור ולקשור שקע TCP בפתחה {}: {}!"
+
+msgid "Unable to configure buffer sizes on TCP socket {}: {}!"
+msgstr "לא ניתן להגדיר גדלי חוצצים בשקע TCP מס' {}: {}!"
+
+msgid "Unable to create and bind TCP6 socket on port {}: {}!"
+msgstr "לא ניתן ליצור ולקשור שקע TCP6 בפתחה {}: {}!"
+
+msgid "Unable to configure buffer sizes on TCP6 socket {}: {}!"
+msgstr "לא ניתן להגדיר גדלי חוצצים בשקע TCP6 מס' {}: {}!"
+
+msgid "MPTCP is unavailable ({}); disabling MPTCP socket on port {}!"
+msgstr "פרוטוקול MPTCP אינו זמין ({}); משבית שקע MPTCP בפתחה {}!"
+
+msgid "Unable to configure buffer sizes on MPTCP socket {}: {}!"
+msgstr "לא ניתן להגדיר גדלי חוצצים בשקע MPTCP מס' {}: {}!"
+
+msgid "Unable to create and bind UDP socket on port {}: {}!"
+msgstr "לא ניתן ליצור ולקשור שקע UDP בפתחה {}: {}!"
+
+msgid "Unable to create and bind UDP6 socket on port {}: {}!"
+msgstr "לא ניתן ליצור ולקשור שקע UDP6 בפתחה {}: {}!"
+
+msgid "DCCP is unavailable ({}); disabling DCCP socket on port {}!"
+msgstr "פרוטוקול DCCP אינו זמין ({}); משבית שקע DCCP בפתחה {}!"
+
+msgid "Unable to configure buffer sizes on DCCP socket {}: {}!"
+msgstr "לא ניתן להגדיר גדלי חוצצים בשקע DCCP מס' {}: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC socket on port {}!"
+msgstr "פרוטוקול QUIC אינו זמין ({}); משבית שקע QUIC בפתחה {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC socket {}: {}!"
+msgstr "לא ניתן להגדיר QUIC ALPN (האפשרות QUIC_SOCKOPT_ALPN) בשקע QUIC מס' {}: {}!"
+
+msgid "Unable to configure buffer sizes on QUIC socket {}: {}!"
+msgstr "לא ניתן להגדיר גדלי חוצצים בשקע QUIC מס' {}: {}!"
+
+msgid "Unable to enable listening on QUIC socket {}: {}!"
+msgstr "לא ניתן להפעיל האזנה בשקע QUIC מס' {}: {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC socket on port {}!"
+msgstr "פרוטוקול QUIC מחייב את --tls-cert ואת --tls-key; משבית שקע QUIC בפתחה {}!"
+
+msgid "Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "לא ניתן להגדיר פרמטרי INIT (האפשרות SCTP_INITMSG) בשקע SCTP מס' {}: {}!"
+
+msgid "Unable to configure buffer sizes on SCTP socket {}: {}!"
+msgstr "לא ניתן להגדיר גדלי חוצצים בשקע SCTP מס' {}: {}!"
+
+msgid "Unable to enable listening on SCTP socket {}: {}!"
+msgstr "לא ניתן להפעיל האזנה בשקע SCTP מס' {}: {}!"
+
+msgid "Unable to create and bind SCTP socket on port {}: {}!"
+msgstr "לא ניתן ליצור ולקשור שקע SCTP בפתחה {}: {}!"
+
+msgid ", and {} on port {}"
+msgstr ", וכן {} בפתחה {}"
+
+msgid "Passive Mode: Waiting for incoming connections:"
+msgstr "מצב סביל: ממתין לחיבורים נכנסים:"
+
+msgid "Control Channel"
+msgstr "ערוץ בקרה"
+
+msgid "{} on port {}"
+msgstr "{} בפתחה {}"
+
+msgid "Data Channel"
+msgstr "ערוץ נתונים"
+
+msgid "{} on port {}{}"
+msgstr "{} בפתחה {}{}"
+
+msgid "ERROR: Invalid remote address {}!"
+msgstr "שגיאה: כתובת מרוחקת לא חוקית {}!"
+
+msgid "Active Mode:"
+msgstr "מצב פעיל:"
+
+msgid "Measurement ID"
+msgstr "מזהה מדידה"
+
+msgid "${:x}"
+msgstr "${:x}"
+
+msgid "Remote Address"
+msgstr "כתובת מרוחקת"
+
+msgid " - connecting via {} ..."
+msgstr " - מתחבר באמצעות {} ..."
+
+msgid "Control Address"
+msgstr "כתובת בקרה"
+
+msgid "Unable to create and bind {} control socket: {}!"
+msgstr "לא ניתן ליצור ולקשור שקע בקרה {}: {}!"
+
+msgid "Unable to establish {} control association: {}!"
+msgstr "לא ניתן להקים חיבור בקרה {}: {}!"
+
+msgid "NOTE: Try -y|--control-over-tcp for control over TCP in case of NAT traversal or restrictive firewalls!"
+msgstr "הערה: נסו -y|--control-over-tcp לבקרה על גבי TCP במקרה של מעבר NAT או חומות אש מגבילות!"
+
+msgid "Unable to complete QUIC handshake on control connection!"
+msgstr "לא ניתן להשלים לחיצת יד של QUIC בחיבור הבקרה!"
+
+msgid "ERROR: Unable to add flow to remote node!"
+msgstr "שגיאה: לא ניתן להוסיף זרימה לצומת המרוחק!"
+
+msgid "ERROR: Unable to start measurement!"
+msgstr "שגיאה: לא ניתן להתחיל את המדידה!"
+
+msgid "*** Aborted ***"
+msgstr "*** בוטל ***"
+
+msgid "Shutdown"
+msgstr "כיבוי"
+
+msgid "ERROR: Unable to stop measurement and download the results!"
+msgstr "שגיאה: לא ניתן לעצור את המדידה ולהוריד את התוצאות!"
+
+msgid "ERROR: No flows specified!"
+msgstr "שגיאה: לא צוינו זרימות!"
+
+msgid "Network Performance Meter {} in {}"
+msgstr "מד ביצועי רשת (Network Performance Meter) {} ב{}"
+
+msgid "Passive Mode"
+msgstr "מצב סביל"
+
+msgid "Active Mode"
+msgstr "מצב פעיל"
+
+msgid "ERROR: QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "שגיאה: חיבור QUIC נסגר: קוד שגיאה={}, מסגרת={}, סיבה=\"{}\"!"
+
+msgid "QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "חיבור QUIC נסגר: קוד שגיאה={}, מסגרת={}, סיבה=\"{}\"!"
+
+msgid "Server certificate and private key are required for QUIC!"
+msgstr "אישור שרת ומפתח פרטי נדרשים עבור QUIC!"
+
+msgid "TLS setup failed: {}!"
+msgstr "הגדרת TLS נכשלה: {}!"
+
+msgid "Loading CA certificate from {} failed!"
+msgstr "טעינת אישור רשות האישורים (CA) מתוך {} נכשלה!"
+
+msgid "Loading server certificate from {} and key from {} failed: {}!"
+msgstr "טעינת אישור השרת מתוך {} והמפתח מתוך {} נכשלה: {}!"
+
+msgid "ERROR: TLS setup failed: {}!"
+msgstr "שגיאה: הגדרת TLS נכשלה: {}!"
+
+msgid "ERROR: Loading CA certificate from {} failed!"
+msgstr "שגיאה: טעינת אישור רשות האישורים (CA) מתוך {} נכשלה!"
+
+msgid "ERROR: Loading system CA certificates failed: {}!"
+msgstr "שגיאה: טעינת אישורי רשויות האישורים (CA) של המערכת נכשלה: {}!"
+
+msgid "ERROR: Loading client certificate from {} and key from {} failed: {}!"
+msgstr "שגיאה: טעינת אישור הלקוח מתוך {} והמפתח מתוך {} נכשלה: {}!"
+
+msgid "Unable to start new thread: {}!"
+msgstr "לא ניתן להפעיל תהליכון חדש: {}!"
+
+msgid "Thread is already running!"
+msgstr "התהליכון כבר פועל!"
+
+msgid "(unspecified)"
+msgstr "(לא צוין)"
+
+msgid "(invalid!)"
+msgstr "(לא חוקי!)"
+
+msgid "(unknown)"
+msgstr "(לא ידוע)"
+
+msgid "WARNING: Currently, MPTCP does not support TCP_MULTIPATH_ADD. Binding to ANY address instead ..."
+msgstr "אזהרה: כעת MPTCP אינו תומך ב-TCP_MULTIPATH_ADD. נקשר לכל כתובת (ANY) במקום זאת ..."
+
+msgid "*** Break ***    Signal #{}"
+msgstr "*** פסיקה ***    אות #{}"
+
+msgid "Per-packet UDP Traffic Class via sendmsg() is unsupported on this OS ({}); falling back to plain send!"
+msgstr "מחלקת תעבורה של UDP לכל חבילה דרך sendmsg() אינה נתמכת במערכת הפעלה זו ({}); עובר לשליחה רגילה!"
+
+msgid "SCTP option SCTP_PR_SCTP_RTX is not supported on this platform; sending reliably!"
+msgstr "אפשרות SCTP בשם SCTP_PR_SCTP_RTX אינה נתמכת בפלטפורמה זו; שולח במצב אמין!"
+
+msgid "Flow #{} on {} socket {} to {} has been aborted: {}!"
+msgstr "זרימה #{} בשקע {} מס' {} אל {} נותקה: {}!"
+
+msgid "End of input for flow #{} on {} socket {} from {}!"
+msgstr "סוף קלט עבור זרימה #{} בשקע {} מס' {} מאת {}!"
+
+msgid "End of input for unidentified flow on {} socket {} from {}!"
+msgstr "סוף קלט עבור זרימה לא מזוהה בשקע {} מס' {} מאת {}!"
+
+msgid "Failed handling NETPERFMETER_IDENTIFY_FLOW on {} socket {} from {}!"
+msgstr "הטיפול בהודעת NETPERFMETER_IDENTIFY_FLOW בשקע {} מס' {} מאת {} נכשל!"
+
+msgid "Received NETPERFMETER_DATA for unknown flow on {} socket {} from {}!"
+msgstr "התקבלה הודעת NETPERFMETER_DATA עבור זרימה לא מוכרת בשקע {} מס' {} מאת {}!"
+
+msgid "Received garbage on {} socket {} from {}!"
+msgstr "התקבלו נתונים משובשים בשקע {} מס' {} מאת {}!"

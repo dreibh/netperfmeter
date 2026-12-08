@@ -1,0 +1,1095 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2026 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 12:45+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+
+msgid "Unable to create file {}: {}!"
+msgstr "تعذّر إنشاء الملف {}: {}!"
+
+msgid "Received unexpected message type ${:02x} on {} socket {}!"
+msgstr "تم استلام نوع رسالة غير متوقع ${:02x} على مقبس {} رقم {}!"
+
+msgid "Received malformed NETPERFMETER_RESULTS message!"
+msgstr "تم استلام رسالة NETPERFMETER_RESULTS مشوّهة!"
+
+msgid "Unable to write results to file {}: {}!"
+msgstr "تعذّرت كتابة نتائج القياس في الملف {}: {}!"
+
+msgid "No results received for file {} from {} socket {}!"
+msgstr "لم تُستلم أي نتائج قياس للملف {} من مقبس {} رقم {}!"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_RESULTS [{}] on {} socket {} from {}!"
+msgstr "انتهت المهلة ({} ملي ثانية) أثناء انتظار NETPERFMETER_RESULTS [{}] على مقبس {} رقم {} من {}!"
+
+msgid "Unable to download results from {} socket {}: {}!"
+msgstr "تعذّر تنزيل نتائج القياس من مقبس {} رقم {}: {}!"
+
+msgid "ERROR: Failed to transform downloaded BZip2 file <{}> to target format: {}!"
+msgstr "خطأ: فشل تحويل ملف BZip2 المنزّل <{}> إلى التنسيق المطلوب: {}!"
+
+msgid "Downloading results [{}] from {} socket {}"
+msgstr "جارٍ تنزيل نتائج القياس [{}] من مقبس {} رقم {}"
+
+msgid "Sending message failed on {} socket {}: {}!"
+msgstr "فشل إرسال الرسالة على مقبس {} رقم {}: {}!"
+
+msgid "Receiving message failed on {} socket {}: {}!"
+msgstr "فشل استلام الرسالة على مقبس {} رقم {}: {}!"
+
+msgid "Unable to create config file {}: {}!"
+msgstr "تعذّر إنشاء ملف الإعدادات {}: {}!"
+
+msgid "Starting measurement ${:x} on {} socket {} ..."
+msgstr "جارٍ بدء القياس ${:x} على مقبس {} رقم {} ..."
+
+msgid "ERROR: Failed to finish vector file <{}>: {}!"
+msgstr "خطأ: فشل إنهاء ملف المتجهات <{}>: {}!"
+
+msgid "Stopping measurement on {} socket {} ..."
+msgstr "جارٍ إيقاف القياس على مقبس {} رقم {} ..."
+
+msgid "Downloading vector results [{}] from {} socket {}"
+msgstr "جارٍ تنزيل نتائج المتجهات [{}] من مقبس {} رقم {}"
+
+msgid "Downloading scalar results [{}] from {} socket {}"
+msgstr "جارٍ تنزيل النتائج العددية [{}] من مقبس {} رقم {}"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_ACKNOWLEDGE on {} socket {} from {}!"
+msgstr "انتهت المهلة ({} ملي ثانية) أثناء انتظار NETPERFMETER_ACKNOWLEDGE على مقبس {} رقم {} من {}!"
+
+msgid "Received message type ${:02x} instead of NETPERFMETER_ACKNOWLEDGE on {} socket {}!"
+msgstr "تم استلام نوع الرسالة ${:02x} بدلاً من NETPERFMETER_ACKNOWLEDGE على مقبس {} رقم {}!"
+
+msgid "Received NETPERFMETER_ACKNOWLEDGE for wrong measurement/flow/stream on {} socket {}!"
+msgstr "تم استلام NETPERFMETER_ACKNOWLEDGE لقياس/تدفق/دفق فرعي خاطئ على مقبس {} رقم {}!"
+
+msgid "Uploading results on {} socket {} ..."
+msgstr "جارٍ رفع نتائج القياس على مقبس {} رقم {} ..."
+
+msgid "Unable to read results from {}: {}!"
+msgstr "تعذّرت قراءة نتائج القياس من {}: {}!"
+
+msgid "Timeout ({} ms) uploading results on {} socket {} to {}!"
+msgstr "انتهت المهلة ({} ملي ثانية) أثناء رفع نتائج القياس على مقبس {} رقم {} إلى {}!"
+
+msgid "Unable to upload results on {} socket {}: {}!"
+msgstr "تعذّر رفع نتائج القياس على مقبس {} رقم {}: {}!"
+
+msgid "Received malformed NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "تم استلام رسالة تحكم NETPERFMETER_ADD_FLOW مشوّهة على مقبس {} رقم {} من {}!"
+
+msgid "Too few start/stop entries in NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "عدد مدخلات البدء/الإيقاف قليل جداً في رسالة التحكم NETPERFMETER_ADD_FLOW على مقبس {} رقم {} من {}!"
+
+msgid "NETPERFMETER_ADD_FLOW tried to add already-existing flow on {} socket {}!"
+msgstr "حاولت رسالة NETPERFMETER_ADD_FLOW إضافة تدفق موجود مسبقاً على مقبس {} رقم {}!"
+
+msgid "Received malformed NETPERFMETER_REMOVE_FLOW control message on {} socket {} from {}!"
+msgstr "تم استلام رسالة تحكم NETPERFMETER_REMOVE_FLOW مشوّهة على مقبس {} رقم {} من {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW tried to remove non-existent flow on {} socket {}!"
+msgstr "حاولت رسالة NETPERFMETER_REMOVE_FLOW إزالة تدفق غير موجود على مقبس {} رقم {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW received while measurement is still running on {} socket {} from {}!"
+msgstr "تم استلام NETPERFMETER_REMOVE_FLOW بينما لا يزال القياس قيد التشغيل على مقبس {} رقم {} من {}!"
+
+msgid "Received malformed NETPERFMETER_START control message on {} socket {} from {}!"
+msgstr "تم استلام رسالة تحكم NETPERFMETER_START مشوّهة على مقبس {} رقم {} من {}!"
+
+msgid "Received malformed NETPERFMETER_STOP control message on {} socket {} from {}!"
+msgstr "تم استلام رسالة تحكم NETPERFMETER_STOP مشوّهة على مقبس {} رقم {} من {}!"
+
+msgid "Stopping measurement ${:x} on {} socket {} ..."
+msgstr "جارٍ إيقاف القياس ${:x} على مقبس {} رقم {} ..."
+
+msgid "ERROR: Failed to finish measurement output files: {}!"
+msgstr "خطأ: فشل إنهاء ملفات مخرجات القياس: {}!"
+
+msgid "Control connection is broken on {} socket {} from {}!"
+msgstr "انقطع اتصال التحكم على مقبس {} رقم {} من {}!"
+
+msgid "Truncated or unrecognised control message on {} socket {} from {}!"
+msgstr "رسالة تحكم مبتورة أو غير معروفة على مقبس {} رقم {} من {}!"
+
+msgid "End of input on {} control socket {} from {}."
+msgstr "نهاية الإدخال على مقبس تحكم {} رقم {} من {}."
+
+msgid "Received malformed control message on {} socket {} from {}: expected length {}, but received length {}!"
+msgstr "تم استلام رسالة تحكم مشوّهة على مقبس {} رقم {} من {}: الطول المتوقع {}، لكن الطول المستلم {}!"
+
+msgid "Received invalid control message of type ${:02x} on {} socket {} from {}!"
+msgstr "تم استلام رسالة تحكم غير صالحة من النوع ${:02x} على مقبس {} رقم {} من {}!"
+
+msgid "NETPERFMETER_IDENTIFY_FLOW message for unknown flow on {} socket {} from {}!"
+msgstr "رسالة NETPERFMETER_IDENTIFY_FLOW لتدفق غير معروف على مقبس {} رقم {} من {}!"
+
+msgid "Unable to open /proc/stat!"
+msgstr "تعذّر فتح /proc/stat!"
+
+msgid "mach_host_self() failed!"
+msgstr "فشل استدعاء mach_host_self()!"
+
+msgid "host_info() failed with error code {}!"
+msgstr "فشل استدعاء host_info() برمز الخطأ {}!"
+
+msgid "Unable to read from /proc/stat!"
+msgstr "تعذّرت القراءة من /proc/stat!"
+
+msgid "Bad input format in /proc/stat!"
+msgstr "تنسيق إدخال غير صالح في /proc/stat!"
+
+msgid "Unable to obtain kern.cp_times!"
+msgstr "تعذّر الحصول على kern.cp_times!"
+
+msgid "Unable to obtain per-core KERN_CPTIME2 for core {}!"
+msgstr "تعذّر الحصول على KERN_CPTIME2 للنواة {}!"
+
+msgid "Unable to open kstat!"
+msgstr "تعذّر فتح kstat!"
+
+msgid "host_processor_info() failed with error code {}!"
+msgstr "فشل استدعاء host_processor_info() برمز الخطأ {}!"
+
+msgid "LTR"
+msgstr "RTL"
+
+msgid "Duration"
+msgstr "المدة"
+
+msgid "{} s"
+msgstr "{} ث"
+
+msgid "Bytes"
+msgstr "البايتات"
+
+msgid "{} B"
+msgstr "{} بايت"
+
+msgid "{} B/s"
+msgstr "{} بايت/ث"
+
+msgid "Bits"
+msgstr "البتات"
+
+msgid "{} bit"
+msgstr "{} بت"
+
+msgid "{} bit/s"
+msgstr "{} بت/ث"
+
+msgid "Packets"
+msgstr "الحزم"
+
+msgid "{} packets"
+msgstr "{} حزمة"
+
+msgid "{} packets/s"
+msgstr "{} حزمة/ث"
+
+msgid "Frames"
+msgstr "الإطارات"
+
+msgid "{} frames"
+msgstr "{} إطار"
+
+msgid "{} frames/s"
+msgstr "{} إطار/ث"
+
+msgid "{} -> {}"
+msgstr "{} -> {}"
+
+msgid "Transmission:"
+msgstr "الإرسال:"
+
+msgid "Reception:"
+msgstr "الاستقبال:"
+
+msgid "Loss:"
+msgstr "الفقدان:"
+
+msgid "+ {} Flow (Flow #{} \"{}\" of Measurement ${:x}):"
+msgstr "+ تدفق {} (التدفق #{} \"{}\" من القياس ${:x}):"
+
+msgid "+ {} Flow (of Measurement ${:x}):"
+msgstr "+ تدفق {} (من القياس ${:x}):"
+
+msgid "Stream #{} (Flow ID #{} \"{}\" of Measurement ${:x}):"
+msgstr "الدفق الفرعي #{} (معرّف التدفق #{} \"{}\" من القياس ${:x}):"
+
+msgid "Unable to configure send timeout (SO_SNDTIMEO option) on SCTP socket {}: {}!"
+msgstr "تعذّر ضبط مهلة الإرسال (الخيار SO_SNDTIMEO) على مقبس SCTP رقم {}: {}!"
+
+msgid "Schedule is more than 10s behind clock time! Check on/off parameters!"
+msgstr "تأخر الجدول الزمني بأكثر من 10 ثوانٍ عن وقت الساعة! تحقّق من معاملات التشغيل/الإيقاف (on/off)!"
+
+msgid "Unable to determine address family of {} socket {}: {}!"
+msgstr "تعذّر تحديد عائلة العناوين لمقبس {} رقم {}: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on {} socket {}: {}!"
+msgstr "تعذّر ضبط فئة حركة المرور 0x{:02x} (الخيار IPV6_TCLASS) على مقبس {} رقم {}: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on {} socket {}: {}!"
+msgstr "تعذّر ضبط فئة حركة المرور 0x{:02x} (الخيار IP_TOS) على مقبس {} رقم {}: {}!"
+
+msgid "IP_TOS socket option is not supported on this platform!"
+msgstr "خيار المقبس IP_TOS غير مدعوم على هذه المنصة!"
+
+msgid "IPV6_TCLASS socket option is not supported on this platform!"
+msgstr "خيار المقبس IPV6_TCLASS غير مدعوم على هذه المنصة!"
+
+msgid "Unable to configure IPv4 Traffic Class 0x{:02x} (IP_TOS option) on dual-stack {} socket {}: {}!"
+msgstr "تعذّر ضبط فئة حركة مرور IPv4 القيمة 0x{:02x} (الخيار IP_TOS) على مقبس {} ثنائي المكدس رقم {}: {}!"
+
+msgid "IPv6 Flow Label ignored on non-IPv6 {} socket {}!"
+msgstr "تم تجاهل وسم تدفق IPv6 على مقبس {} غير الداعم لـ IPv6 رقم {}!"
+
+msgid "IPv6 Flow Label ignored for IPv4 peer on {} socket {}!"
+msgstr "تم تجاهل وسم تدفق IPv6 للطرف المقابل IPv4 على مقبس {} رقم {}!"
+
+msgid "Unable to enable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "تعذّر تفعيل IPV6_AUTOFLOWLABEL على مقبس {} رقم {}: {}!"
+
+msgid "IPV6_AUTOFLOWLABEL is not supported on this platform!"
+msgstr "الخيار IPV6_AUTOFLOWLABEL غير مدعوم على هذه المنصة!"
+
+msgid "Unable to enable IPv6 Flow Label reflection on {} socket {}: {}!"
+msgstr "تعذّر تفعيل انعكاس وسم تدفق IPv6 على مقبس {} رقم {}: {}!"
+
+msgid "IPv6 Flow Label reflection is not supported on this platform!"
+msgstr "انعكاس وسم تدفق IPv6 غير مدعوم على هذه المنصة!"
+
+msgid "Unable to disable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "تعذّر تعطيل IPV6_AUTOFLOWLABEL على مقبس {} رقم {}: {}!"
+
+msgid "Custom IPv6 Flow Label 0x{:05x} cannot be applied to accepted {} socket {} on this OS!"
+msgstr "لا يمكن تطبيق وسم تدفق IPv6 المخصص 0x{:05x} على مقبس {} المقبول رقم {} في نظام التشغيل هذا!"
+
+msgid "Unable to enable IPV6_FLOWINFO_SEND on {} socket {}: {}!"
+msgstr "تعذّر تفعيل IPV6_FLOWINFO_SEND على مقبس {} رقم {}: {}!"
+
+msgid "Unable to acquire IPv6 Flow Label 0x{:05x} (IPV6_FLOWLABEL_MGR) on {} socket {}: {}!"
+msgstr "تعذّر حجز وسم تدفق IPv6 القيمة 0x{:05x} (IPV6_FLOWLABEL_MGR) على مقبس {} رقم {}: {}!"
+
+msgid "IPv6 Flow Label configuration is not supported on this platform ({} socket {})!"
+msgstr "إعداد وسم تدفق IPv6 غير مدعوم على هذه المنصة (مقبس {} رقم {})!"
+
+msgid "Unable to disable SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "تعذّر تعطيل SO_KEEPALIVE على مقبس {} رقم {}: {}!"
+
+msgid "Unable to set SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "تعذّر تعيين SO_KEEPALIVE على مقبس {} رقم {}: {}!"
+
+msgid "TCP keep-alive uses whole seconds; rounding {} ms on {} socket {}!"
+msgstr "يستخدم إبقاء اتصال TCP حياً ثواني كاملة؛ جارٍ تقريب {} ملي ثانية على مقبس {} رقم {}!"
+
+msgid "Unable to set TCP_KEEPIDLE on {} socket {}: {}!"
+msgstr "تعذّر تعيين TCP_KEEPIDLE على مقبس {} رقم {}: {}!"
+
+msgid "Unable to set TCP_KEEPALIVE on {} socket {}: {}!"
+msgstr "تعذّر تعيين TCP_KEEPALIVE على مقبس {} رقم {}: {}!"
+
+msgid "TCP_KEEPIDLE option is not supported on this platform ({} socket {}); using system default."
+msgstr "الخيار TCP_KEEPIDLE غير مدعوم على هذه المنصة (مقبس {} رقم {})؛ سيتم استخدام القيمة الافتراضية للنظام."
+
+msgid "Unable to set TCP_KEEPINTVL on {} socket {}: {}!"
+msgstr "تعذّر تعيين TCP_KEEPINTVL على مقبس {} رقم {}: {}!"
+
+msgid "TCP_KEEPINTVL option is not supported on this platform ({} socket {}); using system default."
+msgstr "الخيار TCP_KEEPINTVL غير مدعوم على هذه المنصة (مقبس {} رقم {})؛ سيتم استخدام القيمة الافتراضية للنظام."
+
+msgid "TCP_KEEPIDLE/TCP_KEEPINTVL options are not supported on this platform ({} socket {}); using system defaults."
+msgstr "الخياران TCP_KEEPIDLE/TCP_KEEPINTVL غير مدعومين على هذه المنصة (مقبس {} رقم {})؛ سيتم استخدام القيم الافتراضية للنظام."
+
+msgid "Unable to set TCP_KEEPCNT on {} socket {}: {}!"
+msgstr "تعذّر تعيين TCP_KEEPCNT على مقبس {} رقم {}: {}!"
+
+msgid "TCP_KEEPCNT option is not supported on this platform ({} socket {}); using system default."
+msgstr "الخيار TCP_KEEPCNT غير مدعوم على هذه المنصة (مقبس {} رقم {})؛ سيتم استخدام القيمة الافتراضية للنظام."
+
+msgid "Unable to configure heartbeats (SCTP_PEER_ADDR_PARAMS option) on SCTP socket {}: {}!"
+msgstr "تعذّر ضبط نبضات الحياة (الخيار SCTP_PEER_ADDR_PARAMS) على مقبس SCTP رقم {}: {}!"
+
+msgid "Unable to configure retransmissions (SCTP_ASSOCINFO option) on SCTP socket {}: {}!"
+msgstr "تعذّر ضبط إعادات الإرسال (الخيار SCTP_ASSOCINFO) على مقبس SCTP رقم {}: {}!"
+
+msgid "Unable to configure Nagle algorithm (TCP_NODELAY option) on {} socket {}: {}!"
+msgstr "تعذّر ضبط خوارزمية Nagle (الخيار TCP_NODELAY) على مقبس {} رقم {}: {}!"
+
+msgid "Unable to configure congestion control {} (TCP_CONGESTION option) on {} socket {}: {}!"
+msgstr "تعذّر ضبط خوارزمية التحكم في الازدحام {} (الخيار TCP_CONGESTION) على مقبس {} رقم {}: {}!"
+
+msgid "Congestion control configuration to {} is not supported by {} socket {}!"
+msgstr "ضبط التحكم في الازدحام على {} غير مدعوم بواسطة مقبس {} رقم {}!"
+
+msgid "hbassocmaxrtx is not applicable to {} socket {}!"
+msgstr "المعامل hbassocmaxrtx غير قابل للتطبيق على مقبس {} رقم {}!"
+
+msgid "Unable to configure Nagle algorithm (SCTP_NODELAY option) on SCTP socket {}: {}!"
+msgstr "تعذّر ضبط خوارزمية Nagle (الخيار SCTP_NODELAY) على مقبس SCTP رقم {}: {}!"
+
+msgid "Unable to configure CMT usage (SCTP_CMT_ON_OFF option) on SCTP socket {}: {}!"
+msgstr "تعذّر ضبط استخدام CMT (الخيار SCTP_CMT_ON_OFF) على مقبس SCTP رقم {}: {}!"
+
+msgid "CMT usage on SCTP socket {} configured, but not supported by this system!"
+msgstr "تم ضبط استخدام CMT على مقبس SCTP رقم {}، ولكنه غير مدعوم من قِبل هذا النظام!"
+
+msgid "Unable to configure CCID {} (DCCP_SOCKOPT_CCID option) on DCCP socket {}: {}!"
+msgstr "تعذّر ضبط CCID {} (الخيار DCCP_SOCKOPT_CCID) على مقبس DCCP رقم {}: {}!"
+
+msgid "Unable to configure DCCP service code {} (DCCP_SOCKOPT_SERVICE option) on DCCP socket {}: {}!"
+msgstr "تعذّر ضبط رمز خدمة DCCP {} (الخيار DCCP_SOCKOPT_SERVICE) على مقبس DCCP رقم {}: {}!"
+
+msgid "Unable to configure DCCP TX queue length {} (DCCP_SOCKOPT_QPOLICY_TXQLEN option) on DCCP socket {}: {}!"
+msgstr "تعذّر ضبط طول رتل إرسال DCCP بقيمة {} (الخيار DCCP_SOCKOPT_QPOLICY_TXQLEN) على مقبس DCCP رقم {}: {}!"
+
+msgid "Unable to obtain configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "تعذّر الحصول على الإعدادات (الخيار QUIC_SOCKOPT_CONFIG) على مقبس QUIC رقم {}: {}!"
+
+msgid "Invalid congestion control {} for QUIC requested on QUIC socket {}!"
+msgstr "طُلبت خوارزمية تحكم في الازدحام {} غير صالحة لـ QUIC على مقبس QUIC رقم {}!"
+
+msgid "QUIC keep-alive minimum probe interval is 5000 ms; clamping {} ms on QUIC socket {}!"
+msgstr "الحد الأدنى لفترة فحص إبقاء اتصال QUIC حياً هو 5000 ملي ثانية؛ جارٍ رفع {} ملي ثانية إلى الحد الأدنى على مقبس QUIC رقم {}!"
+
+msgid "Unable to set configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "تعذّر تطبيق الإعدادات (الخيار QUIC_SOCKOPT_CONFIG) على مقبس QUIC رقم {}: {}!"
+
+msgid "Unable to configure QUIC idle timeout on QUIC socket {}: {}!"
+msgstr "تعذّر ضبط مهلة خمول QUIC على مقبس QUIC رقم {}: {}!"
+
+msgid "Heartbeat/keep-alive options are not supported for {} socket {}!"
+msgstr "خيارات نبضات الحياة/إبقاء الاتصال حياً غير مدعومة لمقبس {} رقم {}!"
+
+msgid "FlowManager:"
+msgstr "مدير التدفقات:"
+
+msgid "ERROR: Failed to prepare output files for measurement ${:x}: {}!"
+msgstr "خطأ: فشل تحضير ملفات الإخراج للقياس ${:x}: {}!"
+
+msgid "ERROR: Failed to prepare measurement ${:x}: {}!"
+msgstr "خطأ: فشل تحضير القياس ${:x}: {}!"
+
+msgid "Prepared measurement ${:x} on {} socket {}:"
+msgstr "تم تحضير القياس ${:x} على مقبس {} رقم {}:"
+
+msgid "Stopped measurement ${:x} on {} socket {}"
+msgstr "تم إيقاف القياس ${:x} على مقبس {} رقم {}"
+
+msgid "Measurements:"
+msgstr "القياسات:"
+
+msgid "Closing disconnected {} socket {} from {}!"
+msgstr "جارٍ إغلاق مقبس {} المنقطع رقم {} من {}!"
+
+msgid "Shutdown of still unidentified incoming connection on {} socket {} from {}!"
+msgstr "جارٍ إنهاء اتصال وارد لم يتم التعرّف عليه بعد على مقبس {} رقم {} من {}!"
+
+msgid "Unable to configure send buffer size {} (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "تعذّر ضبط حجم مخزن الإرسال المؤقت {} (الخيار SO_SNDBUF) على مقبس {} رقم {}: {}!"
+
+msgid "Unable to obtain send buffer size (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "تعذّر الحصول على حجم مخزن الإرسال المؤقت (الخيار SO_SNDBUF) على مقبس {} رقم {}: {}!"
+
+msgid "Actual send buffer size {} < configured send buffer size {} on {} socket {}!"
+msgstr "حجم مخزن الإرسال المؤقت الفعلي {} < الحجم المضبوط {} على مقبس {} رقم {}!"
+
+msgid "Unable to configure receive buffer size {} (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "تعذّر ضبط حجم مخزن الاستقبال المؤقت {} (الخيار SO_RCVBUF) على مقبس {} رقم {}: {}!"
+
+msgid "Unable to obtain receive buffer size (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "تعذّر الحصول على حجم مخزن الاستقبال المؤقت (الخيار SO_RCVBUF) على مقبس {} رقم {}: {}!"
+
+msgid "Actual receive buffer size {} < configured receive buffer size {} on {} socket {}!"
+msgstr "حجم مخزن الاستقبال المؤقت الفعلي {} < الحجم المضبوط {} على مقبس {} رقم {}!"
+
+msgid "Unable to configure socket reuse (SO_REUSEADDR option) on {} socket {}: {}!"
+msgstr "تعذّر ضبط إعادة استخدام المقبس (الخيار SO_REUSEADDR) على مقبس {} رقم {}: {}!"
+
+msgid "{:1.6f} (constant)"
+msgstr "{:1.6f} (ثابت)"
+
+msgid "mean={:1.6f} (neg. exp.)"
+msgstr "المتوسط={:1.6f} (أسي سالب)"
+
+msgid "interval=[{:1.6f}, {:1.6f}) (uniform)"
+msgstr "الفترة=[{:1.6f}, {:1.6f}) (منتظم)"
+
+msgid "location={:1.6f}, shape={:1.6f} (pareto)"
+msgstr "الموضع={:1.6f}، الشكل={:1.6f} (باريتو)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (normal)"
+msgstr "المتوسط={:1.6f}، الانحراف المعياري={:1.6f} (طبيعي)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (truncated normal)"
+msgstr "المتوسط={:1.6f}، الانحراف المعياري={:1.6f} (طبيعي مقطوع)"
+
+msgid "unknown?!"
+msgstr "غير معروف؟!"
+
+msgid "Receive Buffer Size"
+msgstr "حجم مخزن الاستقبال المؤقت"
+
+msgid "Send Buffer Size"
+msgstr "حجم مخزن الإرسال المؤقت"
+
+msgid "Max. Message Size"
+msgstr "الحد الأقصى لحجم الرسالة"
+
+msgid "Defragment Timeout"
+msgstr "مهلة إعادة التجميع"
+
+msgid "{} ms"
+msgstr "{} ملي ثانية"
+
+msgid "Outbound Frame Rate"
+msgstr "معدل الإطارات الصادرة"
+
+msgid "Outbound Frame Size"
+msgstr "حجم الإطار الصادر"
+
+msgid "Inbound Frame Rate"
+msgstr "معدل الإطارات الواردة"
+
+msgid "Inbound Frame Size"
+msgstr "حجم الإطار الوارد"
+
+msgid "Ordered Mode"
+msgstr "الوضع المرتّب"
+
+msgid "{:1.3f}%"
+msgstr "{:1.3f}%"
+
+msgid "Reliable Mode"
+msgstr "الوضع الموثوق"
+
+msgid "unlimited"
+msgstr "غير محدود"
+
+msgid "{} trials"
+msgstr "{} محاولات"
+
+msgid "Retransmissions"
+msgstr "إعادات الإرسال"
+
+msgid "On/Off"
+msgstr "تشغيل/إيقاف"
+
+msgid "🟢on"
+msgstr "🟢تشغيل"
+
+msgid "🔴off"
+msgstr "🔴إيقاف"
+
+msgid "Repeat On/Off"
+msgstr "تكرار التشغيل/الإيقاف"
+
+msgid "yes"
+msgstr "نعم"
+
+msgid "no"
+msgstr "لا"
+
+msgid "Error on Abort"
+msgstr "اعتبار الإجهاض خطأً"
+
+msgid "No Delay"
+msgstr "بدون تأخير (No Delay)"
+
+msgid "Congestion Control"
+msgstr "التحكم في الازدحام"
+
+msgid "(off)"
+msgstr "(معطّل)"
+
+msgid "CMT"
+msgstr "النقل المتعدد المسارات المتزامن (CMT)"
+
+msgid "#{}"
+msgstr "#{}"
+
+msgid "#{} {}"
+msgstr "#{} {}"
+
+msgid "CCID"
+msgstr "CCID"
+
+msgid "Traffic Class"
+msgstr "فئة حركة المرور"
+
+msgid "Flow Label"
+msgstr "وسم التدفق"
+
+msgid "default"
+msgstr "افتراضي"
+
+msgid "disabled"
+msgstr "معطّل"
+
+msgid "Heartbeats"
+msgstr "نبضات الحياة"
+
+msgid "{} per path / {} per association / {}"
+msgstr "{} لكل مسار / {} لكل ارتباط / {}"
+
+msgid "Logging started, log level is {}."
+msgstr "بدأ التسجيل، مستوى السجل هو {}."
+
+msgid "Logging finished."
+msgstr "انتهى التسجيل."
+
+msgid "FATAL ERROR - ABORTING!"
+msgstr "خطأ فادح - جارٍ الإجهاض!"
+
+msgid "Message size < TLV size in message on {} socket {} from {}!"
+msgstr "حجم الرسالة < حجم ترويسة TLV في الرسالة على مقبس {} رقم {} من {}!"
+
+msgid "Message too large to fit buffer for message on {} socket {} from {}!"
+msgstr "الرسالة أكبر من سعة المخزن المؤقت على مقبس {} رقم {} من {}!"
+
+msgid "Buffer size is too small (buffer {}, message {}) for message on {} socket {} from {}!"
+msgstr "حجم المخزن المؤقت صغير جداً (المخزن {}، الرسالة {}) للرسالة على مقبس {} رقم {} من {}!"
+
+msgid "{} socket {} should be new, but MessageReader already has a state!"
+msgstr "يفترض أن يكون مقبس {} رقم {} جديداً، ولكن لدى MessageReader حالة مسجّلة مسبقاً!"
+
+msgid "SCTP message end before TLV message end (read {}, expected {}) for message on {} socket {} from {}!"
+msgstr "انتهت رسالة SCTP قبل نهاية رسالة TLV (تمت قراءة {}، المتوقع {}) للرسالة على مقبس {} رقم {} من {}!"
+
+msgid "TLV message end does not match SCTP message end in message on {} socket {} from {}!"
+msgstr "نهاية رسالة TLV لا تتطابق مع نهاية رسالة SCTP في الرسالة على مقبس {} رقم {} من {}!"
+
+msgid "Invalid socket {}!"
+msgstr "مقبس غير صالح {}!"
+
+msgid "Usage:"
+msgstr "الاستخدام:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "لمزيد من المعلومات، راجع صفحة الدليل لـ {0}، أو اقرأ الوثائق على {1}، أو افحص الشيفرة المصدرية على {2}، أو استشر نموذجك اللغوي الكبير (LLM) المفضل."
+
+msgid "ERROR: Unable to read {} file \"{}\": {}!"
+msgstr "خطأ: تعذّرت قراءة ملف {} المسمى \"{}\": {}!"
+
+msgid "ERROR: Unable to stat {} file \"{}\": {}!"
+msgstr "خطأ: تعذّر فحص حالة ملف {} المسمى \"{}\": {}!"
+
+msgid "ERROR: Invalid {} file \"{}\": {}!"
+msgstr "خطأ: ملف {} غير صالح \"{}\": {}!"
+
+msgid "ERROR: SCTP support is not compiled in!"
+msgstr "خطأ: لم يُضمَّن دعم SCTP عند الترجمة!"
+
+msgid "ERROR: MPTCP support is not compiled in!"
+msgstr "خطأ: لم يُضمَّن دعم MPTCP عند الترجمة!"
+
+msgid "ERROR: QUIC support is not compiled in!"
+msgstr "خطأ: لم يُضمَّن دعم QUIC عند الترجمة!"
+
+msgid "ERROR: Bad address {} for local data endpoint! Use format <address:port>."
+msgstr "خطأ: عنوان غير صالح {} لنقطة نهاية البيانات المحلية! استخدم الصيغة <address:port>."
+
+msgid "ERROR: Bad address {} for local control endpoint! Use format <address:port>."
+msgstr "خطأ: عنوان غير صالح {} لنقطة نهاية التحكم المحلية! استخدم الصيغة <address:port>."
+
+msgid "ERROR: Invalid flow count {}!"
+msgstr "خطأ: عدد التدفقات {} غير صالح!"
+
+msgid "ERROR: DCCP support is not compiled in!"
+msgstr "خطأ: لم يُضمَّن دعم DCCP عند الترجمة!"
+
+msgid "ERROR: Unable to initialise log file {}!"
+msgstr "خطأ: تعذّرت تهيئة ملف السجل {}!"
+
+msgid "ERROR: Invalid Traffic Class \"{}\" for --control-tc!"
+msgstr "خطأ: فئة حركة المرور \"{}\" غير صالحة للخيار --control-tc!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in --control-tc \"{}\" (using 0x{:02x})!"
+msgstr "تحذير: تم تصفير بتَّي ECN الأدنيين في --control-tc \"{}\" (سيُستخدم 0x{:02x})!"
+
+msgid "ERROR: Invalid IPv6 Flow Label \"{}\" for --control-fl!"
+msgstr "خطأ: وسم تدفق IPv6 القيمة \"{}\" غير صالح للخيار --control-fl!"
+
+msgid "ERROR: At least one control channel protocol must be enabled!"
+msgstr "خطأ: يجب تفعيل بروتوكول قناة تحكم واحد على الأقل!"
+
+msgid "ERROR: Both --tls-cert and --tls-key must be specified together!"
+msgstr "خطأ: يجب تحديد --tls-cert و --tls-key معاً!"
+
+msgid "(any)"
+msgstr "(أي عنوان)"
+
+msgid "Global Parameters:"
+msgstr "المعاملات العامة:"
+
+msgid "until manual stop"
+msgstr "حتى الإيقاف اليدوي"
+
+msgid "Runtime"
+msgstr "مدة التشغيل"
+
+msgid "Minimum Logging Level"
+msgstr "أدنى مستوى للسجل"
+
+msgid "Active Node Name"
+msgstr "اسم العقدة النشطة"
+
+msgid "Passive Node Name"
+msgstr "اسم العقدة السلبية"
+
+msgid "Local Data Address(es)"
+msgstr "عناوين البيانات المحلية"
+
+msgid "Local Control Address(es)"
+msgstr "عناوين التحكم المحلية"
+
+msgid "Control Traffic Class"
+msgstr "فئة حركة مرور التحكم"
+
+msgid "Control Flow Label"
+msgstr "وسم تدفق التحكم"
+
+msgid "Control Heartbeats"
+msgstr "نبضات حياة التحكم"
+
+msgid "ERROR: Invalid parameters {}!"
+msgstr "خطأ: معاملات غير صالحة {}!"
+
+msgid "ERROR: Bad probability for \"ordered\" option in {}!"
+msgstr "خطأ: قيمة احتمال غير صالحة للخيار \"ordered\" في {}!"
+
+msgid "ERROR: Bad probability for \"unordered\" option in {}!"
+msgstr "خطأ: قيمة احتمال غير صالحة للخيار \"unordered\" في {}!"
+
+msgid "ERROR: Bad probability for \"reliable\" option in {}!"
+msgstr "خطأ: قيمة احتمال غير صالحة للخيار \"reliable\" في {}!"
+
+msgid "ERROR: Bad probability for \"unreliable\" option in {}!"
+msgstr "خطأ: قيمة احتمال غير صالحة للخيار \"unreliable\" في {}!"
+
+msgid "ERROR: Invalid \"cmt\" setting: {}!"
+msgstr "خطأ: إعداد \"cmt\" غير صالح: {}!"
+
+msgid "ERROR: Invalid \"ccid\" setting: {}!"
+msgstr "خطأ: إعداد \"ccid\" غير صالح: {}!"
+
+msgid "ERROR: Invalid \"error_on_abort\" setting: {}!"
+msgstr "خطأ: إعداد \"error_on_abort\" غير صالح: {}!"
+
+msgid "ERROR: Repeated on/off traffic needs even number of events!"
+msgstr "خطأ: تتطلّب حركة التشغيل/الإيقاف المتكررة عدداً زوجياً من الأحداث!"
+
+msgid "ERROR: Repeated on/off traffic needs relative times!"
+msgstr "خطأ: تتطلّب حركة التشغيل/الإيقاف المتكررة أزمنةً نسبية!"
+
+msgid "ERROR: Invalid \"nodelay\" setting: {}!"
+msgstr "خطأ: إعداد \"nodelay\" غير صالح: {}!"
+
+msgid "ERROR: Invalid \"debug\" setting: {}!"
+msgstr "خطأ: إعداد \"debug\" غير صالح: {}!"
+
+msgid "ERROR: Invalid \"cc\" setting: {} - name too long!"
+msgstr "خطأ: إعداد \"cc\" غير صالح: {} - الاسم طويل جداً!"
+
+msgid "ERROR: Invalid \"tc\" setting: {}!"
+msgstr "خطأ: إعداد \"tc\" غير صالح: {}!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in \"tc={}\" (using 0x{:02x})!"
+msgstr "تحذير: تم تصفير بتَّي ECN الأدنيين في \"tc={}\" (سيُستخدم 0x{:02x})!"
+
+msgid "ERROR: Invalid \"fl\" setting: {}!"
+msgstr "خطأ: إعداد \"fl\" غير صالح: {}!"
+
+msgid "ERROR: Invalid option \"{}\"!"
+msgstr "خطأ: خيار غير صالح \"{}\"!"
+
+msgid "Flow {}"
+msgstr "التدفق {}"
+
+msgid "ERROR: Invalid \"cmt\" setting ({}) for MPTCP!"
+msgstr "خطأ: إعداد \"cmt\" ({}) غير صالح لـ MPTCP!"
+
+msgid "ERROR: Different Traffic Class settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "خطأ: إعدادات فئة حركة المرور مختلفة ({} مقابل {}) في التدفقات التي تتشارك نفس مقبس {}!"
+
+msgid "ERROR: Different Flow Label settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "خطأ: إعدادات وسم التدفق مختلفة ({} مقابل {}) في التدفقات التي تتشارك نفس مقبس {}!"
+
+msgid "ERROR: Different heartbeat/keep-alive settings on flows sharing the same {} socket!"
+msgstr "خطأ: إعدادات نبضات الحياة/إبقاء الاتصال حياً مختلفة في التدفقات التي تتشارك نفس مقبس {}!"
+
+msgid "ERROR: Flow ID {} is used twice. Ensure correct id=<ID> parameters!"
+msgstr "خطأ: استُخدم معرّف التدفق {} مرتين. تأكّد من صحة المعاملات id=<ID>!"
+
+msgid "Flow #{}: connecting {} socket to "
+msgstr "التدفق #{}: جارٍ توصيل مقبس {} إلى "
+
+msgid " from "
+msgstr " من "
+
+msgid "Flow #{}: connected {} socket {}"
+msgstr "التدفق #{}: تم توصيل مقبس {} رقم {}"
+
+msgid "ERROR: Unable to create {} socket - {}!"
+msgstr "خطأ: تعذّر إنشاء مقبس {} - {}!"
+
+msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
+msgstr "تعذّر تفعيل PR-SCTP (الخيار SCTP_PRSCTP) على مقبس SCTP رقم {}: {}!"
+
+msgid "ERROR: Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "خطأ: تعذّر ضبط معاملات INIT (الخيار SCTP_INITMSG) على مقبس SCTP رقم {}: {}!"
+
+msgid "ERROR: Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "خطأ: تعذّر ضبط الأحداث (الخيار SCTP_EVENTS) على مقبس SCTP رقم {}: {}!"
+
+msgid "ERROR: Unable to connect {} socket {}: {}!"
+msgstr "خطأ: تعذّر توصيل مقبس {} رقم {}: {}!"
+
+msgid "Unable to set TCP_NODELAY on {} control socket {}: {}!"
+msgstr "تعذّر تعيين TCP_NODELAY على مقبس تحكم {} رقم {}: {}!"
+
+msgid "Accept on SCTP control socket {} -> new SCTP control connection {} from {}"
+msgstr "قبول اتصال على مقبس تحكم SCTP رقم {} -> اتصال تحكم SCTP جديد {} من {}"
+
+msgid "Unable to configure default send parameters (SCTP_DEFAULT_SEND_PARAM option) on SCTP control socket {}: {}!"
+msgstr "تعذّر ضبط معاملات الإرسال الافتراضية (الخيار SCTP_DEFAULT_SEND_PARAM) على مقبس تحكم SCTP رقم {}: {}!"
+
+msgid "Accept on SCTP control socket {} failed: {}!"
+msgstr "فشل قبول الاتصال على مقبس تحكم SCTP رقم {}: {}!"
+
+msgid "Accept on {} control socket {} -> new {} control connection {} from {}"
+msgstr "قبول اتصال على مقبس تحكم {} رقم {} -> اتصال تحكم {} جديد {} من {}"
+
+msgid "Accept on {} control socket {} failed: {}!"
+msgstr "فشل قبول الاتصال على مقبس تحكم {} رقم {}: {}!"
+
+msgid "Accept on TCP6 control socket {} -> new TCP6 control connection {} from {}"
+msgstr "قبول اتصال على مقبس تحكم TCP6 رقم {} -> اتصال تحكم TCP6 جديد {} من {}"
+
+msgid "Accept on TCP6 control socket {} failed: {}!"
+msgstr "فشل قبول الاتصال على مقبس تحكم TCP6 رقم {}: {}!"
+
+msgid "Accept on QUIC control socket {} -> new QUIC control connection {} from {}"
+msgstr "قبول اتصال على مقبس تحكم QUIC رقم {} -> اتصال تحكم QUIC جديد {} من {}"
+
+msgid "QUIC handshake failed on incoming QUIC control socket {} from {}!"
+msgstr "فشلت مصافحة QUIC على مقبس تحكم QUIC الوارد رقم {} من {}!"
+
+msgid "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+msgstr "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+
+msgid "Accept on QUIC control socket {} failed: {}!"
+msgstr "فشل قبول الاتصال على مقبس تحكم QUIC رقم {}: {}!"
+
+msgid "Accept on TCP data socket {} -> new TCP data connection {} from {}"
+msgstr "قبول اتصال على مقبس بيانات TCP رقم {} -> اتصال بيانات TCP جديد {} من {}"
+
+msgid "Accept on TCP6 data socket {} -> new TCP6 data connection {} from {}"
+msgstr "قبول اتصال على مقبس بيانات TCP6 رقم {} -> اتصال بيانات TCP6 جديد {} من {}"
+
+msgid "Accept on MPTCP data socket {} -> new MPTCP data connection {} from {}"
+msgstr "قبول اتصال على مقبس بيانات MPTCP رقم {} -> اتصال بيانات MPTCP جديد {} من {}"
+
+msgid "Accept on SCTP data socket {} -> new SCTP data connection {} from {}"
+msgstr "قبول اتصال على مقبس بيانات SCTP رقم {} -> اتصال بيانات SCTP جديد {} من {}"
+
+msgid "Accept on DCCP data socket {} -> new DCCP data connection {} from {}"
+msgstr "قبول اتصال على مقبس بيانات DCCP رقم {} -> اتصال بيانات DCCP جديد {} من {}"
+
+msgid "Accept on QUIC data socket {} -> new QUIC data connection {} from {}"
+msgstr "قبول اتصال على مقبس بيانات QUIC رقم {} -> اتصال بيانات QUIC جديد {} من {}"
+
+msgid "QUIC handshake failed on incoming QUIC data socket {} from {}!"
+msgstr "فشلت مصافحة QUIC على مقبس بيانات QUIC الوارد رقم {} من {}!"
+
+msgid "WARNING: This machine seems to have an interface with address 172.17.0.1! This is typically used by Docker setups. If you connect from another machine having the same configuration, in an environment with only private addresses SCTP may try to use this address -> OOTB ABORT."
+msgstr "تحذير: يبدو أن هذا الجهاز يحتوي على واجهة شبكة بالعنوان 172.17.0.1! يُستخدم هذا العنوان عادةً في إعدادات Docker. إذا اتصلت من جهاز آخر يملك الإعدادات نفسها في بيئة تقتصر على العناوين الخاصة، فقد يحاول بروتوكول SCTP استخدام هذا العنوان -> OOTB ABORT."
+
+msgid "Unable to set SCTP_NODELAY on SCTP control socket {}: {}!"
+msgstr "تعذّر تعيين SCTP_NODELAY على مقبس تحكم SCTP رقم {}: {}!"
+
+msgid "Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "تعذّر ضبط الأحداث (الخيار SCTP_EVENTS) على مقبس SCTP رقم {}: {}!"
+
+msgid "Unable to create and bind SCTP control socket on port {}: {}!"
+msgstr "تعذّر إنشاء وربط مقبس تحكم SCTP على المنفذ {}: {}!"
+
+msgid "SCTP is not available => Try -y|--control-over-tcp for control over TCP!"
+msgstr "بروتوكول SCTP غير متاح => جرّب -y|--control-over-tcp للتحكم عبر TCP!"
+
+msgid "WARNING: SCTP is not available => no control connections via SCTP possible!"
+msgstr "تحذير: بروتوكول SCTP غير متاح => لا يمكن إجراء اتصالات تحكم عبر SCTP!"
+
+msgid "SCTP can be disabled by -X|--no-control-over-sctp."
+msgstr "يمكن تعطيل SCTP باستخدام الخيار -X|--no-control-over-sctp."
+
+msgid "Unable to create and bind {} control socket on port {}: {}!"
+msgstr "تعذّر إنشاء وربط مقبس تحكم {} على المنفذ {}: {}!"
+
+msgid "Unable to create and bind TCP6 control socket on port {}: {}!"
+msgstr "تعذّر إنشاء وربط مقبس تحكم TCP6 على المنفذ {}: {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC control socket {}: {}!"
+msgstr "تعذّر ضبط QUIC ALPN (الخيار QUIC_SOCKOPT_ALPN) على مقبس تحكم QUIC رقم {}: {}!"
+
+msgid "Unable to enable listening on QUIC control socket {}: {}!"
+msgstr "تعذّر تفعيل الاستماع على مقبس تحكم QUIC رقم {}: {}!"
+
+msgid "Unable to create and bind QUIC control socket on port {}: {}!"
+msgstr "تعذّر إنشاء وربط مقبس تحكم QUIC على المنفذ {}: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC control socket on port {}!"
+msgstr "بروتوكول QUIC غير متاح ({})؛ جارٍ تعطيل مقبس تحكم QUIC على المنفذ {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC control socket on port {}!"
+msgstr "يتطلّب بروتوكول QUIC الخيارين --tls-cert و --tls-key؛ جارٍ تعطيل مقبس تحكم QUIC على المنفذ {}!"
+
+msgid "No control channel socket is available!"
+msgstr "لا يوجد أي مقبس لقناة التحكم متاحاً!"
+
+msgid "Unable to create and bind TCP socket on port {}: {}!"
+msgstr "تعذّر إنشاء وربط مقبس TCP على المنفذ {}: {}!"
+
+msgid "Unable to configure buffer sizes on TCP socket {}: {}!"
+msgstr "تعذّر ضبط أحجام المخازن المؤقتة على مقبس TCP رقم {}: {}!"
+
+msgid "Unable to create and bind TCP6 socket on port {}: {}!"
+msgstr "تعذّر إنشاء وربط مقبس TCP6 على المنفذ {}: {}!"
+
+msgid "Unable to configure buffer sizes on TCP6 socket {}: {}!"
+msgstr "تعذّر ضبط أحجام المخازن المؤقتة على مقبس TCP6 رقم {}: {}!"
+
+msgid "MPTCP is unavailable ({}); disabling MPTCP socket on port {}!"
+msgstr "بروتوكول MPTCP غير متاح ({})؛ جارٍ تعطيل مقبس MPTCP على المنفذ {}!"
+
+msgid "Unable to configure buffer sizes on MPTCP socket {}: {}!"
+msgstr "تعذّر ضبط أحجام المخازن المؤقتة على مقبس MPTCP رقم {}: {}!"
+
+msgid "Unable to create and bind UDP socket on port {}: {}!"
+msgstr "تعذّر إنشاء وربط مقبس UDP على المنفذ {}: {}!"
+
+msgid "Unable to create and bind UDP6 socket on port {}: {}!"
+msgstr "تعذّر إنشاء وربط مقبس UDP6 على المنفذ {}: {}!"
+
+msgid "DCCP is unavailable ({}); disabling DCCP socket on port {}!"
+msgstr "بروتوكول DCCP غير متاح ({})؛ جارٍ تعطيل مقبس DCCP على المنفذ {}!"
+
+msgid "Unable to configure buffer sizes on DCCP socket {}: {}!"
+msgstr "تعذّر ضبط أحجام المخازن المؤقتة على مقبس DCCP رقم {}: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC socket on port {}!"
+msgstr "بروتوكول QUIC غير متاح ({})؛ جارٍ تعطيل مقبس QUIC على المنفذ {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC socket {}: {}!"
+msgstr "تعذّر ضبط QUIC ALPN (الخيار QUIC_SOCKOPT_ALPN) على مقبس QUIC رقم {}: {}!"
+
+msgid "Unable to configure buffer sizes on QUIC socket {}: {}!"
+msgstr "تعذّر ضبط أحجام المخازن المؤقتة على مقبس QUIC رقم {}: {}!"
+
+msgid "Unable to enable listening on QUIC socket {}: {}!"
+msgstr "تعذّر تفعيل الاستماع على مقبس QUIC رقم {}: {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC socket on port {}!"
+msgstr "يتطلّب بروتوكول QUIC الخيارين --tls-cert و --tls-key؛ جارٍ تعطيل مقبس QUIC على المنفذ {}!"
+
+msgid "Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "تعذّر ضبط معاملات INIT (الخيار SCTP_INITMSG) على مقبس SCTP رقم {}: {}!"
+
+msgid "Unable to configure buffer sizes on SCTP socket {}: {}!"
+msgstr "تعذّر ضبط أحجام المخازن المؤقتة على مقبس SCTP رقم {}: {}!"
+
+msgid "Unable to enable listening on SCTP socket {}: {}!"
+msgstr "تعذّر تفعيل الاستماع على مقبس SCTP رقم {}: {}!"
+
+msgid "Unable to create and bind SCTP socket on port {}: {}!"
+msgstr "تعذّر إنشاء وربط مقبس SCTP على المنفذ {}: {}!"
+
+msgid ", and {} on port {}"
+msgstr "، و{} على المنفذ {}"
+
+msgid "Passive Mode: Waiting for incoming connections:"
+msgstr "الوضع السلبي: بانتظار الاتصالات الواردة:"
+
+msgid "Control Channel"
+msgstr "قناة التحكم"
+
+msgid "{} on port {}"
+msgstr "{} على المنفذ {}"
+
+msgid "Data Channel"
+msgstr "قناة البيانات"
+
+msgid "{} on port {}{}"
+msgstr "{} على المنفذ {}{}"
+
+msgid "ERROR: Invalid remote address {}!"
+msgstr "خطأ: عنوان الطرف البعيد {} غير صالح!"
+
+msgid "Active Mode:"
+msgstr "الوضع النشط:"
+
+msgid "Measurement ID"
+msgstr "معرّف القياس"
+
+msgid "${:x}"
+msgstr "${:x}"
+
+msgid "Remote Address"
+msgstr "العنوان البعيد"
+
+msgid " - connecting via {} ..."
+msgstr " - جارٍ الاتصال عبر {} ..."
+
+msgid "Control Address"
+msgstr "عنوان التحكم"
+
+msgid "Unable to create and bind {} control socket: {}!"
+msgstr "تعذّر إنشاء وربط مقبس تحكم {}: {}!"
+
+msgid "Unable to establish {} control association: {}!"
+msgstr "تعذّر إنشاء ارتباط تحكم {}: {}!"
+
+msgid "NOTE: Try -y|--control-over-tcp for control over TCP in case of NAT traversal or restrictive firewalls!"
+msgstr "ملاحظة: جرّب -y|--control-over-tcp للتحكم عبر TCP في حالة اجتياز NAT أو وجود جدران حماية مقيِّدة!"
+
+msgid "Unable to complete QUIC handshake on control connection!"
+msgstr "تعذّر إتمام مصافحة QUIC على اتصال التحكم!"
+
+msgid "ERROR: Unable to add flow to remote node!"
+msgstr "خطأ: تعذّرت إضافة التدفق إلى العقدة البعيدة!"
+
+msgid "ERROR: Unable to start measurement!"
+msgstr "خطأ: تعذّر بدء القياس!"
+
+msgid "*** Aborted ***"
+msgstr "*** تم الإجهاض ***"
+
+msgid "Shutdown"
+msgstr "إيقاف التشغيل"
+
+msgid "ERROR: Unable to stop measurement and download the results!"
+msgstr "خطأ: تعذّر إيقاف القياس وتنزيل النتائج!"
+
+msgid "ERROR: No flows specified!"
+msgstr "خطأ: لم تُحدَّد أي تدفقات!"
+
+msgid "Network Performance Meter {} in {}"
+msgstr "مقياس أداء الشبكة (Network Performance Meter) {} في {}"
+
+msgid "Passive Mode"
+msgstr "الوضع السلبي"
+
+msgid "Active Mode"
+msgstr "الوضع النشط"
+
+msgid "ERROR: QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "خطأ: أُغلق اتصال QUIC: رمز الخطأ={}، الإطار={}، السبب=\"{}\"!"
+
+msgid "QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "أُغلق اتصال QUIC: رمز الخطأ={}، الإطار={}، السبب=\"{}\"!"
+
+msgid "Server certificate and private key are required for QUIC!"
+msgstr "شهادة الخادم والمفتاح الخاص مطلوبان لاستخدام QUIC!"
+
+msgid "TLS setup failed: {}!"
+msgstr "فشل إعداد TLS: {}!"
+
+msgid "Loading CA certificate from {} failed!"
+msgstr "فشل تحميل شهادة سلطة التصديق (CA) من {}!"
+
+msgid "Loading server certificate from {} and key from {} failed: {}!"
+msgstr "فشل تحميل شهادة الخادم من {} والمفتاح الخاص من {}: {}!"
+
+msgid "ERROR: TLS setup failed: {}!"
+msgstr "خطأ: فشل إعداد TLS: {}!"
+
+msgid "ERROR: Loading CA certificate from {} failed!"
+msgstr "خطأ: فشل تحميل شهادة سلطة التصديق (CA) من {}!"
+
+msgid "ERROR: Loading system CA certificates failed: {}!"
+msgstr "خطأ: فشل تحميل شهادات سلطات التصديق (CA) الخاصة بالنظام: {}!"
+
+msgid "ERROR: Loading client certificate from {} and key from {} failed: {}!"
+msgstr "خطأ: فشل تحميل شهادة العميل من {} والمفتاح الخاص من {}: {}!"
+
+msgid "Unable to start new thread: {}!"
+msgstr "تعذّر بدء خيط تنفيذ جديد: {}!"
+
+msgid "Thread is already running!"
+msgstr "خيط التنفيذ قيد التشغيل بالفعل!"
+
+msgid "(unspecified)"
+msgstr "(غير محدّد)"
+
+msgid "(invalid!)"
+msgstr "(غير صالح!)"
+
+msgid "(unknown)"
+msgstr "(غير معروف)"
+
+msgid "WARNING: Currently, MPTCP does not support TCP_MULTIPATH_ADD. Binding to ANY address instead ..."
+msgstr "تحذير: لا يدعم MPTCP حالياً الخيار TCP_MULTIPATH_ADD. سيتم الربط بأي عنوان متاح (ANY) بدلاً من ذلك ..."
+
+msgid "*** Break ***    Signal #{}"
+msgstr "*** مقاطعة ***    الإشارة #{}"
+
+msgid "Per-packet UDP Traffic Class via sendmsg() is unsupported on this OS ({}); falling back to plain send!"
+msgstr "تحديد فئة حركة مرور UDP لكل حزمة عبر sendmsg() غير مدعوم في نظام التشغيل هذا ({})؛ سيتم الرجوع إلى الإرسال العادي!"
+
+msgid "SCTP option SCTP_PR_SCTP_RTX is not supported on this platform; sending reliably!"
+msgstr "خيار SCTP المسمى SCTP_PR_SCTP_RTX غير مدعوم على هذه المنصة؛ سيتم الإرسال بالوضع الموثوق!"
+
+msgid "Flow #{} on {} socket {} to {} has been aborted: {}!"
+msgstr "تم إجهاض التدفق #{} على مقبس {} رقم {} إلى {}: {}!"
+
+msgid "End of input for flow #{} on {} socket {} from {}!"
+msgstr "نهاية الإدخال للتدفق #{} على مقبس {} رقم {} من {}!"
+
+msgid "End of input for unidentified flow on {} socket {} from {}!"
+msgstr "نهاية الإدخال لتدفق غير معرّف على مقبس {} رقم {} من {}!"
+
+msgid "Failed handling NETPERFMETER_IDENTIFY_FLOW on {} socket {} from {}!"
+msgstr "فشلت معالجة NETPERFMETER_IDENTIFY_FLOW على مقبس {} رقم {} من {}!"
+
+msgid "Received NETPERFMETER_DATA for unknown flow on {} socket {} from {}!"
+msgstr "تم استلام NETPERFMETER_DATA لتدفق غير معروف على مقبس {} رقم {} من {}!"
+
+msgid "Received garbage on {} socket {} from {}!"
+msgstr "تم استلام بيانات تالفة على مقبس {} رقم {} من {}!"

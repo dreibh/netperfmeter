@@ -1,0 +1,99 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2026 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 12:10+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Swedish\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Usage:"
+msgstr "Användning:"
+
+msgid "For further information, see the man page for %s, read the documentation at %s, examine the source code at %s, or consult your favourite LLM."
+msgstr "För mer information, se manualsidan för %s, läs dokumentationen på %s, granska källkoden på %s eller rådfråga din favorit-LLM."
+
+msgid "ERROR: Enhanced/GNU getopt is required!"
+msgstr "FEL: Utökat/GNU getopt krävs!"
+
+msgid "ERROR: Config file ${CONFIG_FILE} not found!"
+msgstr "FEL: Konfigurationsfilen ${CONFIG_FILE} hittades inte!"
+
+msgid "Checking vector files ..."
+msgstr "Kontrollerar vektorfiler ..."
+
+msgid "ERROR: Bad vector file configuration!"
+msgstr "FEL: Ogiltig vektorfilskonfiguration!"
+
+msgid "ERROR: Vector file ${VECTOR_ACTIVE_NODE} of active node not found!"
+msgstr "FEL: Vektorfilen ${VECTOR_ACTIVE_NODE} för aktiv nod hittades inte!"
+
+msgid "ERROR: Vector file ${VECTOR_PASSIVE_NODE} of passive node not found!"
+msgstr "FEL: Vektorfilen ${VECTOR_PASSIVE_NODE} för passiv nod hittades inte!"
+
+msgid "Configuration:"
+msgstr "Konfiguration:"
+
+msgid " * Input of Active Node \"${NAME_ACTIVE_NODE}\": ${VECTOR_ACTIVE_NODE}"
+msgstr " * Indata från aktiv nod \"${NAME_ACTIVE_NODE}\": ${VECTOR_ACTIVE_NODE}"
+
+msgid " * Input of Passive Node \"${NAME_PASSIVE_NODE}\": ${VECTOR_PASSIVE_NODE}"
+msgstr " * Indata från passiv nod \"${NAME_PASSIVE_NODE}\": ${VECTOR_PASSIVE_NODE}"
+
+msgid " * Output Prefix: ${OUTPUT_PREFIX}"
+msgstr " * Utdataprefix: ${OUTPUT_PREFIX}"
+
+msgid "Combining vector files for plotting input ..."
+msgstr "Slår samman vektorfiler till plottindata ..."
+
+msgid "ERROR: Cannot find combinesummaries!"
+msgstr "FEL: Kan inte hitta combinesummaries!"
+
+msgid "Plotting the vectors ..."
+msgstr "Plottar vektorerna ..."
+
+msgid "ERROR: Cannot find ${PLOT_PROGRAM_SCRIPT}!"
+msgstr "FEL: Kan inte hitta ${PLOT_PROGRAM_SCRIPT}!"
+
+msgid "Using ${PLOT_PROGRAM_SCRIPT} from ${PLOT_PROGRAM_DIR}"
+msgstr "Använder ${PLOT_PROGRAM_SCRIPT} från ${PLOT_PROGRAM_DIR}"
+
+msgid "Cleaning up ..."
+msgstr "Städar upp ..."

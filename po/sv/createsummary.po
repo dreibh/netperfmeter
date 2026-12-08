@@ -1,0 +1,159 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2026 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 12:10+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Swedish\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Skipping entry {}"
+msgstr "Hoppar över post {}"
+
+msgid "ERROR: File \"{}\", line {} - Object name expected for \"scalar\"!"
+msgstr "FEL: Fil \"{}\", rad {} - objektnamn förväntades för \"scalar\"!"
+
+msgid "ERROR: File \"{}\", line {} - Statistics name expected for \"scalar\"!"
+msgstr "FEL: Fil \"{}\", rad {} - statistiknamn förväntades för \"scalar\"!"
+
+msgid "ERROR: File \"{}\", line {} - Value expected!"
+msgstr "FEL: Fil \"{}\", rad {} - värde förväntades!"
+
+msgid "ERROR: File \"{}\", line {} - \"field\" without \"statistic\"!"
+msgstr "FEL: Fil \"{}\", rad {} - \"field\" utan \"statistic\"!"
+
+msgid "ERROR: File \"{}\", line {} - Statistics name expected for \"statistic\"!"
+msgstr "FEL: Fil \"{}\", rad {} - statistiknamn förväntades för \"statistic\"!"
+
+msgid "ERROR: File \"{}\", line {} - Object name expected for \"statistic\"!"
+msgstr "FEL: Fil \"{}\", rad {} - objektnamn förväntades för \"statistic\"!"
+
+msgid "NOTE: {}:{} - Ignoring line \"{}\""
+msgstr "OBS: {}:{} - Ignorerar rad \"{}\""
+
+msgid "{} lines"
+msgstr "{} rader"
+
+msgid "Statistics \"{}\" ..."
+msgstr "Statistik \"{}\" ..."
+
+msgid "Wrote {} lines into {} files"
+msgstr "Skrev {} rader till {} filer"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Usage:"
+msgstr "Användning:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "För mer information, se manualsidan för {0}, läs dokumentationen på {1}, granska källkoden på {2} eller rådfråga din favorit-LLM."
+
+msgid "ERROR: Invalid output format \"{}\"!"
+msgstr "FEL: Ogiltigt utdataformat \"{}\"!"
+
+msgid "Allowed formats: plain, bz2, gzip, xz, lzma, zstd"
+msgstr "Tillåtna format: plain, bz2, gzip, xz, lzma, zstd"
+
+msgid "ERROR: Compression level {} is invalid for format {}!"
+msgstr "FEL: Komprimeringsnivå {} är ogiltig för formatet {}!"
+
+msgid "Compression level for Plain format must be 0."
+msgstr "Komprimeringsnivån för formatet Plain måste vara 0."
+
+msgid "Allowed range: {} to {}"
+msgstr "Tillåtet intervall: {} till {}"
+
+msgid "ERROR: Invalid quotation in variable names string!"
+msgstr "FEL: Ogiltiga citattecken i strängen med variabelnamn!"
+
+msgid "ERROR: Invalid option {}!"
+msgstr "FEL: Ogiltigt alternativ {}!"
+
+msgid "Interactive Mode"
+msgstr "Interaktivt läge"
+
+msgid "on"
+msgstr "på"
+
+msgid "off"
+msgstr "av"
+
+msgid "Output Format"
+msgstr "Utdataformat"
+
+msgid "Compression Level"
+msgstr "Komprimeringsnivå"
+
+msgid "Separator"
+msgstr "Avgränsare"
+
+msgid "Line Numbers"
+msgstr "Radnummer"
+
+msgid "Scalar Splitting"
+msgstr "Skaläruppdelning"
+
+msgid "Processing input ..."
+msgstr "Bearbetar indata ..."
+
+msgid "ERROR: Invalid quotation in variable values string!"
+msgstr "FEL: Ogiltiga citattecken i strängen med variabelvärden!"
+
+msgid "ERROR: No values given (parameter --values=...)!"
+msgstr "FEL: Inga värden angivna (parameter --values=...)!"
+
+msgid " => see logfile {}"
+msgstr " => se loggfil {}"
+
+msgid "Removing status file; restart simulation to re-create this run!"
+msgstr "Tar bort statusfil; starta om simuleringen för att återskapa denna körning!"
+
+msgid "ERROR: Invalid command \"{}\"!"
+msgstr "FEL: Ogiltigt kommando \"{}\"!"
+
+msgid "Examples:"
+msgstr "Exempel:"
+
+msgid "ERROR: Not all scalar files have been read -> aborting!"
+msgstr "FEL: Inte alla skalärfiler har lästs -> avbryter!"
+
+msgid "WARNING: Not all scalar files have been read -> continuing!"
+msgstr "VARNING: Inte alla skalärfiler har lästs -> fortsätter!"
+
+msgid "Writing scalar files ..."
+msgstr "Skriver skalärfiler ..."

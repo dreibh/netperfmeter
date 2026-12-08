@@ -1,0 +1,1095 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2026 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 12:22+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Chinese (Traditional)\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Unable to create file {}: {}!"
+msgstr "無法建立檔案 {}: {}!"
+
+msgid "Received unexpected message type ${:02x} on {} socket {}!"
+msgstr "收到非預期的訊息類型 ${:02x} (位於 {} socket {})!"
+
+msgid "Received malformed NETPERFMETER_RESULTS message!"
+msgstr "收到格式錯誤的 NETPERFMETER_RESULTS 訊息!"
+
+msgid "Unable to write results to file {}: {}!"
+msgstr "無法將測量結果寫入檔案 {}: {}!"
+
+msgid "No results received for file {} from {} socket {}!"
+msgstr "未收到檔案 {} 的測量結果 (來自 {} socket {})!"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_RESULTS [{}] on {} socket {} from {}!"
+msgstr "等待逾時 ({} ms): NETPERFMETER_RESULTS [{}] (於 {} socket {}，來自 {})!"
+
+msgid "Unable to download results from {} socket {}: {}!"
+msgstr "無法從 {} socket {} 下載測量結果: {}!"
+
+msgid "ERROR: Failed to transform downloaded BZip2 file <{}> to target format: {}!"
+msgstr "錯誤: 將下載的 BZip2 檔案 <{}> 轉換為目標格式失敗: {}!"
+
+msgid "Downloading results [{}] from {} socket {}"
+msgstr "正在下載測量結果 [{}] (來自 {} socket {})"
+
+msgid "Sending message failed on {} socket {}: {}!"
+msgstr "於 {} socket {} 傳送訊息失敗: {}!"
+
+msgid "Receiving message failed on {} socket {}: {}!"
+msgstr "於 {} socket {} 接收訊息失敗: {}!"
+
+msgid "Unable to create config file {}: {}!"
+msgstr "無法建立設定檔 {}: {}!"
+
+msgid "Starting measurement ${:x} on {} socket {} ..."
+msgstr "正在啟動測量 ${:x} (位於 {} socket {}) ..."
+
+msgid "ERROR: Failed to finish vector file <{}>: {}!"
+msgstr "錯誤: 完成向量檔案 <{}> 失敗: {}!"
+
+msgid "Stopping measurement on {} socket {} ..."
+msgstr "正在停止 {} socket {} 上的測量 ..."
+
+msgid "Downloading vector results [{}] from {} socket {}"
+msgstr "正在下載向量結果 [{}] (來自 {} socket {})"
+
+msgid "Downloading scalar results [{}] from {} socket {}"
+msgstr "正在下載純量結果 [{}] (來自 {} socket {})"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_ACKNOWLEDGE on {} socket {} from {}!"
+msgstr "逾時 ({} ms): 於 {} socket {} 等待來自 {} 的 NETPERFMETER_ACKNOWLEDGE!"
+
+msgid "Received message type ${:02x} instead of NETPERFMETER_ACKNOWLEDGE on {} socket {}!"
+msgstr "收到訊息類型 ${:02x} 而非 NETPERFMETER_ACKNOWLEDGE (位於 {} socket {})!"
+
+msgid "Received NETPERFMETER_ACKNOWLEDGE for wrong measurement/flow/stream on {} socket {}!"
+msgstr "於 {} socket {} 收到針對錯誤測量/流/串流的 NETPERFMETER_ACKNOWLEDGE!"
+
+msgid "Uploading results on {} socket {} ..."
+msgstr "正在透過 {} socket {} 上傳測量結果 ..."
+
+msgid "Unable to read results from {}: {}!"
+msgstr "無法從 {} 讀取測量結果: {}!"
+
+msgid "Timeout ({} ms) uploading results on {} socket {} to {}!"
+msgstr "逾時 ({} ms): 於 {} socket {} 上傳測量結果至 {}!"
+
+msgid "Unable to upload results on {} socket {}: {}!"
+msgstr "無法於 {} socket {} 上傳測量結果: {}!"
+
+msgid "Received malformed NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "於 {} socket {} 收到來自 {} 的格式錯誤 NETPERFMETER_ADD_FLOW 控制訊息!"
+
+msgid "Too few start/stop entries in NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "於 {} socket {} 收到的來自 {} 之 NETPERFMETER_ADD_FLOW 控制訊息中啟停項目過少!"
+
+msgid "NETPERFMETER_ADD_FLOW tried to add already-existing flow on {} socket {}!"
+msgstr "NETPERFMETER_ADD_FLOW 嘗試於 {} socket {} 新增已存在的流!"
+
+msgid "Received malformed NETPERFMETER_REMOVE_FLOW control message on {} socket {} from {}!"
+msgstr "於 {} socket {} 收到來自 {} 的格式錯誤 NETPERFMETER_REMOVE_FLOW 控制訊息!"
+
+msgid "NETPERFMETER_REMOVE_FLOW tried to remove non-existent flow on {} socket {}!"
+msgstr "NETPERFMETER_REMOVE_FLOW 嘗試於 {} socket {} 移除不存在的流!"
+
+msgid "NETPERFMETER_REMOVE_FLOW received while measurement is still running on {} socket {} from {}!"
+msgstr "測量仍在執行時，於 {} socket {} 收到來自 {} 的 NETPERFMETER_REMOVE_FLOW!"
+
+msgid "Received malformed NETPERFMETER_START control message on {} socket {} from {}!"
+msgstr "於 {} socket {} 收到來自 {} 的格式錯誤 NETPERFMETER_START 控制訊息!"
+
+msgid "Received malformed NETPERFMETER_STOP control message on {} socket {} from {}!"
+msgstr "於 {} socket {} 收到來自 {} 的格式錯誤 NETPERFMETER_STOP 控制訊息!"
+
+msgid "Stopping measurement ${:x} on {} socket {} ..."
+msgstr "正在停止測量 ${:x} (位於 {} socket {}) ..."
+
+msgid "ERROR: Failed to finish measurement output files: {}!"
+msgstr "錯誤: 完成測量輸出檔案失敗: {}!"
+
+msgid "Control connection is broken on {} socket {} from {}!"
+msgstr "{} socket {} 上來自 {} 的控制連線已中斷!"
+
+msgid "Truncated or unrecognised control message on {} socket {} from {}!"
+msgstr "於 {} socket {} 收到來自 {} 的截斷或無法辨識之控制訊息!"
+
+msgid "End of input on {} control socket {} from {}."
+msgstr "於 {} 控制 socket {} 遇到輸入結束 (來自 {})。"
+
+msgid "Received malformed control message on {} socket {} from {}: expected length {}, but received length {}!"
+msgstr "於 {} socket {} 收到來自 {} 的格式錯誤控制訊息: 預期長度 {}，但實際接收長度 {}!"
+
+msgid "Received invalid control message of type ${:02x} on {} socket {} from {}!"
+msgstr "收到類型為 ${:02x} 的無效控制訊息 (於 {} socket {}，來自 {})!"
+
+msgid "NETPERFMETER_IDENTIFY_FLOW message for unknown flow on {} socket {} from {}!"
+msgstr "於 {} socket {} 收到來自 {} 且針對未知流的 NETPERFMETER_IDENTIFY_FLOW 訊息!"
+
+msgid "Unable to open /proc/stat!"
+msgstr "無法開啟 /proc/stat!"
+
+msgid "mach_host_self() failed!"
+msgstr "mach_host_self() 失敗!"
+
+msgid "host_info() failed with error code {}!"
+msgstr "host_info() 失敗，錯誤碼 {}!"
+
+msgid "Unable to read from /proc/stat!"
+msgstr "無法從 /proc/stat 讀取!"
+
+msgid "Bad input format in /proc/stat!"
+msgstr "/proc/stat 中的輸入格式無效!"
+
+msgid "Unable to obtain kern.cp_times!"
+msgstr "無法取得 kern.cp_times!"
+
+msgid "Unable to obtain per-core KERN_CPTIME2 for core {}!"
+msgstr "無法取得 CPU 核心 {} 的個別核心 KERN_CPTIME2!"
+
+msgid "Unable to open kstat!"
+msgstr "無法開啟 kstat!"
+
+msgid "host_processor_info() failed with error code {}!"
+msgstr "host_processor_info() 失敗，錯誤碼 {}!"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Duration"
+msgstr "持續時間"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "Bytes"
+msgstr "位元組"
+
+msgid "{} B"
+msgstr "{} B"
+
+msgid "{} B/s"
+msgstr "{} B/s"
+
+msgid "Bits"
+msgstr "位元"
+
+msgid "{} bit"
+msgstr "{} bit"
+
+msgid "{} bit/s"
+msgstr "{} bit/s"
+
+msgid "Packets"
+msgstr "封包"
+
+msgid "{} packets"
+msgstr "{} 封包"
+
+msgid "{} packets/s"
+msgstr "{} 封包/s"
+
+msgid "Frames"
+msgstr "訊框"
+
+msgid "{} frames"
+msgstr "{} 訊框"
+
+msgid "{} frames/s"
+msgstr "{} 訊框/s"
+
+msgid "{} -> {}"
+msgstr "{} -> {}"
+
+msgid "Transmission:"
+msgstr "傳送統計:"
+
+msgid "Reception:"
+msgstr "接收統計:"
+
+msgid "Loss:"
+msgstr "遺失統計:"
+
+msgid "+ {} Flow (Flow #{} \"{}\" of Measurement ${:x}):"
+msgstr "+ {} 流 (流 #{} \"{}\"，所屬測量 ${:x}):"
+
+msgid "+ {} Flow (of Measurement ${:x}):"
+msgstr "+ {} 流 (所屬測量 ${:x}):"
+
+msgid "Stream #{} (Flow ID #{} \"{}\" of Measurement ${:x}):"
+msgstr "串流 #{} (流 ID #{} \"{}\"，所屬測量 ${:x}):"
+
+msgid "Unable to configure send timeout (SO_SNDTIMEO option) on SCTP socket {}: {}!"
+msgstr "無法於 SCTP socket {} 設定傳送逾時 (SO_SNDTIMEO 選項): {}!"
+
+msgid "Schedule is more than 10s behind clock time! Check on/off parameters!"
+msgstr "排程進度落後系統時間超過 10 秒! 請檢查啟停 (on/off) 參數!"
+
+msgid "Unable to determine address family of {} socket {}: {}!"
+msgstr "無法判斷 {} socket {} 的位址族: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on {} socket {}: {}!"
+msgstr "無法設定流量類別 0x{:02x} (IPV6_TCLASS 選項，位於 {} socket {}): {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on {} socket {}: {}!"
+msgstr "無法設定流量類別 0x{:02x} (IP_TOS 選項，位於 {} socket {}): {}!"
+
+msgid "IP_TOS socket option is not supported on this platform!"
+msgstr "此平台不支援 socket 選項 IP_TOS!"
+
+msgid "IPV6_TCLASS socket option is not supported on this platform!"
+msgstr "此平台不支援 socket 選項 IPV6_TCLASS!"
+
+msgid "Unable to configure IPv4 Traffic Class 0x{:02x} (IP_TOS option) on dual-stack {} socket {}: {}!"
+msgstr "無法設定 IPv4 流量類別 0x{:02x} (IP_TOS 選項，位於雙堆疊 {} socket {}): {}!"
+
+msgid "IPv6 Flow Label ignored on non-IPv6 {} socket {}!"
+msgstr "已於非 IPv6 的 {} socket {} 忽略 IPv6 流標籤!"
+
+msgid "IPv6 Flow Label ignored for IPv4 peer on {} socket {}!"
+msgstr "已於 {} socket {} 為 IPv4 對端忽略 IPv6 流標籤!"
+
+msgid "Unable to enable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "無法於 {} socket {} 啟用 IPV6_AUTOFLOWLABEL: {}!"
+
+msgid "IPV6_AUTOFLOWLABEL is not supported on this platform!"
+msgstr "此平台不支援 IPV6_AUTOFLOWLABEL!"
+
+msgid "Unable to enable IPv6 Flow Label reflection on {} socket {}: {}!"
+msgstr "無法於 {} socket {} 啟用 IPv6 流標籤反射: {}!"
+
+msgid "IPv6 Flow Label reflection is not supported on this platform!"
+msgstr "此平台不支援 IPv6 流標籤反射!"
+
+msgid "Unable to disable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "無法於 {} socket {} 停用 IPV6_AUTOFLOWLABEL: {}!"
+
+msgid "Custom IPv6 Flow Label 0x{:05x} cannot be applied to accepted {} socket {} on this OS!"
+msgstr "在此作業系統上無法將自訂 IPv6 流標籤 0x{:05x} 套用至已接受的 {} socket {}!"
+
+msgid "Unable to enable IPV6_FLOWINFO_SEND on {} socket {}: {}!"
+msgstr "無法於 {} socket {} 啟用 IPV6_FLOWINFO_SEND: {}!"
+
+msgid "Unable to acquire IPv6 Flow Label 0x{:05x} (IPV6_FLOWLABEL_MGR) on {} socket {}: {}!"
+msgstr "無法取得 IPv6 流標籤 0x{:05x} (IPV6_FLOWLABEL_MGR，位於 {} socket {}): {}!"
+
+msgid "IPv6 Flow Label configuration is not supported on this platform ({} socket {})!"
+msgstr "此平台不支援 IPv6 流標籤設定 ({} socket {})!"
+
+msgid "Unable to disable SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "無法於 {} socket {} 停用 SO_KEEPALIVE: {}!"
+
+msgid "Unable to set SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "無法於 {} socket {} 設定 SO_KEEPALIVE: {}!"
+
+msgid "TCP keep-alive uses whole seconds; rounding {} ms on {} socket {}!"
+msgstr "TCP 保持連線 (keep-alive) 使用整數秒；已將 {} ms 四捨五入 (位於 {} socket {})!"
+
+msgid "Unable to set TCP_KEEPIDLE on {} socket {}: {}!"
+msgstr "無法於 {} socket {} 設定 TCP_KEEPIDLE: {}!"
+
+msgid "Unable to set TCP_KEEPALIVE on {} socket {}: {}!"
+msgstr "無法於 {} socket {} 設定 TCP_KEEPALIVE: {}!"
+
+msgid "TCP_KEEPIDLE option is not supported on this platform ({} socket {}); using system default."
+msgstr "此平台不支援 TCP_KEEPIDLE 選項 ({} socket {})；正在使用系統預設值。"
+
+msgid "Unable to set TCP_KEEPINTVL on {} socket {}: {}!"
+msgstr "無法於 {} socket {} 設定 TCP_KEEPINTVL: {}!"
+
+msgid "TCP_KEEPINTVL option is not supported on this platform ({} socket {}); using system default."
+msgstr "此平台不支援 TCP_KEEPINTVL 選項 ({} socket {})；正在使用系統預設值。"
+
+msgid "TCP_KEEPIDLE/TCP_KEEPINTVL options are not supported on this platform ({} socket {}); using system defaults."
+msgstr "此平台不支援 TCP_KEEPIDLE/TCP_KEEPINTVL 選項 ({} socket {})；正在使用系統預設值。"
+
+msgid "Unable to set TCP_KEEPCNT on {} socket {}: {}!"
+msgstr "無法於 {} socket {} 設定 TCP_KEEPCNT: {}!"
+
+msgid "TCP_KEEPCNT option is not supported on this platform ({} socket {}); using system default."
+msgstr "此平台不支援 TCP_KEEPCNT 選項 ({} socket {})；正在使用系統預設值。"
+
+msgid "Unable to configure heartbeats (SCTP_PEER_ADDR_PARAMS option) on SCTP socket {}: {}!"
+msgstr "無法於 SCTP socket {} 設定心跳 (SCTP_PEER_ADDR_PARAMS 選項): {}!"
+
+msgid "Unable to configure retransmissions (SCTP_ASSOCINFO option) on SCTP socket {}: {}!"
+msgstr "無法於 SCTP socket {} 設定重傳參數 (SCTP_ASSOCINFO 選項): {}!"
+
+msgid "Unable to configure Nagle algorithm (TCP_NODELAY option) on {} socket {}: {}!"
+msgstr "無法於 {} socket {} 設定 Nagle 演算法 (TCP_NODELAY 選項): {}!"
+
+msgid "Unable to configure congestion control {} (TCP_CONGESTION option) on {} socket {}: {}!"
+msgstr "無法設定壅塞控制演算法 {} (TCP_CONGESTION 選項，位於 {} socket {}): {}!"
+
+msgid "Congestion control configuration to {} is not supported by {} socket {}!"
+msgstr "不支援將壅塞控制設定為 {} ({} socket {})!"
+
+msgid "hbassocmaxrtx is not applicable to {} socket {}!"
+msgstr "hbassocmaxrtx 不適用於 {} socket {}!"
+
+msgid "Unable to configure Nagle algorithm (SCTP_NODELAY option) on SCTP socket {}: {}!"
+msgstr "無法於 SCTP socket {} 設定 Nagle 演算法 (SCTP_NODELAY 選項): {}!"
+
+msgid "Unable to configure CMT usage (SCTP_CMT_ON_OFF option) on SCTP socket {}: {}!"
+msgstr "無法於 SCTP socket {} 設定 CMT (SCTP_CMT_ON_OFF 選項): {}!"
+
+msgid "CMT usage on SCTP socket {} configured, but not supported by this system!"
+msgstr "已於 SCTP socket {} 設定 CMT，但此系統不支援!"
+
+msgid "Unable to configure CCID {} (DCCP_SOCKOPT_CCID option) on DCCP socket {}: {}!"
+msgstr "無法設定 CCID {} (DCCP_SOCKOPT_CCID 選項，位於 DCCP socket {}): {}!"
+
+msgid "Unable to configure DCCP service code {} (DCCP_SOCKOPT_SERVICE option) on DCCP socket {}: {}!"
+msgstr "無法設定 DCCP 服務代碼 {} (DCCP_SOCKOPT_SERVICE 選項，位於 DCCP socket {}): {}!"
+
+msgid "Unable to configure DCCP TX queue length {} (DCCP_SOCKOPT_QPOLICY_TXQLEN option) on DCCP socket {}: {}!"
+msgstr "無法設定 DCCP 傳送佇列長度 {} (DCCP_SOCKOPT_QPOLICY_TXQLEN 選項，位於 DCCP socket {}): {}!"
+
+msgid "Unable to obtain configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "無法於 QUIC socket {} 取得設定 (QUIC_SOCKOPT_CONFIG 選項): {}!"
+
+msgid "Invalid congestion control {} for QUIC requested on QUIC socket {}!"
+msgstr "請求了無效的 QUIC 壅塞控制演算法 {} (位於 QUIC socket {})!"
+
+msgid "QUIC keep-alive minimum probe interval is 5000 ms; clamping {} ms on QUIC socket {}!"
+msgstr "QUIC 保持連線最小探測間隔為 5000 ms；已將 {} ms 限制至最小值 (位於 QUIC socket {})!"
+
+msgid "Unable to set configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "無法於 QUIC socket {} 套用設定 (QUIC_SOCKOPT_CONFIG 選項): {}!"
+
+msgid "Unable to configure QUIC idle timeout on QUIC socket {}: {}!"
+msgstr "無法於 QUIC socket {} 設定 QUIC 閒置逾時: {}!"
+
+msgid "Heartbeat/keep-alive options are not supported for {} socket {}!"
+msgstr "{} socket {} 不支援心跳/保持連線選項!"
+
+msgid "FlowManager:"
+msgstr "流管理器:"
+
+msgid "ERROR: Failed to prepare output files for measurement ${:x}: {}!"
+msgstr "錯誤: 為測量 ${:x} 準備輸出檔案失敗: {}!"
+
+msgid "ERROR: Failed to prepare measurement ${:x}: {}!"
+msgstr "錯誤: 準備測量 ${:x} 失敗: {}!"
+
+msgid "Prepared measurement ${:x} on {} socket {}:"
+msgstr "已準備測量 ${:x} (位於 {} socket {}):"
+
+msgid "Stopped measurement ${:x} on {} socket {}"
+msgstr "已停止測量 ${:x} (位於 {} socket {})"
+
+msgid "Measurements:"
+msgstr "測量清單:"
+
+msgid "Closing disconnected {} socket {} from {}!"
+msgstr "正在關閉已中斷連線的 {} socket {} (來自 {})!"
+
+msgid "Shutdown of still unidentified incoming connection on {} socket {} from {}!"
+msgstr "正在關閉仍未識別的連入連線 ({} socket {}，來自 {})!"
+
+msgid "Unable to configure send buffer size {} (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "無法設定傳送緩衝區大小 {} (SO_SNDBUF 選項，位於 {} socket {}): {}!"
+
+msgid "Unable to obtain send buffer size (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "無法於 {} socket {} 取得傳送緩衝區大小 (SO_SNDBUF 選項): {}!"
+
+msgid "Actual send buffer size {} < configured send buffer size {} on {} socket {}!"
+msgstr "實際傳送緩衝區大小 {} < 設定的傳送緩衝區大小 {} (位於 {} socket {})!"
+
+msgid "Unable to configure receive buffer size {} (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "無法設定接收緩衝區大小 {} (SO_RCVBUF 選項，位於 {} socket {}): {}!"
+
+msgid "Unable to obtain receive buffer size (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "無法於 {} socket {} 取得接收緩衝區大小 (SO_RCVBUF 選項): {}!"
+
+msgid "Actual receive buffer size {} < configured receive buffer size {} on {} socket {}!"
+msgstr "實際接收緩衝區大小 {} < 設定的接收緩衝區大小 {} (位於 {} socket {})!"
+
+msgid "Unable to configure socket reuse (SO_REUSEADDR option) on {} socket {}: {}!"
+msgstr "無法於 {} socket {} 設定 socket 重複使用 (SO_REUSEADDR 選項): {}!"
+
+msgid "{:1.6f} (constant)"
+msgstr "{:1.6f} (固定常數)"
+
+msgid "mean={:1.6f} (neg. exp.)"
+msgstr "平均值={:1.6f} (負指數分佈)"
+
+msgid "interval=[{:1.6f}, {:1.6f}) (uniform)"
+msgstr "區間=[{:1.6f}, {:1.6f}) (均勻分佈)"
+
+msgid "location={:1.6f}, shape={:1.6f} (pareto)"
+msgstr "位置={:1.6f}, 形狀={:1.6f} (帕雷托分佈)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (normal)"
+msgstr "平均值={:1.6f}, 標準差={:1.6f} (常態分佈)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (truncated normal)"
+msgstr "平均值={:1.6f}, 標準差={:1.6f} (截斷常態分佈)"
+
+msgid "unknown?!"
+msgstr "未知?!"
+
+msgid "Receive Buffer Size"
+msgstr "接收緩衝區大小"
+
+msgid "Send Buffer Size"
+msgstr "傳送緩衝區大小"
+
+msgid "Max. Message Size"
+msgstr "最大訊息大小"
+
+msgid "Defragment Timeout"
+msgstr "分段重組逾時"
+
+msgid "{} ms"
+msgstr "{} ms"
+
+msgid "Outbound Frame Rate"
+msgstr "傳送訊框速率"
+
+msgid "Outbound Frame Size"
+msgstr "傳送訊框大小"
+
+msgid "Inbound Frame Rate"
+msgstr "接收訊框速率"
+
+msgid "Inbound Frame Size"
+msgstr "接收訊框大小"
+
+msgid "Ordered Mode"
+msgstr "依序模式"
+
+msgid "{:1.3f}%"
+msgstr "{:1.3f}%"
+
+msgid "Reliable Mode"
+msgstr "可靠模式"
+
+msgid "unlimited"
+msgstr "無限制"
+
+msgid "{} trials"
+msgstr "{} 次嘗試"
+
+msgid "Retransmissions"
+msgstr "重傳次數"
+
+msgid "On/Off"
+msgstr "啟停模式"
+
+msgid "🟢on"
+msgstr "🟢開啟"
+
+msgid "🔴off"
+msgstr "🔴關閉"
+
+msgid "Repeat On/Off"
+msgstr "重複啟停"
+
+msgid "yes"
+msgstr "是"
+
+msgid "no"
+msgstr "否"
+
+msgid "Error on Abort"
+msgstr "中止時報錯"
+
+msgid "No Delay"
+msgstr "無延遲 (No Delay)"
+
+msgid "Congestion Control"
+msgstr "壅塞控制"
+
+msgid "(off)"
+msgstr "(關閉)"
+
+msgid "CMT"
+msgstr "並行多路徑傳輸 (CMT)"
+
+msgid "#{}"
+msgstr "#{}"
+
+msgid "#{} {}"
+msgstr "#{} {}"
+
+msgid "CCID"
+msgstr "CCID"
+
+msgid "Traffic Class"
+msgstr "流量類別"
+
+msgid "Flow Label"
+msgstr "流標籤"
+
+msgid "default"
+msgstr "預設"
+
+msgid "disabled"
+msgstr "已停用"
+
+msgid "Heartbeats"
+msgstr "心跳設定"
+
+msgid "{} per path / {} per association / {}"
+msgstr "每路徑 {} 次 / 每關聯 {} 次 / {}"
+
+msgid "Logging started, log level is {}."
+msgstr "記錄已啟動，記錄等級為 {}。"
+
+msgid "Logging finished."
+msgstr "記錄已結束。"
+
+msgid "FATAL ERROR - ABORTING!"
+msgstr "嚴重錯誤 - 正在中止!"
+
+msgid "Message size < TLV size in message on {} socket {} from {}!"
+msgstr "訊息大小 < TLV 大小 (於 {} socket {}，來自 {})!"
+
+msgid "Message too large to fit buffer for message on {} socket {} from {}!"
+msgstr "訊息過大，無法放入緩衝區 (於 {} socket {}，來自 {})!"
+
+msgid "Buffer size is too small (buffer {}, message {}) for message on {} socket {} from {}!"
+msgstr "緩衝區過小 (緩衝區 {}，訊息 {})，無法容納於 {} socket {} 收到的來自 {} 之訊息!"
+
+msgid "{} socket {} should be new, but MessageReader already has a state!"
+msgstr "{} socket {} 應為新建立，但 MessageReader 中已有狀態!"
+
+msgid "SCTP message end before TLV message end (read {}, expected {}) for message on {} socket {} from {}!"
+msgstr "SCTP 訊息在 TLV 訊息結束前提前結束 (已讀取 {}，預期 {})，位於 {} socket {} 上來自 {} 的訊息!"
+
+msgid "TLV message end does not match SCTP message end in message on {} socket {} from {}!"
+msgstr "於 {} socket {} 收到的來自 {} 之訊息中，TLV 訊息結尾與 SCTP 訊息結尾不符!"
+
+msgid "Invalid socket {}!"
+msgstr "無效的 socket {}!"
+
+msgid "Usage:"
+msgstr "用法:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "如需更多資訊，請參閱 {0} 的線上手冊、閱讀 {1} 的文件、檢視 {2} 的原始碼，或諮詢您慣用的大型語言模型 (LLM)。"
+
+msgid "ERROR: Unable to read {} file \"{}\": {}!"
+msgstr "錯誤: 無法讀取 {} 檔案 \"{}\": {}!"
+
+msgid "ERROR: Unable to stat {} file \"{}\": {}!"
+msgstr "錯誤: 無法取得 {} 檔案 \"{}\" 的狀態: {}!"
+
+msgid "ERROR: Invalid {} file \"{}\": {}!"
+msgstr "錯誤: 無效的 {} 檔案 \"{}\": {}!"
+
+msgid "ERROR: SCTP support is not compiled in!"
+msgstr "錯誤: 編譯時未納入 SCTP 支援!"
+
+msgid "ERROR: MPTCP support is not compiled in!"
+msgstr "錯誤: 編譯時未納入 MPTCP 支援!"
+
+msgid "ERROR: QUIC support is not compiled in!"
+msgstr "錯誤: 編譯時未納入 QUIC 支援!"
+
+msgid "ERROR: Bad address {} for local data endpoint! Use format <address:port>."
+msgstr "錯誤: 本機資料端點位址 {} 無效! 請使用格式 <位址:連接埠>。"
+
+msgid "ERROR: Bad address {} for local control endpoint! Use format <address:port>."
+msgstr "錯誤: 本機控制端點位址 {} 無效! 請使用格式 <位址:連接埠>。"
+
+msgid "ERROR: Invalid flow count {}!"
+msgstr "錯誤: 無效的流數量 {}!"
+
+msgid "ERROR: DCCP support is not compiled in!"
+msgstr "錯誤: 編譯時未納入 DCCP 支援!"
+
+msgid "ERROR: Unable to initialise log file {}!"
+msgstr "錯誤: 無法初始化記錄檔 {}!"
+
+msgid "ERROR: Invalid Traffic Class \"{}\" for --control-tc!"
+msgstr "錯誤: --control-tc 的流量類別 \"{}\" 無效!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in --control-tc \"{}\" (using 0x{:02x})!"
+msgstr "警告: 已清除 --control-tc \"{}\" 中的最低 2 個 ECN 位元 (改用 0x{:02x})!"
+
+msgid "ERROR: Invalid IPv6 Flow Label \"{}\" for --control-fl!"
+msgstr "錯誤: --control-fl 的 IPv6 流標籤 \"{}\" 無效!"
+
+msgid "ERROR: At least one control channel protocol must be enabled!"
+msgstr "錯誤: 至少必須啟用一種控制通道通訊協定!"
+
+msgid "ERROR: Both --tls-cert and --tls-key must be specified together!"
+msgstr "錯誤: --tls-cert 與 --tls-key 必須同時指定!"
+
+msgid "(any)"
+msgstr "(任意)"
+
+msgid "Global Parameters:"
+msgstr "全域參數:"
+
+msgid "until manual stop"
+msgstr "直到手動停止"
+
+msgid "Runtime"
+msgstr "執行時間"
+
+msgid "Minimum Logging Level"
+msgstr "最低記錄等級"
+
+msgid "Active Node Name"
+msgstr "主動節點名稱"
+
+msgid "Passive Node Name"
+msgstr "被動節點名稱"
+
+msgid "Local Data Address(es)"
+msgstr "本機資料位址"
+
+msgid "Local Control Address(es)"
+msgstr "本機控制位址"
+
+msgid "Control Traffic Class"
+msgstr "控制通道流量類別"
+
+msgid "Control Flow Label"
+msgstr "控制通道流標籤"
+
+msgid "Control Heartbeats"
+msgstr "控制通道心跳"
+
+msgid "ERROR: Invalid parameters {}!"
+msgstr "錯誤: 無效的參數 {}!"
+
+msgid "ERROR: Bad probability for \"ordered\" option in {}!"
+msgstr "錯誤: \"ordered\" 選項的機率值無效 ({})!"
+
+msgid "ERROR: Bad probability for \"unordered\" option in {}!"
+msgstr "錯誤: \"unordered\" 選項的機率值無效 ({})!"
+
+msgid "ERROR: Bad probability for \"reliable\" option in {}!"
+msgstr "錯誤: \"reliable\" 選項的機率值無效 ({})!"
+
+msgid "ERROR: Bad probability for \"unreliable\" option in {}!"
+msgstr "錯誤: \"unreliable\" 選項的機率值無效 ({})!"
+
+msgid "ERROR: Invalid \"cmt\" setting: {}!"
+msgstr "錯誤: 無效的 \"cmt\" 設定: {}!"
+
+msgid "ERROR: Invalid \"ccid\" setting: {}!"
+msgstr "錯誤: 無效的 \"ccid\" 設定: {}!"
+
+msgid "ERROR: Invalid \"error_on_abort\" setting: {}!"
+msgstr "錯誤: 無效的 \"error_on_abort\" 設定: {}!"
+
+msgid "ERROR: Repeated on/off traffic needs even number of events!"
+msgstr "錯誤: 重複啟停流量需要偶數個事件!"
+
+msgid "ERROR: Repeated on/off traffic needs relative times!"
+msgstr "錯誤: 重複啟停流量需要相對時間!"
+
+msgid "ERROR: Invalid \"nodelay\" setting: {}!"
+msgstr "錯誤: 無效的 \"nodelay\" 設定: {}!"
+
+msgid "ERROR: Invalid \"debug\" setting: {}!"
+msgstr "錯誤: 無效的 \"debug\" 設定: {}!"
+
+msgid "ERROR: Invalid \"cc\" setting: {} - name too long!"
+msgstr "錯誤: 無效的 \"cc\" 設定: {} - 名稱過長!"
+
+msgid "ERROR: Invalid \"tc\" setting: {}!"
+msgstr "錯誤: 無效的 \"tc\" 設定: {}!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in \"tc={}\" (using 0x{:02x})!"
+msgstr "警告: 已清除 \"tc={}\" 中的最低 2 個 ECN 位元 (改用 0x{:02x})!"
+
+msgid "ERROR: Invalid \"fl\" setting: {}!"
+msgstr "錯誤: 無效的 \"fl\" 設定: {}!"
+
+msgid "ERROR: Invalid option \"{}\"!"
+msgstr "錯誤: 無效的選項 \"{}\"!"
+
+msgid "Flow {}"
+msgstr "流 {}"
+
+msgid "ERROR: Invalid \"cmt\" setting ({}) for MPTCP!"
+msgstr "錯誤: MPTCP 的 \"cmt\" 設定 ({}) 無效!"
+
+msgid "ERROR: Different Traffic Class settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "錯誤: 流量類別設定不同 ({} 與 {})，但多個流共用同一個 {} socket!"
+
+msgid "ERROR: Different Flow Label settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "錯誤: 流標籤設定不同 ({} 與 {})，但多個流共用同一個 {} socket!"
+
+msgid "ERROR: Different heartbeat/keep-alive settings on flows sharing the same {} socket!"
+msgstr "錯誤: 共用同一個 {} socket 的流使用了不同的心跳/保持連線設定!"
+
+msgid "ERROR: Flow ID {} is used twice. Ensure correct id=<ID> parameters!"
+msgstr "錯誤: 流 ID {} 重複使用兩次。請確認 id=<ID> 參數正確無誤!"
+
+msgid "Flow #{}: connecting {} socket to "
+msgstr "流 #{}: 正在將 {} socket 連線至 "
+
+msgid " from "
+msgstr " <- 來源位址 "
+
+msgid "Flow #{}: connected {} socket {}"
+msgstr "流 #{}: 已連線 {} socket {}"
+
+msgid "ERROR: Unable to create {} socket - {}!"
+msgstr "錯誤: 無法建立 {} socket - {}!"
+
+msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
+msgstr "無法於 SCTP socket {} 啟用 PR-SCTP (SCTP_PRSCTP 選項): {}!"
+
+msgid "ERROR: Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "錯誤: 無法於 SCTP socket {} 設定 INIT 參數 (SCTP_INITMSG 選項): {}!"
+
+msgid "ERROR: Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "錯誤: 無法於 SCTP socket {} 設定事件 (SCTP_EVENTS 選項): {}!"
+
+msgid "ERROR: Unable to connect {} socket {}: {}!"
+msgstr "錯誤: 無法連線 {} socket {}: {}!"
+
+msgid "Unable to set TCP_NODELAY on {} control socket {}: {}!"
+msgstr "無法於 {} 控制 socket {} 設定 TCP_NODELAY: {}!"
+
+msgid "Accept on SCTP control socket {} -> new SCTP control connection {} from {}"
+msgstr "SCTP 控制 socket {} 接受連線 -> 新建 SCTP 控制連線 {} (來自 {})"
+
+msgid "Unable to configure default send parameters (SCTP_DEFAULT_SEND_PARAM option) on SCTP control socket {}: {}!"
+msgstr "無法於 SCTP 控制 socket {} 設定預設傳送參數 (SCTP_DEFAULT_SEND_PARAM 選項): {}!"
+
+msgid "Accept on SCTP control socket {} failed: {}!"
+msgstr "SCTP 控制 socket {} 接受連線失敗: {}!"
+
+msgid "Accept on {} control socket {} -> new {} control connection {} from {}"
+msgstr "{} 控制 socket {} 接受連線 -> 新建 {} 控制連線 {} (來自 {})"
+
+msgid "Accept on {} control socket {} failed: {}!"
+msgstr "{} 控制 socket {} 接受連線失敗: {}!"
+
+msgid "Accept on TCP6 control socket {} -> new TCP6 control connection {} from {}"
+msgstr "TCP6 控制 socket {} 接受連線 -> 新建 TCP6 控制連線 {} (來自 {})"
+
+msgid "Accept on TCP6 control socket {} failed: {}!"
+msgstr "TCP6 控制 socket {} 接受連線失敗: {}!"
+
+msgid "Accept on QUIC control socket {} -> new QUIC control connection {} from {}"
+msgstr "QUIC 控制 socket {} 接受連線 -> 新建 QUIC 控制連線 {} (來自 {})"
+
+msgid "QUIC handshake failed on incoming QUIC control socket {} from {}!"
+msgstr "連入的 QUIC 控制 socket {} (來自 {}) 上的 QUIC 交握失敗!"
+
+msgid "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+msgstr "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+
+msgid "Accept on QUIC control socket {} failed: {}!"
+msgstr "QUIC 控制 socket {} 接受連線失敗: {}!"
+
+msgid "Accept on TCP data socket {} -> new TCP data connection {} from {}"
+msgstr "TCP 資料 socket {} 接受連線 -> 新建 TCP 資料連線 {} (來自 {})"
+
+msgid "Accept on TCP6 data socket {} -> new TCP6 data connection {} from {}"
+msgstr "TCP6 資料 socket {} 接受連線 -> 新建 TCP6 資料連線 {} (來自 {})"
+
+msgid "Accept on MPTCP data socket {} -> new MPTCP data connection {} from {}"
+msgstr "MPTCP 資料 socket {} 接受連線 -> 新建 MPTCP 資料連線 {} (來自 {})"
+
+msgid "Accept on SCTP data socket {} -> new SCTP data connection {} from {}"
+msgstr "SCTP 資料 socket {} 接受連線 -> 新建 SCTP 資料連線 {} (來自 {})"
+
+msgid "Accept on DCCP data socket {} -> new DCCP data connection {} from {}"
+msgstr "DCCP 資料 socket {} 接受連線 -> 新建 DCCP 資料連線 {} (來自 {})"
+
+msgid "Accept on QUIC data socket {} -> new QUIC data connection {} from {}"
+msgstr "QUIC 資料 socket {} 接受連線 -> 新建 QUIC 資料連線 {} (來自 {})"
+
+msgid "QUIC handshake failed on incoming QUIC data socket {} from {}!"
+msgstr "連入的 QUIC 資料 socket {} (來自 {}) 上的 QUIC 交握失敗!"
+
+msgid "WARNING: This machine seems to have an interface with address 172.17.0.1! This is typically used by Docker setups. If you connect from another machine having the same configuration, in an environment with only private addresses SCTP may try to use this address -> OOTB ABORT."
+msgstr "警告: 此主機似乎具有位址為 172.17.0.1 的網路介面! 此位址通常用於 Docker 環境。若您從具有相同設定的另一台主機連線，在僅使用私有位址的環境中，SCTP 可能會嘗試使用此位址 -> OOTB ABORT。"
+
+msgid "Unable to set SCTP_NODELAY on SCTP control socket {}: {}!"
+msgstr "無法於 SCTP 控制 socket {} 設定 SCTP_NODELAY: {}!"
+
+msgid "Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "無法於 SCTP socket {} 設定事件 (SCTP_EVENTS 選項): {}!"
+
+msgid "Unable to create and bind SCTP control socket on port {}: {}!"
+msgstr "無法於連接埠 {} 建立並繫結 SCTP 控制 socket: {}!"
+
+msgid "SCTP is not available => Try -y|--control-over-tcp for control over TCP!"
+msgstr "SCTP 無法使用 => 請嘗試使用 -y|--control-over-tcp 透過 TCP 進行控制!"
+
+msgid "WARNING: SCTP is not available => no control connections via SCTP possible!"
+msgstr "警告: SCTP 無法使用 => 無法透過 SCTP 建立控制連線!"
+
+msgid "SCTP can be disabled by -X|--no-control-over-sctp."
+msgstr "可透過 -X|--no-control-over-sctp 停用 SCTP。"
+
+msgid "Unable to create and bind {} control socket on port {}: {}!"
+msgstr "無法建立並繫結 {} 控制 socket (於連接埠 {}): {}!"
+
+msgid "Unable to create and bind TCP6 control socket on port {}: {}!"
+msgstr "無法於連接埠 {} 建立並繫結 TCP6 控制 socket: {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC control socket {}: {}!"
+msgstr "無法於 QUIC 控制 socket {} 設定 QUIC ALPN (QUIC_SOCKOPT_ALPN 選項): {}!"
+
+msgid "Unable to enable listening on QUIC control socket {}: {}!"
+msgstr "無法於 QUIC 控制 socket {} 啟用監聽: {}!"
+
+msgid "Unable to create and bind QUIC control socket on port {}: {}!"
+msgstr "無法於連接埠 {} 建立並繫結 QUIC 控制 socket: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC control socket on port {}!"
+msgstr "QUIC 無法使用 ({})；正在停用連接埠 {} 上的 QUIC 控制 socket!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC control socket on port {}!"
+msgstr "QUIC 需要 --tls-cert 與 --tls-key；正在停用連接埠 {} 上的 QUIC 控制 socket!"
+
+msgid "No control channel socket is available!"
+msgstr "沒有可用的控制通道 socket!"
+
+msgid "Unable to create and bind TCP socket on port {}: {}!"
+msgstr "無法於連接埠 {} 建立並繫結 TCP socket: {}!"
+
+msgid "Unable to configure buffer sizes on TCP socket {}: {}!"
+msgstr "無法於 TCP socket {} 設定緩衝區大小: {}!"
+
+msgid "Unable to create and bind TCP6 socket on port {}: {}!"
+msgstr "無法於連接埠 {} 建立並繫結 TCP6 socket: {}!"
+
+msgid "Unable to configure buffer sizes on TCP6 socket {}: {}!"
+msgstr "無法於 TCP6 socket {} 設定緩衝區大小: {}!"
+
+msgid "MPTCP is unavailable ({}); disabling MPTCP socket on port {}!"
+msgstr "MPTCP 無法使用 ({})；正在停用連接埠 {} 上的 MPTCP socket!"
+
+msgid "Unable to configure buffer sizes on MPTCP socket {}: {}!"
+msgstr "無法於 MPTCP socket {} 設定緩衝區大小: {}!"
+
+msgid "Unable to create and bind UDP socket on port {}: {}!"
+msgstr "無法於連接埠 {} 建立並繫結 UDP socket: {}!"
+
+msgid "Unable to create and bind UDP6 socket on port {}: {}!"
+msgstr "無法於連接埠 {} 建立並繫結 UDP6 socket: {}!"
+
+msgid "DCCP is unavailable ({}); disabling DCCP socket on port {}!"
+msgstr "DCCP 無法使用 ({})；正在停用連接埠 {} 上的 DCCP socket!"
+
+msgid "Unable to configure buffer sizes on DCCP socket {}: {}!"
+msgstr "無法於 DCCP socket {} 設定緩衝區大小: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC socket on port {}!"
+msgstr "QUIC 無法使用 ({})；正在停用連接埠 {} 上的 QUIC socket!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC socket {}: {}!"
+msgstr "無法於 QUIC socket {} 設定 QUIC ALPN (QUIC_SOCKOPT_ALPN 選項): {}!"
+
+msgid "Unable to configure buffer sizes on QUIC socket {}: {}!"
+msgstr "無法於 QUIC socket {} 設定緩衝區大小: {}!"
+
+msgid "Unable to enable listening on QUIC socket {}: {}!"
+msgstr "無法於 QUIC socket {} 啟用監聽: {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC socket on port {}!"
+msgstr "QUIC 需要 --tls-cert 與 --tls-key；正在停用連接埠 {} 上的 QUIC socket!"
+
+msgid "Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "無法於 SCTP socket {} 設定 INIT 參數 (SCTP_INITMSG 選項): {}!"
+
+msgid "Unable to configure buffer sizes on SCTP socket {}: {}!"
+msgstr "無法於 SCTP socket {} 設定緩衝區大小: {}!"
+
+msgid "Unable to enable listening on SCTP socket {}: {}!"
+msgstr "無法於 SCTP socket {} 啟用監聽: {}!"
+
+msgid "Unable to create and bind SCTP socket on port {}: {}!"
+msgstr "無法於連接埠 {} 建立並繫結 SCTP socket: {}!"
+
+msgid ", and {} on port {}"
+msgstr "，以及 {} (連接埠 {})"
+
+msgid "Passive Mode: Waiting for incoming connections:"
+msgstr "被動模式: 正在等待連入連線:"
+
+msgid "Control Channel"
+msgstr "控制通道"
+
+msgid "{} on port {}"
+msgstr "{} (連接埠 {})"
+
+msgid "Data Channel"
+msgstr "資料通道"
+
+msgid "{} on port {}{}"
+msgstr "{} (連接埠 {}){}"
+
+msgid "ERROR: Invalid remote address {}!"
+msgstr "錯誤: 無效的遠端位址 {}!"
+
+msgid "Active Mode:"
+msgstr "主動模式:"
+
+msgid "Measurement ID"
+msgstr "測量 ID"
+
+msgid "${:x}"
+msgstr "${:x}"
+
+msgid "Remote Address"
+msgstr "遠端位址"
+
+msgid " - connecting via {} ..."
+msgstr " - 正在透過 {} 連線 ..."
+
+msgid "Control Address"
+msgstr "控制位址"
+
+msgid "Unable to create and bind {} control socket: {}!"
+msgstr "無法建立並繫結 {} 控制 socket: {}!"
+
+msgid "Unable to establish {} control association: {}!"
+msgstr "無法建立 {} 控制連線: {}!"
+
+msgid "NOTE: Try -y|--control-over-tcp for control over TCP in case of NAT traversal or restrictive firewalls!"
+msgstr "注意: 若遇到 NAT 穿越或嚴格的防火牆限制，請嘗試使用 -y|--control-over-tcp 透過 TCP 進行控制!"
+
+msgid "Unable to complete QUIC handshake on control connection!"
+msgstr "無法於控制連線上完成 QUIC 交握!"
+
+msgid "ERROR: Unable to add flow to remote node!"
+msgstr "錯誤: 無法將流新增至遠端節點!"
+
+msgid "ERROR: Unable to start measurement!"
+msgstr "錯誤: 無法啟動測量!"
+
+msgid "*** Aborted ***"
+msgstr "*** 已中止 ***"
+
+msgid "Shutdown"
+msgstr "正在關閉"
+
+msgid "ERROR: Unable to stop measurement and download the results!"
+msgstr "錯誤: 無法停止測量並下載測量結果!"
+
+msgid "ERROR: No flows specified!"
+msgstr "錯誤: 未指定任何流!"
+
+msgid "Network Performance Meter {} in {}"
+msgstr "Network Performance Meter {} ({})"
+
+msgid "Passive Mode"
+msgstr "被動模式"
+
+msgid "Active Mode"
+msgstr "主動模式"
+
+msgid "ERROR: QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "錯誤: QUIC 連線已關閉: 錯誤碼={}，訊框類型={}，原因=\"{}\"!"
+
+msgid "QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "QUIC 連線已關閉: 錯誤碼={}，訊框類型={}，原因=\"{}\"!"
+
+msgid "Server certificate and private key are required for QUIC!"
+msgstr "QUIC 需要伺服器憑證與私密金鑰!"
+
+msgid "TLS setup failed: {}!"
+msgstr "TLS 設定失敗: {}!"
+
+msgid "Loading CA certificate from {} failed!"
+msgstr "從 {} 載入 CA 憑證失敗!"
+
+msgid "Loading server certificate from {} and key from {} failed: {}!"
+msgstr "從 {} 載入伺服器憑證並從 {} 載入私密金鑰失敗: {}!"
+
+msgid "ERROR: TLS setup failed: {}!"
+msgstr "錯誤: TLS 設定失敗: {}!"
+
+msgid "ERROR: Loading CA certificate from {} failed!"
+msgstr "錯誤: 從 {} 載入 CA 憑證失敗!"
+
+msgid "ERROR: Loading system CA certificates failed: {}!"
+msgstr "錯誤: 載入系統 CA 憑證失敗: {}!"
+
+msgid "ERROR: Loading client certificate from {} and key from {} failed: {}!"
+msgstr "錯誤: 從 {} 載入用戶端憑證並從 {} 載入私密金鑰失敗: {}!"
+
+msgid "Unable to start new thread: {}!"
+msgstr "無法啟動新執行緒: {}!"
+
+msgid "Thread is already running!"
+msgstr "執行緒已在執行中!"
+
+msgid "(unspecified)"
+msgstr "(未指定)"
+
+msgid "(invalid!)"
+msgstr "(無效!)"
+
+msgid "(unknown)"
+msgstr "(未知)"
+
+msgid "WARNING: Currently, MPTCP does not support TCP_MULTIPATH_ADD. Binding to ANY address instead ..."
+msgstr "警告: 目前 MPTCP 不支援 TCP_MULTIPATH_ADD。改為繫結至任意位址 (ANY) ..."
+
+msgid "*** Break ***    Signal #{}"
+msgstr "*** 中斷 ***    訊號 #{}"
+
+msgid "Per-packet UDP Traffic Class via sendmsg() is unsupported on this OS ({}); falling back to plain send!"
+msgstr "此作業系統不支援透過 sendmsg() 設定逐封包 UDP 流量類別 ({})；已退回一般傳送模式!"
+
+msgid "SCTP option SCTP_PR_SCTP_RTX is not supported on this platform; sending reliably!"
+msgstr "此平台不支援 SCTP 選項 SCTP_PR_SCTP_RTX；改以可靠模式傳送!"
+
+msgid "Flow #{} on {} socket {} to {} has been aborted: {}!"
+msgstr "流 #{} (於 {} socket {} 傳送至 {}) 已中止: {}!"
+
+msgid "End of input for flow #{} on {} socket {} from {}!"
+msgstr "流 #{} 輸入結束 (於 {} socket {}，來自 {})!"
+
+msgid "End of input for unidentified flow on {} socket {} from {}!"
+msgstr "未識別的流輸入結束 (於 {} socket {}，來自 {})!"
+
+msgid "Failed handling NETPERFMETER_IDENTIFY_FLOW on {} socket {} from {}!"
+msgstr "於 {} socket {} 處理來自 {} 的 NETPERFMETER_IDENTIFY_FLOW 失敗!"
+
+msgid "Received NETPERFMETER_DATA for unknown flow on {} socket {} from {}!"
+msgstr "於 {} socket {} 收到來自 {} 且針對未知流的 NETPERFMETER_DATA!"
+
+msgid "Received garbage on {} socket {} from {}!"
+msgstr "於 {} socket {} 收到來自 {} 的無效資料!"

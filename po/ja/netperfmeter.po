@@ -1,0 +1,1095 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2026 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 12:30+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Japanese\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Unable to create file {}: {}!"
+msgstr "ファイル {} を作成できません: {}!"
+
+msgid "Received unexpected message type ${:02x} on {} socket {}!"
+msgstr "予期しないメッセージ種別 ${:02x} を {} ソケット {} で受信しました!"
+
+msgid "Received malformed NETPERFMETER_RESULTS message!"
+msgstr "不正な形式の NETPERFMETER_RESULTS メッセージを受信しました!"
+
+msgid "Unable to write results to file {}: {}!"
+msgstr "測定結果をファイル {} に書き込めません: {}!"
+
+msgid "No results received for file {} from {} socket {}!"
+msgstr "ファイル {} の測定結果を {} ソケット {} から受信できませんでした!"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_RESULTS [{}] on {} socket {} from {}!"
+msgstr "タイムアウト ({} ms): NETPERFMETER_RESULTS [{}] を {} ソケット {} (送信元: {}) で待機中!"
+
+msgid "Unable to download results from {} socket {}: {}!"
+msgstr "{} ソケット {} から測定結果をダウンロードできません: {}!"
+
+msgid "ERROR: Failed to transform downloaded BZip2 file <{}> to target format: {}!"
+msgstr "エラー: ダウンロードした BZip2 ファイル <{}> を対象形式へ変換できませんでした: {}!"
+
+msgid "Downloading results [{}] from {} socket {}"
+msgstr "測定結果 [{}] を {} ソケット {} からダウンロードしています"
+
+msgid "Sending message failed on {} socket {}: {}!"
+msgstr "{} ソケット {} でのメッセージ送信に失敗しました: {}!"
+
+msgid "Receiving message failed on {} socket {}: {}!"
+msgstr "{} ソケット {} でのメッセージ受信に失敗しました: {}!"
+
+msgid "Unable to create config file {}: {}!"
+msgstr "設定ファイル {} を作成できません: {}!"
+
+msgid "Starting measurement ${:x} on {} socket {} ..."
+msgstr "測定 ${:x} を {} ソケット {} で開始しています ..."
+
+msgid "ERROR: Failed to finish vector file <{}>: {}!"
+msgstr "エラー: ベクトルファイル <{}> の終了処理に失敗しました: {}!"
+
+msgid "Stopping measurement on {} socket {} ..."
+msgstr "{} ソケット {} の測定を停止しています ..."
+
+msgid "Downloading vector results [{}] from {} socket {}"
+msgstr "ベクトル結果 [{}] を {} ソケット {} からダウンロードしています"
+
+msgid "Downloading scalar results [{}] from {} socket {}"
+msgstr "スカラー結果 [{}] を {} ソケット {} からダウンロードしています"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_ACKNOWLEDGE on {} socket {} from {}!"
+msgstr "タイムアウト ({} ms): NETPERFMETER_ACKNOWLEDGE を {} ソケット {} (送信元: {}) で待機中!"
+
+msgid "Received message type ${:02x} instead of NETPERFMETER_ACKNOWLEDGE on {} socket {}!"
+msgstr "メッセージ種別 ${:02x} を NETPERFMETER_ACKNOWLEDGE の代わりに {} ソケット {} で受信しました!"
+
+msgid "Received NETPERFMETER_ACKNOWLEDGE for wrong measurement/flow/stream on {} socket {}!"
+msgstr "一致しない測定/フロー/ストリームに対する NETPERFMETER_ACKNOWLEDGE を {} ソケット {} で受信しました!"
+
+msgid "Uploading results on {} socket {} ..."
+msgstr "{} ソケット {} で測定結果をアップロードしています ..."
+
+msgid "Unable to read results from {}: {}!"
+msgstr "{} から測定結果を読み込めません: {}!"
+
+msgid "Timeout ({} ms) uploading results on {} socket {} to {}!"
+msgstr "タイムアウト ({} ms): {} ソケット {} で {} へ測定結果をアップロード中!"
+
+msgid "Unable to upload results on {} socket {}: {}!"
+msgstr "{} ソケット {} で測定結果をアップロードできません: {}!"
+
+msgid "Received malformed NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "不正な形式の NETPERFMETER_ADD_FLOW 制御メッセージを {} ソケット {} (送信元: {}) で受信しました!"
+
+msgid "Too few start/stop entries in NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "NETPERFMETER_ADD_FLOW 制御メッセージ内の開始/停止エントリが不足しています ({} ソケット {}、送信元: {})!"
+
+msgid "NETPERFMETER_ADD_FLOW tried to add already-existing flow on {} socket {}!"
+msgstr "NETPERFMETER_ADD_FLOW が既存のフローを {} ソケット {} に追加しようとしました!"
+
+msgid "Received malformed NETPERFMETER_REMOVE_FLOW control message on {} socket {} from {}!"
+msgstr "不正な形式の NETPERFMETER_REMOVE_FLOW 制御メッセージを {} ソケット {} (送信元: {}) で受信しました!"
+
+msgid "NETPERFMETER_REMOVE_FLOW tried to remove non-existent flow on {} socket {}!"
+msgstr "NETPERFMETER_REMOVE_FLOW が存在しないフローを {} ソケット {} から削除しようとしました!"
+
+msgid "NETPERFMETER_REMOVE_FLOW received while measurement is still running on {} socket {} from {}!"
+msgstr "測定の実行中に NETPERFMETER_REMOVE_FLOW を {} ソケット {} (送信元: {}) で受信しました!"
+
+msgid "Received malformed NETPERFMETER_START control message on {} socket {} from {}!"
+msgstr "不正な形式の NETPERFMETER_START 制御メッセージを {} ソケット {} (送信元: {}) で受信しました!"
+
+msgid "Received malformed NETPERFMETER_STOP control message on {} socket {} from {}!"
+msgstr "不正な形式の NETPERFMETER_STOP 制御メッセージを {} ソケット {} (送信元: {}) で受信しました!"
+
+msgid "Stopping measurement ${:x} on {} socket {} ..."
+msgstr "測定 ${:x} を {} ソケット {} で停止しています ..."
+
+msgid "ERROR: Failed to finish measurement output files: {}!"
+msgstr "エラー: 測定出力ファイルの終了処理に失敗しました: {}!"
+
+msgid "Control connection is broken on {} socket {} from {}!"
+msgstr "{} ソケット {} (送信元: {}) の制御接続が切断されました!"
+
+msgid "Truncated or unrecognised control message on {} socket {} from {}!"
+msgstr "切り詰められた、または認識できない制御メッセージを {} ソケット {} (送信元: {}) で受信しました!"
+
+msgid "End of input on {} control socket {} from {}."
+msgstr "{} 制御ソケット {} (送信元: {}) で入力終端に到達しました。"
+
+msgid "Received malformed control message on {} socket {} from {}: expected length {}, but received length {}!"
+msgstr "{} ソケット {} で {} から不正な形式の制御メッセージを受信しました: 想定長 {}、受信長 {}!"
+
+msgid "Received invalid control message of type ${:02x} on {} socket {} from {}!"
+msgstr "種別 ${:02x} の無効な制御メッセージを {} ソケット {} (送信元: {}) で受信しました!"
+
+msgid "NETPERFMETER_IDENTIFY_FLOW message for unknown flow on {} socket {} from {}!"
+msgstr "不明なフローに対する NETPERFMETER_IDENTIFY_FLOW メッセージを {} ソケット {} (送信元: {}) で受信しました!"
+
+msgid "Unable to open /proc/stat!"
+msgstr "/proc/stat を開けません!"
+
+msgid "mach_host_self() failed!"
+msgstr "mach_host_self() に失敗しました!"
+
+msgid "host_info() failed with error code {}!"
+msgstr "host_info() がエラーコード {} で失敗しました!"
+
+msgid "Unable to read from /proc/stat!"
+msgstr "/proc/stat から読み込めません!"
+
+msgid "Bad input format in /proc/stat!"
+msgstr "/proc/stat の入力形式が不正です!"
+
+msgid "Unable to obtain kern.cp_times!"
+msgstr "kern.cp_times を取得できません!"
+
+msgid "Unable to obtain per-core KERN_CPTIME2 for core {}!"
+msgstr "CPU コア {} のコア別 KERN_CPTIME2 を取得できません!"
+
+msgid "Unable to open kstat!"
+msgstr "kstat を開けません!"
+
+msgid "host_processor_info() failed with error code {}!"
+msgstr "host_processor_info() がエラーコード {} で失敗しました!"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Duration"
+msgstr "測定時間"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "Bytes"
+msgstr "バイト数"
+
+msgid "{} B"
+msgstr "{} B"
+
+msgid "{} B/s"
+msgstr "{} B/s"
+
+msgid "Bits"
+msgstr "ビット数"
+
+msgid "{} bit"
+msgstr "{} bit"
+
+msgid "{} bit/s"
+msgstr "{} bit/s"
+
+msgid "Packets"
+msgstr "パケット数"
+
+msgid "{} packets"
+msgstr "{} パケット"
+
+msgid "{} packets/s"
+msgstr "{} パケット/s"
+
+msgid "Frames"
+msgstr "フレーム数"
+
+msgid "{} frames"
+msgstr "{} フレーム"
+
+msgid "{} frames/s"
+msgstr "{} フレーム/s"
+
+msgid "{} -> {}"
+msgstr "{} -> {}"
+
+msgid "Transmission:"
+msgstr "送信統計:"
+
+msgid "Reception:"
+msgstr "受信統計:"
+
+msgid "Loss:"
+msgstr "損失統計:"
+
+msgid "+ {} Flow (Flow #{} \"{}\" of Measurement ${:x}):"
+msgstr "+ {} フロー (フロー #{} \"{}\" / 測定 ${:x}):"
+
+msgid "+ {} Flow (of Measurement ${:x}):"
+msgstr "+ {} フロー (測定 ${:x}):"
+
+msgid "Stream #{} (Flow ID #{} \"{}\" of Measurement ${:x}):"
+msgstr "ストリーム #{} (フロー ID #{} \"{}\" / 測定 ${:x}):"
+
+msgid "Unable to configure send timeout (SO_SNDTIMEO option) on SCTP socket {}: {}!"
+msgstr "SCTP ソケット {} に送信タイムアウト (SO_SNDTIMEO オプション) を設定できません: {}!"
+
+msgid "Schedule is more than 10s behind clock time! Check on/off parameters!"
+msgstr "スケジュールが実時刻より 10 秒以上遅れています! オン/オフ (on/off) パラメーターを確認してください!"
+
+msgid "Unable to determine address family of {} socket {}: {}!"
+msgstr "{} ソケット {} のアドレスファミリーを判定できません: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on {} socket {}: {}!"
+msgstr "トラフィッククラス 0x{:02x} (IPV6_TCLASS オプション) を {} ソケット {} に設定できません: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on {} socket {}: {}!"
+msgstr "トラフィッククラス 0x{:02x} (IP_TOS オプション) を {} ソケット {} に設定できません: {}!"
+
+msgid "IP_TOS socket option is not supported on this platform!"
+msgstr "このプラットフォームではソケットオプション IP_TOS はサポートされていません!"
+
+msgid "IPV6_TCLASS socket option is not supported on this platform!"
+msgstr "このプラットフォームではソケットオプション IPV6_TCLASS はサポートされていません!"
+
+msgid "Unable to configure IPv4 Traffic Class 0x{:02x} (IP_TOS option) on dual-stack {} socket {}: {}!"
+msgstr "IPv4 トラフィッククラス 0x{:02x} (IP_TOS オプション) をデュアルスタック {} ソケット {} に設定できません: {}!"
+
+msgid "IPv6 Flow Label ignored on non-IPv6 {} socket {}!"
+msgstr "非 IPv6 の {} ソケット {} では IPv6 フローラベルは無視されます!"
+
+msgid "IPv6 Flow Label ignored for IPv4 peer on {} socket {}!"
+msgstr "{} ソケット {} 上の IPv4 ピアに対する IPv6 フローラベルは無視されます!"
+
+msgid "Unable to enable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "{} ソケット {} で IPV6_AUTOFLOWLABEL を有効化できません: {}!"
+
+msgid "IPV6_AUTOFLOWLABEL is not supported on this platform!"
+msgstr "このプラットフォームでは IPV6_AUTOFLOWLABEL はサポートされていません!"
+
+msgid "Unable to enable IPv6 Flow Label reflection on {} socket {}: {}!"
+msgstr "{} ソケット {} で IPv6 フローラベル反射を有効化できません: {}!"
+
+msgid "IPv6 Flow Label reflection is not supported on this platform!"
+msgstr "このプラットフォームでは IPv6 フローラベル反射はサポートされていません!"
+
+msgid "Unable to disable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "{} ソケット {} で IPV6_AUTOFLOWLABEL を無効化できません: {}!"
+
+msgid "Custom IPv6 Flow Label 0x{:05x} cannot be applied to accepted {} socket {} on this OS!"
+msgstr "カスタム IPv6 フローラベル 0x{:05x} は、この OS では接続受付済みの {} ソケット {} に適用できません!"
+
+msgid "Unable to enable IPV6_FLOWINFO_SEND on {} socket {}: {}!"
+msgstr "{} ソケット {} で IPV6_FLOWINFO_SEND を有効化できません: {}!"
+
+msgid "Unable to acquire IPv6 Flow Label 0x{:05x} (IPV6_FLOWLABEL_MGR) on {} socket {}: {}!"
+msgstr "IPv6 フローラベル 0x{:05x} (IPV6_FLOWLABEL_MGR) を {} ソケット {} で取得できません: {}!"
+
+msgid "IPv6 Flow Label configuration is not supported on this platform ({} socket {})!"
+msgstr "このプラットフォームでは IPv6 フローラベル設定はサポートされていません ({} ソケット {})!"
+
+msgid "Unable to disable SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "{} ソケット {} で SO_KEEPALIVE を無効化できません: {}!"
+
+msgid "Unable to set SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "{} ソケット {} で SO_KEEPALIVE を設定できません: {}!"
+
+msgid "TCP keep-alive uses whole seconds; rounding {} ms on {} socket {}!"
+msgstr "TCP キープアライブは秒単位を使用するため、{} ms を丸めます ({} ソケット {})!"
+
+msgid "Unable to set TCP_KEEPIDLE on {} socket {}: {}!"
+msgstr "{} ソケット {} で TCP_KEEPIDLE を設定できません: {}!"
+
+msgid "Unable to set TCP_KEEPALIVE on {} socket {}: {}!"
+msgstr "{} ソケット {} で TCP_KEEPALIVE を設定できません: {}!"
+
+msgid "TCP_KEEPIDLE option is not supported on this platform ({} socket {}); using system default."
+msgstr "このプラットフォームでは TCP_KEEPIDLE オプションはサポートされていません ({} ソケット {})。システム既定値を使用します。"
+
+msgid "Unable to set TCP_KEEPINTVL on {} socket {}: {}!"
+msgstr "{} ソケット {} で TCP_KEEPINTVL を設定できません: {}!"
+
+msgid "TCP_KEEPINTVL option is not supported on this platform ({} socket {}); using system default."
+msgstr "このプラットフォームでは TCP_KEEPINTVL オプションはサポートされていません ({} ソケット {})。システム既定値を使用します。"
+
+msgid "TCP_KEEPIDLE/TCP_KEEPINTVL options are not supported on this platform ({} socket {}); using system defaults."
+msgstr "このプラットフォームでは TCP_KEEPIDLE/TCP_KEEPINTVL オプションはサポートされていません ({} ソケット {})。システム既定値を使用します。"
+
+msgid "Unable to set TCP_KEEPCNT on {} socket {}: {}!"
+msgstr "{} ソケット {} で TCP_KEEPCNT を設定できません: {}!"
+
+msgid "TCP_KEEPCNT option is not supported on this platform ({} socket {}); using system default."
+msgstr "このプラットフォームでは TCP_KEEPCNT オプションはサポートされていません ({} ソケット {})。システム既定値を使用します。"
+
+msgid "Unable to configure heartbeats (SCTP_PEER_ADDR_PARAMS option) on SCTP socket {}: {}!"
+msgstr "SCTP ソケット {} にハートビート (SCTP_PEER_ADDR_PARAMS オプション) を設定できません: {}!"
+
+msgid "Unable to configure retransmissions (SCTP_ASSOCINFO option) on SCTP socket {}: {}!"
+msgstr "SCTP ソケット {} に再送設定 (SCTP_ASSOCINFO オプション) を適用できません: {}!"
+
+msgid "Unable to configure Nagle algorithm (TCP_NODELAY option) on {} socket {}: {}!"
+msgstr "{} ソケット {} に Nagle アルゴリズム (TCP_NODELAY オプション) を設定できません: {}!"
+
+msgid "Unable to configure congestion control {} (TCP_CONGESTION option) on {} socket {}: {}!"
+msgstr "輻輳制御 {} (TCP_CONGESTION オプション) を {} ソケット {} に設定できません: {}!"
+
+msgid "Congestion control configuration to {} is not supported by {} socket {}!"
+msgstr "輻輳制御 {} への設定は {} ソケット {} ではサポートされていません!"
+
+msgid "hbassocmaxrtx is not applicable to {} socket {}!"
+msgstr "hbassocmaxrtx は {} ソケット {} には適用できません!"
+
+msgid "Unable to configure Nagle algorithm (SCTP_NODELAY option) on SCTP socket {}: {}!"
+msgstr "SCTP ソケット {} に Nagle アルゴリズム (SCTP_NODELAY オプション) を設定できません: {}!"
+
+msgid "Unable to configure CMT usage (SCTP_CMT_ON_OFF option) on SCTP socket {}: {}!"
+msgstr "SCTP ソケット {} に CMT 利用設定 (SCTP_CMT_ON_OFF オプション) を適用できません: {}!"
+
+msgid "CMT usage on SCTP socket {} configured, but not supported by this system!"
+msgstr "SCTP ソケット {} で CMT の使用が設定されましたが、このシステムではサポートされていません!"
+
+msgid "Unable to configure CCID {} (DCCP_SOCKOPT_CCID option) on DCCP socket {}: {}!"
+msgstr "CCID {} (DCCP_SOCKOPT_CCID オプション) を DCCP ソケット {} に設定できません: {}!"
+
+msgid "Unable to configure DCCP service code {} (DCCP_SOCKOPT_SERVICE option) on DCCP socket {}: {}!"
+msgstr "DCCP サービスコード {} (DCCP_SOCKOPT_SERVICE オプション) を DCCP ソケット {} に設定できません: {}!"
+
+msgid "Unable to configure DCCP TX queue length {} (DCCP_SOCKOPT_QPOLICY_TXQLEN option) on DCCP socket {}: {}!"
+msgstr "DCCP 送信キュー長 {} (DCCP_SOCKOPT_QPOLICY_TXQLEN オプション) を DCCP ソケット {} に設定できません: {}!"
+
+msgid "Unable to obtain configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "QUIC ソケット {} の設定 (QUIC_SOCKOPT_CONFIG オプション) を取得できません: {}!"
+
+msgid "Invalid congestion control {} for QUIC requested on QUIC socket {}!"
+msgstr "QUIC に対して無効な輻輳制御 {} が QUIC ソケット {} で要求されました!"
+
+msgid "QUIC keep-alive minimum probe interval is 5000 ms; clamping {} ms on QUIC socket {}!"
+msgstr "QUIC キープアライブの最小プローブ間隔は 5000 ms です。{} ms を下限値に切り上げます (QUIC ソケット {})!"
+
+msgid "Unable to set configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "QUIC ソケット {} に設定 (QUIC_SOCKOPT_CONFIG オプション) を適用できません: {}!"
+
+msgid "Unable to configure QUIC idle timeout on QUIC socket {}: {}!"
+msgstr "QUIC ソケット {} に QUIC アイドルタイムアウトを設定できません: {}!"
+
+msgid "Heartbeat/keep-alive options are not supported for {} socket {}!"
+msgstr "{} ソケット {} ではハートビート/キープアライブのオプションはサポートされていません!"
+
+msgid "FlowManager:"
+msgstr "フロー管理:"
+
+msgid "ERROR: Failed to prepare output files for measurement ${:x}: {}!"
+msgstr "エラー: 測定 ${:x} の出力ファイルを準備できませんでした: {}!"
+
+msgid "ERROR: Failed to prepare measurement ${:x}: {}!"
+msgstr "エラー: 測定 ${:x} を準備できませんでした: {}!"
+
+msgid "Prepared measurement ${:x} on {} socket {}:"
+msgstr "測定 ${:x} を {} ソケット {} で準備しました:"
+
+msgid "Stopped measurement ${:x} on {} socket {}"
+msgstr "測定 ${:x} を {} ソケット {} で停止しました"
+
+msgid "Measurements:"
+msgstr "測定一覧:"
+
+msgid "Closing disconnected {} socket {} from {}!"
+msgstr "切断された {} ソケット {} (送信元: {}) を閉じています!"
+
+msgid "Shutdown of still unidentified incoming connection on {} socket {} from {}!"
+msgstr "未識別の着信接続をシャットダウンしています ({} ソケット {}、送信元: {})!"
+
+msgid "Unable to configure send buffer size {} (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "送信バッファーサイズ {} (SO_SNDBUF オプション) を {} ソケット {} に設定できません: {}!"
+
+msgid "Unable to obtain send buffer size (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "{} ソケット {} の送信バッファーサイズ (SO_SNDBUF オプション) を取得できません: {}!"
+
+msgid "Actual send buffer size {} < configured send buffer size {} on {} socket {}!"
+msgstr "実際の送信バッファーサイズ {} < 設定された送信バッファーサイズ {} ({} ソケット {})!"
+
+msgid "Unable to configure receive buffer size {} (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "受信バッファーサイズ {} (SO_RCVBUF オプション) を {} ソケット {} に設定できません: {}!"
+
+msgid "Unable to obtain receive buffer size (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "{} ソケット {} の受信バッファーサイズ (SO_RCVBUF オプション) を取得できません: {}!"
+
+msgid "Actual receive buffer size {} < configured receive buffer size {} on {} socket {}!"
+msgstr "実際の受信バッファーサイズ {} < 設定された受信バッファーサイズ {} ({} ソケット {})!"
+
+msgid "Unable to configure socket reuse (SO_REUSEADDR option) on {} socket {}: {}!"
+msgstr "{} ソケット {} でソケット再利用 (SO_REUSEADDR オプション) を設定できません: {}!"
+
+msgid "{:1.6f} (constant)"
+msgstr "{:1.6f} (定数)"
+
+msgid "mean={:1.6f} (neg. exp.)"
+msgstr "平均={:1.6f} (負の指数分布)"
+
+msgid "interval=[{:1.6f}, {:1.6f}) (uniform)"
+msgstr "区間=[{:1.6f}, {:1.6f}) (一様分布)"
+
+msgid "location={:1.6f}, shape={:1.6f} (pareto)"
+msgstr "位置={:1.6f}, 形状={:1.6f} (パレート分布)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (normal)"
+msgstr "平均={:1.6f}, 標準偏差={:1.6f} (正規分布)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (truncated normal)"
+msgstr "平均={:1.6f}, 標準偏差={:1.6f} (切断正規分布)"
+
+msgid "unknown?!"
+msgstr "不明?!"
+
+msgid "Receive Buffer Size"
+msgstr "受信バッファーサイズ"
+
+msgid "Send Buffer Size"
+msgstr "送信バッファーサイズ"
+
+msgid "Max. Message Size"
+msgstr "最大メッセージサイズ"
+
+msgid "Defragment Timeout"
+msgstr "デフラグタイムアウト"
+
+msgid "{} ms"
+msgstr "{} ms"
+
+msgid "Outbound Frame Rate"
+msgstr "送信フレームレート"
+
+msgid "Outbound Frame Size"
+msgstr "送信フレームサイズ"
+
+msgid "Inbound Frame Rate"
+msgstr "受信フレームレート"
+
+msgid "Inbound Frame Size"
+msgstr "受信フレームサイズ"
+
+msgid "Ordered Mode"
+msgstr "順序保証モード"
+
+msgid "{:1.3f}%"
+msgstr "{:1.3f}%"
+
+msgid "Reliable Mode"
+msgstr "高信頼モード"
+
+msgid "unlimited"
+msgstr "無制限"
+
+msgid "{} trials"
+msgstr "{} 回"
+
+msgid "Retransmissions"
+msgstr "再送回数"
+
+msgid "On/Off"
+msgstr "オン/オフ"
+
+msgid "🟢on"
+msgstr "🟢オン"
+
+msgid "🔴off"
+msgstr "🔴オフ"
+
+msgid "Repeat On/Off"
+msgstr "オン/オフ繰り返し"
+
+msgid "yes"
+msgstr "はい"
+
+msgid "no"
+msgstr "いいえ"
+
+msgid "Error on Abort"
+msgstr "中断時エラー扱い"
+
+msgid "No Delay"
+msgstr "遅延なし (No Delay)"
+
+msgid "Congestion Control"
+msgstr "輻輳制御"
+
+msgid "(off)"
+msgstr "(オフ)"
+
+msgid "CMT"
+msgstr "同時マルチパス転送 (CMT)"
+
+msgid "#{}"
+msgstr "#{}"
+
+msgid "#{} {}"
+msgstr "#{} {}"
+
+msgid "CCID"
+msgstr "CCID"
+
+msgid "Traffic Class"
+msgstr "トラフィッククラス"
+
+msgid "Flow Label"
+msgstr "フローラベル"
+
+msgid "default"
+msgstr "既定"
+
+msgid "disabled"
+msgstr "無効"
+
+msgid "Heartbeats"
+msgstr "ハートビート"
+
+msgid "{} per path / {} per association / {}"
+msgstr "パスあたり {} / アソシエーションあたり {} / {}"
+
+msgid "Logging started, log level is {}."
+msgstr "ログ記録を開始しました。ログレベルは {} です。"
+
+msgid "Logging finished."
+msgstr "ログ記録を終了しました。"
+
+msgid "FATAL ERROR - ABORTING!"
+msgstr "致命的なエラー - 中断します!"
+
+msgid "Message size < TLV size in message on {} socket {} from {}!"
+msgstr "メッセージサイズ < TLV サイズ ({} ソケット {}、送信元: {} のメッセージ)!"
+
+msgid "Message too large to fit buffer for message on {} socket {} from {}!"
+msgstr "メッセージが大きすぎてバッファーに収まりません ({} ソケット {}、送信元: {} のメッセージ)!"
+
+msgid "Buffer size is too small (buffer {}, message {}) for message on {} socket {} from {}!"
+msgstr "バッファーサイズが小さすぎます (バッファー {}、メッセージ {}): {} ソケット {} (送信元: {}) のメッセージ!"
+
+msgid "{} socket {} should be new, but MessageReader already has a state!"
+msgstr "{} ソケット {} は新規のはずですが、MessageReader に既に状態が存在します!"
+
+msgid "SCTP message end before TLV message end (read {}, expected {}) for message on {} socket {} from {}!"
+msgstr "TLV メッセージ終端より前に SCTP メッセージが終了しました (読込 {}、想定 {}): {} ソケット {} (送信元: {}) のメッセージ!"
+
+msgid "TLV message end does not match SCTP message end in message on {} socket {} from {}!"
+msgstr "TLV メッセージ終端と SCTP メッセージ終端が一致しません ({} ソケット {}、送信元: {} のメッセージ)!"
+
+msgid "Invalid socket {}!"
+msgstr "無効なソケット {} です!"
+
+msgid "Usage:"
+msgstr "使用法:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "詳細については、{0} のマニュアルページを参照するか、{1} のドキュメントを読むか、{2} のソースコードを調査するか、お気に入りの LLM に相談してください。"
+
+msgid "ERROR: Unable to read {} file \"{}\": {}!"
+msgstr "エラー: {} ファイル \"{}\" を読み込めません: {}!"
+
+msgid "ERROR: Unable to stat {} file \"{}\": {}!"
+msgstr "エラー: {} ファイル \"{}\" の状態を取得できません: {}!"
+
+msgid "ERROR: Invalid {} file \"{}\": {}!"
+msgstr "エラー: 無効な {} ファイル \"{}\" です: {}!"
+
+msgid "ERROR: SCTP support is not compiled in!"
+msgstr "エラー: SCTP サポートがコンパイル時に組み込まれていません!"
+
+msgid "ERROR: MPTCP support is not compiled in!"
+msgstr "エラー: MPTCP サポートがコンパイル時に組み込まれていません!"
+
+msgid "ERROR: QUIC support is not compiled in!"
+msgstr "エラー: QUIC サポートがコンパイル時に組み込まれていません!"
+
+msgid "ERROR: Bad address {} for local data endpoint! Use format <address:port>."
+msgstr "エラー: ローカルデータエンドポイントのアドレス {} が不正です! <アドレス:ポート> の形式を使用してください。"
+
+msgid "ERROR: Bad address {} for local control endpoint! Use format <address:port>."
+msgstr "エラー: ローカル制御エンドポイントのアドレス {} が不正です! <アドレス:ポート> の形式を使用してください。"
+
+msgid "ERROR: Invalid flow count {}!"
+msgstr "エラー: 無効なフロー数 {} です!"
+
+msgid "ERROR: DCCP support is not compiled in!"
+msgstr "エラー: DCCP サポートがコンパイル時に組み込まれていません!"
+
+msgid "ERROR: Unable to initialise log file {}!"
+msgstr "エラー: ログファイル {} を初期化できません!"
+
+msgid "ERROR: Invalid Traffic Class \"{}\" for --control-tc!"
+msgstr "エラー: --control-tc のトラフィッククラス \"{}\" が無効です!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in --control-tc \"{}\" (using 0x{:02x})!"
+msgstr "警告: --control-tc \"{}\" の下位 2 ビット (ECN) をクリアしました (0x{:02x} を使用します)!"
+
+msgid "ERROR: Invalid IPv6 Flow Label \"{}\" for --control-fl!"
+msgstr "エラー: --control-fl の IPv6 フローラベル \"{}\" が無効です!"
+
+msgid "ERROR: At least one control channel protocol must be enabled!"
+msgstr "エラー: 少なくとも 1 つの制御チャネルプロトコルを有効にする必要があります!"
+
+msgid "ERROR: Both --tls-cert and --tls-key must be specified together!"
+msgstr "エラー: --tls-cert と --tls-key は両方同時に指定する必要があります!"
+
+msgid "(any)"
+msgstr "(任意)"
+
+msgid "Global Parameters:"
+msgstr "グローバルパラメーター:"
+
+msgid "until manual stop"
+msgstr "手動停止まで"
+
+msgid "Runtime"
+msgstr "実行時間"
+
+msgid "Minimum Logging Level"
+msgstr "最小ログレベル"
+
+msgid "Active Node Name"
+msgstr "アクティブノード名"
+
+msgid "Passive Node Name"
+msgstr "パッシブノード名"
+
+msgid "Local Data Address(es)"
+msgstr "ローカルデータアドレス"
+
+msgid "Local Control Address(es)"
+msgstr "ローカル制御アドレス"
+
+msgid "Control Traffic Class"
+msgstr "制御トラフィッククラス"
+
+msgid "Control Flow Label"
+msgstr "制御フローラベル"
+
+msgid "Control Heartbeats"
+msgstr "制御ハートビート"
+
+msgid "ERROR: Invalid parameters {}!"
+msgstr "エラー: 無効なパラメーター {} です!"
+
+msgid "ERROR: Bad probability for \"ordered\" option in {}!"
+msgstr "エラー: {} 内の \"ordered\" オプションの確率値が不正です!"
+
+msgid "ERROR: Bad probability for \"unordered\" option in {}!"
+msgstr "エラー: {} 内の \"unordered\" オプションの確率値が不正です!"
+
+msgid "ERROR: Bad probability for \"reliable\" option in {}!"
+msgstr "エラー: {} 内の \"reliable\" オプションの確率値が不正です!"
+
+msgid "ERROR: Bad probability for \"unreliable\" option in {}!"
+msgstr "エラー: {} 内の \"unreliable\" オプションの確率値が不正です!"
+
+msgid "ERROR: Invalid \"cmt\" setting: {}!"
+msgstr "エラー: 無効な \"cmt\" 設定です: {}!"
+
+msgid "ERROR: Invalid \"ccid\" setting: {}!"
+msgstr "エラー: 無効な \"ccid\" 設定です: {}!"
+
+msgid "ERROR: Invalid \"error_on_abort\" setting: {}!"
+msgstr "エラー: 無効な \"error_on_abort\" 設定です: {}!"
+
+msgid "ERROR: Repeated on/off traffic needs even number of events!"
+msgstr "エラー: オン/オフ繰り返しトラフィックには偶数個のイベントが必要です!"
+
+msgid "ERROR: Repeated on/off traffic needs relative times!"
+msgstr "エラー: オン/オフ繰り返しトラフィックには相対時刻の指定が必要です!"
+
+msgid "ERROR: Invalid \"nodelay\" setting: {}!"
+msgstr "エラー: 無効な \"nodelay\" 設定です: {}!"
+
+msgid "ERROR: Invalid \"debug\" setting: {}!"
+msgstr "エラー: 無効な \"debug\" 設定です: {}!"
+
+msgid "ERROR: Invalid \"cc\" setting: {} - name too long!"
+msgstr "エラー: 無効な \"cc\" 設定です: {} - 名前が長すぎます!"
+
+msgid "ERROR: Invalid \"tc\" setting: {}!"
+msgstr "エラー: 無効な \"tc\" 設定です: {}!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in \"tc={}\" (using 0x{:02x})!"
+msgstr "警告: \"tc={}\" の下位 2 ビット (ECN) をクリアしました (0x{:02x} を使用します)!"
+
+msgid "ERROR: Invalid \"fl\" setting: {}!"
+msgstr "エラー: 無効な \"fl\" 設定です: {}!"
+
+msgid "ERROR: Invalid option \"{}\"!"
+msgstr "エラー: 無効なオプション \"{}\" です!"
+
+msgid "Flow {}"
+msgstr "フロー {}"
+
+msgid "ERROR: Invalid \"cmt\" setting ({}) for MPTCP!"
+msgstr "エラー: MPTCP に対して無効な \"cmt\" 設定 ({}) です!"
+
+msgid "ERROR: Different Traffic Class settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "エラー: 異なるトラフィッククラス設定 ({} と {}) が、同一の {} ソケットを共有するフロー間で指定されています!"
+
+msgid "ERROR: Different Flow Label settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "エラー: 異なるフローラベル設定 ({} と {}) が、同一の {} ソケットを共有するフロー間で指定されています!"
+
+msgid "ERROR: Different heartbeat/keep-alive settings on flows sharing the same {} socket!"
+msgstr "エラー: 同一の {} ソケットを共有するフロー間で異なるハートビート/キープアライブ設定が指定されています!"
+
+msgid "ERROR: Flow ID {} is used twice. Ensure correct id=<ID> parameters!"
+msgstr "エラー: フロー ID {} が重複して使用されています。id=<ID> パラメーターを確認してください!"
+
+msgid "Flow #{}: connecting {} socket to "
+msgstr "フロー #{}: {} ソケットを接続中 - 宛先: "
+
+msgid " from "
+msgstr " / 送信元: "
+
+msgid "Flow #{}: connected {} socket {}"
+msgstr "フロー #{}: {} ソケット {} を接続しました"
+
+msgid "ERROR: Unable to create {} socket - {}!"
+msgstr "エラー: {} ソケットを作成できません - {}!"
+
+msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
+msgstr "SCTP ソケット {} で PR-SCTP (SCTP_PRSCTP オプション) を有効化できません: {}!"
+
+msgid "ERROR: Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "エラー: SCTP ソケット {} に INIT パラメーター (SCTP_INITMSG オプション) を設定できません: {}!"
+
+msgid "ERROR: Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "エラー: SCTP ソケット {} にイベント (SCTP_EVENTS オプション) を設定できません: {}!"
+
+msgid "ERROR: Unable to connect {} socket {}: {}!"
+msgstr "エラー: {} ソケット {} を接続できません: {}!"
+
+msgid "Unable to set TCP_NODELAY on {} control socket {}: {}!"
+msgstr "{} 制御ソケット {} で TCP_NODELAY を設定できません: {}!"
+
+msgid "Accept on SCTP control socket {} -> new SCTP control connection {} from {}"
+msgstr "SCTP 制御ソケット {} で接続受付 -> 新規 SCTP 制御接続 {} (送信元: {})"
+
+msgid "Unable to configure default send parameters (SCTP_DEFAULT_SEND_PARAM option) on SCTP control socket {}: {}!"
+msgstr "SCTP 制御ソケット {} に既定の送信パラメーター (SCTP_DEFAULT_SEND_PARAM オプション) を設定できません: {}!"
+
+msgid "Accept on SCTP control socket {} failed: {}!"
+msgstr "SCTP 制御ソケット {} での接続受付に失敗しました: {}!"
+
+msgid "Accept on {} control socket {} -> new {} control connection {} from {}"
+msgstr "{} 制御ソケット {} で接続受付 -> 新規 {} 制御接続 {} (送信元: {})"
+
+msgid "Accept on {} control socket {} failed: {}!"
+msgstr "{} 制御ソケット {} での接続受付に失敗しました: {}!"
+
+msgid "Accept on TCP6 control socket {} -> new TCP6 control connection {} from {}"
+msgstr "TCP6 制御ソケット {} で接続受付 -> 新規 TCP6 制御接続 {} (送信元: {})"
+
+msgid "Accept on TCP6 control socket {} failed: {}!"
+msgstr "TCP6 制御ソケット {} での接続受付に失敗しました: {}!"
+
+msgid "Accept on QUIC control socket {} -> new QUIC control connection {} from {}"
+msgstr "QUIC 制御ソケット {} で接続受付 -> 新規 QUIC 制御接続 {} (送信元: {})"
+
+msgid "QUIC handshake failed on incoming QUIC control socket {} from {}!"
+msgstr "着信 QUIC 制御ソケット {} (送信元: {}) での QUIC ハンドシェイクに失敗しました!"
+
+msgid "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+msgstr "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+
+msgid "Accept on QUIC control socket {} failed: {}!"
+msgstr "QUIC 制御ソケット {} での接続受付に失敗しました: {}!"
+
+msgid "Accept on TCP data socket {} -> new TCP data connection {} from {}"
+msgstr "TCP データソケット {} で接続受付 -> 新規 TCP データ接続 {} (送信元: {})"
+
+msgid "Accept on TCP6 data socket {} -> new TCP6 data connection {} from {}"
+msgstr "TCP6 データソケット {} で接続受付 -> 新規 TCP6 データ接続 {} (送信元: {})"
+
+msgid "Accept on MPTCP data socket {} -> new MPTCP data connection {} from {}"
+msgstr "MPTCP データソケット {} で接続受付 -> 新規 MPTCP データ接続 {} (送信元: {})"
+
+msgid "Accept on SCTP data socket {} -> new SCTP data connection {} from {}"
+msgstr "SCTP データソケット {} で接続受付 -> 新規 SCTP データ接続 {} (送信元: {})"
+
+msgid "Accept on DCCP data socket {} -> new DCCP data connection {} from {}"
+msgstr "DCCP データソケット {} で接続受付 -> 新規 DCCP データ接続 {} (送信元: {})"
+
+msgid "Accept on QUIC data socket {} -> new QUIC data connection {} from {}"
+msgstr "QUIC データソケット {} で接続受付 -> 新規 QUIC データ接続 {} (送信元: {})"
+
+msgid "QUIC handshake failed on incoming QUIC data socket {} from {}!"
+msgstr "着信 QUIC データソケット {} (送信元: {}) での QUIC ハンドシェイクに失敗しました!"
+
+msgid "WARNING: This machine seems to have an interface with address 172.17.0.1! This is typically used by Docker setups. If you connect from another machine having the same configuration, in an environment with only private addresses SCTP may try to use this address -> OOTB ABORT."
+msgstr "警告: このマシンにはアドレス 172.17.0.1 のインターフェースが存在するようです! これは通常 Docker 環境で使用されます。同じ構成の別マシンからプライベートアドレスのみの環境で接続すると、SCTP がこのアドレスを使用しようとして OOTB ABORT が発生する場合があります。"
+
+msgid "Unable to set SCTP_NODELAY on SCTP control socket {}: {}!"
+msgstr "SCTP 制御ソケット {} で SCTP_NODELAY を設定できません: {}!"
+
+msgid "Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "SCTP ソケット {} にイベント (SCTP_EVENTS オプション) を設定できません: {}!"
+
+msgid "Unable to create and bind SCTP control socket on port {}: {}!"
+msgstr "ポート {} で SCTP 制御ソケットを作成およびバインドできません: {}!"
+
+msgid "SCTP is not available => Try -y|--control-over-tcp for control over TCP!"
+msgstr "SCTP は利用できません => TCP による制御には -y|--control-over-tcp を試してください!"
+
+msgid "WARNING: SCTP is not available => no control connections via SCTP possible!"
+msgstr "警告: SCTP は利用できません => SCTP 経由の制御接続は使用できません!"
+
+msgid "SCTP can be disabled by -X|--no-control-over-sctp."
+msgstr "SCTP は -X|--no-control-over-sctp で無効化できます。"
+
+msgid "Unable to create and bind {} control socket on port {}: {}!"
+msgstr "{} 制御ソケットをポート {} で作成およびバインドできません: {}!"
+
+msgid "Unable to create and bind TCP6 control socket on port {}: {}!"
+msgstr "ポート {} で TCP6 制御ソケットを作成およびバインドできません: {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC control socket {}: {}!"
+msgstr "QUIC 制御ソケット {} に QUIC ALPN (QUIC_SOCKOPT_ALPN オプション) を設定できません: {}!"
+
+msgid "Unable to enable listening on QUIC control socket {}: {}!"
+msgstr "QUIC 制御ソケット {} で待ち受け (listen) を有効化できません: {}!"
+
+msgid "Unable to create and bind QUIC control socket on port {}: {}!"
+msgstr "ポート {} で QUIC 制御ソケットを作成およびバインドできません: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC control socket on port {}!"
+msgstr "QUIC は利用できません ({})。ポート {} の QUIC 制御ソケットを無効化します!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC control socket on port {}!"
+msgstr "QUIC には --tls-cert と --tls-key が必要です。ポート {} の QUIC 制御ソケットを無効化します!"
+
+msgid "No control channel socket is available!"
+msgstr "利用可能な制御チャネルソケットがありません!"
+
+msgid "Unable to create and bind TCP socket on port {}: {}!"
+msgstr "ポート {} で TCP ソケットを作成およびバインドできません: {}!"
+
+msgid "Unable to configure buffer sizes on TCP socket {}: {}!"
+msgstr "TCP ソケット {} にバッファーサイズを設定できません: {}!"
+
+msgid "Unable to create and bind TCP6 socket on port {}: {}!"
+msgstr "ポート {} で TCP6 ソケットを作成およびバインドできません: {}!"
+
+msgid "Unable to configure buffer sizes on TCP6 socket {}: {}!"
+msgstr "TCP6 ソケット {} にバッファーサイズを設定できません: {}!"
+
+msgid "MPTCP is unavailable ({}); disabling MPTCP socket on port {}!"
+msgstr "MPTCP は利用できません ({})。ポート {} の MPTCP ソケットを無効化します!"
+
+msgid "Unable to configure buffer sizes on MPTCP socket {}: {}!"
+msgstr "MPTCP ソケット {} にバッファーサイズを設定できません: {}!"
+
+msgid "Unable to create and bind UDP socket on port {}: {}!"
+msgstr "ポート {} で UDP ソケットを作成およびバインドできません: {}!"
+
+msgid "Unable to create and bind UDP6 socket on port {}: {}!"
+msgstr "ポート {} で UDP6 ソケットを作成およびバインドできません: {}!"
+
+msgid "DCCP is unavailable ({}); disabling DCCP socket on port {}!"
+msgstr "DCCP は利用できません ({})。ポート {} の DCCP ソケットを無効化します!"
+
+msgid "Unable to configure buffer sizes on DCCP socket {}: {}!"
+msgstr "DCCP ソケット {} にバッファーサイズを設定できません: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC socket on port {}!"
+msgstr "QUIC は利用できません ({})。ポート {} の QUIC ソケットを無効化します!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC socket {}: {}!"
+msgstr "QUIC ソケット {} に QUIC ALPN (QUIC_SOCKOPT_ALPN オプション) を設定できません: {}!"
+
+msgid "Unable to configure buffer sizes on QUIC socket {}: {}!"
+msgstr "QUIC ソケット {} にバッファーサイズを設定できません: {}!"
+
+msgid "Unable to enable listening on QUIC socket {}: {}!"
+msgstr "QUIC ソケット {} で待ち受け (listen) を有効化できません: {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC socket on port {}!"
+msgstr "QUIC には --tls-cert と --tls-key が必要です。ポート {} の QUIC ソケットを無効化します!"
+
+msgid "Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "SCTP ソケット {} に INIT パラメーター (SCTP_INITMSG オプション) を設定できません: {}!"
+
+msgid "Unable to configure buffer sizes on SCTP socket {}: {}!"
+msgstr "SCTP ソケット {} にバッファーサイズを設定できません: {}!"
+
+msgid "Unable to enable listening on SCTP socket {}: {}!"
+msgstr "SCTP ソケット {} で待ち受け (listen) を有効化できません: {}!"
+
+msgid "Unable to create and bind SCTP socket on port {}: {}!"
+msgstr "ポート {} で SCTP ソケットを作成およびバインドできません: {}!"
+
+msgid ", and {} on port {}"
+msgstr "、および {} (ポート {})"
+
+msgid "Passive Mode: Waiting for incoming connections:"
+msgstr "パッシブモード: 着信接続を待機しています:"
+
+msgid "Control Channel"
+msgstr "制御チャネル"
+
+msgid "{} on port {}"
+msgstr "{} (ポート {})"
+
+msgid "Data Channel"
+msgstr "データチャネル"
+
+msgid "{} on port {}{}"
+msgstr "{} (ポート {}){}"
+
+msgid "ERROR: Invalid remote address {}!"
+msgstr "エラー: 無効なリモートアドレス {} です!"
+
+msgid "Active Mode:"
+msgstr "アクティブモード:"
+
+msgid "Measurement ID"
+msgstr "測定 ID"
+
+msgid "${:x}"
+msgstr "${:x}"
+
+msgid "Remote Address"
+msgstr "リモートアドレス"
+
+msgid " - connecting via {} ..."
+msgstr " - {} で接続中 ..."
+
+msgid "Control Address"
+msgstr "制御アドレス"
+
+msgid "Unable to create and bind {} control socket: {}!"
+msgstr "{} 制御ソケットを作成およびバインドできません: {}!"
+
+msgid "Unable to establish {} control association: {}!"
+msgstr "{} 制御接続を確立できません: {}!"
+
+msgid "NOTE: Try -y|--control-over-tcp for control over TCP in case of NAT traversal or restrictive firewalls!"
+msgstr "注意: NAT 越えや制限の厳しいファイアウォール環境では、TCP による制御 (-y|--control-over-tcp) を試してください!"
+
+msgid "Unable to complete QUIC handshake on control connection!"
+msgstr "制御接続での QUIC ハンドシェイクを完了できません!"
+
+msgid "ERROR: Unable to add flow to remote node!"
+msgstr "エラー: リモートノードにフローを追加できません!"
+
+msgid "ERROR: Unable to start measurement!"
+msgstr "エラー: 測定を開始できません!"
+
+msgid "*** Aborted ***"
+msgstr "*** 中断しました ***"
+
+msgid "Shutdown"
+msgstr "シャットダウン"
+
+msgid "ERROR: Unable to stop measurement and download the results!"
+msgstr "エラー: 測定の停止および測定結果のダウンロードができませんでした!"
+
+msgid "ERROR: No flows specified!"
+msgstr "エラー: フローが指定されていません!"
+
+msgid "Network Performance Meter {} in {}"
+msgstr "Network Performance Meter {} ({})"
+
+msgid "Passive Mode"
+msgstr "パッシブモード"
+
+msgid "Active Mode"
+msgstr "アクティブモード"
+
+msgid "ERROR: QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "エラー: QUIC 接続が閉じられました: エラーコード={}、フレーム={}、理由=\"{}\"!"
+
+msgid "QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "QUIC 接続が閉じられました: エラーコード={}、フレーム={}、理由=\"{}\"!"
+
+msgid "Server certificate and private key are required for QUIC!"
+msgstr "QUIC にはサーバー証明書と秘密鍵が必要です!"
+
+msgid "TLS setup failed: {}!"
+msgstr "TLS のセットアップに失敗しました: {}!"
+
+msgid "Loading CA certificate from {} failed!"
+msgstr "{} からの CA 証明書の読み込みに失敗しました!"
+
+msgid "Loading server certificate from {} and key from {} failed: {}!"
+msgstr "{} からのサーバー証明書および {} からの秘密鍵の読み込みに失敗しました: {}!"
+
+msgid "ERROR: TLS setup failed: {}!"
+msgstr "エラー: TLS のセットアップに失敗しました: {}!"
+
+msgid "ERROR: Loading CA certificate from {} failed!"
+msgstr "エラー: {} からの CA 証明書の読み込みに失敗しました!"
+
+msgid "ERROR: Loading system CA certificates failed: {}!"
+msgstr "エラー: システム CA 証明書の読み込みに失敗しました: {}!"
+
+msgid "ERROR: Loading client certificate from {} and key from {} failed: {}!"
+msgstr "エラー: {} からのクライアント証明書および {} からの秘密鍵の読み込みに失敗しました: {}!"
+
+msgid "Unable to start new thread: {}!"
+msgstr "新しいスレッドを開始できません: {}!"
+
+msgid "Thread is already running!"
+msgstr "スレッドは既に実行中です!"
+
+msgid "(unspecified)"
+msgstr "(未指定)"
+
+msgid "(invalid!)"
+msgstr "(無効!)"
+
+msgid "(unknown)"
+msgstr "(不明)"
+
+msgid "WARNING: Currently, MPTCP does not support TCP_MULTIPATH_ADD. Binding to ANY address instead ..."
+msgstr "警告: 現在 MPTCP は TCP_MULTIPATH_ADD をサポートしていません。代わりに任意のアドレス (ANY) にバインドします ..."
+
+msgid "*** Break ***    Signal #{}"
+msgstr "*** 中断 ***    シグナル #{}"
+
+msgid "Per-packet UDP Traffic Class via sendmsg() is unsupported on this OS ({}); falling back to plain send!"
+msgstr "この OS では sendmsg() によるパケット単位の UDP トラフィッククラス指定はサポートされていません ({})。通常の送信にフォールバックします!"
+
+msgid "SCTP option SCTP_PR_SCTP_RTX is not supported on this platform; sending reliably!"
+msgstr "このプラットフォームでは SCTP オプション SCTP_PR_SCTP_RTX はサポートされていません。高信頼モードで送信します!"
+
+msgid "Flow #{} on {} socket {} to {} has been aborted: {}!"
+msgstr "フロー #{} ({} ソケット {}、宛先: {}) が中断されました: {}!"
+
+msgid "End of input for flow #{} on {} socket {} from {}!"
+msgstr "フロー #{} の入力終端に到達しました ({} ソケット {}、送信元: {})!"
+
+msgid "End of input for unidentified flow on {} socket {} from {}!"
+msgstr "未識別フローの入力終端に到達しました ({} ソケット {}、送信元: {})!"
+
+msgid "Failed handling NETPERFMETER_IDENTIFY_FLOW on {} socket {} from {}!"
+msgstr "{} ソケット {} (送信元: {}) での NETPERFMETER_IDENTIFY_FLOW の処理に失敗しました!"
+
+msgid "Received NETPERFMETER_DATA for unknown flow on {} socket {} from {}!"
+msgstr "不明なフローに対する NETPERFMETER_DATA を {} ソケット {} (送信元: {}) で受信しました!"
+
+msgid "Received garbage on {} socket {} from {}!"
+msgstr "{} ソケット {} (送信元: {}) で不正なデータを受信しました!"

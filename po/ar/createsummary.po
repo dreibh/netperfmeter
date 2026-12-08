@@ -1,0 +1,159 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2026 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 12:45+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+
+msgid "Skipping entry {}"
+msgstr "جارٍ تخطي المدخل {}"
+
+msgid "ERROR: File \"{}\", line {} - Object name expected for \"scalar\"!"
+msgstr "خطأ: الملف \"{}\"، السطر {} - متوقع اسم كائن لـ \"scalar\"!"
+
+msgid "ERROR: File \"{}\", line {} - Statistics name expected for \"scalar\"!"
+msgstr "خطأ: الملف \"{}\"، السطر {} - متوقع اسم إحصائية لـ \"scalar\"!"
+
+msgid "ERROR: File \"{}\", line {} - Value expected!"
+msgstr "خطأ: الملف \"{}\"، السطر {} - متوقعة قيمة!"
+
+msgid "ERROR: File \"{}\", line {} - \"field\" without \"statistic\"!"
+msgstr "خطأ: الملف \"{}\"، السطر {} - وجود \"field\" بدون \"statistic\"!"
+
+msgid "ERROR: File \"{}\", line {} - Statistics name expected for \"statistic\"!"
+msgstr "خطأ: الملف \"{}\"، السطر {} - متوقع اسم إحصائية لـ \"statistic\"!"
+
+msgid "ERROR: File \"{}\", line {} - Object name expected for \"statistic\"!"
+msgstr "خطأ: الملف \"{}\"، السطر {} - متوقع اسم كائن لـ \"statistic\"!"
+
+msgid "NOTE: {}:{} - Ignoring line \"{}\""
+msgstr "ملاحظة: {}:{} - تجاهل السطر \"{}\""
+
+msgid "{} lines"
+msgstr "{} سطراً"
+
+msgid "Statistics \"{}\" ..."
+msgstr "الإحصائية \"{}\" ..."
+
+msgid "Wrote {} lines into {} files"
+msgstr "تمت كتابة {} سطراً في {} ملفاً"
+
+msgid "LTR"
+msgstr "RTL"
+
+msgid "Usage:"
+msgstr "الاستخدام:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "لمزيد من المعلومات، راجع صفحة الدليل لـ {0}، أو اقرأ الوثائق على {1}، أو افحص الشيفرة المصدرية على {2}، أو استشر نموذجك اللغوي الكبير (LLM) المفضل."
+
+msgid "ERROR: Invalid output format \"{}\"!"
+msgstr "خطأ: تنسيق إخراج غير صالح \"{}\"!"
+
+msgid "Allowed formats: plain, bz2, gzip, xz, lzma, zstd"
+msgstr "التنسيقات المسموح بها: plain, bz2, gzip, xz, lzma, zstd"
+
+msgid "ERROR: Compression level {} is invalid for format {}!"
+msgstr "خطأ: مستوى الضغط {} غير صالح للتنسيق {}!"
+
+msgid "Compression level for Plain format must be 0."
+msgstr "يجب أن يكون مستوى الضغط للتنسيق Plain مساوياً لـ 0."
+
+msgid "Allowed range: {} to {}"
+msgstr "النطاق المسموح به: من {} إلى {}"
+
+msgid "ERROR: Invalid quotation in variable names string!"
+msgstr "خطأ: علامات اقتباس غير صالحة في سلسلة أسماء المتغيرات!"
+
+msgid "ERROR: Invalid option {}!"
+msgstr "خطأ: خيار غير صالح {}!"
+
+msgid "Interactive Mode"
+msgstr "الوضع التفاعلي"
+
+msgid "on"
+msgstr "مفعّل"
+
+msgid "off"
+msgstr "معطّل"
+
+msgid "Output Format"
+msgstr "تنسيق الإخراج"
+
+msgid "Compression Level"
+msgstr "مستوى الضغط"
+
+msgid "Separator"
+msgstr "الفاصل"
+
+msgid "Line Numbers"
+msgstr "أرقام الأسطر"
+
+msgid "Scalar Splitting"
+msgstr "تقسيم القيم العددية"
+
+msgid "Processing input ..."
+msgstr "جارٍ معالجة الإدخال ..."
+
+msgid "ERROR: Invalid quotation in variable values string!"
+msgstr "خطأ: علامات اقتباس غير صالحة في سلسلة قيم المتغيرات!"
+
+msgid "ERROR: No values given (parameter --values=...)!"
+msgstr "خطأ: لم تُحدَّد أي قيم (المعامل --values=...)!"
+
+msgid " => see logfile {}"
+msgstr " => راجع ملف السجل {}"
+
+msgid "Removing status file; restart simulation to re-create this run!"
+msgstr "جارٍ إزالة ملف الحالة؛ أعد تشغيل المحاكاة لإعادة إنشاء هذه الجولة!"
+
+msgid "ERROR: Invalid command \"{}\"!"
+msgstr "خطأ: أمر غير صالح \"{}\"!"
+
+msgid "Examples:"
+msgstr "أمثلة:"
+
+msgid "ERROR: Not all scalar files have been read -> aborting!"
+msgstr "خطأ: لم تُقرأ جميع الملفات العددية -> جارٍ الإجهاض!"
+
+msgid "WARNING: Not all scalar files have been read -> continuing!"
+msgstr "تحذير: لم تُقرأ جميع الملفات العددية -> جارٍ المتابعة!"
+
+msgid "Writing scalar files ..."
+msgstr "جارٍ كتابة الملفات العددية ..."

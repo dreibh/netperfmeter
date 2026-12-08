@@ -1,0 +1,159 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2026 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 15:55+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Slovak\n"
+"Language: sk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+msgid "Skipping entry {}"
+msgstr "Preskakuje sa položka {}"
+
+msgid "ERROR: File \"{}\", line {} - Object name expected for \"scalar\"!"
+msgstr "CHYBA: Súbor \"{}\", riadok {} - pre \"scalar\" sa očakával názov objektu!"
+
+msgid "ERROR: File \"{}\", line {} - Statistics name expected for \"scalar\"!"
+msgstr "CHYBA: Súbor \"{}\", riadok {} - pre \"scalar\" sa očakával názov štatistiky!"
+
+msgid "ERROR: File \"{}\", line {} - Value expected!"
+msgstr "CHYBA: Súbor \"{}\", riadok {} - očakávala sa hodnota!"
+
+msgid "ERROR: File \"{}\", line {} - \"field\" without \"statistic\"!"
+msgstr "CHYBA: Súbor \"{}\", riadok {} - \"field\" bez \"statistic\"!"
+
+msgid "ERROR: File \"{}\", line {} - Statistics name expected for \"statistic\"!"
+msgstr "CHYBA: Súbor \"{}\", riadok {} - pre \"statistic\" sa očakával názov štatistiky!"
+
+msgid "ERROR: File \"{}\", line {} - Object name expected for \"statistic\"!"
+msgstr "CHYBA: Súbor \"{}\", riadok {} - pre \"statistic\" sa očakával názov objektu!"
+
+msgid "NOTE: {}:{} - Ignoring line \"{}\""
+msgstr "POZNÁMKA: {}:{} - ignoruje sa riadok \"{}\""
+
+msgid "{} lines"
+msgstr "{} riadkov"
+
+msgid "Statistics \"{}\" ..."
+msgstr "Štatistika \"{}\" ..."
+
+msgid "Wrote {} lines into {} files"
+msgstr "Zapísaných {} riadkov do {} súborov"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Usage:"
+msgstr "Použitie:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "Ďalšie informácie nájdete na manuálovej stránke {0}, v dokumentácii na {1}, v zdrojovom kóde na {2} alebo sa poraďte so svojím obľúbeným LLM."
+
+msgid "ERROR: Invalid output format \"{}\"!"
+msgstr "CHYBA: Neplatný výstupný formát \"{}\"!"
+
+msgid "Allowed formats: plain, bz2, gzip, xz, lzma, zstd"
+msgstr "Povolené formáty: plain, bz2, gzip, xz, lzma, zstd"
+
+msgid "ERROR: Compression level {} is invalid for format {}!"
+msgstr "CHYBA: Úroveň kompresie {} je neplatná pre formát {}!"
+
+msgid "Compression level for Plain format must be 0."
+msgstr "Úroveň kompresie pre formát Plain musí byť 0."
+
+msgid "Allowed range: {} to {}"
+msgstr "Povolený rozsah: {} až {}"
+
+msgid "ERROR: Invalid quotation in variable names string!"
+msgstr "CHYBA: Neplatné úvodzovky v reťazci názvov premenných!"
+
+msgid "ERROR: Invalid option {}!"
+msgstr "CHYBA: Neplatná voľba {}!"
+
+msgid "Interactive Mode"
+msgstr "Interaktívny režim"
+
+msgid "on"
+msgstr "zap."
+
+msgid "off"
+msgstr "vyp."
+
+msgid "Output Format"
+msgstr "Výstupný formát"
+
+msgid "Compression Level"
+msgstr "Úroveň kompresie"
+
+msgid "Separator"
+msgstr "Oddeľovač"
+
+msgid "Line Numbers"
+msgstr "Čísla riadkov"
+
+msgid "Scalar Splitting"
+msgstr "Rozdeľovanie skalárov"
+
+msgid "Processing input ..."
+msgstr "Spracúva sa vstup ..."
+
+msgid "ERROR: Invalid quotation in variable values string!"
+msgstr "CHYBA: Neplatné úvodzovky v reťazci hodnôt premenných!"
+
+msgid "ERROR: No values given (parameter --values=...)!"
+msgstr "CHYBA: Neboli zadané žiadne hodnoty (parameter --values=...)!"
+
+msgid " => see logfile {}"
+msgstr " => pozrite si súbor záznamu {}"
+
+msgid "Removing status file; restart simulation to re-create this run!"
+msgstr "Odstraňuje sa stavový súbor; reštartujte simuláciu na opätovné vytvorenie tohto behu!"
+
+msgid "ERROR: Invalid command \"{}\"!"
+msgstr "CHYBA: Neplatný príkaz \"{}\"!"
+
+msgid "Examples:"
+msgstr "Príklady:"
+
+msgid "ERROR: Not all scalar files have been read -> aborting!"
+msgstr "CHYBA: Neboli prečítané všetky skalárne súbory -> prerušuje sa!"
+
+msgid "WARNING: Not all scalar files have been read -> continuing!"
+msgstr "UPOZORNENIE: Neboli prečítané všetky skalárne súbory -> pokračuje sa!"
+
+msgid "Writing scalar files ..."
+msgstr "Zapisujú sa skalárne súbory ..."

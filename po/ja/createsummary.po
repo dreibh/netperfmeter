@@ -1,0 +1,159 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2026 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 12:30+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Japanese\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Skipping entry {}"
+msgstr "エントリ {} をスキップしています"
+
+msgid "ERROR: File \"{}\", line {} - Object name expected for \"scalar\"!"
+msgstr "エラー: ファイル \"{}\"、{} 行目 - \"scalar\" にはオブジェクト名が必要です!"
+
+msgid "ERROR: File \"{}\", line {} - Statistics name expected for \"scalar\"!"
+msgstr "エラー: ファイル \"{}\"、{} 行目 - \"scalar\" には統計名が必要です!"
+
+msgid "ERROR: File \"{}\", line {} - Value expected!"
+msgstr "エラー: ファイル \"{}\"、{} 行目 - 値が必要です!"
+
+msgid "ERROR: File \"{}\", line {} - \"field\" without \"statistic\"!"
+msgstr "エラー: ファイル \"{}\"、{} 行目 - \"statistic\" のない \"field\" です!"
+
+msgid "ERROR: File \"{}\", line {} - Statistics name expected for \"statistic\"!"
+msgstr "エラー: ファイル \"{}\"、{} 行目 - \"statistic\" には統計名が必要です!"
+
+msgid "ERROR: File \"{}\", line {} - Object name expected for \"statistic\"!"
+msgstr "エラー: ファイル \"{}\"、{} 行目 - \"statistic\" にはオブジェクト名が必要です!"
+
+msgid "NOTE: {}:{} - Ignoring line \"{}\""
+msgstr "注意: {}:{} - 行 \"{}\" を無視します"
+
+msgid "{} lines"
+msgstr "{} 行"
+
+msgid "Statistics \"{}\" ..."
+msgstr "統計 \"{}\" ..."
+
+msgid "Wrote {} lines into {} files"
+msgstr "{} 行を {} 個のファイルに書き込みました"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Usage:"
+msgstr "使用法:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "詳細については、{0} のマニュアルページを参照するか、{1} のドキュメントを読むか、{2} のソースコードを調査するか、お気に入りの LLM に相談してください。"
+
+msgid "ERROR: Invalid output format \"{}\"!"
+msgstr "エラー: 無効な出力形式 \"{}\" です!"
+
+msgid "Allowed formats: plain, bz2, gzip, xz, lzma, zstd"
+msgstr "有効な形式: plain, bz2, gzip, xz, lzma, zstd"
+
+msgid "ERROR: Compression level {} is invalid for format {}!"
+msgstr "エラー: 圧縮レベル {} は形式 {} に対して無効です!"
+
+msgid "Compression level for Plain format must be 0."
+msgstr "Plain 形式の圧縮レベルは 0 でなければなりません。"
+
+msgid "Allowed range: {} to {}"
+msgstr "有効範囲: {} ～ {}"
+
+msgid "ERROR: Invalid quotation in variable names string!"
+msgstr "エラー: 変数名文字列の引用符が不正です!"
+
+msgid "ERROR: Invalid option {}!"
+msgstr "エラー: 無効なオプション {} です!"
+
+msgid "Interactive Mode"
+msgstr "対話モード"
+
+msgid "on"
+msgstr "オン"
+
+msgid "off"
+msgstr "オフ"
+
+msgid "Output Format"
+msgstr "出力形式"
+
+msgid "Compression Level"
+msgstr "圧縮レベル"
+
+msgid "Separator"
+msgstr "区切り文字"
+
+msgid "Line Numbers"
+msgstr "行番号"
+
+msgid "Scalar Splitting"
+msgstr "スカラー分割"
+
+msgid "Processing input ..."
+msgstr "入力を処理しています ..."
+
+msgid "ERROR: Invalid quotation in variable values string!"
+msgstr "エラー: 変数値文字列の引用符が不正です!"
+
+msgid "ERROR: No values given (parameter --values=...)!"
+msgstr "エラー: 値が指定されていません (パラメーター --values=...)!"
+
+msgid " => see logfile {}"
+msgstr " => ログファイル {} を参照してください"
+
+msgid "Removing status file; restart simulation to re-create this run!"
+msgstr "ステータスファイルを削除しています。この実行を再作成するにはシミュレーションを再開してください!"
+
+msgid "ERROR: Invalid command \"{}\"!"
+msgstr "エラー: 無効なコマンド \"{}\" です!"
+
+msgid "Examples:"
+msgstr "例:"
+
+msgid "ERROR: Not all scalar files have been read -> aborting!"
+msgstr "エラー: すべてのスカラーファイルを読み込めませんでした -> 中断します!"
+
+msgid "WARNING: Not all scalar files have been read -> continuing!"
+msgstr "警告: すべてのスカラーファイルを読み込めませんでした -> 続行します!"
+
+msgid "Writing scalar files ..."
+msgstr "スカラーファイルを書き込んでいます ..."

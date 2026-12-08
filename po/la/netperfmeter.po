@@ -1,0 +1,1095 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2026 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 15:43+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Latin\n"
+"Language: la\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Unable to create file {}: {}!"
+msgstr "Plica {} creari non potest: {}!"
+
+msgid "Received unexpected message type ${:02x} on {} socket {}!"
+msgstr "Genus nuntii inopinatum ${:02x} in receptaculo {} {} acceptum est!"
+
+msgid "Received malformed NETPERFMETER_RESULTS message!"
+msgstr "Nuntius NETPERFMETER_RESULTS deformis acceptus est!"
+
+msgid "Unable to write results to file {}: {}!"
+msgstr "Eventus in plicam {} scribi non possunt: {}!"
+
+msgid "No results received for file {} from {} socket {}!"
+msgstr "Nulli eventus pro plica {} ex receptaculo {} {} accepti sunt!"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_RESULTS [{}] on {} socket {} from {}!"
+msgstr "Tempus exspiravit ({} ms) exspectando NETPERFMETER_RESULTS [{}] in receptaculo {} {} ab {}!"
+
+msgid "Unable to download results from {} socket {}: {}!"
+msgstr "Eventus ex receptaculo {} {} depromi non possunt: {}!"
+
+msgid "ERROR: Failed to transform downloaded BZip2 file <{}> to target format: {}!"
+msgstr "ERROR: Conversio plicae BZip2 depromptae <{}> in formam destinatam defecit: {}!"
+
+msgid "Downloading results [{}] from {} socket {}"
+msgstr "Depromuntur eventus [{}] ex receptaculo {} {}"
+
+msgid "Sending message failed on {} socket {}: {}!"
+msgstr "Missio nuntii in receptaculo {} {} defecit: {}!"
+
+msgid "Receiving message failed on {} socket {}: {}!"
+msgstr "Acceptio nuntii in receptaculo {} {} defecit: {}!"
+
+msgid "Unable to create config file {}: {}!"
+msgstr "Plica configurationis {} creari non potest: {}!"
+
+msgid "Starting measurement ${:x} on {} socket {} ..."
+msgstr "Incipitur mensura ${:x} in receptaculo {} {} ..."
+
+msgid "ERROR: Failed to finish vector file <{}>: {}!"
+msgstr "ERROR: Absolutio plicae vectorum <{}> defecit: {}!"
+
+msgid "Stopping measurement on {} socket {} ..."
+msgstr "Sistitur mensura in receptaculo {} {} ..."
+
+msgid "Downloading vector results [{}] from {} socket {}"
+msgstr "Depromuntur eventus vectoriales [{}] ex receptaculo {} {}"
+
+msgid "Downloading scalar results [{}] from {} socket {}"
+msgstr "Depromuntur eventus scalares [{}] ex receptaculo {} {}"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_ACKNOWLEDGE on {} socket {} from {}!"
+msgstr "Tempus exspiravit ({} ms) exspectando NETPERFMETER_ACKNOWLEDGE in receptaculo {} {} ab {}!"
+
+msgid "Received message type ${:02x} instead of NETPERFMETER_ACKNOWLEDGE on {} socket {}!"
+msgstr "Genus nuntii ${:02x} loco NETPERFMETER_ACKNOWLEDGE in receptaculo {} {} acceptum est!"
+
+msgid "Received NETPERFMETER_ACKNOWLEDGE for wrong measurement/flow/stream on {} socket {}!"
+msgstr "Nuntius NETPERFMETER_ACKNOWLEDGE pro mensura/fluxu/rivo erroneo in receptaculo {} {} acceptus est!"
+
+msgid "Uploading results on {} socket {} ..."
+msgstr "Mittuntur eventus in receptaculo {} {} ..."
+
+msgid "Unable to read results from {}: {}!"
+msgstr "Eventus ex {} legi non possunt: {}!"
+
+msgid "Timeout ({} ms) uploading results on {} socket {} to {}!"
+msgstr "Tempus exspiravit ({} ms) mittendo eventus in receptaculo {} {} ad {}!"
+
+msgid "Unable to upload results on {} socket {}: {}!"
+msgstr "Eventus in receptaculo {} {} mitti non possunt: {}!"
+
+msgid "Received malformed NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "Nuntius moderationis NETPERFMETER_ADD_FLOW deformis in receptaculo {} {} ab {} acceptus est!"
+
+msgid "Too few start/stop entries in NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "Nimis pauca elementa initii/finis in nuntio moderationis NETPERFMETER_ADD_FLOW in receptaculo {} {} ab {}!"
+
+msgid "NETPERFMETER_ADD_FLOW tried to add already-existing flow on {} socket {}!"
+msgstr "NETPERFMETER_ADD_FLOW fluxum iam exstantem in receptaculo {} {} addere conatus est!"
+
+msgid "Received malformed NETPERFMETER_REMOVE_FLOW control message on {} socket {} from {}!"
+msgstr "Nuntius moderationis NETPERFMETER_REMOVE_FLOW deformis in receptaculo {} {} ab {} acceptus est!"
+
+msgid "NETPERFMETER_REMOVE_FLOW tried to remove non-existent flow on {} socket {}!"
+msgstr "NETPERFMETER_REMOVE_FLOW fluxum non exstantem in receptaculo {} {} removere conatus est!"
+
+msgid "NETPERFMETER_REMOVE_FLOW received while measurement is still running on {} socket {} from {}!"
+msgstr "NETPERFMETER_REMOVE_FLOW acceptus est dum mensura adhuc currit in receptaculo {} {} ab {}!"
+
+msgid "Received malformed NETPERFMETER_START control message on {} socket {} from {}!"
+msgstr "Nuntius moderationis NETPERFMETER_START deformis in receptaculo {} {} ab {} acceptus est!"
+
+msgid "Received malformed NETPERFMETER_STOP control message on {} socket {} from {}!"
+msgstr "Nuntius moderationis NETPERFMETER_STOP deformis in receptaculo {} {} ab {} acceptus est!"
+
+msgid "Stopping measurement ${:x} on {} socket {} ..."
+msgstr "Sistitur mensura ${:x} in receptaculo {} {} ..."
+
+msgid "ERROR: Failed to finish measurement output files: {}!"
+msgstr "ERROR: Absolutio plicarum exeuntium mensurae defecit: {}!"
+
+msgid "Control connection is broken on {} socket {} from {}!"
+msgstr "Conexio moderationis rupta est in receptaculo {} {} ab {}!"
+
+msgid "Truncated or unrecognised control message on {} socket {} from {}!"
+msgstr "Nuntius moderationis truncatus aut ignotus in receptaculo {} {} ab {}!"
+
+msgid "End of input on {} control socket {} from {}."
+msgstr "Finis datorum in receptaculo moderationis {} {} ab {}."
+
+msgid "Received malformed control message on {} socket {} from {}: expected length {}, but received length {}!"
+msgstr "Nuntius moderationis deformis in receptaculo {} {} ab {} acceptus est: longitudo exspectata {}, sed longitudo accepta {}!"
+
+msgid "Received invalid control message of type ${:02x} on {} socket {} from {}!"
+msgstr "Nuntius moderationis irritus generis ${:02x} in receptaculo {} {} ab {} acceptus est!"
+
+msgid "NETPERFMETER_IDENTIFY_FLOW message for unknown flow on {} socket {} from {}!"
+msgstr "Nuntius NETPERFMETER_IDENTIFY_FLOW pro fluxu ignoto in receptaculo {} {} ab {}!"
+
+msgid "Unable to open /proc/stat!"
+msgstr "/proc/stat aperiri non potest!"
+
+msgid "mach_host_self() failed!"
+msgstr "mach_host_self() defecit!"
+
+msgid "host_info() failed with error code {}!"
+msgstr "host_info() cum codice erroris {} defecit!"
+
+msgid "Unable to read from /proc/stat!"
+msgstr "Ex /proc/stat legi non potest!"
+
+msgid "Bad input format in /proc/stat!"
+msgstr "Forma datorum vitiosa in /proc/stat!"
+
+msgid "Unable to obtain kern.cp_times!"
+msgstr "kern.cp_times obtineri non potest!"
+
+msgid "Unable to obtain per-core KERN_CPTIME2 for core {}!"
+msgstr "KERN_CPTIME2 pro nucleo {} obtineri non potest!"
+
+msgid "Unable to open kstat!"
+msgstr "kstat aperiri non potest!"
+
+msgid "host_processor_info() failed with error code {}!"
+msgstr "host_processor_info() cum codice erroris {} defecit!"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Duration"
+msgstr "Duratio"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "Bytes"
+msgstr "Octeti"
+
+msgid "{} B"
+msgstr "{} B"
+
+msgid "{} B/s"
+msgstr "{} B/s"
+
+msgid "Bits"
+msgstr "Biti"
+
+msgid "{} bit"
+msgstr "{} bit"
+
+msgid "{} bit/s"
+msgstr "{} bit/s"
+
+msgid "Packets"
+msgstr "Fasciculi"
+
+msgid "{} packets"
+msgstr "{} fasciculi"
+
+msgid "{} packets/s"
+msgstr "{} fasciculi/s"
+
+msgid "Frames"
+msgstr "Quadra"
+
+msgid "{} frames"
+msgstr "{} quadra"
+
+msgid "{} frames/s"
+msgstr "{} quadra/s"
+
+msgid "{} -> {}"
+msgstr "{} -> {}"
+
+msgid "Transmission:"
+msgstr "Transmissio:"
+
+msgid "Reception:"
+msgstr "Receptio:"
+
+msgid "Loss:"
+msgstr "Iactura:"
+
+msgid "+ {} Flow (Flow #{} \"{}\" of Measurement ${:x}):"
+msgstr "+ Fluxus {} (Fluxus #{} \"{}\" mensurae ${:x}):"
+
+msgid "+ {} Flow (of Measurement ${:x}):"
+msgstr "+ Fluxus {} (mensurae ${:x}):"
+
+msgid "Stream #{} (Flow ID #{} \"{}\" of Measurement ${:x}):"
+msgstr "Rivus #{} (ID fluxus #{} \"{}\" mensurae ${:x}):"
+
+msgid "Unable to configure send timeout (SO_SNDTIMEO option) on SCTP socket {}: {}!"
+msgstr "Mora maxima missionis (optio SO_SNDTIMEO) in receptaculo SCTP {} configurari non potest: {}!"
+
+msgid "Schedule is more than 10s behind clock time! Check on/off parameters!"
+msgstr "Ordo temporum plus quam 10 s post horologium tardatur! Inspice parametra activi/inactivi (on/off)!"
+
+msgid "Unable to determine address family of {} socket {}: {}!"
+msgstr "Familia inscriptionum receptaculi {} {} determinari non potest: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on {} socket {}: {}!"
+msgstr "Classis commeatus 0x{:02x} (optio IPV6_TCLASS) in receptaculo {} {} configurari non potest: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on {} socket {}: {}!"
+msgstr "Classis commeatus 0x{:02x} (optio IP_TOS) in receptaculo {} {} configurari non potest: {}!"
+
+msgid "IP_TOS socket option is not supported on this platform!"
+msgstr "Optio receptaculi IP_TOS in hoc systemate non sustinetur!"
+
+msgid "IPV6_TCLASS socket option is not supported on this platform!"
+msgstr "Optio receptaculi IPV6_TCLASS in hoc systemate non sustinetur!"
+
+msgid "Unable to configure IPv4 Traffic Class 0x{:02x} (IP_TOS option) on dual-stack {} socket {}: {}!"
+msgstr "Classis commeatus IPv4 0x{:02x} (optio IP_TOS) in receptaculo duplicis struis {} {} configurari non potest: {}!"
+
+msgid "IPv6 Flow Label ignored on non-IPv6 {} socket {}!"
+msgstr "Titulus fluxus IPv6 in receptaculo non-IPv6 {} {} neglectus est!"
+
+msgid "IPv6 Flow Label ignored for IPv4 peer on {} socket {}!"
+msgstr "Titulus fluxus IPv6 pro pari IPv4 in receptaculo {} {} neglectus est!"
+
+msgid "Unable to enable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "IPV6_AUTOFLOWLABEL in receptaculo {} {} activari non potest: {}!"
+
+msgid "IPV6_AUTOFLOWLABEL is not supported on this platform!"
+msgstr "IPV6_AUTOFLOWLABEL in hoc systemate non sustinetur!"
+
+msgid "Unable to enable IPv6 Flow Label reflection on {} socket {}: {}!"
+msgstr "Reflexio tituli fluxus IPv6 in receptaculo {} {} activari non potest: {}!"
+
+msgid "IPv6 Flow Label reflection is not supported on this platform!"
+msgstr "Reflexio tituli fluxus IPv6 in hoc systemate non sustinetur!"
+
+msgid "Unable to disable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "IPV6_AUTOFLOWLABEL in receptaculo {} {} inactivari non potest: {}!"
+
+msgid "Custom IPv6 Flow Label 0x{:05x} cannot be applied to accepted {} socket {} on this OS!"
+msgstr "Titulus fluxus IPv6 proprius 0x{:05x} receptaculo accepto {} {} in hoc systemate adhiberi non potest!"
+
+msgid "Unable to enable IPV6_FLOWINFO_SEND on {} socket {}: {}!"
+msgstr "IPV6_FLOWINFO_SEND in receptaculo {} {} activari non potest: {}!"
+
+msgid "Unable to acquire IPv6 Flow Label 0x{:05x} (IPV6_FLOWLABEL_MGR) on {} socket {}: {}!"
+msgstr "Titulus fluxus IPv6 0x{:05x} (IPV6_FLOWLABEL_MGR) in receptaculo {} {} adquiri non potest: {}!"
+
+msgid "IPv6 Flow Label configuration is not supported on this platform ({} socket {})!"
+msgstr "Configuratio tituli fluxus IPv6 in hoc systemate non sustinetur (receptaculum {} {})!"
+
+msgid "Unable to disable SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "SO_KEEPALIVE in receptaculo {} {} inactivari non potest: {}!"
+
+msgid "Unable to set SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "SO_KEEPALIVE in receptaculo {} {} statui non potest: {}!"
+
+msgid "TCP keep-alive uses whole seconds; rounding {} ms on {} socket {}!"
+msgstr "Conservatio conexionis TCP secundis integris utitur; {} ms in receptaculo {} {} rotundatur!"
+
+msgid "Unable to set TCP_KEEPIDLE on {} socket {}: {}!"
+msgstr "TCP_KEEPIDLE in receptaculo {} {} statui non potest: {}!"
+
+msgid "Unable to set TCP_KEEPALIVE on {} socket {}: {}!"
+msgstr "TCP_KEEPALIVE in receptaculo {} {} statui non potest: {}!"
+
+msgid "TCP_KEEPIDLE option is not supported on this platform ({} socket {}); using system default."
+msgstr "Optio TCP_KEEPIDLE in hoc systemate non sustinetur (receptaculum {} {}); valor praestitutus systematis usurpatur."
+
+msgid "Unable to set TCP_KEEPINTVL on {} socket {}: {}!"
+msgstr "TCP_KEEPINTVL in receptaculo {} {} statui non potest: {}!"
+
+msgid "TCP_KEEPINTVL option is not supported on this platform ({} socket {}); using system default."
+msgstr "Optio TCP_KEEPINTVL in hoc systemate non sustinetur (receptaculum {} {}); valor praestitutus systematis usurpatur."
+
+msgid "TCP_KEEPIDLE/TCP_KEEPINTVL options are not supported on this platform ({} socket {}); using system defaults."
+msgstr "Optiones TCP_KEEPIDLE/TCP_KEEPINTVL in hoc systemate non sustinentur (receptaculum {} {}); valores praestituti systematis usurpantur."
+
+msgid "Unable to set TCP_KEEPCNT on {} socket {}: {}!"
+msgstr "TCP_KEEPCNT in receptaculo {} {} statui non potest: {}!"
+
+msgid "TCP_KEEPCNT option is not supported on this platform ({} socket {}); using system default."
+msgstr "Optio TCP_KEEPCNT in hoc systemate non sustinetur (receptaculum {} {}); valor praestitutus systematis usurpatur."
+
+msgid "Unable to configure heartbeats (SCTP_PEER_ADDR_PARAMS option) on SCTP socket {}: {}!"
+msgstr "Pulsus (optio SCTP_PEER_ADDR_PARAMS) in receptaculo SCTP {} configurari non possunt: {}!"
+
+msgid "Unable to configure retransmissions (SCTP_ASSOCINFO option) on SCTP socket {}: {}!"
+msgstr "Remissiones (optio SCTP_ASSOCINFO) in receptaculo SCTP {} configurari non possunt: {}!"
+
+msgid "Unable to configure Nagle algorithm (TCP_NODELAY option) on {} socket {}: {}!"
+msgstr "Algorithmus Nagle (optio TCP_NODELAY) in receptaculo {} {} configurari non potest: {}!"
+
+msgid "Unable to configure congestion control {} (TCP_CONGESTION option) on {} socket {}: {}!"
+msgstr "Moderatio congestionis {} (optio TCP_CONGESTION) in receptaculo {} {} configurari non potest: {}!"
+
+msgid "Congestion control configuration to {} is not supported by {} socket {}!"
+msgstr "Configuratio moderationis congestionis ad {} a receptaculo {} {} non sustinetur!"
+
+msgid "hbassocmaxrtx is not applicable to {} socket {}!"
+msgstr "hbassocmaxrtx receptaculo {} {} adhiberi non potest!"
+
+msgid "Unable to configure Nagle algorithm (SCTP_NODELAY option) on SCTP socket {}: {}!"
+msgstr "Algorithmus Nagle (optio SCTP_NODELAY) in receptaculo SCTP {} configurari non potest: {}!"
+
+msgid "Unable to configure CMT usage (SCTP_CMT_ON_OFF option) on SCTP socket {}: {}!"
+msgstr "Usus CMT (optio SCTP_CMT_ON_OFF) in receptaculo SCTP {} configurari non potest: {}!"
+
+msgid "CMT usage on SCTP socket {} configured, but not supported by this system!"
+msgstr "Usus CMT in receptaculo SCTP {} configuratus est, sed ab hoc systemate non sustinetur!"
+
+msgid "Unable to configure CCID {} (DCCP_SOCKOPT_CCID option) on DCCP socket {}: {}!"
+msgstr "CCID {} (optio DCCP_SOCKOPT_CCID) in receptaculo DCCP {} configurari non potest: {}!"
+
+msgid "Unable to configure DCCP service code {} (DCCP_SOCKOPT_SERVICE option) on DCCP socket {}: {}!"
+msgstr "Codex ministerii DCCP {} (optio DCCP_SOCKOPT_SERVICE) in receptaculo DCCP {} configurari non potest: {}!"
+
+msgid "Unable to configure DCCP TX queue length {} (DCCP_SOCKOPT_QPOLICY_TXQLEN option) on DCCP socket {}: {}!"
+msgstr "Longitudo ordinis missionis DCCP {} (optio DCCP_SOCKOPT_QPOLICY_TXQLEN) in receptaculo DCCP {} configurari non potest: {}!"
+
+msgid "Unable to obtain configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "Configuratio (optio QUIC_SOCKOPT_CONFIG) in receptaculo QUIC {} obtineri non potest: {}!"
+
+msgid "Invalid congestion control {} for QUIC requested on QUIC socket {}!"
+msgstr "Moderatio congestionis irrita {} pro QUIC in receptaculo QUIC {} petita est!"
+
+msgid "QUIC keep-alive minimum probe interval is 5000 ms; clamping {} ms on QUIC socket {}!"
+msgstr "Intervallum minimum explorationis keep-alive QUIC est 5000 ms; {} ms in receptaculo QUIC {} coercetur!"
+
+msgid "Unable to set configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "Configuratio (optio QUIC_SOCKOPT_CONFIG) in receptaculo QUIC {} statui non potest: {}!"
+
+msgid "Unable to configure QUIC idle timeout on QUIC socket {}: {}!"
+msgstr "Mora maxima otii QUIC in receptaculo QUIC {} configurari non potest: {}!"
+
+msgid "Heartbeat/keep-alive options are not supported for {} socket {}!"
+msgstr "Optiones pulsuum/conservationis conexionis pro receptaculo {} {} non sustinentur!"
+
+msgid "FlowManager:"
+msgstr "Moderator fluxuum:"
+
+msgid "ERROR: Failed to prepare output files for measurement ${:x}: {}!"
+msgstr "ERROR: Praeparatio plicarum exeuntium pro mensura ${:x} defecit: {}!"
+
+msgid "ERROR: Failed to prepare measurement ${:x}: {}!"
+msgstr "ERROR: Praeparatio mensurae ${:x} defecit: {}!"
+
+msgid "Prepared measurement ${:x} on {} socket {}:"
+msgstr "Praeparata est mensura ${:x} in receptaculo {} {}:"
+
+msgid "Stopped measurement ${:x} on {} socket {}"
+msgstr "Stetit mensura ${:x} in receptaculo {} {}"
+
+msgid "Measurements:"
+msgstr "Mensurae:"
+
+msgid "Closing disconnected {} socket {} from {}!"
+msgstr "Clauditur receptaculum seiunctum {} {} ab {}!"
+
+msgid "Shutdown of still unidentified incoming connection on {} socket {} from {}!"
+msgstr "Clausura conexionis intrantis adhuc incogniti fluxus in receptaculo {} {} ab {}!"
+
+msgid "Unable to configure send buffer size {} (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "Magnitudo memoriae intermediae missionis {} (optio SO_SNDBUF) in receptaculo {} {} configurari non potest: {}!"
+
+msgid "Unable to obtain send buffer size (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "Magnitudo memoriae intermediae missionis (optio SO_SNDBUF) in receptaculo {} {} obtineri non potest: {}!"
+
+msgid "Actual send buffer size {} < configured send buffer size {} on {} socket {}!"
+msgstr "Magnitudo vera memoriae intermediae missionis {} < magnitudo configurata {} in receptaculo {} {}!"
+
+msgid "Unable to configure receive buffer size {} (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "Magnitudo memoriae intermediae acceptionis {} (optio SO_RCVBUF) in receptaculo {} {} configurari non potest: {}!"
+
+msgid "Unable to obtain receive buffer size (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "Magnitudo memoriae intermediae acceptionis (optio SO_RCVBUF) in receptaculo {} {} obtineri non potest: {}!"
+
+msgid "Actual receive buffer size {} < configured receive buffer size {} on {} socket {}!"
+msgstr "Magnitudo vera memoriae intermediae acceptionis {} < magnitudo configurata {} in receptaculo {} {}!"
+
+msgid "Unable to configure socket reuse (SO_REUSEADDR option) on {} socket {}: {}!"
+msgstr "Iteratus usus receptaculi (optio SO_REUSEADDR) in receptaculo {} {} configurari non potest: {}!"
+
+msgid "{:1.6f} (constant)"
+msgstr "{:1.6f} (constans)"
+
+msgid "mean={:1.6f} (neg. exp.)"
+msgstr "media={:1.6f} (exp. neg.)"
+
+msgid "interval=[{:1.6f}, {:1.6f}) (uniform)"
+msgstr "intervallum=[{:1.6f}, {:1.6f}) (uniformis)"
+
+msgid "location={:1.6f}, shape={:1.6f} (pareto)"
+msgstr "locus={:1.6f}, forma={:1.6f} (Pareto)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (normal)"
+msgstr "media={:1.6f}, dev. std.={:1.6f} (normalis)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (truncated normal)"
+msgstr "media={:1.6f}, dev. std.={:1.6f} (normalis truncata)"
+
+msgid "unknown?!"
+msgstr "ignotum?!"
+
+msgid "Receive Buffer Size"
+msgstr "Memoria intermedia acceptionis"
+
+msgid "Send Buffer Size"
+msgstr "Memoria intermedia missionis"
+
+msgid "Max. Message Size"
+msgstr "Magnitudo max. nuntii"
+
+msgid "Defragment Timeout"
+msgstr "Mora maxima recompositionis"
+
+msgid "{} ms"
+msgstr "{} ms"
+
+msgid "Outbound Frame Rate"
+msgstr "Crebritas quadrorum exeuntium"
+
+msgid "Outbound Frame Size"
+msgstr "Magnitudo quadri exeuntis"
+
+msgid "Inbound Frame Rate"
+msgstr "Crebritas quadrorum intrantium"
+
+msgid "Inbound Frame Size"
+msgstr "Magnitudo quadri intrantis"
+
+msgid "Ordered Mode"
+msgstr "Modus ordinatus"
+
+msgid "{:1.3f}%"
+msgstr "{:1.3f}%"
+
+msgid "Reliable Mode"
+msgstr "Modus certus"
+
+msgid "unlimited"
+msgstr "infinitum"
+
+msgid "{} trials"
+msgstr "{} conatus"
+
+msgid "Retransmissions"
+msgstr "Remissiones"
+
+msgid "On/Off"
+msgstr "Activum/Inactivum"
+
+msgid "🟢on"
+msgstr "🟢activum"
+
+msgid "🔴off"
+msgstr "🔴inactivum"
+
+msgid "Repeat On/Off"
+msgstr "Iterare activum/inactivum"
+
+msgid "yes"
+msgstr "ita"
+
+msgid "no"
+msgstr "non"
+
+msgid "Error on Abort"
+msgstr "Error in abortu"
+
+msgid "No Delay"
+msgstr "Sine mora (No Delay)"
+
+msgid "Congestion Control"
+msgstr "Moderatio congestionis"
+
+msgid "(off)"
+msgstr "(inactivum)"
+
+msgid "CMT"
+msgstr "CMT"
+
+msgid "#{}"
+msgstr "#{}"
+
+msgid "#{} {}"
+msgstr "#{} {}"
+
+msgid "CCID"
+msgstr "CCID"
+
+msgid "Traffic Class"
+msgstr "Classis commeatus"
+
+msgid "Flow Label"
+msgstr "Titulus fluxus"
+
+msgid "default"
+msgstr "praestitutum"
+
+msgid "disabled"
+msgstr "inactivatum"
+
+msgid "Heartbeats"
+msgstr "Pulsus"
+
+msgid "{} per path / {} per association / {}"
+msgstr "{} per viam / {} per consociationem / {}"
+
+msgid "Logging started, log level is {}."
+msgstr "Perscriptio actorum coepta est, gradus actorum est {}."
+
+msgid "Logging finished."
+msgstr "Perscriptio actorum finita est."
+
+msgid "FATAL ERROR - ABORTING!"
+msgstr "ERROR FATALIS - ABORTATUR!"
+
+msgid "Message size < TLV size in message on {} socket {} from {}!"
+msgstr "Magnitudo nuntii < magnitudo TLV in nuntio in receptaculo {} {} ab {}!"
+
+msgid "Message too large to fit buffer for message on {} socket {} from {}!"
+msgstr "Nuntius maior est quam memoria intermedia in receptaculo {} {} ab {}!"
+
+msgid "Buffer size is too small (buffer {}, message {}) for message on {} socket {} from {}!"
+msgstr "Magnitudo memoriae intermediae nimis parva est (memoria {}, nuntius {}) pro nuntio in receptaculo {} {} ab {}!"
+
+msgid "{} socket {} should be new, but MessageReader already has a state!"
+msgstr "Receptaculum {} {} novum esse debuit, sed MessageReader iam statum habet!"
+
+msgid "SCTP message end before TLV message end (read {}, expected {}) for message on {} socket {} from {}!"
+msgstr "Finis nuntii SCTP ante finem nuntii TLV (lecti {}, exspectati {}) pro nuntio in receptaculo {} {} ab {}!"
+
+msgid "TLV message end does not match SCTP message end in message on {} socket {} from {}!"
+msgstr "Finis nuntii TLV cum fine nuntii SCTP non congruit in nuntio in receptaculo {} {} ab {}!"
+
+msgid "Invalid socket {}!"
+msgstr "Receptaculum irritum {}!"
+
+msgid "Usage:"
+msgstr "Usus:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "Ad plura cognoscenda, vide paginam manualem de {0}, lege documenta apud {1}, inspice codicem fontis apud {2}, aut consule LLM dilectum tuum."
+
+msgid "ERROR: Unable to read {} file \"{}\": {}!"
+msgstr "ERROR: Plica {} \"{}\" legi non potest: {}!"
+
+msgid "ERROR: Unable to stat {} file \"{}\": {}!"
+msgstr "ERROR: Status (stat) plicae {} \"{}\" obtineri non potest: {}!"
+
+msgid "ERROR: Invalid {} file \"{}\": {}!"
+msgstr "ERROR: Plica {} irrita \"{}\": {}!"
+
+msgid "ERROR: SCTP support is not compiled in!"
+msgstr "ERROR: Auxilium SCTP in compilatione inclusum non est!"
+
+msgid "ERROR: MPTCP support is not compiled in!"
+msgstr "ERROR: Auxilium MPTCP in compilatione inclusum non est!"
+
+msgid "ERROR: QUIC support is not compiled in!"
+msgstr "ERROR: Auxilium QUIC in compilatione inclusum non est!"
+
+msgid "ERROR: Bad address {} for local data endpoint! Use format <address:port>."
+msgstr "ERROR: Inscriptio vitiosa {} pro termino locali datorum! Utere forma <inscriptio:portus>."
+
+msgid "ERROR: Bad address {} for local control endpoint! Use format <address:port>."
+msgstr "ERROR: Inscriptio vitiosa {} pro termino locali moderationis! Utere forma <inscriptio:portus>."
+
+msgid "ERROR: Invalid flow count {}!"
+msgstr "ERROR: Numerus fluxuum irritus {}!"
+
+msgid "ERROR: DCCP support is not compiled in!"
+msgstr "ERROR: Auxilium DCCP in compilatione inclusum non est!"
+
+msgid "ERROR: Unable to initialise log file {}!"
+msgstr "ERROR: Plica actorum {} initiari non potest!"
+
+msgid "ERROR: Invalid Traffic Class \"{}\" for --control-tc!"
+msgstr "ERROR: Classis commeatus irrita \"{}\" pro --control-tc!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in --control-tc \"{}\" (using 0x{:02x})!"
+msgstr "MONITUM: Inferiores 2 biti ECN in --control-tc \"{}\" deleti sunt (usurpatur 0x{:02x})!"
+
+msgid "ERROR: Invalid IPv6 Flow Label \"{}\" for --control-fl!"
+msgstr "ERROR: Titulus fluxus IPv6 irritus \"{}\" pro --control-fl!"
+
+msgid "ERROR: At least one control channel protocol must be enabled!"
+msgstr "ERROR: Saltem unum protocollum canalis moderationis activum esse debet!"
+
+msgid "ERROR: Both --tls-cert and --tls-key must be specified together!"
+msgstr "ERROR: Et --tls-cert et --tls-key simul specificari debent!"
+
+msgid "(any)"
+msgstr "(quaelibet)"
+
+msgid "Global Parameters:"
+msgstr "Parametra universalia:"
+
+msgid "until manual stop"
+msgstr "usque ad finem manualem"
+
+msgid "Runtime"
+msgstr "Tempus cursus"
+
+msgid "Minimum Logging Level"
+msgstr "Gradus minimus actorum"
+
+msgid "Active Node Name"
+msgstr "Nomen nodi activi"
+
+msgid "Passive Node Name"
+msgstr "Nomen nodi passivi"
+
+msgid "Local Data Address(es)"
+msgstr "Inscriptiones datorum locales"
+
+msgid "Local Control Address(es)"
+msgstr "Inscriptiones moderationis locales"
+
+msgid "Control Traffic Class"
+msgstr "Classis commeatus moderationis"
+
+msgid "Control Flow Label"
+msgstr "Titulus fluxus moderationis"
+
+msgid "Control Heartbeats"
+msgstr "Pulsus moderationis"
+
+msgid "ERROR: Invalid parameters {}!"
+msgstr "ERROR: Parametra irrita {}!"
+
+msgid "ERROR: Bad probability for \"ordered\" option in {}!"
+msgstr "ERROR: Probabilitas vitiosa pro optione \"ordered\" in {}!"
+
+msgid "ERROR: Bad probability for \"unordered\" option in {}!"
+msgstr "ERROR: Probabilitas vitiosa pro optione \"unordered\" in {}!"
+
+msgid "ERROR: Bad probability for \"reliable\" option in {}!"
+msgstr "ERROR: Probabilitas vitiosa pro optione \"reliable\" in {}!"
+
+msgid "ERROR: Bad probability for \"unreliable\" option in {}!"
+msgstr "ERROR: Probabilitas vitiosa pro optione \"unreliable\" in {}!"
+
+msgid "ERROR: Invalid \"cmt\" setting: {}!"
+msgstr "ERROR: Configuratio \"cmt\" irrita: {}!"
+
+msgid "ERROR: Invalid \"ccid\" setting: {}!"
+msgstr "ERROR: Configuratio \"ccid\" irrita: {}!"
+
+msgid "ERROR: Invalid \"error_on_abort\" setting: {}!"
+msgstr "ERROR: Configuratio \"error_on_abort\" irrita: {}!"
+
+msgid "ERROR: Repeated on/off traffic needs even number of events!"
+msgstr "ERROR: Commeatus activus/inactivus iteratus parem numerum eventorum requirit!"
+
+msgid "ERROR: Repeated on/off traffic needs relative times!"
+msgstr "ERROR: Commeatus activus/inactivus iteratus tempora relativa requirit!"
+
+msgid "ERROR: Invalid \"nodelay\" setting: {}!"
+msgstr "ERROR: Configuratio \"nodelay\" irrita: {}!"
+
+msgid "ERROR: Invalid \"debug\" setting: {}!"
+msgstr "ERROR: Configuratio \"debug\" irrita: {}!"
+
+msgid "ERROR: Invalid \"cc\" setting: {} - name too long!"
+msgstr "ERROR: Configuratio \"cc\" irrita: {} - nomen nimis longum!"
+
+msgid "ERROR: Invalid \"tc\" setting: {}!"
+msgstr "ERROR: Configuratio \"tc\" irrita: {}!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in \"tc={}\" (using 0x{:02x})!"
+msgstr "MONITUM: Inferiores 2 biti ECN in \"tc={}\" deleti sunt (usurpatur 0x{:02x})!"
+
+msgid "ERROR: Invalid \"fl\" setting: {}!"
+msgstr "ERROR: Configuratio \"fl\" irrita: {}!"
+
+msgid "ERROR: Invalid option \"{}\"!"
+msgstr "ERROR: Optio irrita \"{}\"!"
+
+msgid "Flow {}"
+msgstr "Fluxus {}"
+
+msgid "ERROR: Invalid \"cmt\" setting ({}) for MPTCP!"
+msgstr "ERROR: Configuratio \"cmt\" ({}) irrita pro MPTCP!"
+
+msgid "ERROR: Different Traffic Class settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "ERROR: Configurationes classis commeatus diversae ({} contra {}) in fluxibus idem receptaculum {} communicantibus!"
+
+msgid "ERROR: Different Flow Label settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "ERROR: Configurationes tituli fluxus diversae ({} contra {}) in fluxibus idem receptaculum {} communicantibus!"
+
+msgid "ERROR: Different heartbeat/keep-alive settings on flows sharing the same {} socket!"
+msgstr "ERROR: Configurationes pulsuum/conservationis conexionis diversae in fluxibus idem receptaculum {} communicantibus!"
+
+msgid "ERROR: Flow ID {} is used twice. Ensure correct id=<ID> parameters!"
+msgstr "ERROR: ID fluxus {} bis usurpatur. Cura ut parametra id=<ID> recta sint!"
+
+msgid "Flow #{}: connecting {} socket to "
+msgstr "Fluxus #{}: conectitur receptaculum {} ad "
+
+msgid " from "
+msgstr " ab "
+
+msgid "Flow #{}: connected {} socket {}"
+msgstr "Fluxus #{}: conexum est receptaculum {} {}"
+
+msgid "ERROR: Unable to create {} socket - {}!"
+msgstr "ERROR: Receptaculum {} creari non potest - {}!"
+
+msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
+msgstr "PR-SCTP (optio SCTP_PRSCTP) in receptaculo SCTP {} activari non potest: {}!"
+
+msgid "ERROR: Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "ERROR: Parametra INIT (optio SCTP_INITMSG) in receptaculo SCTP {} configurari non possunt: {}!"
+
+msgid "ERROR: Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "ERROR: Eventa (optio SCTP_EVENTS) in receptaculo SCTP {} configurari non possunt: {}!"
+
+msgid "ERROR: Unable to connect {} socket {}: {}!"
+msgstr "ERROR: Receptaculum {} {} conecti non potest: {}!"
+
+msgid "Unable to set TCP_NODELAY on {} control socket {}: {}!"
+msgstr "TCP_NODELAY in receptaculo moderationis {} {} statui non potest: {}!"
+
+msgid "Accept on SCTP control socket {} -> new SCTP control connection {} from {}"
+msgstr "Acceptio in receptaculo moderationis SCTP {} -> nova conexio moderationis SCTP {} ab {}"
+
+msgid "Unable to configure default send parameters (SCTP_DEFAULT_SEND_PARAM option) on SCTP control socket {}: {}!"
+msgstr "Parametra missionis praestituta (optio SCTP_DEFAULT_SEND_PARAM) in receptaculo moderationis SCTP {} configurari non possunt: {}!"
+
+msgid "Accept on SCTP control socket {} failed: {}!"
+msgstr "Acceptio in receptaculo moderationis SCTP {} defecit: {}!"
+
+msgid "Accept on {} control socket {} -> new {} control connection {} from {}"
+msgstr "Acceptio in receptaculo moderationis {} {} -> nova conexio moderationis {} {} ab {}"
+
+msgid "Accept on {} control socket {} failed: {}!"
+msgstr "Acceptio in receptaculo moderationis {} {} defecit: {}!"
+
+msgid "Accept on TCP6 control socket {} -> new TCP6 control connection {} from {}"
+msgstr "Acceptio in receptaculo moderationis TCP6 {} -> nova conexio moderationis TCP6 {} ab {}"
+
+msgid "Accept on TCP6 control socket {} failed: {}!"
+msgstr "Acceptio in receptaculo moderationis TCP6 {} defecit: {}!"
+
+msgid "Accept on QUIC control socket {} -> new QUIC control connection {} from {}"
+msgstr "Acceptio in receptaculo moderationis QUIC {} -> nova conexio moderationis QUIC {} ab {}"
+
+msgid "QUIC handshake failed on incoming QUIC control socket {} from {}!"
+msgstr "Colloquium initiale QUIC in receptaculo moderationis QUIC intrante {} ab {} defecit!"
+
+msgid "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+msgstr "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+
+msgid "Accept on QUIC control socket {} failed: {}!"
+msgstr "Acceptio in receptaculo moderationis QUIC {} defecit: {}!"
+
+msgid "Accept on TCP data socket {} -> new TCP data connection {} from {}"
+msgstr "Acceptio in receptaculo datorum TCP {} -> nova conexio datorum TCP {} ab {}"
+
+msgid "Accept on TCP6 data socket {} -> new TCP6 data connection {} from {}"
+msgstr "Acceptio in receptaculo datorum TCP6 {} -> nova conexio datorum TCP6 {} ab {}"
+
+msgid "Accept on MPTCP data socket {} -> new MPTCP data connection {} from {}"
+msgstr "Acceptio in receptaculo datorum MPTCP {} -> nova conexio datorum MPTCP {} ab {}"
+
+msgid "Accept on SCTP data socket {} -> new SCTP data connection {} from {}"
+msgstr "Acceptio in receptaculo datorum SCTP {} -> nova conexio datorum SCTP {} ab {}"
+
+msgid "Accept on DCCP data socket {} -> new DCCP data connection {} from {}"
+msgstr "Acceptio in receptaculo datorum DCCP {} -> nova conexio datorum DCCP {} ab {}"
+
+msgid "Accept on QUIC data socket {} -> new QUIC data connection {} from {}"
+msgstr "Acceptio in receptaculo datorum QUIC {} -> nova conexio datorum QUIC {} ab {}"
+
+msgid "QUIC handshake failed on incoming QUIC data socket {} from {}!"
+msgstr "Colloquium initiale QUIC in receptaculo datorum QUIC intrante {} ab {} defecit!"
+
+msgid "WARNING: This machine seems to have an interface with address 172.17.0.1! This is typically used by Docker setups. If you connect from another machine having the same configuration, in an environment with only private addresses SCTP may try to use this address -> OOTB ABORT."
+msgstr "MONITUM: Haec machina interfaciem cum inscriptione 172.17.0.1 habere videtur! Haec plerumque ab apparatibus Docker usurpatur. Si ex alia machina eiusdem configurationis in ambitu solis inscriptionibus privatis utente conecteris, SCTP hanc inscriptionem usurpare conari potest -> OOTB ABORT."
+
+msgid "Unable to set SCTP_NODELAY on SCTP control socket {}: {}!"
+msgstr "SCTP_NODELAY in receptaculo moderationis SCTP {} statui non potest: {}!"
+
+msgid "Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "Eventa (optio SCTP_EVENTS) in receptaculo SCTP {} configurari non possunt: {}!"
+
+msgid "Unable to create and bind SCTP control socket on port {}: {}!"
+msgstr "Receptaculum moderationis SCTP in portu {} creari et alligari non potest: {}!"
+
+msgid "SCTP is not available => Try -y|--control-over-tcp for control over TCP!"
+msgstr "SCTP praesto non est => Experire -y|--control-over-tcp ad moderationem per TCP!"
+
+msgid "WARNING: SCTP is not available => no control connections via SCTP possible!"
+msgstr "MONITUM: SCTP praesto non est => nullae conexiones moderationis per SCTP fieri possunt!"
+
+msgid "SCTP can be disabled by -X|--no-control-over-sctp."
+msgstr "SCTP per -X|--no-control-over-sctp inactivari potest."
+
+msgid "Unable to create and bind {} control socket on port {}: {}!"
+msgstr "Receptaculum moderationis {} in portu {} creari et alligari non potest: {}!"
+
+msgid "Unable to create and bind TCP6 control socket on port {}: {}!"
+msgstr "Receptaculum moderationis TCP6 in portu {} creari et alligari non potest: {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC control socket {}: {}!"
+msgstr "QUIC ALPN (optio QUIC_SOCKOPT_ALPN) in receptaculo moderationis QUIC {} configurari non potest: {}!"
+
+msgid "Unable to enable listening on QUIC control socket {}: {}!"
+msgstr "Auscultatio in receptaculo moderationis QUIC {} activari non potest: {}!"
+
+msgid "Unable to create and bind QUIC control socket on port {}: {}!"
+msgstr "Receptaculum moderationis QUIC in portu {} creari et alligari non potest: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC control socket on port {}!"
+msgstr "QUIC praesto non est ({}); receptaculum moderationis QUIC in portu {} inactivatur!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC control socket on port {}!"
+msgstr "QUIC --tls-cert et --tls-key requirit; receptaculum moderationis QUIC in portu {} inactivatur!"
+
+msgid "No control channel socket is available!"
+msgstr "Nullum receptaculum canalis moderationis praesto est!"
+
+msgid "Unable to create and bind TCP socket on port {}: {}!"
+msgstr "Receptaculum TCP in portu {} creari et alligari non potest: {}!"
+
+msgid "Unable to configure buffer sizes on TCP socket {}: {}!"
+msgstr "Magnitudines memoriae intermediae in receptaculo TCP {} configurari non possunt: {}!"
+
+msgid "Unable to create and bind TCP6 socket on port {}: {}!"
+msgstr "Receptaculum TCP6 in portu {} creari et alligari non potest: {}!"
+
+msgid "Unable to configure buffer sizes on TCP6 socket {}: {}!"
+msgstr "Magnitudines memoriae intermediae in receptaculo TCP6 {} configurari non possunt: {}!"
+
+msgid "MPTCP is unavailable ({}); disabling MPTCP socket on port {}!"
+msgstr "MPTCP praesto non est ({}); receptaculum MPTCP in portu {} inactivatur!"
+
+msgid "Unable to configure buffer sizes on MPTCP socket {}: {}!"
+msgstr "Magnitudines memoriae intermediae in receptaculo MPTCP {} configurari non possunt: {}!"
+
+msgid "Unable to create and bind UDP socket on port {}: {}!"
+msgstr "Receptaculum UDP in portu {} creari et alligari non potest: {}!"
+
+msgid "Unable to create and bind UDP6 socket on port {}: {}!"
+msgstr "Receptaculum UDP6 in portu {} creari et alligari non potest: {}!"
+
+msgid "DCCP is unavailable ({}); disabling DCCP socket on port {}!"
+msgstr "DCCP praesto non est ({}); receptaculum DCCP in portu {} inactivatur!"
+
+msgid "Unable to configure buffer sizes on DCCP socket {}: {}!"
+msgstr "Magnitudines memoriae intermediae in receptaculo DCCP {} configurari non possunt: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC socket on port {}!"
+msgstr "QUIC praesto non est ({}); receptaculum QUIC in portu {} inactivatur!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC socket {}: {}!"
+msgstr "QUIC ALPN (optio QUIC_SOCKOPT_ALPN) in receptaculo QUIC {} configurari non potest: {}!"
+
+msgid "Unable to configure buffer sizes on QUIC socket {}: {}!"
+msgstr "Magnitudines memoriae intermediae in receptaculo QUIC {} configurari non possunt: {}!"
+
+msgid "Unable to enable listening on QUIC socket {}: {}!"
+msgstr "Auscultatio in receptaculo QUIC {} activari non potest: {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC socket on port {}!"
+msgstr "QUIC --tls-cert et --tls-key requirit; receptaculum QUIC in portu {} inactivatur!"
+
+msgid "Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "Parametra INIT (optio SCTP_INITMSG) in receptaculo SCTP {} configurari non possunt: {}!"
+
+msgid "Unable to configure buffer sizes on SCTP socket {}: {}!"
+msgstr "Magnitudines memoriae intermediae in receptaculo SCTP {} configurari non possunt: {}!"
+
+msgid "Unable to enable listening on SCTP socket {}: {}!"
+msgstr "Auscultatio in receptaculo SCTP {} activari non potest: {}!"
+
+msgid "Unable to create and bind SCTP socket on port {}: {}!"
+msgstr "Receptaculum SCTP in portu {} creari et alligari non potest: {}!"
+
+msgid ", and {} on port {}"
+msgstr ", atque {} in portu {}"
+
+msgid "Passive Mode: Waiting for incoming connections:"
+msgstr "Modus passivus: Conexiones intrantes exspectantur:"
+
+msgid "Control Channel"
+msgstr "Canalis moderationis"
+
+msgid "{} on port {}"
+msgstr "{} in portu {}"
+
+msgid "Data Channel"
+msgstr "Canalis datorum"
+
+msgid "{} on port {}{}"
+msgstr "{} in portu {}{}"
+
+msgid "ERROR: Invalid remote address {}!"
+msgstr "ERROR: Inscriptio remota irrita {}!"
+
+msgid "Active Mode:"
+msgstr "Modus activus:"
+
+msgid "Measurement ID"
+msgstr "ID mensurae"
+
+msgid "${:x}"
+msgstr "${:x}"
+
+msgid "Remote Address"
+msgstr "Inscriptio remota"
+
+msgid " - connecting via {} ..."
+msgstr " - conectitur per {} ..."
+
+msgid "Control Address"
+msgstr "Inscriptio moderationis"
+
+msgid "Unable to create and bind {} control socket: {}!"
+msgstr "Receptaculum moderationis {} creari et alligari non potest: {}!"
+
+msgid "Unable to establish {} control association: {}!"
+msgstr "Consociatio moderationis {} constitui non potest: {}!"
+
+msgid "NOTE: Try -y|--control-over-tcp for control over TCP in case of NAT traversal or restrictive firewalls!"
+msgstr "NOTA: Experire -y|--control-over-tcp ad moderationem per TCP in casu transitus NAT aut murorum igneorum artorum!"
+
+msgid "Unable to complete QUIC handshake on control connection!"
+msgstr "Colloquium initiale QUIC in conexione moderationis perfici non potest!"
+
+msgid "ERROR: Unable to add flow to remote node!"
+msgstr "ERROR: Fluxus nodo remoto addi non potest!"
+
+msgid "ERROR: Unable to start measurement!"
+msgstr "ERROR: Mensura incipi non potest!"
+
+msgid "*** Aborted ***"
+msgstr "*** Abortatum ***"
+
+msgid "Shutdown"
+msgstr "Clausura"
+
+msgid "ERROR: Unable to stop measurement and download the results!"
+msgstr "ERROR: Mensura sisti et eventus depromi non possunt!"
+
+msgid "ERROR: No flows specified!"
+msgstr "ERROR: Nulli fluxus specificati sunt!"
+
+msgid "Network Performance Meter {} in {}"
+msgstr "Network Performance Meter {} ({})"
+
+msgid "Passive Mode"
+msgstr "Modus passivus"
+
+msgid "Active Mode"
+msgstr "Modus activus"
+
+msgid "ERROR: QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "ERROR: Conexio QUIC clausa est: codex={}, quadrum={}, causa=\"{}\"!"
+
+msgid "QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "Conexio QUIC clausa est: codex={}, quadrum={}, causa=\"{}\"!"
+
+msgid "Server certificate and private key are required for QUIC!"
+msgstr "Testimonium servitoris et clavis privata pro QUIC requiruntur!"
+
+msgid "TLS setup failed: {}!"
+msgstr "Apparatus TLS defecit: {}!"
+
+msgid "Loading CA certificate from {} failed!"
+msgstr "Lectio testimonii CA ex {} defecit!"
+
+msgid "Loading server certificate from {} and key from {} failed: {}!"
+msgstr "Lectio testimonii servitoris ex {} et clavis ex {} defecit: {}!"
+
+msgid "ERROR: TLS setup failed: {}!"
+msgstr "ERROR: Apparatus TLS defecit: {}!"
+
+msgid "ERROR: Loading CA certificate from {} failed!"
+msgstr "ERROR: Lectio testimonii CA ex {} defecit!"
+
+msgid "ERROR: Loading system CA certificates failed: {}!"
+msgstr "ERROR: Lectio testimoniorum CA systematis defecit: {}!"
+
+msgid "ERROR: Loading client certificate from {} and key from {} failed: {}!"
+msgstr "ERROR: Lectio testimonii clientis ex {} et clavis ex {} defecit: {}!"
+
+msgid "Unable to start new thread: {}!"
+msgstr "Novum filum exsecutionis incipi non potest: {}!"
+
+msgid "Thread is already running!"
+msgstr "Filum exsecutionis iam currit!"
+
+msgid "(unspecified)"
+msgstr "(non specificatum)"
+
+msgid "(invalid!)"
+msgstr "(irritum!)"
+
+msgid "(unknown)"
+msgstr "(ignotum)"
+
+msgid "WARNING: Currently, MPTCP does not support TCP_MULTIPATH_ADD. Binding to ANY address instead ..."
+msgstr "MONITUM: In praesenti MPTCP optionem TCP_MULTIPATH_ADD non sustinet. Alligatur ad quamlibet inscriptionem (ANY) ..."
+
+msgid "*** Break ***    Signal #{}"
+msgstr "*** Interruptio ***    Signum #{}"
+
+msgid "Per-packet UDP Traffic Class via sendmsg() is unsupported on this OS ({}); falling back to plain send!"
+msgstr "Classis commeatus UDP per singulos fasciculos via sendmsg() in hoc systemate non sustinetur ({}); ad missionem simplicem reditur!"
+
+msgid "SCTP option SCTP_PR_SCTP_RTX is not supported on this platform; sending reliably!"
+msgstr "Optio SCTP SCTP_PR_SCTP_RTX in hoc systemate non sustinetur; modo certo mittitur!"
+
+msgid "Flow #{} on {} socket {} to {} has been aborted: {}!"
+msgstr "Fluxus #{} in receptaculo {} {} ad {} abortatus est: {}!"
+
+msgid "End of input for flow #{} on {} socket {} from {}!"
+msgstr "Finis datorum pro fluxu #{} in receptaculo {} {} ab {}!"
+
+msgid "End of input for unidentified flow on {} socket {} from {}!"
+msgstr "Finis datorum pro fluxu incognito in receptaculo {} {} ab {}!"
+
+msgid "Failed handling NETPERFMETER_IDENTIFY_FLOW on {} socket {} from {}!"
+msgstr "Tractatio NETPERFMETER_IDENTIFY_FLOW in receptaculo {} {} ab {} defecit!"
+
+msgid "Received NETPERFMETER_DATA for unknown flow on {} socket {} from {}!"
+msgstr "Nuntius NETPERFMETER_DATA pro fluxu ignoto in receptaculo {} {} ab {} acceptus est!"
+
+msgid "Received garbage on {} socket {} from {}!"
+msgstr "Data vitiosa in receptaculo {} {} ab {} accepta sunt!"

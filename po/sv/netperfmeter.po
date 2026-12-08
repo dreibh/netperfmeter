@@ -1,0 +1,1095 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2026 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 12:10+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Swedish\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Unable to create file {}: {}!"
+msgstr "Kan inte skapa filen {}: {}!"
+
+msgid "Received unexpected message type ${:02x} on {} socket {}!"
+msgstr "Tog emot oväntad meddelandetyp ${:02x} på {}-uttag {}!"
+
+msgid "Received malformed NETPERFMETER_RESULTS message!"
+msgstr "Tog emot felaktigt utformat NETPERFMETER_RESULTS-meddelande!"
+
+msgid "Unable to write results to file {}: {}!"
+msgstr "Kan inte skriva mätresultat till filen {}: {}!"
+
+msgid "No results received for file {} from {} socket {}!"
+msgstr "Inga mätresultat mottagna för filen {} från {}-uttag {}!"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_RESULTS [{}] on {} socket {} from {}!"
+msgstr "Tidsgräns ({} ms) överskreds under väntan på NETPERFMETER_RESULTS [{}] på {}-uttag {} från {}!"
+
+msgid "Unable to download results from {} socket {}: {}!"
+msgstr "Kan inte ladda ned mätresultat från {}-uttag {}: {}!"
+
+msgid "ERROR: Failed to transform downloaded BZip2 file <{}> to target format: {}!"
+msgstr "FEL: Misslyckades med att omvandla nedladdad BZip2-fil <{}> till målformat: {}!"
+
+msgid "Downloading results [{}] from {} socket {}"
+msgstr "Laddar ned mätresultat [{}] från {}-uttag {}"
+
+msgid "Sending message failed on {} socket {}: {}!"
+msgstr "Sändning av meddelande misslyckades på {}-uttag {}: {}!"
+
+msgid "Receiving message failed on {} socket {}: {}!"
+msgstr "Mottagning av meddelande misslyckades på {}-uttag {}: {}!"
+
+msgid "Unable to create config file {}: {}!"
+msgstr "Kan inte skapa konfigurationsfilen {}: {}!"
+
+msgid "Starting measurement ${:x} on {} socket {} ..."
+msgstr "Startar mätning ${:x} på {}-uttag {} ..."
+
+msgid "ERROR: Failed to finish vector file <{}>: {}!"
+msgstr "FEL: Misslyckades med att slutföra vektorfilen <{}>: {}!"
+
+msgid "Stopping measurement on {} socket {} ..."
+msgstr "Stoppar mätning på {}-uttag {} ..."
+
+msgid "Downloading vector results [{}] from {} socket {}"
+msgstr "Laddar ned vektorresultat [{}] från {}-uttag {}"
+
+msgid "Downloading scalar results [{}] from {} socket {}"
+msgstr "Laddar ned skalärresultat [{}] från {}-uttag {}"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_ACKNOWLEDGE on {} socket {} from {}!"
+msgstr "Tidsgräns ({} ms) överskreds under väntan på NETPERFMETER_ACKNOWLEDGE på {}-uttag {} från {}!"
+
+msgid "Received message type ${:02x} instead of NETPERFMETER_ACKNOWLEDGE on {} socket {}!"
+msgstr "Tog emot meddelandetyp ${:02x} i stället för NETPERFMETER_ACKNOWLEDGE på {}-uttag {}!"
+
+msgid "Received NETPERFMETER_ACKNOWLEDGE for wrong measurement/flow/stream on {} socket {}!"
+msgstr "Tog emot NETPERFMETER_ACKNOWLEDGE för fel mätning/flöde/ström på {}-uttag {}!"
+
+msgid "Uploading results on {} socket {} ..."
+msgstr "Laddar upp mätresultat på {}-uttag {} ..."
+
+msgid "Unable to read results from {}: {}!"
+msgstr "Kan inte läsa mätresultat från {}: {}!"
+
+msgid "Timeout ({} ms) uploading results on {} socket {} to {}!"
+msgstr "Tidsgräns ({} ms) överskreds vid uppladdning av mätresultat på {}-uttag {} till {}!"
+
+msgid "Unable to upload results on {} socket {}: {}!"
+msgstr "Kan inte ladda upp mätresultat på {}-uttag {}: {}!"
+
+msgid "Received malformed NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "Tog emot felaktigt utformat NETPERFMETER_ADD_FLOW-kontrollmeddelande på {}-uttag {} från {}!"
+
+msgid "Too few start/stop entries in NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "För få start/stopp-poster i NETPERFMETER_ADD_FLOW-kontrollmeddelande på {}-uttag {} från {}!"
+
+msgid "NETPERFMETER_ADD_FLOW tried to add already-existing flow on {} socket {}!"
+msgstr "NETPERFMETER_ADD_FLOW försökte lägga till ett redan befintligt flöde på {}-uttag {}!"
+
+msgid "Received malformed NETPERFMETER_REMOVE_FLOW control message on {} socket {} from {}!"
+msgstr "Tog emot felaktigt utformat NETPERFMETER_REMOVE_FLOW-kontrollmeddelande på {}-uttag {} från {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW tried to remove non-existent flow on {} socket {}!"
+msgstr "NETPERFMETER_REMOVE_FLOW försökte ta bort ett icke-existerande flöde på {}-uttag {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW received while measurement is still running on {} socket {} from {}!"
+msgstr "NETPERFMETER_REMOVE_FLOW mottogs medan mätningen fortfarande pågår på {}-uttag {} från {}!"
+
+msgid "Received malformed NETPERFMETER_START control message on {} socket {} from {}!"
+msgstr "Tog emot felaktigt utformat NETPERFMETER_START-kontrollmeddelande på {}-uttag {} från {}!"
+
+msgid "Received malformed NETPERFMETER_STOP control message on {} socket {} from {}!"
+msgstr "Tog emot felaktigt utformat NETPERFMETER_STOP-kontrollmeddelande på {}-uttag {} från {}!"
+
+msgid "Stopping measurement ${:x} on {} socket {} ..."
+msgstr "Stoppar mätning ${:x} på {}-uttag {} ..."
+
+msgid "ERROR: Failed to finish measurement output files: {}!"
+msgstr "FEL: Misslyckades med att slutföra utdatafilerna för mätningen: {}!"
+
+msgid "Control connection is broken on {} socket {} from {}!"
+msgstr "Kontrollanslutningen är bruten på {}-uttag {} från {}!"
+
+msgid "Truncated or unrecognised control message on {} socket {} from {}!"
+msgstr "Avhugget eller okänt kontrollmeddelande på {}-uttag {} från {}!"
+
+msgid "End of input on {} control socket {} from {}."
+msgstr "Slut på indata på {}-kontrolluttag {} från {}."
+
+msgid "Received malformed control message on {} socket {} from {}: expected length {}, but received length {}!"
+msgstr "Tog emot felaktigt utformat kontrollmeddelande på {}-uttag {} från {}: förväntade längd {}, men tog emot längd {}!"
+
+msgid "Received invalid control message of type ${:02x} on {} socket {} from {}!"
+msgstr "Tog emot ogiltigt kontrollmeddelande av typ ${:02x} på {}-uttag {} från {}!"
+
+msgid "NETPERFMETER_IDENTIFY_FLOW message for unknown flow on {} socket {} from {}!"
+msgstr "NETPERFMETER_IDENTIFY_FLOW-meddelande för okänt flöde på {}-uttag {} från {}!"
+
+msgid "Unable to open /proc/stat!"
+msgstr "Kan inte öppna /proc/stat!"
+
+msgid "mach_host_self() failed!"
+msgstr "mach_host_self() misslyckades!"
+
+msgid "host_info() failed with error code {}!"
+msgstr "host_info() misslyckades med felkod {}!"
+
+msgid "Unable to read from /proc/stat!"
+msgstr "Kan inte läsa från /proc/stat!"
+
+msgid "Bad input format in /proc/stat!"
+msgstr "Ogiltigt indataformat i /proc/stat!"
+
+msgid "Unable to obtain kern.cp_times!"
+msgstr "Kan inte hämta kern.cp_times!"
+
+msgid "Unable to obtain per-core KERN_CPTIME2 for core {}!"
+msgstr "Kan inte hämta KERN_CPTIME2 per kärna för CPU-kärna {}!"
+
+msgid "Unable to open kstat!"
+msgstr "Kan inte öppna kstat!"
+
+msgid "host_processor_info() failed with error code {}!"
+msgstr "host_processor_info() misslyckades med felkod {}!"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Duration"
+msgstr "Varaktighet"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "Bytes"
+msgstr "Byte"
+
+msgid "{} B"
+msgstr "{} B"
+
+msgid "{} B/s"
+msgstr "{} B/s"
+
+msgid "Bits"
+msgstr "Bitar"
+
+msgid "{} bit"
+msgstr "{} bit"
+
+msgid "{} bit/s"
+msgstr "{} bit/s"
+
+msgid "Packets"
+msgstr "Paket"
+
+msgid "{} packets"
+msgstr "{} paket"
+
+msgid "{} packets/s"
+msgstr "{} paket/s"
+
+msgid "Frames"
+msgstr "Ramar"
+
+msgid "{} frames"
+msgstr "{} ramar"
+
+msgid "{} frames/s"
+msgstr "{} ramar/s"
+
+msgid "{} -> {}"
+msgstr "{} -> {}"
+
+msgid "Transmission:"
+msgstr "Sändning:"
+
+msgid "Reception:"
+msgstr "Mottagning:"
+
+msgid "Loss:"
+msgstr "Förlust:"
+
+msgid "+ {} Flow (Flow #{} \"{}\" of Measurement ${:x}):"
+msgstr "+ {}-flöde (flöde #{} \"{}\" i mätning ${:x}):"
+
+msgid "+ {} Flow (of Measurement ${:x}):"
+msgstr "+ {}-flöde (i mätning ${:x}):"
+
+msgid "Stream #{} (Flow ID #{} \"{}\" of Measurement ${:x}):"
+msgstr "Ström #{} (flödes-ID #{} \"{}\" i mätning ${:x}):"
+
+msgid "Unable to configure send timeout (SO_SNDTIMEO option) on SCTP socket {}: {}!"
+msgstr "Kan inte konfigurera tidsgräns för sändning (alternativet SO_SNDTIMEO) på SCTP-uttag {}: {}!"
+
+msgid "Schedule is more than 10s behind clock time! Check on/off parameters!"
+msgstr "Tidsschemat ligger mer än 10 s efter klocktiden! Kontrollera på/av-parametrarna!"
+
+msgid "Unable to determine address family of {} socket {}: {}!"
+msgstr "Kan inte fastställa adressfamiljen för {}-uttag {}: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on {} socket {}: {}!"
+msgstr "Kan inte konfigurera trafikklass 0x{:02x} (alternativet IPV6_TCLASS) på {}-uttag {}: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on {} socket {}: {}!"
+msgstr "Kan inte konfigurera trafikklass 0x{:02x} (alternativet IP_TOS) på {}-uttag {}: {}!"
+
+msgid "IP_TOS socket option is not supported on this platform!"
+msgstr "Uttagsalternativet IP_TOS stöds inte på denna plattform!"
+
+msgid "IPV6_TCLASS socket option is not supported on this platform!"
+msgstr "Uttagsalternativet IPV6_TCLASS stöds inte på denna plattform!"
+
+msgid "Unable to configure IPv4 Traffic Class 0x{:02x} (IP_TOS option) on dual-stack {} socket {}: {}!"
+msgstr "Kan inte konfigurera IPv4-trafikklass 0x{:02x} (alternativet IP_TOS) på dual-stack-{}-uttag {}: {}!"
+
+msgid "IPv6 Flow Label ignored on non-IPv6 {} socket {}!"
+msgstr "IPv6-flödesmärkning ignoreras på {}-uttag {} som inte använder IPv6!"
+
+msgid "IPv6 Flow Label ignored for IPv4 peer on {} socket {}!"
+msgstr "IPv6-flödesmärkning ignoreras för IPv4-motpart på {}-uttag {}!"
+
+msgid "Unable to enable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "Kan inte aktivera IPV6_AUTOFLOWLABEL på {}-uttag {}: {}!"
+
+msgid "IPV6_AUTOFLOWLABEL is not supported on this platform!"
+msgstr "IPV6_AUTOFLOWLABEL stöds inte på denna plattform!"
+
+msgid "Unable to enable IPv6 Flow Label reflection on {} socket {}: {}!"
+msgstr "Kan inte aktivera spegling av IPv6-flödesmärkning på {}-uttag {}: {}!"
+
+msgid "IPv6 Flow Label reflection is not supported on this platform!"
+msgstr "Spegling av IPv6-flödesmärkning stöds inte på denna plattform!"
+
+msgid "Unable to disable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "Kan inte inaktivera IPV6_AUTOFLOWLABEL på {}-uttag {}: {}!"
+
+msgid "Custom IPv6 Flow Label 0x{:05x} cannot be applied to accepted {} socket {} on this OS!"
+msgstr "Anpassad IPv6-flödesmärkning 0x{:05x} kan inte tillämpas på accepterat {}-uttag {} på detta operativsystem!"
+
+msgid "Unable to enable IPV6_FLOWINFO_SEND on {} socket {}: {}!"
+msgstr "Kan inte aktivera IPV6_FLOWINFO_SEND på {}-uttag {}: {}!"
+
+msgid "Unable to acquire IPv6 Flow Label 0x{:05x} (IPV6_FLOWLABEL_MGR) on {} socket {}: {}!"
+msgstr "Kan inte erhålla IPv6-flödesmärkning 0x{:05x} (IPV6_FLOWLABEL_MGR) på {}-uttag {}: {}!"
+
+msgid "IPv6 Flow Label configuration is not supported on this platform ({} socket {})!"
+msgstr "Konfiguration av IPv6-flödesmärkning stöds inte på denna plattform ({}-uttag {})!"
+
+msgid "Unable to disable SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "Kan inte inaktivera SO_KEEPALIVE på {}-uttag {}: {}!"
+
+msgid "Unable to set SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "Kan inte ställa in SO_KEEPALIVE på {}-uttag {}: {}!"
+
+msgid "TCP keep-alive uses whole seconds; rounding {} ms on {} socket {}!"
+msgstr "TCP keep-alive använder hela sekunder; avrundar {} ms på {}-uttag {}!"
+
+msgid "Unable to set TCP_KEEPIDLE on {} socket {}: {}!"
+msgstr "Kan inte ställa in TCP_KEEPIDLE på {}-uttag {}: {}!"
+
+msgid "Unable to set TCP_KEEPALIVE on {} socket {}: {}!"
+msgstr "Kan inte ställa in TCP_KEEPALIVE på {}-uttag {}: {}!"
+
+msgid "TCP_KEEPIDLE option is not supported on this platform ({} socket {}); using system default."
+msgstr "Alternativet TCP_KEEPIDLE stöds inte på denna plattform ({}-uttag {}); använder systemstandard."
+
+msgid "Unable to set TCP_KEEPINTVL on {} socket {}: {}!"
+msgstr "Kan inte ställa in TCP_KEEPINTVL på {}-uttag {}: {}!"
+
+msgid "TCP_KEEPINTVL option is not supported on this platform ({} socket {}); using system default."
+msgstr "Alternativet TCP_KEEPINTVL stöds inte på denna plattform ({}-uttag {}); använder systemstandard."
+
+msgid "TCP_KEEPIDLE/TCP_KEEPINTVL options are not supported on this platform ({} socket {}); using system defaults."
+msgstr "Alternativen TCP_KEEPIDLE/TCP_KEEPINTVL stöds inte på denna plattform ({}-uttag {}); använder systemstandarder."
+
+msgid "Unable to set TCP_KEEPCNT on {} socket {}: {}!"
+msgstr "Kan inte ställa in TCP_KEEPCNT på {}-uttag {}: {}!"
+
+msgid "TCP_KEEPCNT option is not supported on this platform ({} socket {}); using system default."
+msgstr "Alternativet TCP_KEEPCNT stöds inte på denna plattform ({}-uttag {}); använder systemstandard."
+
+msgid "Unable to configure heartbeats (SCTP_PEER_ADDR_PARAMS option) on SCTP socket {}: {}!"
+msgstr "Kan inte konfigurera heartbeats (alternativet SCTP_PEER_ADDR_PARAMS) på SCTP-uttag {}: {}!"
+
+msgid "Unable to configure retransmissions (SCTP_ASSOCINFO option) on SCTP socket {}: {}!"
+msgstr "Kan inte konfigurera omsändningar (alternativet SCTP_ASSOCINFO) på SCTP-uttag {}: {}!"
+
+msgid "Unable to configure Nagle algorithm (TCP_NODELAY option) on {} socket {}: {}!"
+msgstr "Kan inte konfigurera Nagles algoritm (alternativet TCP_NODELAY) på {}-uttag {}: {}!"
+
+msgid "Unable to configure congestion control {} (TCP_CONGESTION option) on {} socket {}: {}!"
+msgstr "Kan inte konfigurera stockningskontroll {} (alternativet TCP_CONGESTION) på {}-uttag {}: {}!"
+
+msgid "Congestion control configuration to {} is not supported by {} socket {}!"
+msgstr "Konfiguration av stockningskontroll till {} stöds inte av {}-uttag {}!"
+
+msgid "hbassocmaxrtx is not applicable to {} socket {}!"
+msgstr "hbassocmaxrtx är inte tillämpligt på {}-uttag {}!"
+
+msgid "Unable to configure Nagle algorithm (SCTP_NODELAY option) on SCTP socket {}: {}!"
+msgstr "Kan inte konfigurera Nagles algoritm (alternativet SCTP_NODELAY) på SCTP-uttag {}: {}!"
+
+msgid "Unable to configure CMT usage (SCTP_CMT_ON_OFF option) on SCTP socket {}: {}!"
+msgstr "Kan inte konfigurera användning av CMT (alternativet SCTP_CMT_ON_OFF) på SCTP-uttag {}: {}!"
+
+msgid "CMT usage on SCTP socket {} configured, but not supported by this system!"
+msgstr "Användning av CMT har konfigurerats på SCTP-uttag {}, men stöds inte av detta system!"
+
+msgid "Unable to configure CCID {} (DCCP_SOCKOPT_CCID option) on DCCP socket {}: {}!"
+msgstr "Kan inte konfigurera CCID {} (alternativet DCCP_SOCKOPT_CCID) på DCCP-uttag {}: {}!"
+
+msgid "Unable to configure DCCP service code {} (DCCP_SOCKOPT_SERVICE option) on DCCP socket {}: {}!"
+msgstr "Kan inte konfigurera DCCP-tjänstekod {} (alternativet DCCP_SOCKOPT_SERVICE) på DCCP-uttag {}: {}!"
+
+msgid "Unable to configure DCCP TX queue length {} (DCCP_SOCKOPT_QPOLICY_TXQLEN option) on DCCP socket {}: {}!"
+msgstr "Kan inte konfigurera DCCP-sändkölängd {} (alternativet DCCP_SOCKOPT_QPOLICY_TXQLEN) på DCCP-uttag {}: {}!"
+
+msgid "Unable to obtain configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "Kan inte hämta konfiguration (alternativet QUIC_SOCKOPT_CONFIG) på QUIC-uttag {}: {}!"
+
+msgid "Invalid congestion control {} for QUIC requested on QUIC socket {}!"
+msgstr "Ogiltig stockningskontroll {} för QUIC begärdes på QUIC-uttag {}!"
+
+msgid "QUIC keep-alive minimum probe interval is 5000 ms; clamping {} ms on QUIC socket {}!"
+msgstr "Minsta provintervall för QUIC keep-alive är 5000 ms; begränsar {} ms på QUIC-uttag {}!"
+
+msgid "Unable to set configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "Kan inte ställa in konfiguration (alternativet QUIC_SOCKOPT_CONFIG) på QUIC-uttag {}: {}!"
+
+msgid "Unable to configure QUIC idle timeout on QUIC socket {}: {}!"
+msgstr "Kan inte konfigurera tidsgräns för QUIC-inaktivitet på QUIC-uttag {}: {}!"
+
+msgid "Heartbeat/keep-alive options are not supported for {} socket {}!"
+msgstr "Alternativ för heartbeat/keep-alive stöds inte för {}-uttag {}!"
+
+msgid "FlowManager:"
+msgstr "Flödeshanterare:"
+
+msgid "ERROR: Failed to prepare output files for measurement ${:x}: {}!"
+msgstr "FEL: Misslyckades med att förbereda utdatafiler för mätning ${:x}: {}!"
+
+msgid "ERROR: Failed to prepare measurement ${:x}: {}!"
+msgstr "FEL: Misslyckades med att förbereda mätning ${:x}: {}!"
+
+msgid "Prepared measurement ${:x} on {} socket {}:"
+msgstr "Förberedde mätning ${:x} på {}-uttag {}:"
+
+msgid "Stopped measurement ${:x} on {} socket {}"
+msgstr "Stoppade mätning ${:x} på {}-uttag {}"
+
+msgid "Measurements:"
+msgstr "Mätningar:"
+
+msgid "Closing disconnected {} socket {} from {}!"
+msgstr "Stänger frånkopplat {}-uttag {} från {}!"
+
+msgid "Shutdown of still unidentified incoming connection on {} socket {} from {}!"
+msgstr "Stänger fortfarande oidentifierad inkommande anslutning på {}-uttag {} från {}!"
+
+msgid "Unable to configure send buffer size {} (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "Kan inte konfigurera sändbuffertstorlek {} (alternativet SO_SNDBUF) på {}-uttag {}: {}!"
+
+msgid "Unable to obtain send buffer size (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "Kan inte hämta sändbuffertstorlek (alternativet SO_SNDBUF) på {}-uttag {}: {}!"
+
+msgid "Actual send buffer size {} < configured send buffer size {} on {} socket {}!"
+msgstr "Faktisk sändbuffertstorlek {} < konfigurerad sändbuffertstorlek {} på {}-uttag {}!"
+
+msgid "Unable to configure receive buffer size {} (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "Kan inte konfigurera mottagningsbuffertstorlek {} (alternativet SO_RCVBUF) på {}-uttag {}: {}!"
+
+msgid "Unable to obtain receive buffer size (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "Kan inte hämta mottagningsbuffertstorlek (alternativet SO_RCVBUF) på {}-uttag {}: {}!"
+
+msgid "Actual receive buffer size {} < configured receive buffer size {} on {} socket {}!"
+msgstr "Faktisk mottagningsbuffertstorlek {} < konfigurerad mottagningsbuffertstorlek {} på {}-uttag {}!"
+
+msgid "Unable to configure socket reuse (SO_REUSEADDR option) on {} socket {}: {}!"
+msgstr "Kan inte konfigurera återanvändning av uttag (alternativet SO_REUSEADDR) på {}-uttag {}: {}!"
+
+msgid "{:1.6f} (constant)"
+msgstr "{:1.6f} (konstant)"
+
+msgid "mean={:1.6f} (neg. exp.)"
+msgstr "medelvärde={:1.6f} (neg. exp.)"
+
+msgid "interval=[{:1.6f}, {:1.6f}) (uniform)"
+msgstr "intervall=[{:1.6f}, {:1.6f}) (likformig)"
+
+msgid "location={:1.6f}, shape={:1.6f} (pareto)"
+msgstr "läge={:1.6f}, form={:1.6f} (Pareto)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (normal)"
+msgstr "medelvärde={:1.6f}, std.avv.={:1.6f} (normal)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (truncated normal)"
+msgstr "medelvärde={:1.6f}, std.avv.={:1.6f} (trunkerad normal)"
+
+msgid "unknown?!"
+msgstr "okänd?!"
+
+msgid "Receive Buffer Size"
+msgstr "Mottagningsbuffertstorlek"
+
+msgid "Send Buffer Size"
+msgstr "Sändbuffertstorlek"
+
+msgid "Max. Message Size"
+msgstr "Max. meddelandestorlek"
+
+msgid "Defragment Timeout"
+msgstr "Tidsgräns för defragmentering"
+
+msgid "{} ms"
+msgstr "{} ms"
+
+msgid "Outbound Frame Rate"
+msgstr "Utgående ramfrekvens"
+
+msgid "Outbound Frame Size"
+msgstr "Utgående ramstorlek"
+
+msgid "Inbound Frame Rate"
+msgstr "Inkommande ramfrekvens"
+
+msgid "Inbound Frame Size"
+msgstr "Inkommande ramstorlek"
+
+msgid "Ordered Mode"
+msgstr "Ordnat läge"
+
+msgid "{:1.3f}%"
+msgstr "{:1.3f}%"
+
+msgid "Reliable Mode"
+msgstr "Tillförlitligt läge"
+
+msgid "unlimited"
+msgstr "obegränsat"
+
+msgid "{} trials"
+msgstr "{} försök"
+
+msgid "Retransmissions"
+msgstr "Omsändningar"
+
+msgid "On/Off"
+msgstr "På/av"
+
+msgid "🟢on"
+msgstr "🟢på"
+
+msgid "🔴off"
+msgstr "🔴av"
+
+msgid "Repeat On/Off"
+msgstr "Upprepa på/av"
+
+msgid "yes"
+msgstr "ja"
+
+msgid "no"
+msgstr "nej"
+
+msgid "Error on Abort"
+msgstr "Fel vid avbrott"
+
+msgid "No Delay"
+msgstr "Ingen fördröjning"
+
+msgid "Congestion Control"
+msgstr "Stockningskontroll"
+
+msgid "(off)"
+msgstr "(av)"
+
+msgid "CMT"
+msgstr "CMT"
+
+msgid "#{}"
+msgstr "#{}"
+
+msgid "#{} {}"
+msgstr "#{} {}"
+
+msgid "CCID"
+msgstr "CCID"
+
+msgid "Traffic Class"
+msgstr "Trafikklass"
+
+msgid "Flow Label"
+msgstr "Flödesmärkning"
+
+msgid "default"
+msgstr "standard"
+
+msgid "disabled"
+msgstr "inaktiverat"
+
+msgid "Heartbeats"
+msgstr "Heartbeats"
+
+msgid "{} per path / {} per association / {}"
+msgstr "{} per väg / {} per association / {}"
+
+msgid "Logging started, log level is {}."
+msgstr "Loggning startad, loggnivån är {}."
+
+msgid "Logging finished."
+msgstr "Loggning avslutad."
+
+msgid "FATAL ERROR - ABORTING!"
+msgstr "KRITISKT FEL - AVBRYTER!"
+
+msgid "Message size < TLV size in message on {} socket {} from {}!"
+msgstr "Meddelandestorlek < TLV-storlek i meddelande på {}-uttag {} från {}!"
+
+msgid "Message too large to fit buffer for message on {} socket {} from {}!"
+msgstr "Meddelandet är för stort för att rymmas i bufferten för meddelande på {}-uttag {} från {}!"
+
+msgid "Buffer size is too small (buffer {}, message {}) for message on {} socket {} from {}!"
+msgstr "Buffertstorleken är för liten (buffert {}, meddelande {}) för meddelande på {}-uttag {} från {}!"
+
+msgid "{} socket {} should be new, but MessageReader already has a state!"
+msgstr "{}-uttag {} borde vara nytt, men MessageReader har redan ett tillstånd!"
+
+msgid "SCTP message end before TLV message end (read {}, expected {}) for message on {} socket {} from {}!"
+msgstr "SCTP-meddelandeslut före TLV-meddelandeslut (läste {}, förväntade {}) för meddelande på {}-uttag {} från {}!"
+
+msgid "TLV message end does not match SCTP message end in message on {} socket {} from {}!"
+msgstr "TLV-meddelandeslut stämmer inte överens med SCTP-meddelandeslut i meddelande på {}-uttag {} från {}!"
+
+msgid "Invalid socket {}!"
+msgstr "Ogiltigt uttag {}!"
+
+msgid "Usage:"
+msgstr "Användning:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "För mer information, se manualsidan för {0}, läs dokumentationen på {1}, granska källkoden på {2} eller rådfråga din favorit-LLM."
+
+msgid "ERROR: Unable to read {} file \"{}\": {}!"
+msgstr "FEL: Kan inte läsa {}-filen \"{}\": {}!"
+
+msgid "ERROR: Unable to stat {} file \"{}\": {}!"
+msgstr "FEL: Kan inte hämta filstatus för {}-filen \"{}\": {}!"
+
+msgid "ERROR: Invalid {} file \"{}\": {}!"
+msgstr "FEL: Ogiltig {}-fil \"{}\": {}!"
+
+msgid "ERROR: SCTP support is not compiled in!"
+msgstr "FEL: Stöd för SCTP är inte inkompilerat!"
+
+msgid "ERROR: MPTCP support is not compiled in!"
+msgstr "FEL: Stöd för MPTCP är inte inkompilerat!"
+
+msgid "ERROR: QUIC support is not compiled in!"
+msgstr "FEL: Stöd för QUIC är inte inkompilerat!"
+
+msgid "ERROR: Bad address {} for local data endpoint! Use format <address:port>."
+msgstr "FEL: Ogiltig adress {} för lokal dataslutpunkt! Använd formatet <adress:port>."
+
+msgid "ERROR: Bad address {} for local control endpoint! Use format <address:port>."
+msgstr "FEL: Ogiltig adress {} för lokal kontrollslutpunkt! Använd formatet <adress:port>."
+
+msgid "ERROR: Invalid flow count {}!"
+msgstr "FEL: Ogiltigt antal flöden {}!"
+
+msgid "ERROR: DCCP support is not compiled in!"
+msgstr "FEL: Stöd för DCCP är inte inkompilerat!"
+
+msgid "ERROR: Unable to initialise log file {}!"
+msgstr "FEL: Kan inte initiera loggfilen {}!"
+
+msgid "ERROR: Invalid Traffic Class \"{}\" for --control-tc!"
+msgstr "FEL: Ogiltig trafikklass \"{}\" för --control-tc!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in --control-tc \"{}\" (using 0x{:02x})!"
+msgstr "VARNING: De 2 lägsta ECN-bitarna nollställdes i --control-tc \"{}\" (använder 0x{:02x})!"
+
+msgid "ERROR: Invalid IPv6 Flow Label \"{}\" for --control-fl!"
+msgstr "FEL: Ogiltig IPv6-flödesmärkning \"{}\" för --control-fl!"
+
+msgid "ERROR: At least one control channel protocol must be enabled!"
+msgstr "FEL: Minst ett kontrollkanalsprotokoll måste vara aktiverat!"
+
+msgid "ERROR: Both --tls-cert and --tls-key must be specified together!"
+msgstr "FEL: Både --tls-cert och --tls-key måste anges tillsammans!"
+
+msgid "(any)"
+msgstr "(valfri)"
+
+msgid "Global Parameters:"
+msgstr "Globala parametrar:"
+
+msgid "until manual stop"
+msgstr "tills manuellt stopp"
+
+msgid "Runtime"
+msgstr "Körtid"
+
+msgid "Minimum Logging Level"
+msgstr "Lägsta loggnivå"
+
+msgid "Active Node Name"
+msgstr "Namn på aktiv nod"
+
+msgid "Passive Node Name"
+msgstr "Namn på passiv nod"
+
+msgid "Local Data Address(es)"
+msgstr "Lokal(a) dataadress(er)"
+
+msgid "Local Control Address(es)"
+msgstr "Lokal(a) kontrolladress(er)"
+
+msgid "Control Traffic Class"
+msgstr "Trafikklass för kontroll"
+
+msgid "Control Flow Label"
+msgstr "Flödesmärkning för kontroll"
+
+msgid "Control Heartbeats"
+msgstr "Kontroll-heartbeats"
+
+msgid "ERROR: Invalid parameters {}!"
+msgstr "FEL: Ogiltiga parametrar {}!"
+
+msgid "ERROR: Bad probability for \"ordered\" option in {}!"
+msgstr "FEL: Ogiltig sannolikhet för alternativet \"ordered\" i {}!"
+
+msgid "ERROR: Bad probability for \"unordered\" option in {}!"
+msgstr "FEL: Ogiltig sannolikhet för alternativet \"unordered\" i {}!"
+
+msgid "ERROR: Bad probability for \"reliable\" option in {}!"
+msgstr "FEL: Ogiltig sannolikhet för alternativet \"reliable\" i {}!"
+
+msgid "ERROR: Bad probability for \"unreliable\" option in {}!"
+msgstr "FEL: Ogiltig sannolikhet för alternativet \"unreliable\" i {}!"
+
+msgid "ERROR: Invalid \"cmt\" setting: {}!"
+msgstr "FEL: Ogiltig inställning för \"cmt\": {}!"
+
+msgid "ERROR: Invalid \"ccid\" setting: {}!"
+msgstr "FEL: Ogiltig inställning för \"ccid\": {}!"
+
+msgid "ERROR: Invalid \"error_on_abort\" setting: {}!"
+msgstr "FEL: Ogiltig inställning för \"error_on_abort\": {}!"
+
+msgid "ERROR: Repeated on/off traffic needs even number of events!"
+msgstr "FEL: Upprepad på/av-trafik kräver ett jämnt antal händelser!"
+
+msgid "ERROR: Repeated on/off traffic needs relative times!"
+msgstr "FEL: Upprepad på/av-trafik kräver relativa tider!"
+
+msgid "ERROR: Invalid \"nodelay\" setting: {}!"
+msgstr "FEL: Ogiltig inställning för \"nodelay\": {}!"
+
+msgid "ERROR: Invalid \"debug\" setting: {}!"
+msgstr "FEL: Ogiltig inställning för \"debug\": {}!"
+
+msgid "ERROR: Invalid \"cc\" setting: {} - name too long!"
+msgstr "FEL: Ogiltig inställning för \"cc\": {} - namnet är för långt!"
+
+msgid "ERROR: Invalid \"tc\" setting: {}!"
+msgstr "FEL: Ogiltig inställning för \"tc\": {}!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in \"tc={}\" (using 0x{:02x})!"
+msgstr "VARNING: De 2 lägsta ECN-bitarna nollställdes i \"tc={}\" (använder 0x{:02x})!"
+
+msgid "ERROR: Invalid \"fl\" setting: {}!"
+msgstr "FEL: Ogiltig inställning för \"fl\": {}!"
+
+msgid "ERROR: Invalid option \"{}\"!"
+msgstr "FEL: Ogiltigt alternativ \"{}\"!"
+
+msgid "Flow {}"
+msgstr "Flöde {}"
+
+msgid "ERROR: Invalid \"cmt\" setting ({}) for MPTCP!"
+msgstr "FEL: Ogiltig inställning för \"cmt\" ({}) med MPTCP!"
+
+msgid "ERROR: Different Traffic Class settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "FEL: Olika inställningar för trafikklass ({} mot {}) på flöden som delar samma {}-uttag!"
+
+msgid "ERROR: Different Flow Label settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "FEL: Olika inställningar för flödesmärkning ({} mot {}) på flöden som delar samma {}-uttag!"
+
+msgid "ERROR: Different heartbeat/keep-alive settings on flows sharing the same {} socket!"
+msgstr "FEL: Olika inställningar för heartbeat/keep-alive på flöden som delar samma {}-uttag!"
+
+msgid "ERROR: Flow ID {} is used twice. Ensure correct id=<ID> parameters!"
+msgstr "FEL: Flödes-ID {} används två gånger. Kontrollera att id=<ID>-parametrarna är korrekta!"
+
+msgid "Flow #{}: connecting {} socket to "
+msgstr "Flöde #{}: ansluter {}-uttag till "
+
+msgid " from "
+msgstr " från "
+
+msgid "Flow #{}: connected {} socket {}"
+msgstr "Flöde #{}: anslöt {}-uttag {}"
+
+msgid "ERROR: Unable to create {} socket - {}!"
+msgstr "FEL: Kan inte skapa {}-uttag - {}!"
+
+msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
+msgstr "Kan inte aktivera PR-SCTP (alternativet SCTP_PRSCTP) på SCTP-uttag {}: {}!"
+
+msgid "ERROR: Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "FEL: Kan inte konfigurera INIT-parametrar (alternativet SCTP_INITMSG) på SCTP-uttag {}: {}!"
+
+msgid "ERROR: Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "FEL: Kan inte konfigurera händelser (alternativet SCTP_EVENTS) på SCTP-uttag {}: {}!"
+
+msgid "ERROR: Unable to connect {} socket {}: {}!"
+msgstr "FEL: Kan inte ansluta {}-uttag {}: {}!"
+
+msgid "Unable to set TCP_NODELAY on {} control socket {}: {}!"
+msgstr "Kan inte ställa in TCP_NODELAY på {}-kontrolluttag {}: {}!"
+
+msgid "Accept on SCTP control socket {} -> new SCTP control connection {} from {}"
+msgstr "Accept på SCTP-kontrolluttag {} -> ny SCTP-kontrollanslutning {} från {}"
+
+msgid "Unable to configure default send parameters (SCTP_DEFAULT_SEND_PARAM option) on SCTP control socket {}: {}!"
+msgstr "Kan inte konfigurera standardsändparametrar (alternativet SCTP_DEFAULT_SEND_PARAM) på SCTP-kontrolluttag {}: {}!"
+
+msgid "Accept on SCTP control socket {} failed: {}!"
+msgstr "Accept på SCTP-kontrolluttag {} misslyckades: {}!"
+
+msgid "Accept on {} control socket {} -> new {} control connection {} from {}"
+msgstr "Accept på {}-kontrolluttag {} -> ny {}-kontrollanslutning {} från {}"
+
+msgid "Accept on {} control socket {} failed: {}!"
+msgstr "Accept på {}-kontrolluttag {} misslyckades: {}!"
+
+msgid "Accept on TCP6 control socket {} -> new TCP6 control connection {} from {}"
+msgstr "Accept på TCP6-kontrolluttag {} -> ny TCP6-kontrollanslutning {} från {}"
+
+msgid "Accept on TCP6 control socket {} failed: {}!"
+msgstr "Accept på TCP6-kontrolluttag {} misslyckades: {}!"
+
+msgid "Accept on QUIC control socket {} -> new QUIC control connection {} from {}"
+msgstr "Accept på QUIC-kontrolluttag {} -> ny QUIC-kontrollanslutning {} från {}"
+
+msgid "QUIC handshake failed on incoming QUIC control socket {} from {}!"
+msgstr "QUIC-handskakning misslyckades på inkommande QUIC-kontrolluttag {} från {}!"
+
+msgid "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+msgstr "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+
+msgid "Accept on QUIC control socket {} failed: {}!"
+msgstr "Accept på QUIC-kontrolluttag {} misslyckades: {}!"
+
+msgid "Accept on TCP data socket {} -> new TCP data connection {} from {}"
+msgstr "Accept på TCP-datauttag {} -> ny TCP-dataanslutning {} från {}"
+
+msgid "Accept on TCP6 data socket {} -> new TCP6 data connection {} from {}"
+msgstr "Accept på TCP6-datauttag {} -> ny TCP6-dataanslutning {} från {}"
+
+msgid "Accept on MPTCP data socket {} -> new MPTCP data connection {} from {}"
+msgstr "Accept på MPTCP-datauttag {} -> ny MPTCP-dataanslutning {} från {}"
+
+msgid "Accept on SCTP data socket {} -> new SCTP data connection {} from {}"
+msgstr "Accept på SCTP-datauttag {} -> ny SCTP-dataanslutning {} från {}"
+
+msgid "Accept on DCCP data socket {} -> new DCCP data connection {} from {}"
+msgstr "Accept på DCCP-datauttag {} -> ny DCCP-dataanslutning {} från {}"
+
+msgid "Accept on QUIC data socket {} -> new QUIC data connection {} from {}"
+msgstr "Accept på QUIC-datauttag {} -> ny QUIC-dataanslutning {} från {}"
+
+msgid "QUIC handshake failed on incoming QUIC data socket {} from {}!"
+msgstr "QUIC-handskakning misslyckades på inkommande QUIC-datauttag {} från {}!"
+
+msgid "WARNING: This machine seems to have an interface with address 172.17.0.1! This is typically used by Docker setups. If you connect from another machine having the same configuration, in an environment with only private addresses SCTP may try to use this address -> OOTB ABORT."
+msgstr "VARNING: Denna maskin verkar ha ett nätverksgränssnitt med adressen 172.17.0.1! Denna används vanligen av Docker-miljöer. Om du ansluter från en annan maskin med samma konfiguration i en miljö med enbart privata adresser kan SCTP försöka använda denna adress -> OOTB ABORT."
+
+msgid "Unable to set SCTP_NODELAY on SCTP control socket {}: {}!"
+msgstr "Kan inte ställa in SCTP_NODELAY på SCTP-kontrolluttag {}: {}!"
+
+msgid "Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "Kan inte konfigurera händelser (alternativet SCTP_EVENTS) på SCTP-uttag {}: {}!"
+
+msgid "Unable to create and bind SCTP control socket on port {}: {}!"
+msgstr "Kan inte skapa och binda SCTP-kontrolluttag på port {}: {}!"
+
+msgid "SCTP is not available => Try -y|--control-over-tcp for control over TCP!"
+msgstr "SCTP är inte tillgängligt => Prova -y|--control-over-tcp för kontroll över TCP!"
+
+msgid "WARNING: SCTP is not available => no control connections via SCTP possible!"
+msgstr "VARNING: SCTP är inte tillgängligt => inga kontrollanslutningar via SCTP är möjliga!"
+
+msgid "SCTP can be disabled by -X|--no-control-over-sctp."
+msgstr "SCTP kan inaktiveras med -X|--no-control-over-sctp."
+
+msgid "Unable to create and bind {} control socket on port {}: {}!"
+msgstr "Kan inte skapa och binda {}-kontrolluttag på port {}: {}!"
+
+msgid "Unable to create and bind TCP6 control socket on port {}: {}!"
+msgstr "Kan inte skapa och binda TCP6-kontrolluttag på port {}: {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC control socket {}: {}!"
+msgstr "Kan inte konfigurera QUIC ALPN (alternativet QUIC_SOCKOPT_ALPN) på QUIC-kontrolluttag {}: {}!"
+
+msgid "Unable to enable listening on QUIC control socket {}: {}!"
+msgstr "Kan inte aktivera lyssning på QUIC-kontrolluttag {}: {}!"
+
+msgid "Unable to create and bind QUIC control socket on port {}: {}!"
+msgstr "Kan inte skapa och binda QUIC-kontrolluttag på port {}: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC control socket on port {}!"
+msgstr "QUIC är inte tillgängligt ({}); inaktiverar QUIC-kontrolluttag på port {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC control socket on port {}!"
+msgstr "QUIC kräver --tls-cert och --tls-key; inaktiverar QUIC-kontrolluttag på port {}!"
+
+msgid "No control channel socket is available!"
+msgstr "Inget kontrollkanalsuttag är tillgängligt!"
+
+msgid "Unable to create and bind TCP socket on port {}: {}!"
+msgstr "Kan inte skapa och binda TCP-uttag på port {}: {}!"
+
+msgid "Unable to configure buffer sizes on TCP socket {}: {}!"
+msgstr "Kan inte konfigurera buffertstorlekar på TCP-uttag {}: {}!"
+
+msgid "Unable to create and bind TCP6 socket on port {}: {}!"
+msgstr "Kan inte skapa och binda TCP6-uttag på port {}: {}!"
+
+msgid "Unable to configure buffer sizes on TCP6 socket {}: {}!"
+msgstr "Kan inte konfigurera buffertstorlekar på TCP6-uttag {}: {}!"
+
+msgid "MPTCP is unavailable ({}); disabling MPTCP socket on port {}!"
+msgstr "MPTCP är inte tillgängligt ({}); inaktiverar MPTCP-uttag på port {}!"
+
+msgid "Unable to configure buffer sizes on MPTCP socket {}: {}!"
+msgstr "Kan inte konfigurera buffertstorlekar på MPTCP-uttag {}: {}!"
+
+msgid "Unable to create and bind UDP socket on port {}: {}!"
+msgstr "Kan inte skapa och binda UDP-uttag på port {}: {}!"
+
+msgid "Unable to create and bind UDP6 socket on port {}: {}!"
+msgstr "Kan inte skapa och binda UDP6-uttag på port {}: {}!"
+
+msgid "DCCP is unavailable ({}); disabling DCCP socket on port {}!"
+msgstr "DCCP är inte tillgängligt ({}); inaktiverar DCCP-uttag på port {}!"
+
+msgid "Unable to configure buffer sizes on DCCP socket {}: {}!"
+msgstr "Kan inte konfigurera buffertstorlekar på DCCP-uttag {}: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC socket on port {}!"
+msgstr "QUIC är inte tillgängligt ({}); inaktiverar QUIC-uttag på port {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC socket {}: {}!"
+msgstr "Kan inte konfigurera QUIC ALPN (alternativet QUIC_SOCKOPT_ALPN) på QUIC-uttag {}: {}!"
+
+msgid "Unable to configure buffer sizes on QUIC socket {}: {}!"
+msgstr "Kan inte konfigurera buffertstorlekar på QUIC-uttag {}: {}!"
+
+msgid "Unable to enable listening on QUIC socket {}: {}!"
+msgstr "Kan inte aktivera lyssning på QUIC-uttag {}: {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC socket on port {}!"
+msgstr "QUIC kräver --tls-cert och --tls-key; inaktiverar QUIC-uttag på port {}!"
+
+msgid "Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "Kan inte konfigurera INIT-parametrar (alternativet SCTP_INITMSG) på SCTP-uttag {}: {}!"
+
+msgid "Unable to configure buffer sizes on SCTP socket {}: {}!"
+msgstr "Kan inte konfigurera buffertstorlekar på SCTP-uttag {}: {}!"
+
+msgid "Unable to enable listening on SCTP socket {}: {}!"
+msgstr "Kan inte aktivera lyssning på SCTP-uttag {}: {}!"
+
+msgid "Unable to create and bind SCTP socket on port {}: {}!"
+msgstr "Kan inte skapa och binda SCTP-uttag på port {}: {}!"
+
+msgid ", and {} on port {}"
+msgstr " och {} på port {}"
+
+msgid "Passive Mode: Waiting for incoming connections:"
+msgstr "Passivt läge: Väntar på inkommande anslutningar:"
+
+msgid "Control Channel"
+msgstr "Kontrollkanal"
+
+msgid "{} on port {}"
+msgstr "{} på port {}"
+
+msgid "Data Channel"
+msgstr "Datakanal"
+
+msgid "{} on port {}{}"
+msgstr "{} på port {}{}"
+
+msgid "ERROR: Invalid remote address {}!"
+msgstr "FEL: Ogiltig motpartsadress {}!"
+
+msgid "Active Mode:"
+msgstr "Aktivt läge:"
+
+msgid "Measurement ID"
+msgstr "Mätnings-ID"
+
+msgid "${:x}"
+msgstr "${:x}"
+
+msgid "Remote Address"
+msgstr "Motpartsadress"
+
+msgid " - connecting via {} ..."
+msgstr " - ansluter via {} ..."
+
+msgid "Control Address"
+msgstr "Kontrolladress"
+
+msgid "Unable to create and bind {} control socket: {}!"
+msgstr "Kan inte skapa och binda {}-kontrolluttag: {}!"
+
+msgid "Unable to establish {} control association: {}!"
+msgstr "Kan inte upprätta {}-kontrollanslutning: {}!"
+
+msgid "NOTE: Try -y|--control-over-tcp for control over TCP in case of NAT traversal or restrictive firewalls!"
+msgstr "OBS: Prova -y|--control-over-tcp för kontroll över TCP vid NAT-traversering eller restriktiva brandväggar!"
+
+msgid "Unable to complete QUIC handshake on control connection!"
+msgstr "Kan inte slutföra QUIC-handskakning på kontrollanslutningen!"
+
+msgid "ERROR: Unable to add flow to remote node!"
+msgstr "FEL: Kan inte lägga till flöde på motpartsnod!"
+
+msgid "ERROR: Unable to start measurement!"
+msgstr "FEL: Kan inte starta mätning!"
+
+msgid "*** Aborted ***"
+msgstr "*** Avbruten ***"
+
+msgid "Shutdown"
+msgstr "Avstängning"
+
+msgid "ERROR: Unable to stop measurement and download the results!"
+msgstr "FEL: Kan inte stoppa mätningen och ladda ned mätresultaten!"
+
+msgid "ERROR: No flows specified!"
+msgstr "FEL: Inga flöden har angetts!"
+
+msgid "Network Performance Meter {} in {}"
+msgstr "Network Performance Meter {} i {}"
+
+msgid "Passive Mode"
+msgstr "Passivt läge"
+
+msgid "Active Mode"
+msgstr "Aktivt läge"
+
+msgid "ERROR: QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "FEL: QUIC-anslutning stängd: felkod={}, ram={}, orsak=\"{}\"!"
+
+msgid "QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "QUIC-anslutning stängd: felkod={}, ram={}, orsak=\"{}\"!"
+
+msgid "Server certificate and private key are required for QUIC!"
+msgstr "Servercertifikat och privat nyckel krävs för QUIC!"
+
+msgid "TLS setup failed: {}!"
+msgstr "TLS-konfiguration misslyckades: {}!"
+
+msgid "Loading CA certificate from {} failed!"
+msgstr "Inläsning av CA-certifikat från {} misslyckades!"
+
+msgid "Loading server certificate from {} and key from {} failed: {}!"
+msgstr "Inläsning av servercertifikat från {} och nyckel från {} misslyckades: {}!"
+
+msgid "ERROR: TLS setup failed: {}!"
+msgstr "FEL: TLS-konfiguration misslyckades: {}!"
+
+msgid "ERROR: Loading CA certificate from {} failed!"
+msgstr "FEL: Inläsning av CA-certifikat från {} misslyckades!"
+
+msgid "ERROR: Loading system CA certificates failed: {}!"
+msgstr "FEL: Inläsning av systemets CA-certifikat misslyckades: {}!"
+
+msgid "ERROR: Loading client certificate from {} and key from {} failed: {}!"
+msgstr "FEL: Inläsning av klientcertifikat från {} och nyckel från {} misslyckades: {}!"
+
+msgid "Unable to start new thread: {}!"
+msgstr "Kan inte starta ny tråd: {}!"
+
+msgid "Thread is already running!"
+msgstr "Tråden körs redan!"
+
+msgid "(unspecified)"
+msgstr "(ospecificerad)"
+
+msgid "(invalid!)"
+msgstr "(ogiltig!)"
+
+msgid "(unknown)"
+msgstr "(okänd)"
+
+msgid "WARNING: Currently, MPTCP does not support TCP_MULTIPATH_ADD. Binding to ANY address instead ..."
+msgstr "VARNING: För närvarande stöder MPTCP inte TCP_MULTIPATH_ADD. Binder till valfri adress (ANY) i stället ..."
+
+msgid "*** Break ***    Signal #{}"
+msgstr "*** Avbrott ***    Signal #{}"
+
+msgid "Per-packet UDP Traffic Class via sendmsg() is unsupported on this OS ({}); falling back to plain send!"
+msgstr "UDP-trafikklass per paket via sendmsg() stöds inte på detta operativsystem ({}); faller tillbaka till vanlig sändning!"
+
+msgid "SCTP option SCTP_PR_SCTP_RTX is not supported on this platform; sending reliably!"
+msgstr "SCTP-alternativet SCTP_PR_SCTP_RTX stöds inte på denna plattform; sänder tillförlitligt!"
+
+msgid "Flow #{} on {} socket {} to {} has been aborted: {}!"
+msgstr "Flöde #{} på {}-uttag {} till {} har avbrutits: {}!"
+
+msgid "End of input for flow #{} on {} socket {} from {}!"
+msgstr "Slut på indata för flöde #{} på {}-uttag {} från {}!"
+
+msgid "End of input for unidentified flow on {} socket {} from {}!"
+msgstr "Slut på indata för oidentifierat flöde på {}-uttag {} från {}!"
+
+msgid "Failed handling NETPERFMETER_IDENTIFY_FLOW on {} socket {} from {}!"
+msgstr "Hantering av NETPERFMETER_IDENTIFY_FLOW misslyckades på {}-uttag {} från {}!"
+
+msgid "Received NETPERFMETER_DATA for unknown flow on {} socket {} from {}!"
+msgstr "Tog emot NETPERFMETER_DATA för okänt flöde på {}-uttag {} från {}!"
+
+msgid "Received garbage on {} socket {} from {}!"
+msgstr "Tog emot ogiltiga data på {}-uttag {} från {}!"
