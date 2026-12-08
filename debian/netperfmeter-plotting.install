@@ -1,4 +1,5 @@
 usr/bin/plot-netperfmeter-results
 usr/share/bash-completion/completions/plot-netperfmeter-results
+usr/share/locale/*/LC_MESSAGES/plot-netperfmeter-results.mo
 usr/share/netperfmeter/plot-netperfmeter-results.R
 usr/share/netperfmeter/plotter.R

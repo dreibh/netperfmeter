@@ -15,3 +15,10 @@ usr/share/bash-completion/completions/getrelativepath
 usr/share/bash-completion/completions/netperfmeter
 usr/share/bash-completion/completions/netperfmeter-module-loader
 usr/share/bash-completion/completions/runtimeestimator
+usr/share/locale/*/LC_MESSAGES/combinesummaries.mo
+usr/share/locale/*/LC_MESSAGES/createsummary.mo
+usr/share/locale/*/LC_MESSAGES/extractvectors.mo
+usr/share/locale/*/LC_MESSAGES/getabstime.mo
+usr/share/locale/*/LC_MESSAGES/getrelativepath.mo
+usr/share/locale/*/LC_MESSAGES/netperfmeter.mo
+usr/share/locale/*/LC_MESSAGES/runtimeestimator.mo
