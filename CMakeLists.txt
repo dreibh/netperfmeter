@@ -140,6 +140,10 @@ OPTION(WITH_STATIC_LIBRARIES  "Build static libraries"                  ON)
 OPTION(WITH_SHARED_LIBRARIES  "Build shared libraries"                  ON)
 OPTION(STATIC_BUILD           "Build statically-linked executables"     OFF)
 
+IF ((NOT WITH_STATIC_LIBRARIES) AND (NOT WITH_SHARED_LIBRARIES))
+   MESSAGE(FATAL_ERROR "Static (WITH_STATIC_LIBRARIES) or shared (WITH_SHARED_LIBRARIES) libraries must be enabled!")
+ENDIF()
+
 OPTION(WITH_I18N "Build with Internationalization (i18n) support"       ON)
 
 OPTION(WITH_KERNEL_SCTP       "Use Kernel SCTP"                         ON)
