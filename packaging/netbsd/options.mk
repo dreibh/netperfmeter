@@ -78,9 +78,9 @@ CMAKE_CONFIGURE_ARGS+=	-DWITH_NETPERFMETER:BOOL=ON
 DEPENDS+=		getopt-[0-9]*:../../misc/getopt
 USE_TOOLS+=		bash:run
 REPLACE_BASH+=		src/netperfmeter-module-loader
-RCD_SCRIPTS+=		netperfmeter netperfmeter-module-loader
-RCD_SCRIPT_SRC.netperfmeter=			${WRKSRC}/src/netperfmeter.rc
-RCD_SCRIPT_SRC.netperfmeter-module-loader=	${WRKSRC}/src/netperfmeter-module-loader.rc
+RCD_SCRIPTS+=					netperfmeter netperfmeter-module-loader
+RCD_SCRIPT_SRC.netperfmeter=			# installed by CMake
+RCD_SCRIPT_SRC.netperfmeter-module-loader=	# installed by CMake
 .include "../../databases/shared-mime-info/mimedb.mk"
 .include "../../mk/pthread.buildlink3.mk"
 .else

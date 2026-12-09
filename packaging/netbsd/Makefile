@@ -20,8 +20,9 @@ MAKE_ENV+=		OMP_NUM_THREADS=1
 # Stage rc.d scripts under share/examples/rc.d rather than PKG_SYSCONFDIR:
 CMAKE_CONFIGURE_ARGS+=	-DCMAKE_INSTALL_SYSCONFDIR:PATH=share/examples
 
-PKGCONFIG_OVERRIDE+=	src/libfileio.pc.in
-PLIST_SUBST+=		PKGVERSION_NOREV=${PKGVERSION_NOREV}
+PKGCONFIG_OVERRIDE+=		src/libfileio.pc.in
+PKGCONFIG_OVERRIDE_STAGE=	pre-configure
+PLIST_SUBST+=			PKGVERSION_NOREV=${PKGVERSION_NOREV}
 
 TEST_TARGET=		test
 TEST_DEPENDS+=		bash-[0-9]*:../../shells/bash

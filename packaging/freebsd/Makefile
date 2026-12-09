@@ -13,7 +13,7 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 TEST_DEPENDS=	bash:shells/bash \
 		getopt>=0:misc/getopt
 
-USES=		cmake:testing pathfix shebangfix tar:xz
+USES=		cmake:testing compiler:c++20-lang pathfix shebangfix tar:xz
 
 SHEBANG_FILES=	src/netperfmeter-module-loader \
 		src/pdfembedfonts \
