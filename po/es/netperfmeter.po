@@ -356,7 +356,7 @@ msgstr "¡No se puede configurar el algoritmo de Nagle (opción TCP_NODELAY) en 
 msgid "Unable to configure congestion control {} (TCP_CONGESTION option) on {} socket {}: {}!"
 msgstr "¡No se puede configurar el control de congestión {} (opción TCP_CONGESTION) en el socket {} {}: {}!"
 
-msgid "Congestion control configuration to {} is not supported by {} socket {}!":
+msgid "Congestion control configuration to {} is not supported by {} socket {}!"
 msgstr "¡La configuración del control de congestión en {} no está soportada por el socket {} {}!"
 
 msgid "hbassocmaxrtx is not applicable to {} socket {}!"

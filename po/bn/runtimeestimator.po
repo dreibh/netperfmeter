@@ -1,0 +1,78 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2026 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 18:18+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Bengali\n"
+"Language: bn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Usage:"
+msgstr "ব্যবহারবিধি:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "আরও তথ্যের জন্য, {0} কমান্ডের ম্যান পেজ দেখুন, {1} ঠিকানায় নথিপত্র পড়ুন, {2} ঠিকানায় সোর্স কোড পরীক্ষা করুন, অথবা আপনার পছন্দের LLM-এর সহায়তা নিন।"
+
+msgid "ERROR: Invalid total runs parameter (must be >= 1)!"
+msgstr "ত্রুটি: মোট রান সংখ্যার প্যারামিটার অবৈধ (>= 1 হতে হবে)!"
+
+msgid "ERROR: Invalid current run parameter (must be >= 0)!"
+msgstr "ত্রুটি: বর্তমান রানের প্যারামিটার অবৈধ (>= 0 হতে হবে)!"
+
+msgid "ERROR: Current run must be less or equal to total runs!"
+msgstr "ত্রুটি: বর্তমান রান মোট রানের সমান বা কম হতে হবে!"
+
+msgid "ERROR: Unable to create file <{}>!"
+msgstr "ত্রুটি: ফাইল <{}> তৈরি করা যায়নি!"
+
+msgid "ERROR: Unable to write timestamp to file <{}>!"
+msgstr "ত্রুটি: ফাইল <{}>-এ টাইমস্ট্যাম্প লেখা যায়নি!"
+
+msgid "ESTIMATION: - [0 of {} - 0.00%]"
+msgstr "প্রাক্কলন: - [0 / {} - 0.00%]"
+
+msgid "ERROR: Unable to open file <{}>!"
+msgstr "ত্রুটি: ফাইল <{}> খোলা যায়নি!"
+
+msgid "ERROR: Unable to read timestamp from file <{}>!"
+msgstr "ত্রুটি: ফাইল <{}> থেকে টাইমস্ট্যাম্প পড়া যায়নি!"
+
+msgid "ESTIMATION: {}.{:04} (in {:.2f} minutes)  [{} of {} - {:.2f}%]"
+msgstr "প্রাক্কলন: {}.{:04} ({:.2f} মিনিটে)  [{} / {} - {:.2f}%]"

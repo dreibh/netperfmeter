@@ -1,0 +1,1095 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2026 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 22:05+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Romanian\n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < 20)) ? 1 : 2;\n"
+
+msgid "Unable to create file {}: {}!"
+msgstr "Nu s-a putut crea fișierul {}: {}!"
+
+msgid "Received unexpected message type ${:02x} on {} socket {}!"
+msgstr "S-a primit un tip de mesaj neașteptat ${:02x} pe soclul {} {}!"
+
+msgid "Received malformed NETPERFMETER_RESULTS message!"
+msgstr "S-a primit un mesaj NETPERFMETER_RESULTS malformat!"
+
+msgid "Unable to write results to file {}: {}!"
+msgstr "Nu s-au putut scrie rezultatele în fișierul {}: {}!"
+
+msgid "No results received for file {} from {} socket {}!"
+msgstr "Nu s-a primit niciun rezultat pentru fișierul {} de la soclul {} {}!"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_RESULTS [{}] on {} socket {} from {}!"
+msgstr "Timpul limită ({} ms) a expirat în așteptarea NETPERFMETER_RESULTS [{}] pe soclul {} {} de la {}!"
+
+msgid "Unable to download results from {} socket {}: {}!"
+msgstr "Nu s-au putut descărca rezultatele de la soclul {} {}: {}!"
+
+msgid "ERROR: Failed to transform downloaded BZip2 file <{}> to target format: {}!"
+msgstr "EROARE: Nu s-a reușit conversia fișierului BZip2 descărcat <{}> în formatul țintă: {}!"
+
+msgid "Downloading results [{}] from {} socket {}"
+msgstr "Se descarcă rezultatele [{}] de la soclul {} {}"
+
+msgid "Sending message failed on {} socket {}: {}!"
+msgstr "Trimiterea mesajului a eșuat pe soclul {} {}: {}!"
+
+msgid "Receiving message failed on {} socket {}: {}!"
+msgstr "Recepționarea mesajului a eșuat pe soclul {} {}: {}!"
+
+msgid "Unable to create config file {}: {}!"
+msgstr "Nu s-a putut crea fișierul de configurare {}: {}!"
+
+msgid "Starting measurement ${:x} on {} socket {} ..."
+msgstr "Se pornește măsurătoarea ${:x} pe soclul {} {} ..."
+
+msgid "ERROR: Failed to finish vector file <{}>: {}!"
+msgstr "EROARE: Nu s-a reușit finalizarea fișierului vectorial <{}>: {}!"
+
+msgid "Stopping measurement on {} socket {} ..."
+msgstr "Se oprește măsurătoarea pe soclul {} {} ..."
+
+msgid "Downloading vector results [{}] from {} socket {}"
+msgstr "Se descarcă rezultatele vectoriale [{}] de la soclul {} {}"
+
+msgid "Downloading scalar results [{}] from {} socket {}"
+msgstr "Se descarcă rezultatele scalare [{}] de la soclul {} {}"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_ACKNOWLEDGE on {} socket {} from {}!"
+msgstr "Timpul limită ({} ms) a expirat în așteptarea NETPERFMETER_ACKNOWLEDGE pe soclul {} {} de la {}!"
+
+msgid "Received message type ${:02x} instead of NETPERFMETER_ACKNOWLEDGE on {} socket {}!"
+msgstr "S-a primit tipul de mesaj ${:02x} în loc de NETPERFMETER_ACKNOWLEDGE pe soclul {} {}!"
+
+msgid "Received NETPERFMETER_ACKNOWLEDGE for wrong measurement/flow/stream on {} socket {}!"
+msgstr "S-a primit NETPERFMETER_ACKNOWLEDGE pentru măsurătoare/flux/stream incorect pe soclul {} {}!"
+
+msgid "Uploading results on {} socket {} ..."
+msgstr "Se încarcă rezultatele pe soclul {} {} ..."
+
+msgid "Unable to read results from {}: {}!"
+msgstr "Nu s-au putut citi rezultatele din {}: {}!"
+
+msgid "Timeout ({} ms) uploading results on {} socket {} to {}!"
+msgstr "Timpul limită ({} ms) a expirat la încărcarea rezultatelor pe soclul {} {} către {}!"
+
+msgid "Unable to upload results on {} socket {}: {}!"
+msgstr "Nu s-au putut încărca rezultatele pe soclul {} {}: {}!"
+
+msgid "Received malformed NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "S-a primit un mesaj de control NETPERFMETER_ADD_FLOW malformat pe soclul {} {} de la {}!"
+
+msgid "Too few start/stop entries in NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "Prea puține înregistrări de pornire/oprire în mesajul de control NETPERFMETER_ADD_FLOW pe soclul {} {} de la {}!"
+
+msgid "NETPERFMETER_ADD_FLOW tried to add already-existing flow on {} socket {}!"
+msgstr "NETPERFMETER_ADD_FLOW a încercat să adauge un flux deja existent pe soclul {} {}!"
+
+msgid "Received malformed NETPERFMETER_REMOVE_FLOW control message on {} socket {} from {}!"
+msgstr "S-a primit un mesaj de control NETPERFMETER_REMOVE_FLOW malformat pe soclul {} {} de la {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW tried to remove non-existent flow on {} socket {}!"
+msgstr "NETPERFMETER_REMOVE_FLOW a încercat să elimine un flux inexistent pe soclul {} {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW received while measurement is still running on {} socket {} from {}!"
+msgstr "S-a primit NETPERFMETER_REMOVE_FLOW în timp ce măsurătoarea încă rulează pe soclul {} {} de la {}!"
+
+msgid "Received malformed NETPERFMETER_START control message on {} socket {} from {}!"
+msgstr "S-a primit un mesaj de control NETPERFMETER_START malformat pe soclul {} {} de la {}!"
+
+msgid "Received malformed NETPERFMETER_STOP control message on {} socket {} from {}!"
+msgstr "S-a primit un mesaj de control NETPERFMETER_STOP malformat pe soclul {} {} de la {}!"
+
+msgid "Stopping measurement ${:x} on {} socket {} ..."
+msgstr "Se oprește măsurătoarea ${:x} pe soclul {} {} ..."
+
+msgid "ERROR: Failed to finish measurement output files: {}!"
+msgstr "EROARE: Nu s-a reușit finalizarea fișierelor de ieșire ale măsurătorii: {}!"
+
+msgid "Control connection is broken on {} socket {} from {}!"
+msgstr "Conexiunea de control este întreruptă pe soclul {} {} de la {}!"
+
+msgid "Truncated or unrecognised control message on {} socket {} from {}!"
+msgstr "Mesaj de control trunchiat sau nerecunoscut pe soclul {} {} de la {}!"
+
+msgid "End of input on {} control socket {} from {}."
+msgstr "Sfârșitul datelor de intrare pe soclul de control {} {} de la {}."
+
+msgid "Received malformed control message on {} socket {} from {}: expected length {}, but received length {}!"
+msgstr "S-a primit un mesaj de control malformat pe soclul {} {} de la {}: lungime așteptată {}, dar s-a primit lungimea {}!"
+
+msgid "Received invalid control message of type ${:02x} on {} socket {} from {}!"
+msgstr "S-a primit un mesaj de control nevalid de tipul ${:02x} pe soclul {} {} de la {}!"
+
+msgid "NETPERFMETER_IDENTIFY_FLOW message for unknown flow on {} socket {} from {}!"
+msgstr "Mesaj NETPERFMETER_IDENTIFY_FLOW pentru un flux necunoscut pe soclul {} {} de la {}!"
+
+msgid "Unable to open /proc/stat!"
+msgstr "Nu s-a putut deschide /proc/stat!"
+
+msgid "mach_host_self() failed!"
+msgstr "Apelul mach_host_self() a eșuat!"
+
+msgid "host_info() failed with error code {}!"
+msgstr "Apelul host_info() a eșuat cu codul de eroare {}!"
+
+msgid "Unable to read from /proc/stat!"
+msgstr "Nu s-a putut citi din /proc/stat!"
+
+msgid "Bad input format in /proc/stat!"
+msgstr "Format de intrare nevalid în /proc/stat!"
+
+msgid "Unable to obtain kern.cp_times!"
+msgstr "Nu s-a putut obține kern.cp_times!"
+
+msgid "Unable to obtain per-core KERN_CPTIME2 for core {}!"
+msgstr "Nu s-a putut obține KERN_CPTIME2 per nucleu pentru nucleul {}!"
+
+msgid "Unable to open kstat!"
+msgstr "Nu s-a putut deschide kstat!"
+
+msgid "host_processor_info() failed with error code {}!"
+msgstr "Apelul host_processor_info() a eșuat cu codul de eroare {}!"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Duration"
+msgstr "Durată"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "Bytes"
+msgstr "Octeți"
+
+msgid "{} B"
+msgstr "{} B"
+
+msgid "{} B/s"
+msgstr "{} B/s"
+
+msgid "Bits"
+msgstr "Biți"
+
+msgid "{} bit"
+msgstr "{} bit"
+
+msgid "{} bit/s"
+msgstr "{} bit/s"
+
+msgid "Packets"
+msgstr "Pachete"
+
+msgid "{} packets"
+msgstr "{} pachete"
+
+msgid "{} packets/s"
+msgstr "{} pachete/s"
+
+msgid "Frames"
+msgstr "Cadre"
+
+msgid "{} frames"
+msgstr "{} cadre"
+
+msgid "{} frames/s"
+msgstr "{} cadre/s"
+
+msgid "{} -> {}"
+msgstr "{} -> {}"
+
+msgid "Transmission:"
+msgstr "Transmisie:"
+
+msgid "Reception:"
+msgstr "Recepție:"
+
+msgid "Loss:"
+msgstr "Pierderi:"
+
+msgid "+ {} Flow (Flow #{} \"{}\" of Measurement ${:x}):"
+msgstr "+ Flux {} (Fluxul #{} \"{}\" al măsurătorii ${:x}):"
+
+msgid "+ {} Flow (of Measurement ${:x}):"
+msgstr "+ Flux {} (al măsurătorii ${:x}):"
+
+msgid "Stream #{} (Flow ID #{} \"{}\" of Measurement ${:x}):"
+msgstr "Stream #{} (ID flux #{} \"{}\" al măsurătorii ${:x}):"
+
+msgid "Unable to configure send timeout (SO_SNDTIMEO option) on SCTP socket {}: {}!"
+msgstr "Nu s-a putut configura timpul limită de trimitere (opțiunea SO_SNDTIMEO) pe soclul SCTP {}: {}!"
+
+msgid "Schedule is more than 10s behind clock time! Check on/off parameters!"
+msgstr "Planificarea este în urmă cu mai mult de 10 s față de ceas! Verificați parametrii activ/inactiv (on/off)!"
+
+msgid "Unable to determine address family of {} socket {}: {}!"
+msgstr "Nu s-a putut determina familia de adrese a soclului {} {}: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on {} socket {}: {}!"
+msgstr "Nu s-a putut configura clasa de trafic 0x{:02x} (opțiunea IPV6_TCLASS) pe soclul {} {}: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on {} socket {}: {}!"
+msgstr "Nu s-a putut configura clasa de trafic 0x{:02x} (opțiunea IP_TOS) pe soclul {} {}: {}!"
+
+msgid "IP_TOS socket option is not supported on this platform!"
+msgstr "Opțiunea de soclu IP_TOS nu este acceptată pe această platformă!"
+
+msgid "IPV6_TCLASS socket option is not supported on this platform!"
+msgstr "Opțiunea de soclu IPV6_TCLASS nu este acceptată pe această platformă!"
+
+msgid "Unable to configure IPv4 Traffic Class 0x{:02x} (IP_TOS option) on dual-stack {} socket {}: {}!"
+msgstr "Nu s-a putut configura clasa de trafic IPv4 0x{:02x} (opțiunea IP_TOS) pe soclul dual-stack {} {}: {}!"
+
+msgid "IPv6 Flow Label ignored on non-IPv6 {} socket {}!"
+msgstr "Eticheta de flux IPv6 a fost ignorată pe soclul non-IPv6 {} {}!"
+
+msgid "IPv6 Flow Label ignored for IPv4 peer on {} socket {}!"
+msgstr "Eticheta de flux IPv6 a fost ignorată pentru partenerul IPv4 pe soclul {} {}!"
+
+msgid "Unable to enable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "Nu s-a putut activa IPV6_AUTOFLOWLABEL pe soclul {} {}: {}!"
+
+msgid "IPV6_AUTOFLOWLABEL is not supported on this platform!"
+msgstr "Opțiunea IPV6_AUTOFLOWLABEL nu este acceptată pe această platformă!"
+
+msgid "Unable to enable IPv6 Flow Label reflection on {} socket {}: {}!"
+msgstr "Nu s-a putut activa reflexia etichetei de flux IPv6 pe soclul {} {}: {}!"
+
+msgid "IPv6 Flow Label reflection is not supported on this platform!"
+msgstr "Reflexia etichetei de flux IPv6 nu este acceptată pe această platformă!"
+
+msgid "Unable to disable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "Nu s-a putut dezactiva IPV6_AUTOFLOWLABEL pe soclul {} {}: {}!"
+
+msgid "Custom IPv6 Flow Label 0x{:05x} cannot be applied to accepted {} socket {} on this OS!"
+msgstr "Eticheta de flux IPv6 personalizată 0x{:05x} nu poate fi aplicată soclului acceptat {} {} pe acest sistem de operare!"
+
+msgid "Unable to enable IPV6_FLOWINFO_SEND on {} socket {}: {}!"
+msgstr "Nu s-a putut activa IPV6_FLOWINFO_SEND pe soclul {} {}: {}!"
+
+msgid "Unable to acquire IPv6 Flow Label 0x{:05x} (IPV6_FLOWLABEL_MGR) on {} socket {}: {}!"
+msgstr "Nu s-a putut obține eticheta de flux IPv6 0x{:05x} (IPV6_FLOWLABEL_MGR) pe soclul {} {}: {}!"
+
+msgid "IPv6 Flow Label configuration is not supported on this platform ({} socket {})!"
+msgstr "Configurarea etichetei de flux IPv6 nu este acceptată pe această platformă (soclul {} {})!"
+
+msgid "Unable to disable SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "Nu s-a putut dezactiva SO_KEEPALIVE pe soclul {} {}: {}!"
+
+msgid "Unable to set SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "Nu s-a putut seta SO_KEEPALIVE pe soclul {} {}: {}!"
+
+msgid "TCP keep-alive uses whole seconds; rounding {} ms on {} socket {}!"
+msgstr "Mecanismul TCP keep-alive folosește secunde întregi; se rotunjește valoarea {} ms pe soclul {} {}!"
+
+msgid "Unable to set TCP_KEEPIDLE on {} socket {}: {}!"
+msgstr "Nu s-a putut seta TCP_KEEPIDLE pe soclul {} {}: {}!"
+
+msgid "Unable to set TCP_KEEPALIVE on {} socket {}: {}!"
+msgstr "Nu s-a putut seta TCP_KEEPALIVE pe soclul {} {}: {}!"
+
+msgid "TCP_KEEPIDLE option is not supported on this platform ({} socket {}); using system default."
+msgstr "Opțiunea TCP_KEEPIDLE nu este acceptată pe această platformă (soclul {} {}); se folosește valoarea implicită a sistemului."
+
+msgid "Unable to set TCP_KEEPINTVL on {} socket {}: {}!"
+msgstr "Nu s-a putut seta TCP_KEEPINTVL pe soclul {} {}: {}!"
+
+msgid "TCP_KEEPINTVL option is not supported on this platform ({} socket {}); using system default."
+msgstr "Opțiunea TCP_KEEPINTVL nu este acceptată pe această platformă (soclul {} {}); se folosește valoarea implicită a sistemului."
+
+msgid "TCP_KEEPIDLE/TCP_KEEPINTVL options are not supported on this platform ({} socket {}); using system defaults."
+msgstr "Opțiunile TCP_KEEPIDLE/TCP_KEEPINTVL nu sunt acceptate pe această platformă (soclul {} {}); se folosesc valorile implicite ale sistemului."
+
+msgid "Unable to set TCP_KEEPCNT on {} socket {}: {}!"
+msgstr "Nu s-a putut seta TCP_KEEPCNT pe soclul {} {}: {}!"
+
+msgid "TCP_KEEPCNT option is not supported on this platform ({} socket {}); using system default."
+msgstr "Opțiunea TCP_KEEPCNT nu este acceptată pe această platformă (soclul {} {}); se folosește valoarea implicită a sistemului."
+
+msgid "Unable to configure heartbeats (SCTP_PEER_ADDR_PARAMS option) on SCTP socket {}: {}!"
+msgstr "Nu s-au putut configura semnalele heartbeat (opțiunea SCTP_PEER_ADDR_PARAMS) pe soclul SCTP {}: {}!"
+
+msgid "Unable to configure retransmissions (SCTP_ASSOCINFO option) on SCTP socket {}: {}!"
+msgstr "Nu s-au putut configura retransmisiile (opțiunea SCTP_ASSOCINFO) pe soclul SCTP {}: {}!"
+
+msgid "Unable to configure Nagle algorithm (TCP_NODELAY option) on {} socket {}: {}!"
+msgstr "Nu s-a putut configura algoritmul lui Nagle (opțiunea TCP_NODELAY) pe soclul {} {}: {}!"
+
+msgid "Unable to configure congestion control {} (TCP_CONGESTION option) on {} socket {}: {}!"
+msgstr "Nu s-a putut configura controlul congestiei {} (opțiunea TCP_CONGESTION) pe soclul {} {}: {}!"
+
+msgid "Congestion control configuration to {} is not supported by {} socket {}!"
+msgstr "Configurarea controlului congestiei la {} nu este acceptată de soclul {} {}!"
+
+msgid "hbassocmaxrtx is not applicable to {} socket {}!"
+msgstr "Parametrul hbassocmaxrtx nu este aplicabil soclului {} {}!"
+
+msgid "Unable to configure Nagle algorithm (SCTP_NODELAY option) on SCTP socket {}: {}!"
+msgstr "Nu s-a putut configura algoritmul lui Nagle (opțiunea SCTP_NODELAY) pe soclul SCTP {}: {}!"
+
+msgid "Unable to configure CMT usage (SCTP_CMT_ON_OFF option) on SCTP socket {}: {}!"
+msgstr "Nu s-a putut configura utilizarea CMT (opțiunea SCTP_CMT_ON_OFF) pe soclul SCTP {}: {}!"
+
+msgid "CMT usage on SCTP socket {} configured, but not supported by this system!"
+msgstr "Utilizarea CMT a fost configurată pe soclul SCTP {}, dar nu este acceptată de acest sistem!"
+
+msgid "Unable to configure CCID {} (DCCP_SOCKOPT_CCID option) on DCCP socket {}: {}!"
+msgstr "Nu s-a putut configura CCID {} (opțiunea DCCP_SOCKOPT_CCID) pe soclul DCCP {}: {}!"
+
+msgid "Unable to configure DCCP service code {} (DCCP_SOCKOPT_SERVICE option) on DCCP socket {}: {}!"
+msgstr "Nu s-a putut configura codul de serviciu DCCP {} (opțiunea DCCP_SOCKOPT_SERVICE) pe soclul DCCP {}: {}!"
+
+msgid "Unable to configure DCCP TX queue length {} (DCCP_SOCKOPT_QPOLICY_TXQLEN option) on DCCP socket {}: {}!"
+msgstr "Nu s-a putut configura lungimea cozii de transmisie DCCP {} (opțiunea DCCP_SOCKOPT_QPOLICY_TXQLEN) pe soclul DCCP {}: {}!"
+
+msgid "Unable to obtain configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "Nu s-a putut obține configurația (opțiunea QUIC_SOCKOPT_CONFIG) pe soclul QUIC {}: {}!"
+
+msgid "Invalid congestion control {} for QUIC requested on QUIC socket {}!"
+msgstr "S-a solicitat un control al congestiei nevalid {} pentru QUIC pe soclul QUIC {}!"
+
+msgid "QUIC keep-alive minimum probe interval is 5000 ms; clamping {} ms on QUIC socket {}!"
+msgstr "Intervalul minim de sondare QUIC keep-alive este de 5000 ms; se limitează valoarea {} ms pe soclul QUIC {}!"
+
+msgid "Unable to set configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "Nu s-a putut seta configurația (opțiunea QUIC_SOCKOPT_CONFIG) pe soclul QUIC {}: {}!"
+
+msgid "Unable to configure QUIC idle timeout on QUIC socket {}: {}!"
+msgstr "Nu s-a putut configura timpul limită de inactivitate QUIC pe soclul QUIC {}: {}!"
+
+msgid "Heartbeat/keep-alive options are not supported for {} socket {}!"
+msgstr "Opțiunile heartbeat/keep-alive nu sunt acceptate pentru soclul {} {}!"
+
+msgid "FlowManager:"
+msgstr "Gestionar de fluxuri:"
+
+msgid "ERROR: Failed to prepare output files for measurement ${:x}: {}!"
+msgstr "EROARE: Nu s-a reușit pregătirea fișierelor de ieșire pentru măsurătoarea ${:x}: {}!"
+
+msgid "ERROR: Failed to prepare measurement ${:x}: {}!"
+msgstr "EROARE: Nu s-a reușit pregătirea măsurătorii ${:x}: {}!"
+
+msgid "Prepared measurement ${:x} on {} socket {}:"
+msgstr "Măsurătoarea ${:x} a fost pregătită pe soclul {} {}:"
+
+msgid "Stopped measurement ${:x} on {} socket {}"
+msgstr "Măsurătoarea ${:x} a fost oprită pe soclul {} {}"
+
+msgid "Measurements:"
+msgstr "Măsurători:"
+
+msgid "Closing disconnected {} socket {} from {}!"
+msgstr "Se închide soclul deconectat {} {} de la {}!"
+
+msgid "Shutdown of still unidentified incoming connection on {} socket {} from {}!"
+msgstr "Închiderea conexiunii de intrare încă neidentificate pe soclul {} {} de la {}!"
+
+msgid "Unable to configure send buffer size {} (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "Nu s-a putut configura dimensiunea bufferului de trimitere {} (opțiunea SO_SNDBUF) pe soclul {} {}: {}!"
+
+msgid "Unable to obtain send buffer size (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "Nu s-a putut obține dimensiunea bufferului de trimitere (opțiunea SO_SNDBUF) pe soclul {} {}: {}!"
+
+msgid "Actual send buffer size {} < configured send buffer size {} on {} socket {}!"
+msgstr "Dimensiunea efectivă a bufferului de trimitere {} < dimensiunea configurată {} pe soclul {} {}!"
+
+msgid "Unable to configure receive buffer size {} (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "Nu s-a putut configura dimensiunea bufferului de recepție {} (opțiunea SO_RCVBUF) pe soclul {} {}: {}!"
+
+msgid "Unable to obtain receive buffer size (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "Nu s-a putut obține dimensiunea bufferului de recepție (opțiunea SO_RCVBUF) pe soclul {} {}: {}!"
+
+msgid "Actual receive buffer size {} < configured receive buffer size {} on {} socket {}!"
+msgstr "Dimensiunea efectivă a bufferului de recepție {} < dimensiunea configurată {} pe soclul {} {}!"
+
+msgid "Unable to configure socket reuse (SO_REUSEADDR option) on {} socket {}: {}!"
+msgstr "Nu s-a putut configura reutilizarea soclului (opțiunea SO_REUSEADDR) pe soclul {} {}: {}!"
+
+msgid "{:1.6f} (constant)"
+msgstr "{:1.6f} (constant)"
+
+msgid "mean={:1.6f} (neg. exp.)"
+msgstr "medie={:1.6f} (exp. neg.)"
+
+msgid "interval=[{:1.6f}, {:1.6f}) (uniform)"
+msgstr "interval=[{:1.6f}, {:1.6f}) (uniform)"
+
+msgid "location={:1.6f}, shape={:1.6f} (pareto)"
+msgstr "poziție={:1.6f}, formă={:1.6f} (Pareto)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (normal)"
+msgstr "medie={:1.6f}, dev. std.={:1.6f} (normal)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (truncated normal)"
+msgstr "medie={:1.6f}, dev. std.={:1.6f} (normal trunchiat)"
+
+msgid "unknown?!"
+msgstr "necunoscut?!"
+
+msgid "Receive Buffer Size"
+msgstr "Dimensiune buffer de recepție"
+
+msgid "Send Buffer Size"
+msgstr "Dimensiune buffer de trimitere"
+
+msgid "Max. Message Size"
+msgstr "Dimensiune max. mesaj"
+
+msgid "Defragment Timeout"
+msgstr "Timp limită de defragmentare"
+
+msgid "{} ms"
+msgstr "{} ms"
+
+msgid "Outbound Frame Rate"
+msgstr "Rată cadre de ieșire"
+
+msgid "Outbound Frame Size"
+msgstr "Dimensiune cadru de ieșire"
+
+msgid "Inbound Frame Rate"
+msgstr "Rată cadre de intrare"
+
+msgid "Inbound Frame Size"
+msgstr "Dimensiune cadru de intrare"
+
+msgid "Ordered Mode"
+msgstr "Mod ordonat"
+
+msgid "{:1.3f}%"
+msgstr "{:1.3f}%"
+
+msgid "Reliable Mode"
+msgstr "Mod fiabil"
+
+msgid "unlimited"
+msgstr "nelimitat"
+
+msgid "{} trials"
+msgstr "{} încercări"
+
+msgid "Retransmissions"
+msgstr "Retransmisii"
+
+msgid "On/Off"
+msgstr "Activ/Inactiv"
+
+msgid "🟢on"
+msgstr "🟢activ"
+
+msgid "🔴off"
+msgstr "🔴inactiv"
+
+msgid "Repeat On/Off"
+msgstr "Repetare Activ/Inactiv"
+
+msgid "yes"
+msgstr "da"
+
+msgid "no"
+msgstr "nu"
+
+msgid "Error on Abort"
+msgstr "Eroare la întrerupere"
+
+msgid "No Delay"
+msgstr "Fără întârziere (No Delay)"
+
+msgid "Congestion Control"
+msgstr "Controlul congestiei"
+
+msgid "(off)"
+msgstr "(dezactivat)"
+
+msgid "CMT"
+msgstr "CMT"
+
+msgid "#{}"
+msgstr "#{}"
+
+msgid "#{} {}"
+msgstr "#{} {}"
+
+msgid "CCID"
+msgstr "CCID"
+
+msgid "Traffic Class"
+msgstr "Clasă de trafic"
+
+msgid "Flow Label"
+msgstr "Etichetă de flux"
+
+msgid "default"
+msgstr "implicit"
+
+msgid "disabled"
+msgstr "dezactivat"
+
+msgid "Heartbeats"
+msgstr "Semnale heartbeat"
+
+msgid "{} per path / {} per association / {}"
+msgstr "{} per cale / {} per asociere / {}"
+
+msgid "Logging started, log level is {}."
+msgstr "Jurnalizarea a început, nivelul de jurnalizare este {}."
+
+msgid "Logging finished."
+msgstr "Jurnalizarea s-a încheiat."
+
+msgid "FATAL ERROR - ABORTING!"
+msgstr "EROARE CRITICĂ - SE ÎNTRERUPE!"
+
+msgid "Message size < TLV size in message on {} socket {} from {}!"
+msgstr "Dimensiunea mesajului < dimensiunea TLV în mesajul de pe soclul {} {} de la {}!"
+
+msgid "Message too large to fit buffer for message on {} socket {} from {}!"
+msgstr "Mesaj prea mare pentru a încăpea în buffer pe soclul {} {} de la {}!"
+
+msgid "Buffer size is too small (buffer {}, message {}) for message on {} socket {} from {}!"
+msgstr "Dimensiunea bufferului este prea mică (buffer {}, mesaj {}) pentru mesajul de pe soclul {} {} de la {}!"
+
+msgid "{} socket {} should be new, but MessageReader already has a state!"
+msgstr "Soclul {} {} ar trebui să fie nou, dar MessageReader are deja o stare!"
+
+msgid "SCTP message end before TLV message end (read {}, expected {}) for message on {} socket {} from {}!"
+msgstr "Sfârșitul mesajului SCTP înaintea sfârșitului mesajului TLV (citit {}, așteptat {}) pentru mesajul de pe soclul {} {} de la {}!"
+
+msgid "TLV message end does not match SCTP message end in message on {} socket {} from {}!"
+msgstr "Sfârșitul mesajului TLV nu corespunde cu sfârșitul mesajului SCTP în mesajul de pe soclul {} {} de la {}!"
+
+msgid "Invalid socket {}!"
+msgstr "Soclu nevalid {}!"
+
+msgid "Usage:"
+msgstr "Utilizare:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "Pentru informații suplimentare, consultați pagina de manual (man) pentru {0}, citiți documentația la {1}, examinați codul sursă la {2} sau întrebați modelul LLM preferat."
+
+msgid "ERROR: Unable to read {} file \"{}\": {}!"
+msgstr "EROARE: Nu s-a putut citi fișierul {} \"{}\": {}!"
+
+msgid "ERROR: Unable to stat {} file \"{}\": {}!"
+msgstr "EROARE: Nu s-a putut obține starea (stat) fișierului {} \"{}\": {}!"
+
+msgid "ERROR: Invalid {} file \"{}\": {}!"
+msgstr "EROARE: Fișier {} nevalid \"{}\": {}!"
+
+msgid "ERROR: SCTP support is not compiled in!"
+msgstr "EROARE: Suportul pentru SCTP nu este inclus la compilare!"
+
+msgid "ERROR: MPTCP support is not compiled in!"
+msgstr "EROARE: Suportul pentru MPTCP nu este inclus la compilare!"
+
+msgid "ERROR: QUIC support is not compiled in!"
+msgstr "EROARE: Suportul pentru QUIC nu este inclus la compilare!"
+
+msgid "ERROR: Bad address {} for local data endpoint! Use format <address:port>."
+msgstr "EROARE: Adresă nevalidă {} pentru punctul final local de date! Utilizați formatul <adresă:port>."
+
+msgid "ERROR: Bad address {} for local control endpoint! Use format <address:port>."
+msgstr "EROARE: Adresă nevalidă {} pentru punctul final local de control! Utilizați formatul <adresă:port>."
+
+msgid "ERROR: Invalid flow count {}!"
+msgstr "EROARE: Număr de fluxuri nevalid {}!"
+
+msgid "ERROR: DCCP support is not compiled in!"
+msgstr "EROARE: Suportul pentru DCCP nu este inclus la compilare!"
+
+msgid "ERROR: Unable to initialise log file {}!"
+msgstr "EROARE: Nu s-a putut inițializa fișierul jurnal {}!"
+
+msgid "ERROR: Invalid Traffic Class \"{}\" for --control-tc!"
+msgstr "EROARE: Clasă de trafic nevalidă \"{}\" pentru --control-tc!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in --control-tc \"{}\" (using 0x{:02x})!"
+msgstr "AVERTISMENT: Cei 2 biți ECN inferiori au fost resetați în --control-tc \"{}\" (se utilizează 0x{:02x})!"
+
+msgid "ERROR: Invalid IPv6 Flow Label \"{}\" for --control-fl!"
+msgstr "EROARE: Etichetă de flux IPv6 nevalidă \"{}\" pentru --control-fl!"
+
+msgid "ERROR: At least one control channel protocol must be enabled!"
+msgstr "EROARE: Trebuie activat cel puțin un protocol pentru canalul de control!"
+
+msgid "ERROR: Both --tls-cert and --tls-key must be specified together!"
+msgstr "EROARE: Opțiunile --tls-cert și --tls-key trebuie specificate împreună!"
+
+msgid "(any)"
+msgstr "(oricare)"
+
+msgid "Global Parameters:"
+msgstr "Parametri globali:"
+
+msgid "until manual stop"
+msgstr "până la oprirea manuală"
+
+msgid "Runtime"
+msgstr "Durată de rulare"
+
+msgid "Minimum Logging Level"
+msgstr "Nivel minim de jurnalizare"
+
+msgid "Active Node Name"
+msgstr "Nume nod activ"
+
+msgid "Passive Node Name"
+msgstr "Nume nod pasiv"
+
+msgid "Local Data Address(es)"
+msgstr "Adrese locale de date"
+
+msgid "Local Control Address(es)"
+msgstr "Adrese locale de control"
+
+msgid "Control Traffic Class"
+msgstr "Clasă de trafic pentru control"
+
+msgid "Control Flow Label"
+msgstr "Etichetă de flux pentru control"
+
+msgid "Control Heartbeats"
+msgstr "Semnale heartbeat de control"
+
+msgid "ERROR: Invalid parameters {}!"
+msgstr "EROARE: Parametri nevalizi {}!"
+
+msgid "ERROR: Bad probability for \"ordered\" option in {}!"
+msgstr "EROARE: Probabilitate nevalidă pentru opțiunea \"ordered\" în {}!"
+
+msgid "ERROR: Bad probability for \"unordered\" option in {}!"
+msgstr "EROARE: Probabilitate nevalidă pentru opțiunea \"unordered\" în {}!"
+
+msgid "ERROR: Bad probability for \"reliable\" option in {}!"
+msgstr "EROARE: Probabilitate nevalidă pentru opțiunea \"reliable\" în {}!"
+
+msgid "ERROR: Bad probability for \"unreliable\" option in {}!"
+msgstr "EROARE: Probabilitate nevalidă pentru opțiunea \"unreliable\" în {}!"
+
+msgid "ERROR: Invalid \"cmt\" setting: {}!"
+msgstr "EROARE: Setare \"cmt\" nevalidă: {}!"
+
+msgid "ERROR: Invalid \"ccid\" setting: {}!"
+msgstr "EROARE: Setare \"ccid\" nevalidă: {}!"
+
+msgid "ERROR: Invalid \"error_on_abort\" setting: {}!"
+msgstr "EROARE: Setare \"error_on_abort\" nevalidă: {}!"
+
+msgid "ERROR: Repeated on/off traffic needs even number of events!"
+msgstr "EROARE: Traficul repetat activ/inactiv necesită un număr par de evenimente!"
+
+msgid "ERROR: Repeated on/off traffic needs relative times!"
+msgstr "EROARE: Traficul repetat activ/inactiv necesită timpi relativi!"
+
+msgid "ERROR: Invalid \"nodelay\" setting: {}!"
+msgstr "EROARE: Setare \"nodelay\" nevalidă: {}!"
+
+msgid "ERROR: Invalid \"debug\" setting: {}!"
+msgstr "EROARE: Setare \"debug\" nevalidă: {}!"
+
+msgid "ERROR: Invalid \"cc\" setting: {} - name too long!"
+msgstr "EROARE: Setare \"cc\" nevalidă: {} - numele este prea lung!"
+
+msgid "ERROR: Invalid \"tc\" setting: {}!"
+msgstr "EROARE: Setare \"tc\" nevalidă: {}!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in \"tc={}\" (using 0x{:02x})!"
+msgstr "AVERTISMENT: Cei 2 biți ECN inferiori au fost resetați în \"tc={}\" (se utilizează 0x{:02x})!"
+
+msgid "ERROR: Invalid \"fl\" setting: {}!"
+msgstr "EROARE: Setare \"fl\" nevalidă: {}!"
+
+msgid "ERROR: Invalid option \"{}\"!"
+msgstr "EROARE: Opțiune nevalidă \"{}\"!"
+
+msgid "Flow {}"
+msgstr "Flux {}"
+
+msgid "ERROR: Invalid \"cmt\" setting ({}) for MPTCP!"
+msgstr "EROARE: Setare \"cmt\" ({}) nevalidă pentru MPTCP!"
+
+msgid "ERROR: Different Traffic Class settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "EROARE: Setări diferite ale clasei de trafic ({} față de {}) pe fluxuri care partajează același soclu {}!"
+
+msgid "ERROR: Different Flow Label settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "EROARE: Setări diferite ale etichetei de flux ({} față de {}) pe fluxuri care partajează același soclu {}!"
+
+msgid "ERROR: Different heartbeat/keep-alive settings on flows sharing the same {} socket!"
+msgstr "EROARE: Setări diferite pentru heartbeat/keep-alive pe fluxuri care partajează același soclu {}!"
+
+msgid "ERROR: Flow ID {} is used twice. Ensure correct id=<ID> parameters!"
+msgstr "EROARE: ID-ul de flux {} este utilizat de două ori. Verificați corectitudinea parametrilor id=<ID>!"
+
+msgid "Flow #{}: connecting {} socket to "
+msgstr "Fluxul #{}: se conectează soclul {} la "
+
+msgid " from "
+msgstr " de la "
+
+msgid "Flow #{}: connected {} socket {}"
+msgstr "Fluxul #{}: soclul {} {} a fost conectat"
+
+msgid "ERROR: Unable to create {} socket - {}!"
+msgstr "EROARE: Nu s-a putut crea soclul {} - {}!"
+
+msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
+msgstr "Nu s-a putut activa PR-SCTP (opțiunea SCTP_PRSCTP) pe soclul SCTP {}: {}!"
+
+msgid "ERROR: Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "EROARE: Nu s-au putut configura parametrii INIT (opțiunea SCTP_INITMSG) pe soclul SCTP {}: {}!"
+
+msgid "ERROR: Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "EROARE: Nu s-au putut configura evenimentele (opțiunea SCTP_EVENTS) pe soclul SCTP {}: {}!"
+
+msgid "ERROR: Unable to connect {} socket {}: {}!"
+msgstr "EROARE: Nu s-a putut conecta soclul {} {}: {}!"
+
+msgid "Unable to set TCP_NODELAY on {} control socket {}: {}!"
+msgstr "Nu s-a putut seta TCP_NODELAY pe soclul de control {} {}: {}!"
+
+msgid "Accept on SCTP control socket {} -> new SCTP control connection {} from {}"
+msgstr "Acceptare pe soclul de control SCTP {} -> conexiune nouă de control SCTP {} de la {}"
+
+msgid "Unable to configure default send parameters (SCTP_DEFAULT_SEND_PARAM option) on SCTP control socket {}: {}!"
+msgstr "Nu s-au putut configura parametrii impliciți de trimitere (opțiunea SCTP_DEFAULT_SEND_PARAM) pe soclul de control SCTP {}: {}!"
+
+msgid "Accept on SCTP control socket {} failed: {}!"
+msgstr "Acceptarea pe soclul de control SCTP {} a eșuat: {}!"
+
+msgid "Accept on {} control socket {} -> new {} control connection {} from {}"
+msgstr "Acceptare pe soclul de control {} {} -> conexiune nouă de control {} {} de la {}"
+
+msgid "Accept on {} control socket {} failed: {}!"
+msgstr "Acceptarea pe soclul de control {} {} a eșuat: {}!"
+
+msgid "Accept on TCP6 control socket {} -> new TCP6 control connection {} from {}"
+msgstr "Acceptare pe soclul de control TCP6 {} -> conexiune nouă de control TCP6 {} de la {}"
+
+msgid "Accept on TCP6 control socket {} failed: {}!"
+msgstr "Acceptarea pe soclul de control TCP6 {} a eșuat: {}!"
+
+msgid "Accept on QUIC control socket {} -> new QUIC control connection {} from {}"
+msgstr "Acceptare pe soclul de control QUIC {} -> conexiune nouă de control QUIC {} de la {}"
+
+msgid "QUIC handshake failed on incoming QUIC control socket {} from {}!"
+msgstr "Negocierea (handshake) QUIC a eșuat pe soclul de control QUIC de intrare {} de la {}!"
+
+msgid "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+msgstr "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+
+msgid "Accept on QUIC control socket {} failed: {}!"
+msgstr "Acceptarea pe soclul de control QUIC {} a eșuat: {}!"
+
+msgid "Accept on TCP data socket {} -> new TCP data connection {} from {}"
+msgstr "Acceptare pe soclul de date TCP {} -> conexiune nouă de date TCP {} de la {}"
+
+msgid "Accept on TCP6 data socket {} -> new TCP6 data connection {} from {}"
+msgstr "Acceptare pe soclul de date TCP6 {} -> conexiune nouă de date TCP6 {} de la {}"
+
+msgid "Accept on MPTCP data socket {} -> new MPTCP data connection {} from {}"
+msgstr "Acceptare pe soclul de date MPTCP {} -> conexiune nouă de date MPTCP {} de la {}"
+
+msgid "Accept on SCTP data socket {} -> new SCTP data connection {} from {}"
+msgstr "Acceptare pe soclul de date SCTP {} -> conexiune nouă de date SCTP {} de la {}"
+
+msgid "Accept on DCCP data socket {} -> new DCCP data connection {} from {}"
+msgstr "Acceptare pe soclul de date DCCP {} -> conexiune nouă de date DCCP {} de la {}"
+
+msgid "Accept on QUIC data socket {} -> new QUIC data connection {} from {}"
+msgstr "Acceptare pe soclul de date QUIC {} -> conexiune nouă de date QUIC {} de la {}"
+
+msgid "QUIC handshake failed on incoming QUIC data socket {} from {}!"
+msgstr "Negocierea (handshake) QUIC a eșuat pe soclul de date QUIC de intrare {} de la {}!"
+
+msgid "WARNING: This machine seems to have an interface with address 172.17.0.1! This is typically used by Docker setups. If you connect from another machine having the same configuration, in an environment with only private addresses SCTP may try to use this address -> OOTB ABORT."
+msgstr "AVERTISMENT: Acest sistem pare să aibă o interfață de rețea cu adresa 172.17.0.1! Aceasta este utilizată în mod obișnuit de configurațiile Docker. Dacă vă conectați de pe un alt sistem cu aceeași configurație, într-un mediu doar cu adrese private, SCTP poate încerca să folosească această adresă -> OOTB ABORT."
+
+msgid "Unable to set SCTP_NODELAY on SCTP control socket {}: {}!"
+msgstr "Nu s-a putut seta SCTP_NODELAY pe soclul de control SCTP {}: {}!"
+
+msgid "Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "Nu s-au putut configura evenimentele (opțiunea SCTP_EVENTS) pe soclul SCTP {}: {}!"
+
+msgid "Unable to create and bind SCTP control socket on port {}: {}!"
+msgstr "Nu s-a putut crea și asocia soclul de control SCTP pe portul {}: {}!"
+
+msgid "SCTP is not available => Try -y|--control-over-tcp for control over TCP!"
+msgstr "SCTP nu este disponibil => Încercați -y|--control-over-tcp pentru control prin TCP!"
+
+msgid "WARNING: SCTP is not available => no control connections via SCTP possible!"
+msgstr "AVERTISMENT: SCTP nu este disponibil => nu sunt posibile conexiuni de control prin SCTP!"
+
+msgid "SCTP can be disabled by -X|--no-control-over-sctp."
+msgstr "SCTP poate fi dezactivat prin opțiunea -X|--no-control-over-sctp."
+
+msgid "Unable to create and bind {} control socket on port {}: {}!"
+msgstr "Nu s-a putut crea și asocia soclul de control {} pe portul {}: {}!"
+
+msgid "Unable to create and bind TCP6 control socket on port {}: {}!"
+msgstr "Nu s-a putut crea și asocia soclul de control TCP6 pe portul {}: {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC control socket {}: {}!"
+msgstr "Nu s-a putut configura QUIC ALPN (opțiunea QUIC_SOCKOPT_ALPN) pe soclul de control QUIC {}: {}!"
+
+msgid "Unable to enable listening on QUIC control socket {}: {}!"
+msgstr "Nu s-a putut activa ascultarea pe soclul de control QUIC {}: {}!"
+
+msgid "Unable to create and bind QUIC control socket on port {}: {}!"
+msgstr "Nu s-a putut crea și asocia soclul de control QUIC pe portul {}: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC control socket on port {}!"
+msgstr "QUIC este indisponibil ({}); se dezactivează soclul de control QUIC pe portul {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC control socket on port {}!"
+msgstr "QUIC necesită --tls-cert și --tls-key; se dezactivează soclul de control QUIC pe portul {}!"
+
+msgid "No control channel socket is available!"
+msgstr "Nu este disponibil niciun soclu pentru canalul de control!"
+
+msgid "Unable to create and bind TCP socket on port {}: {}!"
+msgstr "Nu s-a putut crea și asocia soclul TCP pe portul {}: {}!"
+
+msgid "Unable to configure buffer sizes on TCP socket {}: {}!"
+msgstr "Nu s-au putut configura dimensiunile bufferelor pe soclul TCP {}: {}!"
+
+msgid "Unable to create and bind TCP6 socket on port {}: {}!"
+msgstr "Nu s-a putut crea și asocia soclul TCP6 pe portul {}: {}!"
+
+msgid "Unable to configure buffer sizes on TCP6 socket {}: {}!"
+msgstr "Nu s-au putut configura dimensiunile bufferelor pe soclul TCP6 {}: {}!"
+
+msgid "MPTCP is unavailable ({}); disabling MPTCP socket on port {}!"
+msgstr "MPTCP este indisponibil ({}); se dezactivează soclul MPTCP pe portul {}!"
+
+msgid "Unable to configure buffer sizes on MPTCP socket {}: {}!"
+msgstr "Nu s-au putut configura dimensiunile bufferelor pe soclul MPTCP {}: {}!"
+
+msgid "Unable to create and bind UDP socket on port {}: {}!"
+msgstr "Nu s-a putut crea și asocia soclul UDP pe portul {}: {}!"
+
+msgid "Unable to create and bind UDP6 socket on port {}: {}!"
+msgstr "Nu s-a putut crea și asocia soclul UDP6 pe portul {}: {}!"
+
+msgid "DCCP is unavailable ({}); disabling DCCP socket on port {}!"
+msgstr "DCCP este indisponibil ({}); se dezactivează soclul DCCP pe portul {}!"
+
+msgid "Unable to configure buffer sizes on DCCP socket {}: {}!"
+msgstr "Nu s-au putut configura dimensiunile bufferelor pe soclul DCCP {}: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC socket on port {}!"
+msgstr "QUIC este indisponibil ({}); se dezactivează soclul QUIC pe portul {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC socket {}: {}!"
+msgstr "Nu s-a putut configura QUIC ALPN (opțiunea QUIC_SOCKOPT_ALPN) pe soclul QUIC {}: {}!"
+
+msgid "Unable to configure buffer sizes on QUIC socket {}: {}!"
+msgstr "Nu s-au putut configura dimensiunile bufferelor pe soclul QUIC {}: {}!"
+
+msgid "Unable to enable listening on QUIC socket {}: {}!"
+msgstr "Nu s-a putut activa ascultarea pe soclul QUIC {}: {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC socket on port {}!"
+msgstr "QUIC necesită --tls-cert și --tls-key; se dezactivează soclul QUIC pe portul {}!"
+
+msgid "Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "Nu s-au putut configura parametrii INIT (opțiunea SCTP_INITMSG) pe soclul SCTP {}: {}!"
+
+msgid "Unable to configure buffer sizes on SCTP socket {}: {}!"
+msgstr "Nu s-au putut configura dimensiunile bufferelor pe soclul SCTP {}: {}!"
+
+msgid "Unable to enable listening on SCTP socket {}: {}!"
+msgstr "Nu s-a putut activa ascultarea pe soclul SCTP {}: {}!"
+
+msgid "Unable to create and bind SCTP socket on port {}: {}!"
+msgstr "Nu s-a putut crea și asocia soclul SCTP pe portul {}: {}!"
+
+msgid ", and {} on port {}"
+msgstr " și {} pe portul {}"
+
+msgid "Passive Mode: Waiting for incoming connections:"
+msgstr "Mod pasiv: în așteptarea conexiunilor de intrare:"
+
+msgid "Control Channel"
+msgstr "Canal de control"
+
+msgid "{} on port {}"
+msgstr "{} pe portul {}"
+
+msgid "Data Channel"
+msgstr "Canal de date"
+
+msgid "{} on port {}{}"
+msgstr "{} pe portul {}{}"
+
+msgid "ERROR: Invalid remote address {}!"
+msgstr "EROARE: Adresă la distanță nevalidă {}!"
+
+msgid "Active Mode:"
+msgstr "Mod activ:"
+
+msgid "Measurement ID"
+msgstr "ID măsurătoare"
+
+msgid "${:x}"
+msgstr "${:x}"
+
+msgid "Remote Address"
+msgstr "Adresă la distanță"
+
+msgid " - connecting via {} ..."
+msgstr " - conectare prin {} ..."
+
+msgid "Control Address"
+msgstr "Adresă de control"
+
+msgid "Unable to create and bind {} control socket: {}!"
+msgstr "Nu s-a putut crea și asocia soclul de control {}: {}!"
+
+msgid "Unable to establish {} control association: {}!"
+msgstr "Nu s-a putut stabili asocierea de control {}: {}!"
+
+msgid "NOTE: Try -y|--control-over-tcp for control over TCP in case of NAT traversal or restrictive firewalls!"
+msgstr "NOTĂ: Încercați -y|--control-over-tcp pentru control prin TCP în caz de traversare NAT sau firewall-uri restrictive!"
+
+msgid "Unable to complete QUIC handshake on control connection!"
+msgstr "Nu s-a putut finaliza negocierea (handshake) QUIC pe conexiunea de control!"
+
+msgid "ERROR: Unable to add flow to remote node!"
+msgstr "EROARE: Nu s-a putut adăuga fluxul la nodul de la distanță!"
+
+msgid "ERROR: Unable to start measurement!"
+msgstr "EROARE: Nu s-a putut porni măsurătoarea!"
+
+msgid "*** Aborted ***"
+msgstr "*** Întrerupt ***"
+
+msgid "Shutdown"
+msgstr "Oprire"
+
+msgid "ERROR: Unable to stop measurement and download the results!"
+msgstr "EROARE: Nu s-a putut opri măsurătoarea și descărca rezultatele!"
+
+msgid "ERROR: No flows specified!"
+msgstr "EROARE: Nu a fost specificat niciun flux!"
+
+msgid "Network Performance Meter {} in {}"
+msgstr "Network Performance Meter {} în {}"
+
+msgid "Passive Mode"
+msgstr "Mod pasiv"
+
+msgid "Active Mode"
+msgstr "Mod activ"
+
+msgid "ERROR: QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "EROARE: Conexiunea QUIC a fost închisă: cod={}, cadru={}, motiv=\"{}\"!"
+
+msgid "QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "Conexiunea QUIC a fost închisă: cod={}, cadru={}, motiv=\"{}\"!"
+
+msgid "Server certificate and private key are required for QUIC!"
+msgstr "Pentru QUIC sunt necesare certificatul serverului și cheia privată!"
+
+msgid "TLS setup failed: {}!"
+msgstr "Configurarea TLS a eșuat: {}!"
+
+msgid "Loading CA certificate from {} failed!"
+msgstr "Încărcarea certificatului CA din {} a eșuat!"
+
+msgid "Loading server certificate from {} and key from {} failed: {}!"
+msgstr "Încărcarea certificatului serverului din {} și a cheii din {} a eșuat: {}!"
+
+msgid "ERROR: TLS setup failed: {}!"
+msgstr "EROARE: Configurarea TLS a eșuat: {}!"
+
+msgid "ERROR: Loading CA certificate from {} failed!"
+msgstr "EROARE: Încărcarea certificatului CA din {} a eșuat!"
+
+msgid "ERROR: Loading system CA certificates failed: {}!"
+msgstr "EROARE: Încărcarea certificatelor CA de sistem a eșuat: {}!"
+
+msgid "ERROR: Loading client certificate from {} and key from {} failed: {}!"
+msgstr "EROARE: Încărcarea certificatului clientului din {} și a cheii din {} a eșuat: {}!"
+
+msgid "Unable to start new thread: {}!"
+msgstr "Nu s-a putut porni un nou fir de execuție: {}!"
+
+msgid "Thread is already running!"
+msgstr "Firul de execuție rulează deja!"
+
+msgid "(unspecified)"
+msgstr "(nespecificat)"
+
+msgid "(invalid!)"
+msgstr "(nevalid!)"
+
+msgid "(unknown)"
+msgstr "(necunoscut)"
+
+msgid "WARNING: Currently, MPTCP does not support TCP_MULTIPATH_ADD. Binding to ANY address instead ..."
+msgstr "AVERTISMENT: În prezent, MPTCP nu acceptă TCP_MULTIPATH_ADD. Se asociază în schimb la orice adresă (ANY) ..."
+
+msgid "*** Break ***    Signal #{}"
+msgstr "*** Întrerupere ***    Semnal #{}"
+
+msgid "Per-packet UDP Traffic Class via sendmsg() is unsupported on this OS ({}); falling back to plain send!"
+msgstr "Clasa de trafic UDP per pachet prin sendmsg() nu este acceptată pe acest sistem de operare ({}); se revine la trimiterea simplă!"
+
+msgid "SCTP option SCTP_PR_SCTP_RTX is not supported on this platform; sending reliably!"
+msgstr "Opțiunea SCTP SCTP_PR_SCTP_RTX nu este acceptată pe această platformă; se trimite în mod fiabil!"
+
+msgid "Flow #{} on {} socket {} to {} has been aborted: {}!"
+msgstr "Fluxul #{} de pe soclul {} {} către {} a fost întrerupt: {}!"
+
+msgid "End of input for flow #{} on {} socket {} from {}!"
+msgstr "Sfârșitul datelor de intrare pentru fluxul #{} pe soclul {} {} de la {}!"
+
+msgid "End of input for unidentified flow on {} socket {} from {}!"
+msgstr "Sfârșitul datelor de intrare pentru un flux neidentificat pe soclul {} {} de la {}!"
+
+msgid "Failed handling NETPERFMETER_IDENTIFY_FLOW on {} socket {} from {}!"
+msgstr "Procesarea NETPERFMETER_IDENTIFY_FLOW a eșuat pe soclul {} {} de la {}!"
+
+msgid "Received NETPERFMETER_DATA for unknown flow on {} socket {} from {}!"
+msgstr "S-a primit NETPERFMETER_DATA pentru un flux necunoscut pe soclul {} {} de la {}!"
+
+msgid "Received garbage on {} socket {} from {}!"
+msgstr "S-au primit date alterate pe soclul {} {} de la {}!"

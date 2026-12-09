@@ -1,0 +1,99 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2026 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 20:54+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Icelandic\n"
+"Language: is\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n % 10 != 1 || n % 100 == 11);\n"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Usage:"
+msgstr "Notkun:"
+
+msgid "For further information, see the man page for %s, read the documentation at %s, examine the source code at %s, or consult your favourite LLM."
+msgstr "Nánari upplýsingar má finna á handbókarsíðu (man) fyrir %s, í skjöluninni á %s, með því að skoða frumkóðann á %s eða með því að ráðfæra þig við uppáhalds-LLM-líkanið þitt."
+
+msgid "ERROR: Enhanced/GNU getopt is required!"
+msgstr "VILLA: Útvíkkað/GNU getopt er nauðsynlegt!"
+
+msgid "ERROR: Config file ${CONFIG_FILE} not found!"
+msgstr "VILLA: Stillingaskráin ${CONFIG_FILE} fannst ekki!"
+
+msgid "Checking vector files ..."
+msgstr "Athuga vigurskrár ..."
+
+msgid "ERROR: Bad vector file configuration!"
+msgstr "VILLA: Ógild stilling vigurskráa!"
+
+msgid "ERROR: Vector file ${VECTOR_ACTIVE_NODE} of active node not found!"
+msgstr "VILLA: Vigurskráin ${VECTOR_ACTIVE_NODE} fyrir virkan hnút fannst ekki!"
+
+msgid "ERROR: Vector file ${VECTOR_PASSIVE_NODE} of passive node not found!"
+msgstr "VILLA: Vigurskráin ${VECTOR_PASSIVE_NODE} fyrir óvirkan hnút fannst ekki!"
+
+msgid "Configuration:"
+msgstr "Stillingar:"
+
+msgid " * Input of Active Node \"${NAME_ACTIVE_NODE}\": ${VECTOR_ACTIVE_NODE}"
+msgstr " * Inntak virks hnúts \"${NAME_ACTIVE_NODE}\": ${VECTOR_ACTIVE_NODE}"
+
+msgid " * Input of Passive Node \"${NAME_PASSIVE_NODE}\": ${VECTOR_PASSIVE_NODE}"
+msgstr " * Inntak óvirks hnúts \"${NAME_PASSIVE_NODE}\": ${VECTOR_PASSIVE_NODE}"
+
+msgid " * Output Prefix: ${OUTPUT_PREFIX}"
+msgstr " * Forskeyti úttaks: ${OUTPUT_PREFIX}"
+
+msgid "Combining vector files for plotting input ..."
+msgstr "Sameina vigurskrár fyrir inntak myndrits ..."
+
+msgid "ERROR: Cannot find combinesummaries!"
+msgstr "VILLA: Finn ekki combinesummaries!"
+
+msgid "Plotting the vectors ..."
+msgstr "Teikna myndrit úr vigrum ..."
+
+msgid "ERROR: Cannot find ${PLOT_PROGRAM_SCRIPT}!"
+msgstr "VILLA: Finn ekki ${PLOT_PROGRAM_SCRIPT}!"
+
+msgid "Using ${PLOT_PROGRAM_SCRIPT} from ${PLOT_PROGRAM_DIR}"
+msgstr "Nota ${PLOT_PROGRAM_SCRIPT} úr ${PLOT_PROGRAM_DIR}"
+
+msgid "Cleaning up ..."
+msgstr "Hreinsa bráðabirgðaskrár ..."

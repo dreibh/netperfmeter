@@ -1,0 +1,99 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2026 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 20:36+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Irish\n"
+"Language: ga\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=5; plural=n==1 ? 0 : n==2 ? 1 : (n>2 && n<7) ? 2 : (n>6 && n<11) ? 3 : 4;\n"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Usage:"
+msgstr "Úsáid:"
+
+msgid "For further information, see the man page for %s, read the documentation at %s, examine the source code at %s, or consult your favourite LLM."
+msgstr "Chun tuilleadh eolais a fháil, féach ar an leathanach lámhleabhair (man) le haghaidh %s, léigh an cháipéisíocht ag %s, scrúdaigh an cód foinseach ag %s, nó téigh i gcomhairle leis an LLM is fearr leat."
+
+msgid "ERROR: Enhanced/GNU getopt is required!"
+msgstr "EARRÁID: Tá getopt feabhsaithe/GNU ag teastáil!"
+
+msgid "ERROR: Config file ${CONFIG_FILE} not found!"
+msgstr "EARRÁID: Níor aimsíodh an comhad cumraíochta ${CONFIG_FILE}!"
+
+msgid "Checking vector files ..."
+msgstr "Comhaid veicteora á seiceáil ..."
+
+msgid "ERROR: Bad vector file configuration!"
+msgstr "EARRÁID: Droch-chumraíocht ar chomhaid veicteora!"
+
+msgid "ERROR: Vector file ${VECTOR_ACTIVE_NODE} of active node not found!"
+msgstr "EARRÁID: Níor aimsíodh comhad veicteora ${VECTOR_ACTIVE_NODE} an nóid ghníomhaigh!"
+
+msgid "ERROR: Vector file ${VECTOR_PASSIVE_NODE} of passive node not found!"
+msgstr "EARRÁID: Níor aimsíodh comhad veicteora ${VECTOR_PASSIVE_NODE} an nóid éighníomhaigh!"
+
+msgid "Configuration:"
+msgstr "Cumraíocht:"
+
+msgid " * Input of Active Node \"${NAME_ACTIVE_NODE}\": ${VECTOR_ACTIVE_NODE}"
+msgstr " * Ionchur an Nóid Ghníomhaigh \"${NAME_ACTIVE_NODE}\": ${VECTOR_ACTIVE_NODE}"
+
+msgid " * Input of Passive Node \"${NAME_PASSIVE_NODE}\": ${VECTOR_PASSIVE_NODE}"
+msgstr " * Ionchur an Nóid Éighníomhaigh \"${NAME_PASSIVE_NODE}\": ${VECTOR_PASSIVE_NODE}"
+
+msgid " * Output Prefix: ${OUTPUT_PREFIX}"
+msgstr " * Réimír Aschuir: ${OUTPUT_PREFIX}"
+
+msgid "Combining vector files for plotting input ..."
+msgstr "Comhaid veicteora á gcomhcheangal le haghaidh ionchur breactha ..."
+
+msgid "ERROR: Cannot find combinesummaries!"
+msgstr "EARRÁID: Ní féidir combinesummaries a aimsiú!"
+
+msgid "Plotting the vectors ..."
+msgstr "Na veicteoirí á mbreacadh ..."
+
+msgid "ERROR: Cannot find ${PLOT_PROGRAM_SCRIPT}!"
+msgstr "EARRÁID: Ní féidir ${PLOT_PROGRAM_SCRIPT} a aimsiú!"
+
+msgid "Using ${PLOT_PROGRAM_SCRIPT} from ${PLOT_PROGRAM_DIR}"
+msgstr "Ag úsáid ${PLOT_PROGRAM_SCRIPT} ó ${PLOT_PROGRAM_DIR}"
+
+msgid "Cleaning up ..."
+msgstr "Ag glanadh suas ..."

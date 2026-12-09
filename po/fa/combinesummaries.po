@@ -1,0 +1,105 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2026 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 17:46+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Persian\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "LTR"
+msgstr "RTL"
+
+msgid "Usage:"
+msgstr "نحوه استفاده:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "برای اطلاعات بیشتر، صفحه راهنمای {0} را ببینید، مستندات را در {1} بخوانید، کد منبع را در {2} بررسی کنید، یا از مدل زبانی بزرگ (LLM) دلخواه خود بپرسید."
+
+msgid "ERROR: Invalid quotation in variable names string!"
+msgstr "خطا: علامت نقل‌قول نامعتبر در رشته نام متغیرها!"
+
+msgid "ERROR: Invalid option {}!"
+msgstr "خطا: گزینه نامعتبر {}!"
+
+msgid "ERROR: Compression level {} is invalid for format {}!"
+msgstr "خطا: سطح فشرده‌سازی {} برای قالب {} نامعتبر است!"
+
+msgid "Compression level for Plain format must be 0."
+msgstr "سطح فشرده‌سازی برای قالب Plain باید 0 باشد."
+
+msgid "Allowed range: {} to {}"
+msgstr "بازه مجاز: {} تا {}"
+
+msgid "Interactive Mode"
+msgstr "حالت تعاملی"
+
+msgid "on"
+msgstr "روشن"
+
+msgid "off"
+msgstr "خاموش"
+
+msgid "Output Format"
+msgstr "قالب خروجی"
+
+msgid "Compression Level"
+msgstr "سطح فشرده‌سازی"
+
+msgid "Separator"
+msgstr "جداکننده"
+
+msgid "Line Numbers"
+msgstr "شماره خطوط"
+
+msgid "Processing input ..."
+msgstr "در حال پردازش ورودی ..."
+
+msgid "ERROR: Invalid quotation in variable values string!"
+msgstr "خطا: علامت نقل‌قول نامعتبر در رشته مقادیر متغیرها!"
+
+msgid "ERROR: No values given (parameter --values=...)!"
+msgstr "خطا: هیچ مقداری داده نشده است (پارامتر --values=...)!"
+
+msgid "ERROR: Invalid command \"{}\"!"
+msgstr "خطا: فرمان نامعتبر \"{}\"!"
+
+msgid "Examples:"
+msgstr "مثال‌ها:"
+
+msgid "Wrote {} lines"
+msgstr "{} خط نوشته شد"

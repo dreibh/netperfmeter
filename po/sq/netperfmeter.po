@@ -1,0 +1,1095 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2026 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 19:20+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Albanian\n"
+"Language: sq\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Unable to create file {}: {}!"
+msgstr "Nuk mund të krijohet skedari {}: {}!"
+
+msgid "Received unexpected message type ${:02x} on {} socket {}!"
+msgstr "U mor lloj i papritur mesazhi ${:02x} në soketin {} {}!"
+
+msgid "Received malformed NETPERFMETER_RESULTS message!"
+msgstr "U mor mesazh NETPERFMETER_RESULTS i keqformuar!"
+
+msgid "Unable to write results to file {}: {}!"
+msgstr "Nuk mund të shkruhen rezultatet në skedarin {}: {}!"
+
+msgid "No results received for file {} from {} socket {}!"
+msgstr "Nuk u mor asnjë rezultat për skedarin {} nga soketi {} {}!"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_RESULTS [{}] on {} socket {} from {}!"
+msgstr "Mbaroi koha e pritjes ({} ms) për NETPERFMETER_RESULTS [{}] në soketin {} {} nga {}!"
+
+msgid "Unable to download results from {} socket {}: {}!"
+msgstr "Nuk mund të shkarkohen rezultatet nga soketi {} {}: {}!"
+
+msgid "ERROR: Failed to transform downloaded BZip2 file <{}> to target format: {}!"
+msgstr "GABIM: Dështoi shndërrimi i skedarit BZip2 të shkarkuar <{}> në formatin e synuar: {}!"
+
+msgid "Downloading results [{}] from {} socket {}"
+msgstr "Po shkarkohen rezultatet [{}] nga soketi {} {}"
+
+msgid "Sending message failed on {} socket {}: {}!"
+msgstr "Dërgimi i mesazhit dështoi në soketin {} {}: {}!"
+
+msgid "Receiving message failed on {} socket {}: {}!"
+msgstr "Marrja e mesazhit dështoi në soketin {} {}: {}!"
+
+msgid "Unable to create config file {}: {}!"
+msgstr "Nuk mund të krijohet skedari i konfigurimit {}: {}!"
+
+msgid "Starting measurement ${:x} on {} socket {} ..."
+msgstr "Po niset matja ${:x} në soketin {} {} ..."
+
+msgid "ERROR: Failed to finish vector file <{}>: {}!"
+msgstr "GABIM: Dështoi përfundimi i skedarit vektorial <{}>: {}!"
+
+msgid "Stopping measurement on {} socket {} ..."
+msgstr "Po ndalohet matja në soketin {} {} ..."
+
+msgid "Downloading vector results [{}] from {} socket {}"
+msgstr "Po shkarkohen rezultatet vektoriale [{}] nga soketi {} {}"
+
+msgid "Downloading scalar results [{}] from {} socket {}"
+msgstr "Po shkarkohen rezultatet skalare [{}] nga soketi {} {}"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_ACKNOWLEDGE on {} socket {} from {}!"
+msgstr "Mbaroi koha e pritjes ({} ms) për NETPERFMETER_ACKNOWLEDGE në soketin {} {} nga {}!"
+
+msgid "Received message type ${:02x} instead of NETPERFMETER_ACKNOWLEDGE on {} socket {}!"
+msgstr "U mor lloji i mesazhit ${:02x} në vend të NETPERFMETER_ACKNOWLEDGE në soketin {} {}!"
+
+msgid "Received NETPERFMETER_ACKNOWLEDGE for wrong measurement/flow/stream on {} socket {}!"
+msgstr "U mor NETPERFMETER_ACKNOWLEDGE për matje/rrjedhë/rrymë të gabuar në soketin {} {}!"
+
+msgid "Uploading results on {} socket {} ..."
+msgstr "Po ngarkohen rezultatet në soketin {} {} ..."
+
+msgid "Unable to read results from {}: {}!"
+msgstr "Nuk mund të lexohen rezultatet nga {}: {}!"
+
+msgid "Timeout ({} ms) uploading results on {} socket {} to {}!"
+msgstr "Mbaroi koha e pritjes ({} ms) gjatë ngarkimit të rezultateve në soketin {} {} drejt {}!"
+
+msgid "Unable to upload results on {} socket {}: {}!"
+msgstr "Nuk mund të ngarkohen rezultatet në soketin {} {}: {}!"
+
+msgid "Received malformed NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "U mor mesazh kontrolli NETPERFMETER_ADD_FLOW i keqformuar në soketin {} {} nga {}!"
+
+msgid "Too few start/stop entries in NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "Tepër pak zëra nisjeje/ndalimi në mesazhin e kontrollit NETPERFMETER_ADD_FLOW në soketin {} {} nga {}!"
+
+msgid "NETPERFMETER_ADD_FLOW tried to add already-existing flow on {} socket {}!"
+msgstr "NETPERFMETER_ADD_FLOW u përpoq të shtonte një rrjedhë tashmë ekzistuese në soketin {} {}!"
+
+msgid "Received malformed NETPERFMETER_REMOVE_FLOW control message on {} socket {} from {}!"
+msgstr "U mor mesazh kontrolli NETPERFMETER_REMOVE_FLOW i keqformuar në soketin {} {} nga {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW tried to remove non-existent flow on {} socket {}!"
+msgstr "NETPERFMETER_REMOVE_FLOW u përpoq të hiqte një rrjedhë inekzistente në soketin {} {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW received while measurement is still running on {} socket {} from {}!"
+msgstr "U mor NETPERFMETER_REMOVE_FLOW ndërsa matja është ende në ekzekutim në soketin {} {} nga {}!"
+
+msgid "Received malformed NETPERFMETER_START control message on {} socket {} from {}!"
+msgstr "U mor mesazh kontrolli NETPERFMETER_START i keqformuar në soketin {} {} nga {}!"
+
+msgid "Received malformed NETPERFMETER_STOP control message on {} socket {} from {}!"
+msgstr "U mor mesazh kontrolli NETPERFMETER_STOP i keqformuar në soketin {} {} nga {}!"
+
+msgid "Stopping measurement ${:x} on {} socket {} ..."
+msgstr "Po ndalohet matja ${:x} në soketin {} {} ..."
+
+msgid "ERROR: Failed to finish measurement output files: {}!"
+msgstr "GABIM: Dështoi përfundimi i skedarëve të daljes së matjes: {}!"
+
+msgid "Control connection is broken on {} socket {} from {}!"
+msgstr "Lidhja e kontrollit është ndërprerë në soketin {} {} nga {}!"
+
+msgid "Truncated or unrecognised control message on {} socket {} from {}!"
+msgstr "Mesazh kontrolli i cunguar ose i panjohur në soketin {} {} nga {}!"
+
+msgid "End of input on {} control socket {} from {}."
+msgstr "Fundi i hyrjes në soketin e kontrollit {} {} nga {}."
+
+msgid "Received malformed control message on {} socket {} from {}: expected length {}, but received length {}!"
+msgstr "U mor mesazh kontrolli i keqformuar në soketin {} {} nga {}: gjatësia e pritur {}, por gjatësia e marrë {}!"
+
+msgid "Received invalid control message of type ${:02x} on {} socket {} from {}!"
+msgstr "U mor mesazh kontrolli i pavlefshëm i llojit ${:02x} në soketin {} {} nga {}!"
+
+msgid "NETPERFMETER_IDENTIFY_FLOW message for unknown flow on {} socket {} from {}!"
+msgstr "Mesazh NETPERFMETER_IDENTIFY_FLOW për rrjedhë të panjohur në soketin {} {} nga {}!"
+
+msgid "Unable to open /proc/stat!"
+msgstr "Nuk mund të hapet /proc/stat!"
+
+msgid "mach_host_self() failed!"
+msgstr "mach_host_self() dështoi!"
+
+msgid "host_info() failed with error code {}!"
+msgstr "host_info() dështoi me kodin e gabimit {}!"
+
+msgid "Unable to read from /proc/stat!"
+msgstr "Nuk mund të lexohet nga /proc/stat!"
+
+msgid "Bad input format in /proc/stat!"
+msgstr "Format i gabuar hyrjeje në /proc/stat!"
+
+msgid "Unable to obtain kern.cp_times!"
+msgstr "Nuk mund të merret kern.cp_times!"
+
+msgid "Unable to obtain per-core KERN_CPTIME2 for core {}!"
+msgstr "Nuk mund të merret KERN_CPTIME2 për çdo bërthamë për bërthamën {}!"
+
+msgid "Unable to open kstat!"
+msgstr "Nuk mund të hapet kstat!"
+
+msgid "host_processor_info() failed with error code {}!"
+msgstr "host_processor_info() dështoi me kodin e gabimit {}!"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Duration"
+msgstr "Kohëzgjatja"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "Bytes"
+msgstr "Bajte"
+
+msgid "{} B"
+msgstr "{} B"
+
+msgid "{} B/s"
+msgstr "{} B/s"
+
+msgid "Bits"
+msgstr "Bite"
+
+msgid "{} bit"
+msgstr "{} bit"
+
+msgid "{} bit/s"
+msgstr "{} bit/s"
+
+msgid "Packets"
+msgstr "Paketa"
+
+msgid "{} packets"
+msgstr "{} paketa"
+
+msgid "{} packets/s"
+msgstr "{} paketa/s"
+
+msgid "Frames"
+msgstr "Korniza"
+
+msgid "{} frames"
+msgstr "{} korniza"
+
+msgid "{} frames/s"
+msgstr "{} korniza/s"
+
+msgid "{} -> {}"
+msgstr "{} -> {}"
+
+msgid "Transmission:"
+msgstr "Transmetimi:"
+
+msgid "Reception:"
+msgstr "Marrja:"
+
+msgid "Loss:"
+msgstr "Humbja:"
+
+msgid "+ {} Flow (Flow #{} \"{}\" of Measurement ${:x}):"
+msgstr "+ Rrjedha {} (Rrjedha #{} \"{}\" e Matjes ${:x}):"
+
+msgid "+ {} Flow (of Measurement ${:x}):"
+msgstr "+ Rrjedha {} (e Matjes ${:x}):"
+
+msgid "Stream #{} (Flow ID #{} \"{}\" of Measurement ${:x}):"
+msgstr "Rryma #{} (ID e rrjedhës #{} \"{}\" e Matjes ${:x}):"
+
+msgid "Unable to configure send timeout (SO_SNDTIMEO option) on SCTP socket {}: {}!"
+msgstr "Nuk mund të konfigurohet kufiri kohor i dërgimit (mundësia SO_SNDTIMEO) në soketin SCTP {}: {}!"
+
+msgid "Schedule is more than 10s behind clock time! Check on/off parameters!"
+msgstr "Planifikimi është më shumë se 10 s prapa orës së sistemit! Kontrolloni parametrat aktiv/joaktiv (on/off)!"
+
+msgid "Unable to determine address family of {} socket {}: {}!"
+msgstr "Nuk mund të përcaktohet familja e adresave të soketit {} {}: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on {} socket {}: {}!"
+msgstr "Nuk mund të konfigurohet Klasa e trafikut 0x{:02x} (mundësia IPV6_TCLASS) në soketin {} {}: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on {} socket {}: {}!"
+msgstr "Nuk mund të konfigurohet Klasa e trafikut 0x{:02x} (mundësia IP_TOS) në soketin {} {}: {}!"
+
+msgid "IP_TOS socket option is not supported on this platform!"
+msgstr "Mundësia e soketit IP_TOS nuk mbështetet në këtë platformë!"
+
+msgid "IPV6_TCLASS socket option is not supported on this platform!"
+msgstr "Mundësia e soketit IPV6_TCLASS nuk mbështetet në këtë platformë!"
+
+msgid "Unable to configure IPv4 Traffic Class 0x{:02x} (IP_TOS option) on dual-stack {} socket {}: {}!"
+msgstr "Nuk mund të konfigurohet Klasa e trafikut IPv4 0x{:02x} (mundësia IP_TOS) në soketin me stivë të dyfishtë {} {}: {}!"
+
+msgid "IPv6 Flow Label ignored on non-IPv6 {} socket {}!"
+msgstr "Etiketa e rrjedhës IPv6 u shpërfill në soketin jo-IPv6 {} {}!"
+
+msgid "IPv6 Flow Label ignored for IPv4 peer on {} socket {}!"
+msgstr "Etiketa e rrjedhës IPv6 u shpërfill për palën IPv4 në soketin {} {}!"
+
+msgid "Unable to enable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "Nuk mund të aktivizohet IPV6_AUTOFLOWLABEL në soketin {} {}: {}!"
+
+msgid "IPV6_AUTOFLOWLABEL is not supported on this platform!"
+msgstr "IPV6_AUTOFLOWLABEL nuk mbështetet në këtë platformë!"
+
+msgid "Unable to enable IPv6 Flow Label reflection on {} socket {}: {}!"
+msgstr "Nuk mund të aktivizohet pasqyrimi i Etiketës së rrjedhës IPv6 në soketin {} {}: {}!"
+
+msgid "IPv6 Flow Label reflection is not supported on this platform!"
+msgstr "Pasqyrimi i Etiketës së rrjedhës IPv6 nuk mbështetet në këtë platformë!"
+
+msgid "Unable to disable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "Nuk mund të çaktivizohet IPV6_AUTOFLOWLABEL në soketin {} {}: {}!"
+
+msgid "Custom IPv6 Flow Label 0x{:05x} cannot be applied to accepted {} socket {} on this OS!"
+msgstr "Etiketa e personalizuar e rrjedhës IPv6 0x{:05x} nuk mund të zbatohet në soketin e pranuar {} {} në këtë sistem operativ!"
+
+msgid "Unable to enable IPV6_FLOWINFO_SEND on {} socket {}: {}!"
+msgstr "Nuk mund të aktivizohet IPV6_FLOWINFO_SEND në soketin {} {}: {}!"
+
+msgid "Unable to acquire IPv6 Flow Label 0x{:05x} (IPV6_FLOWLABEL_MGR) on {} socket {}: {}!"
+msgstr "Nuk mund të përftohet Etiketa e rrjedhës IPv6 0x{:05x} (IPV6_FLOWLABEL_MGR) në soketin {} {}: {}!"
+
+msgid "IPv6 Flow Label configuration is not supported on this platform ({} socket {})!"
+msgstr "Konfigurimi i Etiketës së rrjedhës IPv6 nuk mbështetet në këtë platformë (soketi {} {})!"
+
+msgid "Unable to disable SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "Nuk mund të çaktivizohet SO_KEEPALIVE në soketin {} {}: {}!"
+
+msgid "Unable to set SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "Nuk mund të vendoset SO_KEEPALIVE në soketin {} {}: {}!"
+
+msgid "TCP keep-alive uses whole seconds; rounding {} ms on {} socket {}!"
+msgstr "TCP keep-alive përdor sekonda të plota; po rrumbullakoset {} ms në soketin {} {}!"
+
+msgid "Unable to set TCP_KEEPIDLE on {} socket {}: {}!"
+msgstr "Nuk mund të vendoset TCP_KEEPIDLE në soketin {} {}: {}!"
+
+msgid "Unable to set TCP_KEEPALIVE on {} socket {}: {}!"
+msgstr "Nuk mund të vendoset TCP_KEEPALIVE në soketin {} {}: {}!"
+
+msgid "TCP_KEEPIDLE option is not supported on this platform ({} socket {}); using system default."
+msgstr "Mundësia TCP_KEEPIDLE nuk mbështetet në këtë platformë (soketi {} {}); po përdoret parazgjedhja e sistemit."
+
+msgid "Unable to set TCP_KEEPINTVL on {} socket {}: {}!"
+msgstr "Nuk mund të vendoset TCP_KEEPINTVL në soketin {} {}: {}!"
+
+msgid "TCP_KEEPINTVL option is not supported on this platform ({} socket {}); using system default."
+msgstr "Mundësia TCP_KEEPINTVL nuk mbështetet në këtë platformë (soketi {} {}); po përdoret parazgjedhja e sistemit."
+
+msgid "TCP_KEEPIDLE/TCP_KEEPINTVL options are not supported on this platform ({} socket {}); using system defaults."
+msgstr "Mundësitë TCP_KEEPIDLE/TCP_KEEPINTVL nuk mbështeten në këtë platformë (soketi {} {}); po përdoren parazgjedhjet e sistemit."
+
+msgid "Unable to set TCP_KEEPCNT on {} socket {}: {}!"
+msgstr "Nuk mund të vendoset TCP_KEEPCNT në soketin {} {}: {}!"
+
+msgid "TCP_KEEPCNT option is not supported on this platform ({} socket {}); using system default."
+msgstr "Mundësia TCP_KEEPCNT nuk mbështetet në këtë platformë (soketi {} {}); po përdoret parazgjedhja e sistemit."
+
+msgid "Unable to configure heartbeats (SCTP_PEER_ADDR_PARAMS option) on SCTP socket {}: {}!"
+msgstr "Nuk mund të konfigurohen rrahjet e zemrës (mundësia SCTP_PEER_ADDR_PARAMS) në soketin SCTP {}: {}!"
+
+msgid "Unable to configure retransmissions (SCTP_ASSOCINFO option) on SCTP socket {}: {}!"
+msgstr "Nuk mund të konfigurohen ritransmetimet (mundësia SCTP_ASSOCINFO) në soketin SCTP {}: {}!"
+
+msgid "Unable to configure Nagle algorithm (TCP_NODELAY option) on {} socket {}: {}!"
+msgstr "Nuk mund të konfigurohet algoritmi Nagle (mundësia TCP_NODELAY) në soketin {} {}: {}!"
+
+msgid "Unable to configure congestion control {} (TCP_CONGESTION option) on {} socket {}: {}!"
+msgstr "Nuk mund të konfigurohet kontrolli i mbingarkesës {} (mundësia TCP_CONGESTION) në soketin {} {}: {}!"
+
+msgid "Congestion control configuration to {} is not supported by {} socket {}!"
+msgstr "Konfigurimi i kontrollit të mbingarkesës në {} nuk mbështetet nga soketi {} {}!"
+
+msgid "hbassocmaxrtx is not applicable to {} socket {}!"
+msgstr "hbassocmaxrtx nuk zbatohet për soketin {} {}!"
+
+msgid "Unable to configure Nagle algorithm (SCTP_NODELAY option) on SCTP socket {}: {}!"
+msgstr "Nuk mund të konfigurohet algoritmi Nagle (mundësia SCTP_NODELAY) në soketin SCTP {}: {}!"
+
+msgid "Unable to configure CMT usage (SCTP_CMT_ON_OFF option) on SCTP socket {}: {}!"
+msgstr "Nuk mund të konfigurohet përdorimi i CMT-së (mundësia SCTP_CMT_ON_OFF) në soketin SCTP {}: {}!"
+
+msgid "CMT usage on SCTP socket {} configured, but not supported by this system!"
+msgstr "Përdorimi i CMT-së në soketin SCTP {} u konfigurua, por nuk mbështetet nga ky sistem!"
+
+msgid "Unable to configure CCID {} (DCCP_SOCKOPT_CCID option) on DCCP socket {}: {}!"
+msgstr "Nuk mund të konfigurohet CCID {} (mundësia DCCP_SOCKOPT_CCID) në soketin DCCP {}: {}!"
+
+msgid "Unable to configure DCCP service code {} (DCCP_SOCKOPT_SERVICE option) on DCCP socket {}: {}!"
+msgstr "Nuk mund të konfigurohet kodi i shërbimit DCCP {} (mundësia DCCP_SOCKOPT_SERVICE) në soketin DCCP {}: {}!"
+
+msgid "Unable to configure DCCP TX queue length {} (DCCP_SOCKOPT_QPOLICY_TXQLEN option) on DCCP socket {}: {}!"
+msgstr "Nuk mund të konfigurohet gjatësia e radhës së dërgimit DCCP {} (mundësia DCCP_SOCKOPT_QPOLICY_TXQLEN) në soketin DCCP {}: {}!"
+
+msgid "Unable to obtain configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "Nuk mund të merret konfigurimi (mundësia QUIC_SOCKOPT_CONFIG) në soketin QUIC {}: {}!"
+
+msgid "Invalid congestion control {} for QUIC requested on QUIC socket {}!"
+msgstr "U kërkua kontroll i pavlefshëm mbingarkese {} për QUIC në soketin QUIC {}!"
+
+msgid "QUIC keep-alive minimum probe interval is 5000 ms; clamping {} ms on QUIC socket {}!"
+msgstr "Intervali minimal i sondimit të QUIC keep-alive është 5000 ms; po kufizohet {} ms në soketin QUIC {}!"
+
+msgid "Unable to set configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "Nuk mund të vendoset konfigurimi (mundësia QUIC_SOCKOPT_CONFIG) në soketin QUIC {}: {}!"
+
+msgid "Unable to configure QUIC idle timeout on QUIC socket {}: {}!"
+msgstr "Nuk mund të konfigurohet kufiri kohor i pasivitetit QUIC në soketin QUIC {}: {}!"
+
+msgid "Heartbeat/keep-alive options are not supported for {} socket {}!"
+msgstr "Mundësitë e rrahjeve të zemrës/keep-alive nuk mbështeten për soketin {} {}!"
+
+msgid "FlowManager:"
+msgstr "Menaxhuesi i rrjedhave:"
+
+msgid "ERROR: Failed to prepare output files for measurement ${:x}: {}!"
+msgstr "GABIM: Dështoi përgatitja e skedarëve të daljes për matjen ${:x}: {}!"
+
+msgid "ERROR: Failed to prepare measurement ${:x}: {}!"
+msgstr "GABIM: Dështoi përgatitja e matjes ${:x}: {}!"
+
+msgid "Prepared measurement ${:x} on {} socket {}:"
+msgstr "U përgatit matja ${:x} në soketin {} {}:"
+
+msgid "Stopped measurement ${:x} on {} socket {}"
+msgstr "U ndalua matja ${:x} në soketin {} {}"
+
+msgid "Measurements:"
+msgstr "Matjet:"
+
+msgid "Closing disconnected {} socket {} from {}!"
+msgstr "Po mbyllet soketi i shkëputur {} {} nga {}!"
+
+msgid "Shutdown of still unidentified incoming connection on {} socket {} from {}!"
+msgstr "Mbyllje e lidhjes hyrëse ende të paidentifikuar në soketin {} {} nga {}!"
+
+msgid "Unable to configure send buffer size {} (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "Nuk mund të konfigurohet madhësia e buferit të dërgimit {} (mundësia SO_SNDBUF) në soketin {} {}: {}!"
+
+msgid "Unable to obtain send buffer size (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "Nuk mund të merret madhësia e buferit të dërgimit (mundësia SO_SNDBUF) në soketin {} {}: {}!"
+
+msgid "Actual send buffer size {} < configured send buffer size {} on {} socket {}!"
+msgstr "Madhësia aktuale e buferit të dërgimit {} < madhësia e konfiguruar e buferit të dërgimit {} në soketin {} {}!"
+
+msgid "Unable to configure receive buffer size {} (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "Nuk mund të konfigurohet madhësia e buferit të marrjes {} (mundësia SO_RCVBUF) në soketin {} {}: {}!"
+
+msgid "Unable to obtain receive buffer size (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "Nuk mund të merret madhësia e buferit të marrjes (mundësia SO_RCVBUF) në soketin {} {}: {}!"
+
+msgid "Actual receive buffer size {} < configured receive buffer size {} on {} socket {}!"
+msgstr "Madhësia aktuale e buferit të marrjes {} < madhësia e konfiguruar e buferit të marrjes {} në soketin {} {}!"
+
+msgid "Unable to configure socket reuse (SO_REUSEADDR option) on {} socket {}: {}!"
+msgstr "Nuk mund të konfigurohet ripërdorimi i soketit (mundësia SO_REUSEADDR) në soketin {} {}: {}!"
+
+msgid "{:1.6f} (constant)"
+msgstr "{:1.6f} (konstante)"
+
+msgid "mean={:1.6f} (neg. exp.)"
+msgstr "mesatarja={:1.6f} (eksp. neg.)"
+
+msgid "interval=[{:1.6f}, {:1.6f}) (uniform)"
+msgstr "intervali=[{:1.6f}, {:1.6f}) (e njëtrajtshme)"
+
+msgid "location={:1.6f}, shape={:1.6f} (pareto)"
+msgstr "vendndodhja={:1.6f}, forma={:1.6f} (Pareto)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (normal)"
+msgstr "mesatarja={:1.6f}, shmangia std.={:1.6f} (normale)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (truncated normal)"
+msgstr "mesatarja={:1.6f}, shmangia std.={:1.6f} (normale e cunguar)"
+
+msgid "unknown?!"
+msgstr "e panjohur?!"
+
+msgid "Receive Buffer Size"
+msgstr "Madhësia e buferit të marrjes"
+
+msgid "Send Buffer Size"
+msgstr "Madhësia e buferit të dërgimit"
+
+msgid "Max. Message Size"
+msgstr "Madhësia maks. e mesazhit"
+
+msgid "Defragment Timeout"
+msgstr "Kufiri kohor i ribashkimit të fragmenteve"
+
+msgid "{} ms"
+msgstr "{} ms"
+
+msgid "Outbound Frame Rate"
+msgstr "Shpejtësia e kornizave dalëse"
+
+msgid "Outbound Frame Size"
+msgstr "Madhësia e kornizës dalëse"
+
+msgid "Inbound Frame Rate"
+msgstr "Shpejtësia e kornizave hyrëse"
+
+msgid "Inbound Frame Size"
+msgstr "Madhësia e kornizës hyrëse"
+
+msgid "Ordered Mode"
+msgstr "Mënyra e renditur"
+
+msgid "{:1.3f}%"
+msgstr "{:1.3f}%"
+
+msgid "Reliable Mode"
+msgstr "Mënyra e besueshme"
+
+msgid "unlimited"
+msgstr "e pakufizuar"
+
+msgid "{} trials"
+msgstr "{} prova"
+
+msgid "Retransmissions"
+msgstr "Ritransmetimet"
+
+msgid "On/Off"
+msgstr "Aktiv/Joaktiv"
+
+msgid "🟢on"
+msgstr "🟢aktiv"
+
+msgid "🔴off"
+msgstr "🔴joaktiv"
+
+msgid "Repeat On/Off"
+msgstr "Përsërit Aktiv/Joaktiv"
+
+msgid "yes"
+msgstr "po"
+
+msgid "no"
+msgstr "jo"
+
+msgid "Error on Abort"
+msgstr "Gabim në ndërprerje"
+
+msgid "No Delay"
+msgstr "Pa vonesë (No Delay)"
+
+msgid "Congestion Control"
+msgstr "Kontrolli i mbingarkesës"
+
+msgid "(off)"
+msgstr "(joaktiv)"
+
+msgid "CMT"
+msgstr "CMT"
+
+msgid "#{}"
+msgstr "#{}"
+
+msgid "#{} {}"
+msgstr "#{} {}"
+
+msgid "CCID"
+msgstr "CCID"
+
+msgid "Traffic Class"
+msgstr "Klasa e trafikut"
+
+msgid "Flow Label"
+msgstr "Etiketa e rrjedhës"
+
+msgid "default"
+msgstr "parazgjedhje"
+
+msgid "disabled"
+msgstr "i çaktivizuar"
+
+msgid "Heartbeats"
+msgstr "Rrahjet e zemrës"
+
+msgid "{} per path / {} per association / {}"
+msgstr "{} për çdo shteg / {} për çdo shoqërim / {}"
+
+msgid "Logging started, log level is {}."
+msgstr "Regjistrimi filloi, niveli i regjistrimit është {}."
+
+msgid "Logging finished."
+msgstr "Regjistrimi përfundoi."
+
+msgid "FATAL ERROR - ABORTING!"
+msgstr "GABIM FATAL - PO NDËRPRITET!"
+
+msgid "Message size < TLV size in message on {} socket {} from {}!"
+msgstr "Madhësia e mesazhit < madhësia TLV në mesazhin në soketin {} {} nga {}!"
+
+msgid "Message too large to fit buffer for message on {} socket {} from {}!"
+msgstr "Mesazhi është tepër i madh për t'u nxënë në bufer për mesazhin në soketin {} {} nga {}!"
+
+msgid "Buffer size is too small (buffer {}, message {}) for message on {} socket {} from {}!"
+msgstr "Madhësia e buferit është tepër e vogël (buferi {}, mesazhi {}) për mesazhin në soketin {} {} nga {}!"
+
+msgid "{} socket {} should be new, but MessageReader already has a state!"
+msgstr "Soketi {} {} duhej të ishte i ri, por MessageReader tashmë ka një gjendje!"
+
+msgid "SCTP message end before TLV message end (read {}, expected {}) for message on {} socket {} from {}!"
+msgstr "Fundi i mesazhit SCTP përpara fundit të mesazhit TLV (u lexuan {}, priteshin {}) për mesazhin në soketin {} {} nga {}!"
+
+msgid "TLV message end does not match SCTP message end in message on {} socket {} from {}!"
+msgstr "Fundi i mesazhit TLV nuk përputhet me fundin e mesazhit SCTP në mesazhin në soketin {} {} nga {}!"
+
+msgid "Invalid socket {}!"
+msgstr "Soket i pavlefshëm {}!"
+
+msgid "Usage:"
+msgstr "Përdorimi:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "Për më shumë informacion, shihni faqen e manualit (man) për {0}, lexoni dokumentacionin në {1}, shqyrtoni kodin burimor në {2}, ose këshillohuni me LLM-në tuaj të parapëlqyer."
+
+msgid "ERROR: Unable to read {} file \"{}\": {}!"
+msgstr "GABIM: Nuk mund të lexohet skedari {} \"{}\": {}!"
+
+msgid "ERROR: Unable to stat {} file \"{}\": {}!"
+msgstr "GABIM: Nuk mund të merret gjendja (stat) e skedarit {} \"{}\": {}!"
+
+msgid "ERROR: Invalid {} file \"{}\": {}!"
+msgstr "GABIM: Skedar {} i pavlefshëm \"{}\": {}!"
+
+msgid "ERROR: SCTP support is not compiled in!"
+msgstr "GABIM: Mbështetja për SCTP nuk është përpiluar në program!"
+
+msgid "ERROR: MPTCP support is not compiled in!"
+msgstr "GABIM: Mbështetja për MPTCP nuk është përpiluar në program!"
+
+msgid "ERROR: QUIC support is not compiled in!"
+msgstr "GABIM: Mbështetja për QUIC nuk është përpiluar në program!"
+
+msgid "ERROR: Bad address {} for local data endpoint! Use format <address:port>."
+msgstr "GABIM: Adresë e gabuar {} për pikën fundore lokale të të dhënave! Përdorni formatin <adresa:porta>."
+
+msgid "ERROR: Bad address {} for local control endpoint! Use format <address:port>."
+msgstr "GABIM: Adresë e gabuar {} për pikën fundore lokale të kontrollit! Përdorni formatin <adresa:porta>."
+
+msgid "ERROR: Invalid flow count {}!"
+msgstr "GABIM: Numër i pavlefshëm rrjedhash {}!"
+
+msgid "ERROR: DCCP support is not compiled in!"
+msgstr "GABIM: Mbështetja për DCCP nuk është përpiluar në program!"
+
+msgid "ERROR: Unable to initialise log file {}!"
+msgstr "GABIM: Nuk mund të niset skedari i regjistrit {}!"
+
+msgid "ERROR: Invalid Traffic Class \"{}\" for --control-tc!"
+msgstr "GABIM: Klasë trafiku e pavlefshme \"{}\" për --control-tc!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in --control-tc \"{}\" (using 0x{:02x})!"
+msgstr "PARALAJMËRIM: 2 bitet e poshtme ECN u pastruan në --control-tc \"{}\" (po përdoret 0x{:02x})!"
+
+msgid "ERROR: Invalid IPv6 Flow Label \"{}\" for --control-fl!"
+msgstr "GABIM: Etiketë rrjedhe IPv6 e pavlefshme \"{}\" për --control-fl!"
+
+msgid "ERROR: At least one control channel protocol must be enabled!"
+msgstr "GABIM: Të paktën një protokoll i kanalit të kontrollit duhet të jetë i aktivizuar!"
+
+msgid "ERROR: Both --tls-cert and --tls-key must be specified together!"
+msgstr "GABIM: Si --tls-cert ashtu edhe --tls-key duhet të përcaktohen së bashku!"
+
+msgid "(any)"
+msgstr "(çfarëdo)"
+
+msgid "Global Parameters:"
+msgstr "Parametrat globalë:"
+
+msgid "until manual stop"
+msgstr "deri në ndalimin me dorë"
+
+msgid "Runtime"
+msgstr "Kohëzgjatja e ekzekutimit"
+
+msgid "Minimum Logging Level"
+msgstr "Niveli minimal i regjistrimit"
+
+msgid "Active Node Name"
+msgstr "Emri i nyjës aktive"
+
+msgid "Passive Node Name"
+msgstr "Emri i nyjës pasive"
+
+msgid "Local Data Address(es)"
+msgstr "Adresat lokale të të dhënave"
+
+msgid "Local Control Address(es)"
+msgstr "Adresat lokale të kontrollit"
+
+msgid "Control Traffic Class"
+msgstr "Klasa e trafikut të kontrollit"
+
+msgid "Control Flow Label"
+msgstr "Etiketa e rrjedhës së kontrollit"
+
+msgid "Control Heartbeats"
+msgstr "Rrahjet e zemrës së kontrollit"
+
+msgid "ERROR: Invalid parameters {}!"
+msgstr "GABIM: Parametra të pavlefshëm {}!"
+
+msgid "ERROR: Bad probability for \"ordered\" option in {}!"
+msgstr "GABIM: Gjasë e gabuar për mundësinë \"ordered\" në {}!"
+
+msgid "ERROR: Bad probability for \"unordered\" option in {}!"
+msgstr "GABIM: Gjasë e gabuar për mundësinë \"unordered\" në {}!"
+
+msgid "ERROR: Bad probability for \"reliable\" option in {}!"
+msgstr "GABIM: Gjasë e gabuar për mundësinë \"reliable\" në {}!"
+
+msgid "ERROR: Bad probability for \"unreliable\" option in {}!"
+msgstr "GABIM: Gjasë e gabuar për mundësinë \"unreliable\" në {}!"
+
+msgid "ERROR: Invalid \"cmt\" setting: {}!"
+msgstr "GABIM: Cilësim i pavlefshëm \"cmt\": {}!"
+
+msgid "ERROR: Invalid \"ccid\" setting: {}!"
+msgstr "GABIM: Cilësim i pavlefshëm \"ccid\": {}!"
+
+msgid "ERROR: Invalid \"error_on_abort\" setting: {}!"
+msgstr "GABIM: Cilësim i pavlefshëm \"error_on_abort\": {}!"
+
+msgid "ERROR: Repeated on/off traffic needs even number of events!"
+msgstr "GABIM: Trafiku i përsëritur aktiv/joaktiv kërkon numër çift ngjarjesh!"
+
+msgid "ERROR: Repeated on/off traffic needs relative times!"
+msgstr "GABIM: Trafiku i përsëritur aktiv/joaktiv kërkon kohë relative!"
+
+msgid "ERROR: Invalid \"nodelay\" setting: {}!"
+msgstr "GABIM: Cilësim i pavlefshëm \"nodelay\": {}!"
+
+msgid "ERROR: Invalid \"debug\" setting: {}!"
+msgstr "GABIM: Cilësim i pavlefshëm \"debug\": {}!"
+
+msgid "ERROR: Invalid \"cc\" setting: {} - name too long!"
+msgstr "GABIM: Cilësim i pavlefshëm \"cc\": {} - emri është tepër i gjatë!"
+
+msgid "ERROR: Invalid \"tc\" setting: {}!"
+msgstr "GABIM: Cilësim i pavlefshëm \"tc\": {}!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in \"tc={}\" (using 0x{:02x})!"
+msgstr "PARALAJMËRIM: 2 bitet e poshtme ECN u pastruan në \"tc={}\" (po përdoret 0x{:02x})!"
+
+msgid "ERROR: Invalid \"fl\" setting: {}!"
+msgstr "GABIM: Cilësim i pavlefshëm \"fl\": {}!"
+
+msgid "ERROR: Invalid option \"{}\"!"
+msgstr "GABIM: Mundësi e pavlefshme \"{}\"!"
+
+msgid "Flow {}"
+msgstr "Rrjedha {}"
+
+msgid "ERROR: Invalid \"cmt\" setting ({}) for MPTCP!"
+msgstr "GABIM: Cilësim i pavlefshëm \"cmt\" ({}) për MPTCP!"
+
+msgid "ERROR: Different Traffic Class settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "GABIM: Cilësime të ndryshme të Klasës së trafikut ({} kundrejt {}) në rrjedhat që ndajnë të njëjtin soket {}!"
+
+msgid "ERROR: Different Flow Label settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "GABIM: Cilësime të ndryshme të Etiketës së rrjedhës ({} kundrejt {}) në rrjedhat që ndajnë të njëjtin soket {}!"
+
+msgid "ERROR: Different heartbeat/keep-alive settings on flows sharing the same {} socket!"
+msgstr "GABIM: Cilësime të ndryshme të rrahjeve të zemrës/keep-alive në rrjedhat që ndajnë të njëjtin soket {}!"
+
+msgid "ERROR: Flow ID {} is used twice. Ensure correct id=<ID> parameters!"
+msgstr "GABIM: ID e rrjedhës {} është përdorur dy herë. Sigurohuni që parametrat id=<ID> të jenë të saktë!"
+
+msgid "Flow #{}: connecting {} socket to "
+msgstr "Rrjedha #{}: po lidhet soketi {} me "
+
+msgid " from "
+msgstr " nga "
+
+msgid "Flow #{}: connected {} socket {}"
+msgstr "Rrjedha #{}: u lidh soketi {} {}"
+
+msgid "ERROR: Unable to create {} socket - {}!"
+msgstr "GABIM: Nuk mund të krijohet soketi {} - {}!"
+
+msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
+msgstr "Nuk mund të aktivizohet PR-SCTP (mundësia SCTP_PRSCTP) në soketin SCTP {}: {}!"
+
+msgid "ERROR: Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "GABIM: Nuk mund të konfigurohen parametrat INIT (mundësia SCTP_INITMSG) në soketin SCTP {}: {}!"
+
+msgid "ERROR: Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "GABIM: Nuk mund të konfigurohen ngjarjet (mundësia SCTP_EVENTS) në soketin SCTP {}: {}!"
+
+msgid "ERROR: Unable to connect {} socket {}: {}!"
+msgstr "GABIM: Nuk mund të lidhet soketi {} {}: {}!"
+
+msgid "Unable to set TCP_NODELAY on {} control socket {}: {}!"
+msgstr "Nuk mund të vendoset TCP_NODELAY në soketin e kontrollit {} {}: {}!"
+
+msgid "Accept on SCTP control socket {} -> new SCTP control connection {} from {}"
+msgstr "Pranim në soketin e kontrollit SCTP {} -> lidhje e re kontrolli SCTP {} nga {}"
+
+msgid "Unable to configure default send parameters (SCTP_DEFAULT_SEND_PARAM option) on SCTP control socket {}: {}!"
+msgstr "Nuk mund të konfigurohen parametrat e parazgjedhur të dërgimit (mundësia SCTP_DEFAULT_SEND_PARAM) në soketin e kontrollit SCTP {}: {}!"
+
+msgid "Accept on SCTP control socket {} failed: {}!"
+msgstr "Pranimi në soketin e kontrollit SCTP {} dështoi: {}!"
+
+msgid "Accept on {} control socket {} -> new {} control connection {} from {}"
+msgstr "Pranim në soketin e kontrollit {} {} -> lidhje e re kontrolli {} {} nga {}"
+
+msgid "Accept on {} control socket {} failed: {}!"
+msgstr "Pranimi në soketin e kontrollit {} {} dështoi: {}!"
+
+msgid "Accept on TCP6 control socket {} -> new TCP6 control connection {} from {}"
+msgstr "Pranim në soketin e kontrollit TCP6 {} -> lidhje e re kontrolli TCP6 {} nga {}"
+
+msgid "Accept on TCP6 control socket {} failed: {}!"
+msgstr "Pranimi në soketin e kontrollit TCP6 {} dështoi: {}!"
+
+msgid "Accept on QUIC control socket {} -> new QUIC control connection {} from {}"
+msgstr "Pranim në soketin e kontrollit QUIC {} -> lidhje e re kontrolli QUIC {} nga {}"
+
+msgid "QUIC handshake failed on incoming QUIC control socket {} from {}!"
+msgstr "Duarshtrëngimi QUIC dështoi në soketin hyrës të kontrollit QUIC {} nga {}!"
+
+msgid "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+msgstr "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+
+msgid "Accept on QUIC control socket {} failed: {}!"
+msgstr "Pranimi në soketin e kontrollit QUIC {} dështoi: {}!"
+
+msgid "Accept on TCP data socket {} -> new TCP data connection {} from {}"
+msgstr "Pranim në soketin e të dhënave TCP {} -> lidhje e re të dhënash TCP {} nga {}"
+
+msgid "Accept on TCP6 data socket {} -> new TCP6 data connection {} from {}"
+msgstr "Pranim në soketin e të dhënave TCP6 {} -> lidhje e re të dhënash TCP6 {} nga {}"
+
+msgid "Accept on MPTCP data socket {} -> new MPTCP data connection {} from {}"
+msgstr "Pranim në soketin e të dhënave MPTCP {} -> lidhje e re të dhënash MPTCP {} nga {}"
+
+msgid "Accept on SCTP data socket {} -> new SCTP data connection {} from {}"
+msgstr "Pranim në soketin e të dhënave SCTP {} -> lidhje e re të dhënash SCTP {} nga {}"
+
+msgid "Accept on DCCP data socket {} -> new DCCP data connection {} from {}"
+msgstr "Pranim në soketin e të dhënave DCCP {} -> lidhje e re të dhënash DCCP {} nga {}"
+
+msgid "Accept on QUIC data socket {} -> new QUIC data connection {} from {}"
+msgstr "Pranim në soketin e të dhënave QUIC {} -> lidhje e re të dhënash QUIC {} nga {}"
+
+msgid "QUIC handshake failed on incoming QUIC data socket {} from {}!"
+msgstr "Duarshtrëngimi QUIC dështoi në soketin hyrës të të dhënave QUIC {} nga {}!"
+
+msgid "WARNING: This machine seems to have an interface with address 172.17.0.1! This is typically used by Docker setups. If you connect from another machine having the same configuration, in an environment with only private addresses SCTP may try to use this address -> OOTB ABORT."
+msgstr "PARALAJMËRIM: Kjo makinë duket se ka një ndërfaqe me adresën 172.17.0.1! Kjo zakonisht përdoret nga konfigurimet e Docker-it. Nëse lidheni nga një makinë tjetër që ka të njëjtin konfigurim, në një mjedis me vetëm adresa private, SCTP mund të përpiqet ta përdorë këtë adresë -> OOTB ABORT."
+
+msgid "Unable to set SCTP_NODELAY on SCTP control socket {}: {}!"
+msgstr "Nuk mund të vendoset SCTP_NODELAY në soketin e kontrollit SCTP {}: {}!"
+
+msgid "Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "Nuk mund të konfigurohen ngjarjet (mundësia SCTP_EVENTS) në soketin SCTP {}: {}!"
+
+msgid "Unable to create and bind SCTP control socket on port {}: {}!"
+msgstr "Nuk mund të krijohet dhe të lidhet soketi i kontrollit SCTP në portën {}: {}!"
+
+msgid "SCTP is not available => Try -y|--control-over-tcp for control over TCP!"
+msgstr "SCTP nuk është i disponueshëm => Provoni -y|--control-over-tcp për kontroll mbi TCP!"
+
+msgid "WARNING: SCTP is not available => no control connections via SCTP possible!"
+msgstr "PARALAJMËRIM: SCTP nuk është i disponueshëm => nuk janë të mundura lidhjet e kontrollit përmes SCTP-së!"
+
+msgid "SCTP can be disabled by -X|--no-control-over-sctp."
+msgstr "SCTP mund të çaktivizohet me -X|--no-control-over-sctp."
+
+msgid "Unable to create and bind {} control socket on port {}: {}!"
+msgstr "Nuk mund të krijohet dhe të lidhet soketi i kontrollit {} në portën {}: {}!"
+
+msgid "Unable to create and bind TCP6 control socket on port {}: {}!"
+msgstr "Nuk mund të krijohet dhe të lidhet soketi i kontrollit TCP6 në portën {}: {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC control socket {}: {}!"
+msgstr "Nuk mund të konfigurohet QUIC ALPN (mundësia QUIC_SOCKOPT_ALPN) në soketin e kontrollit QUIC {}: {}!"
+
+msgid "Unable to enable listening on QUIC control socket {}: {}!"
+msgstr "Nuk mund të aktivizohet dëgjimi në soketin e kontrollit QUIC {}: {}!"
+
+msgid "Unable to create and bind QUIC control socket on port {}: {}!"
+msgstr "Nuk mund të krijohet dhe të lidhet soketi i kontrollit QUIC në portën {}: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC control socket on port {}!"
+msgstr "QUIC nuk është i disponueshëm ({}); po çaktivizohet soketi i kontrollit QUIC në portën {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC control socket on port {}!"
+msgstr "QUIC kërkon --tls-cert dhe --tls-key; po çaktivizohet soketi i kontrollit QUIC në portën {}!"
+
+msgid "No control channel socket is available!"
+msgstr "Asnjë soket i kanalit të kontrollit nuk është i disponueshëm!"
+
+msgid "Unable to create and bind TCP socket on port {}: {}!"
+msgstr "Nuk mund të krijohet dhe të lidhet soketi TCP në portën {}: {}!"
+
+msgid "Unable to configure buffer sizes on TCP socket {}: {}!"
+msgstr "Nuk mund të konfigurohen madhësitë e buferëve në soketin TCP {}: {}!"
+
+msgid "Unable to create and bind TCP6 socket on port {}: {}!"
+msgstr "Nuk mund të krijohet dhe të lidhet soketi TCP6 në portën {}: {}!"
+
+msgid "Unable to configure buffer sizes on TCP6 socket {}: {}!"
+msgstr "Nuk mund të konfigurohen madhësitë e buferëve në soketin TCP6 {}: {}!"
+
+msgid "MPTCP is unavailable ({}); disabling MPTCP socket on port {}!"
+msgstr "MPTCP nuk është i disponueshëm ({}); po çaktivizohet soketi MPTCP në portën {}!"
+
+msgid "Unable to configure buffer sizes on MPTCP socket {}: {}!"
+msgstr "Nuk mund të konfigurohen madhësitë e buferëve në soketin MPTCP {}: {}!"
+
+msgid "Unable to create and bind UDP socket on port {}: {}!"
+msgstr "Nuk mund të krijohet dhe të lidhet soketi UDP në portën {}: {}!"
+
+msgid "Unable to create and bind UDP6 socket on port {}: {}!"
+msgstr "Nuk mund të krijohet dhe të lidhet soketi UDP6 në portën {}: {}!"
+
+msgid "DCCP is unavailable ({}); disabling DCCP socket on port {}!"
+msgstr "DCCP nuk është i disponueshëm ({}); po çaktivizohet soketi DCCP në portën {}!"
+
+msgid "Unable to configure buffer sizes on DCCP socket {}: {}!"
+msgstr "Nuk mund të konfigurohen madhësitë e buferëve në soketin DCCP {}: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC socket on port {}!"
+msgstr "QUIC nuk është i disponueshëm ({}); po çaktivizohet soketi QUIC në portën {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC socket {}: {}!"
+msgstr "Nuk mund të konfigurohet QUIC ALPN (mundësia QUIC_SOCKOPT_ALPN) në soketin QUIC {}: {}!"
+
+msgid "Unable to configure buffer sizes on QUIC socket {}: {}!"
+msgstr "Nuk mund të konfigurohen madhësitë e buferëve në soketin QUIC {}: {}!"
+
+msgid "Unable to enable listening on QUIC socket {}: {}!"
+msgstr "Nuk mund të aktivizohet dëgjimi në soketin QUIC {}: {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC socket on port {}!"
+msgstr "QUIC kërkon --tls-cert dhe --tls-key; po çaktivizohet soketi QUIC në portën {}!"
+
+msgid "Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "Nuk mund të konfigurohen parametrat INIT (mundësia SCTP_INITMSG) në soketin SCTP {}: {}!"
+
+msgid "Unable to configure buffer sizes on SCTP socket {}: {}!"
+msgstr "Nuk mund të konfigurohen madhësitë e buferëve në soketin SCTP {}: {}!"
+
+msgid "Unable to enable listening on SCTP socket {}: {}!"
+msgstr "Nuk mund të aktivizohet dëgjimi në soketin SCTP {}: {}!"
+
+msgid "Unable to create and bind SCTP socket on port {}: {}!"
+msgstr "Nuk mund të krijohet dhe të lidhet soketi SCTP në portën {}: {}!"
+
+msgid ", and {} on port {}"
+msgstr ", dhe {} në portën {}"
+
+msgid "Passive Mode: Waiting for incoming connections:"
+msgstr "Mënyra pasive: Po priten lidhjet hyrëse:"
+
+msgid "Control Channel"
+msgstr "Kanali i kontrollit"
+
+msgid "{} on port {}"
+msgstr "{} në portën {}"
+
+msgid "Data Channel"
+msgstr "Kanali i të dhënave"
+
+msgid "{} on port {}{}"
+msgstr "{} në portën {}{}"
+
+msgid "ERROR: Invalid remote address {}!"
+msgstr "GABIM: Adresë e largët e pavlefshme {}!"
+
+msgid "Active Mode:"
+msgstr "Mënyra aktive:"
+
+msgid "Measurement ID"
+msgstr "ID e matjes"
+
+msgid "${:x}"
+msgstr "${:x}"
+
+msgid "Remote Address"
+msgstr "Adresa e largët"
+
+msgid " - connecting via {} ..."
+msgstr " - po lidhet përmes {} ..."
+
+msgid "Control Address"
+msgstr "Adresa e kontrollit"
+
+msgid "Unable to create and bind {} control socket: {}!"
+msgstr "Nuk mund të krijohet dhe të lidhet soketi i kontrollit {}: {}!"
+
+msgid "Unable to establish {} control association: {}!"
+msgstr "Nuk mund të vendoset shoqërimi i kontrollit {}: {}!"
+
+msgid "NOTE: Try -y|--control-over-tcp for control over TCP in case of NAT traversal or restrictive firewalls!"
+msgstr "SHËNIM: Provoni -y|--control-over-tcp për kontroll mbi TCP në rast kalimi përmes NAT-it ose mureve mbrojtëse kufizuese!"
+
+msgid "Unable to complete QUIC handshake on control connection!"
+msgstr "Nuk mund të përfundohet duarshtrëngimi QUIC në lidhjen e kontrollit!"
+
+msgid "ERROR: Unable to add flow to remote node!"
+msgstr "GABIM: Nuk mund të shtohet rrjedha në nyjën e largët!"
+
+msgid "ERROR: Unable to start measurement!"
+msgstr "GABIM: Nuk mund të niset matja!"
+
+msgid "*** Aborted ***"
+msgstr "*** U ndërpre ***"
+
+msgid "Shutdown"
+msgstr "Mbyllja"
+
+msgid "ERROR: Unable to stop measurement and download the results!"
+msgstr "GABIM: Nuk mund të ndalohet matja dhe të shkarkohen rezultatet!"
+
+msgid "ERROR: No flows specified!"
+msgstr "GABIM: Nuk është përcaktuar asnjë rrjedhë!"
+
+msgid "Network Performance Meter {} in {}"
+msgstr "Network Performance Meter {} në {}"
+
+msgid "Passive Mode"
+msgstr "Mënyra pasive"
+
+msgid "Active Mode"
+msgstr "Mënyra aktive"
+
+msgid "ERROR: QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "GABIM: Lidhja QUIC u mbyll: kodi i gabimit={}, korniza={}, arsyeja=\"{}\"!"
+
+msgid "QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "Lidhja QUIC u mbyll: kodi i gabimit={}, korniza={}, arsyeja=\"{}\"!"
+
+msgid "Server certificate and private key are required for QUIC!"
+msgstr "Për QUIC kërkohen certifikata e shërbyesit dhe çelësi privat!"
+
+msgid "TLS setup failed: {}!"
+msgstr "Konfigurimi i TLS-së dështoi: {}!"
+
+msgid "Loading CA certificate from {} failed!"
+msgstr "Ngarkimi i certifikatës CA nga {} dështoi!"
+
+msgid "Loading server certificate from {} and key from {} failed: {}!"
+msgstr "Ngarkimi i certifikatës së shërbyesit nga {} dhe i çelësit nga {} dështoi: {}!"
+
+msgid "ERROR: TLS setup failed: {}!"
+msgstr "GABIM: Konfigurimi i TLS-së dështoi: {}!"
+
+msgid "ERROR: Loading CA certificate from {} failed!"
+msgstr "GABIM: Ngarkimi i certifikatës CA nga {} dështoi!"
+
+msgid "ERROR: Loading system CA certificates failed: {}!"
+msgstr "GABIM: Ngarkimi i certifikatave CA të sistemit dështoi: {}!"
+
+msgid "ERROR: Loading client certificate from {} and key from {} failed: {}!"
+msgstr "GABIM: Ngarkimi i certifikatës së klientit nga {} dhe i çelësit nga {} dështoi: {}!"
+
+msgid "Unable to start new thread: {}!"
+msgstr "Nuk mund të niset fije e re: {}!"
+
+msgid "Thread is already running!"
+msgstr "Fija tashmë është në ekzekutim!"
+
+msgid "(unspecified)"
+msgstr "(e papërcaktuar)"
+
+msgid "(invalid!)"
+msgstr "(e pavlefshme!)"
+
+msgid "(unknown)"
+msgstr "(e panjohur)"
+
+msgid "WARNING: Currently, MPTCP does not support TCP_MULTIPATH_ADD. Binding to ANY address instead ..."
+msgstr "PARALAJMËRIM: Aktualisht, MPTCP nuk mbështet TCP_MULTIPATH_ADD. Po lidhet me çfarëdo adrese (ANY) në vend të saj ..."
+
+msgid "*** Break ***    Signal #{}"
+msgstr "*** Ndërprerje ***    Sinjali #{}"
+
+msgid "Per-packet UDP Traffic Class via sendmsg() is unsupported on this OS ({}); falling back to plain send!"
+msgstr "Klasa e trafikut UDP për çdo paketë përmes sendmsg() nuk mbështetet në këtë sistem operativ ({}); po kthehet te dërgimi i thjeshtë!"
+
+msgid "SCTP option SCTP_PR_SCTP_RTX is not supported on this platform; sending reliably!"
+msgstr "Mundësia SCTP SCTP_PR_SCTP_RTX nuk mbështetet në këtë platformë; po dërgohet në mënyrë të besueshme!"
+
+msgid "Flow #{} on {} socket {} to {} has been aborted: {}!"
+msgstr "Rrjedha #{} në soketin {} {} drejt {} është ndërprerë: {}!"
+
+msgid "End of input for flow #{} on {} socket {} from {}!"
+msgstr "Fundi i hyrjes për rrjedhën #{} në soketin {} {} nga {}!"
+
+msgid "End of input for unidentified flow on {} socket {} from {}!"
+msgstr "Fundi i hyrjes për rrjedhën e paidentifikuar në soketin {} {} nga {}!"
+
+msgid "Failed handling NETPERFMETER_IDENTIFY_FLOW on {} socket {} from {}!"
+msgstr "Dështoi trajtimi i NETPERFMETER_IDENTIFY_FLOW në soketin {} {} nga {}!"
+
+msgid "Received NETPERFMETER_DATA for unknown flow on {} socket {} from {}!"
+msgstr "U mor NETPERFMETER_DATA për rrjedhë të panjohur në soketin {} {} nga {}!"
+
+msgid "Received garbage on {} socket {} from {}!"
+msgstr "U morën të dhëna të pavlefshme në soketin {} {} nga {}!"

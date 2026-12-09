@@ -1,0 +1,1095 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2026 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 20:27+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Czech\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+msgid "Unable to create file {}: {}!"
+msgstr "Nepodařilo se vytvořit soubor {}: {}!"
+
+msgid "Received unexpected message type ${:02x} on {} socket {}!"
+msgstr "Přijat neočekávaný typ zprávy ${:02x} na soketu {} č. {}!"
+
+msgid "Received malformed NETPERFMETER_RESULTS message!"
+msgstr "Přijata poškozená zpráva NETPERFMETER_RESULTS!"
+
+msgid "Unable to write results to file {}: {}!"
+msgstr "Nepodařilo se zapsat výsledky do souboru {}: {}!"
+
+msgid "No results received for file {} from {} socket {}!"
+msgstr "Nebyly přijaty žádné výsledky pro soubor {} ze soketu {} č. {}!"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_RESULTS [{}] on {} socket {} from {}!"
+msgstr "Vypršel časový limit ({} ms) při čekání na NETPERFMETER_RESULTS [{}] na soketu {} č. {} od {}!"
+
+msgid "Unable to download results from {} socket {}: {}!"
+msgstr "Nepodařilo se stáhnout výsledky ze soketu {} č. {}: {}!"
+
+msgid "ERROR: Failed to transform downloaded BZip2 file <{}> to target format: {}!"
+msgstr "CHYBA: Nepodařilo se převést stažený soubor BZip2 <{}> do cílového formátu: {}!"
+
+msgid "Downloading results [{}] from {} socket {}"
+msgstr "Stahují se výsledky [{}] ze soketu {} č. {}"
+
+msgid "Sending message failed on {} socket {}: {}!"
+msgstr "Odeslání zprávy selhalo na soketu {} č. {}: {}!"
+
+msgid "Receiving message failed on {} socket {}: {}!"
+msgstr "Přijetí zprávy selhalo na soketu {} č. {}: {}!"
+
+msgid "Unable to create config file {}: {}!"
+msgstr "Nepodařilo se vytvořit konfigurační soubor {}: {}!"
+
+msgid "Starting measurement ${:x} on {} socket {} ..."
+msgstr "Spouští se měření ${:x} na soketu {} č. {} ..."
+
+msgid "ERROR: Failed to finish vector file <{}>: {}!"
+msgstr "CHYBA: Nepodařilo se dokončit vektorový soubor <{}>: {}!"
+
+msgid "Stopping measurement on {} socket {} ..."
+msgstr "Zastavuje se měření na soketu {} č. {} ..."
+
+msgid "Downloading vector results [{}] from {} socket {}"
+msgstr "Stahují se vektorové výsledky [{}] ze soketu {} č. {}"
+
+msgid "Downloading scalar results [{}] from {} socket {}"
+msgstr "Stahují se skalární výsledky [{}] ze soketu {} č. {}"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_ACKNOWLEDGE on {} socket {} from {}!"
+msgstr "Vypršel časový limit ({} ms) při čekání na NETPERFMETER_ACKNOWLEDGE na soketu {} č. {} od {}!"
+
+msgid "Received message type ${:02x} instead of NETPERFMETER_ACKNOWLEDGE on {} socket {}!"
+msgstr "Přijat typ zprávy ${:02x} namísto NETPERFMETER_ACKNOWLEDGE na soketu {} č. {}!"
+
+msgid "Received NETPERFMETER_ACKNOWLEDGE for wrong measurement/flow/stream on {} socket {}!"
+msgstr "Přijato NETPERFMETER_ACKNOWLEDGE pro nesprávné měření/tok/proud na soketu {} č. {}!"
+
+msgid "Uploading results on {} socket {} ..."
+msgstr "Nahrávají se výsledky na soketu {} č. {} ..."
+
+msgid "Unable to read results from {}: {}!"
+msgstr "Nepodařilo se přečíst výsledky ze souboru {}: {}!"
+
+msgid "Timeout ({} ms) uploading results on {} socket {} to {}!"
+msgstr "Vypršel časový limit ({} ms) při nahrávání výsledků na soketu {} č. {} pro {}!"
+
+msgid "Unable to upload results on {} socket {}: {}!"
+msgstr "Nepodařilo se nahrát výsledky na soketu {} č. {}: {}!"
+
+msgid "Received malformed NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "Přijata poškozená řídicí zpráva NETPERFMETER_ADD_FLOW na soketu {} č. {} od {}!"
+
+msgid "Too few start/stop entries in NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "Příliš málo položek spuštění/zastavení v řídicí zprávě NETPERFMETER_ADD_FLOW na soketu {} č. {} od {}!"
+
+msgid "NETPERFMETER_ADD_FLOW tried to add already-existing flow on {} socket {}!"
+msgstr "NETPERFMETER_ADD_FLOW se pokusil přidat již existující tok na soketu {} č. {}!"
+
+msgid "Received malformed NETPERFMETER_REMOVE_FLOW control message on {} socket {} from {}!"
+msgstr "Přijata poškozená řídicí zpráva NETPERFMETER_REMOVE_FLOW na soketu {} č. {} od {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW tried to remove non-existent flow on {} socket {}!"
+msgstr "NETPERFMETER_REMOVE_FLOW se pokusil odstranit neexistující tok na soketu {} č. {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW received while measurement is still running on {} socket {} from {}!"
+msgstr "Přijata zpráva NETPERFMETER_REMOVE_FLOW během probíhajícího měření na soketu {} č. {} od {}!"
+
+msgid "Received malformed NETPERFMETER_START control message on {} socket {} from {}!"
+msgstr "Přijata poškozená řídicí zpráva NETPERFMETER_START na soketu {} č. {} od {}!"
+
+msgid "Received malformed NETPERFMETER_STOP control message on {} socket {} from {}!"
+msgstr "Přijata poškozená řídicí zpráva NETPERFMETER_STOP na soketu {} č. {} od {}!"
+
+msgid "Stopping measurement ${:x} on {} socket {} ..."
+msgstr "Zastavuje se měření ${:x} na soketu {} č. {} ..."
+
+msgid "ERROR: Failed to finish measurement output files: {}!"
+msgstr "CHYBA: Nepodařilo se dokončit výstupní soubory měření: {}!"
+
+msgid "Control connection is broken on {} socket {} from {}!"
+msgstr "Řídicí spojení je přerušeno na soketu {} č. {} od {}!"
+
+msgid "Truncated or unrecognised control message on {} socket {} from {}!"
+msgstr "Zkrácená nebo nerozpoznaná řídicí zpráva na soketu {} č. {} od {}!"
+
+msgid "End of input on {} control socket {} from {}."
+msgstr "Konec vstupu na řídicím soketu {} č. {} od {}."
+
+msgid "Received malformed control message on {} socket {} from {}: expected length {}, but received length {}!"
+msgstr "Přijata poškozená řídicí zpráva na soketu {} č. {} od {}: očekávaná délka {}, ale přijata délka {}!"
+
+msgid "Received invalid control message of type ${:02x} on {} socket {} from {}!"
+msgstr "Přijata neplatná řídicí zpráva typu ${:02x} na soketu {} č. {} od {}!"
+
+msgid "NETPERFMETER_IDENTIFY_FLOW message for unknown flow on {} socket {} from {}!"
+msgstr "Zpráva NETPERFMETER_IDENTIFY_FLOW pro neznámý tok na soketu {} č. {} od {}!"
+
+msgid "Unable to open /proc/stat!"
+msgstr "Nepodařilo se otevřít /proc/stat!"
+
+msgid "mach_host_self() failed!"
+msgstr "Volání mach_host_self() selhalo!"
+
+msgid "host_info() failed with error code {}!"
+msgstr "Volání host_info() selhalo s kódem chyby {}!"
+
+msgid "Unable to read from /proc/stat!"
+msgstr "Nepodařilo se číst z /proc/stat!"
+
+msgid "Bad input format in /proc/stat!"
+msgstr "Nesprávný vstupní formát v /proc/stat!"
+
+msgid "Unable to obtain kern.cp_times!"
+msgstr "Nepodařilo se získat kern.cp_times!"
+
+msgid "Unable to obtain per-core KERN_CPTIME2 for core {}!"
+msgstr "Nepodařilo se získat KERN_CPTIME2 pro jádro {}!"
+
+msgid "Unable to open kstat!"
+msgstr "Nepodařilo se otevřít kstat!"
+
+msgid "host_processor_info() failed with error code {}!"
+msgstr "Volání host_processor_info() selhalo s kódem chyby {}!"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Duration"
+msgstr "Trvání"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "Bytes"
+msgstr "Bajty"
+
+msgid "{} B"
+msgstr "{} B"
+
+msgid "{} B/s"
+msgstr "{} B/s"
+
+msgid "Bits"
+msgstr "Bity"
+
+msgid "{} bit"
+msgstr "{} bit"
+
+msgid "{} bit/s"
+msgstr "{} bit/s"
+
+msgid "Packets"
+msgstr "Pakety"
+
+msgid "{} packets"
+msgstr "{} paketů"
+
+msgid "{} packets/s"
+msgstr "{} paketů/s"
+
+msgid "Frames"
+msgstr "Rámce"
+
+msgid "{} frames"
+msgstr "{} rámců"
+
+msgid "{} frames/s"
+msgstr "{} rámců/s"
+
+msgid "{} -> {}"
+msgstr "{} -> {}"
+
+msgid "Transmission:"
+msgstr "Odesílání:"
+
+msgid "Reception:"
+msgstr "Příjem:"
+
+msgid "Loss:"
+msgstr "Ztráty:"
+
+msgid "+ {} Flow (Flow #{} \"{}\" of Measurement ${:x}):"
+msgstr "+ Tok {} (Tok #{} \"{}\" měření ${:x}):"
+
+msgid "+ {} Flow (of Measurement ${:x}):"
+msgstr "+ Tok {} (měření ${:x}):"
+
+msgid "Stream #{} (Flow ID #{} \"{}\" of Measurement ${:x}):"
+msgstr "Proud #{} (ID toku #{} \"{}\" měření ${:x}):"
+
+msgid "Unable to configure send timeout (SO_SNDTIMEO option) on SCTP socket {}: {}!"
+msgstr "Nepodařilo se nastavit časový limit odesílání (volba SO_SNDTIMEO) na soketu SCTP č. {}: {}!"
+
+msgid "Schedule is more than 10s behind clock time! Check on/off parameters!"
+msgstr "Časový plán se zpožďuje za hodinami o více než 10 s! Zkontrolujte parametry zap./vyp. (on/off)!"
+
+msgid "Unable to determine address family of {} socket {}: {}!"
+msgstr "Nepodařilo se určit rodinu adres soketu {} č. {}: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on {} socket {}: {}!"
+msgstr "Nepodařilo se nastavit třídu provozu 0x{:02x} (volba IPV6_TCLASS) na soketu {} č. {}: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on {} socket {}: {}!"
+msgstr "Nepodařilo se nastavit třídu provozu 0x{:02x} (volba IP_TOS) na soketu {} č. {}: {}!"
+
+msgid "IP_TOS socket option is not supported on this platform!"
+msgstr "Volba soketu IP_TOS není na této platformě podporována!"
+
+msgid "IPV6_TCLASS socket option is not supported on this platform!"
+msgstr "Volba soketu IPV6_TCLASS není na této platformě podporována!"
+
+msgid "Unable to configure IPv4 Traffic Class 0x{:02x} (IP_TOS option) on dual-stack {} socket {}: {}!"
+msgstr "Nepodařilo se nastavit třídu provozu IPv4 0x{:02x} (volba IP_TOS) na dual-stack soketu {} č. {}: {}!"
+
+msgid "IPv6 Flow Label ignored on non-IPv6 {} socket {}!"
+msgstr "Značka toku IPv6 byla ignorována na soketu {} (jiném než IPv6) č. {}!"
+
+msgid "IPv6 Flow Label ignored for IPv4 peer on {} socket {}!"
+msgstr "Značka toku IPv6 byla ignorována pro protistranu IPv4 na soketu {} č. {}!"
+
+msgid "Unable to enable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "Nepodařilo se povolit IPV6_AUTOFLOWLABEL na soketu {} č. {}: {}!"
+
+msgid "IPV6_AUTOFLOWLABEL is not supported on this platform!"
+msgstr "Volba IPV6_AUTOFLOWLABEL není na této platformě podporována!"
+
+msgid "Unable to enable IPv6 Flow Label reflection on {} socket {}: {}!"
+msgstr "Nepodařilo se povolit zrcadlení značky toku IPv6 na soketu {} č. {}: {}!"
+
+msgid "IPv6 Flow Label reflection is not supported on this platform!"
+msgstr "Zrcadlení značky toku IPv6 není na této platformě podporováno!"
+
+msgid "Unable to disable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "Nepodařilo se zakázat IPV6_AUTOFLOWLABEL na soketu {} č. {}: {}!"
+
+msgid "Custom IPv6 Flow Label 0x{:05x} cannot be applied to accepted {} socket {} on this OS!"
+msgstr "Vlastní značku toku IPv6 0x{:05x} nelze v tomto OS použít na přijatý soket {} č. {}!"
+
+msgid "Unable to enable IPV6_FLOWINFO_SEND on {} socket {}: {}!"
+msgstr "Nepodařilo se povolit IPV6_FLOWINFO_SEND na soketu {} č. {}: {}!"
+
+msgid "Unable to acquire IPv6 Flow Label 0x{:05x} (IPV6_FLOWLABEL_MGR) on {} socket {}: {}!"
+msgstr "Nepodařilo se získat značku toku IPv6 0x{:05x} (IPV6_FLOWLABEL_MGR) na soketu {} č. {}: {}!"
+
+msgid "IPv6 Flow Label configuration is not supported on this platform ({} socket {})!"
+msgstr "Nastavení značky toku IPv6 není na této platformě podporováno (soket {} č. {})!"
+
+msgid "Unable to disable SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "Nepodařilo se zakázat SO_KEEPALIVE na soketu {} č. {}: {}!"
+
+msgid "Unable to set SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "Nepodařilo se nastavit SO_KEEPALIVE na soketu {} č. {}: {}!"
+
+msgid "TCP keep-alive uses whole seconds; rounding {} ms on {} socket {}!"
+msgstr "TCP keep-alive používá celé sekundy; zaokrouhluje se {} ms na soketu {} č. {}!"
+
+msgid "Unable to set TCP_KEEPIDLE on {} socket {}: {}!"
+msgstr "Nepodařilo se nastavit TCP_KEEPIDLE na soketu {} č. {}: {}!"
+
+msgid "Unable to set TCP_KEEPALIVE on {} socket {}: {}!"
+msgstr "Nepodařilo se nastavit TCP_KEEPALIVE na soketu {} č. {}: {}!"
+
+msgid "TCP_KEEPIDLE option is not supported on this platform ({} socket {}); using system default."
+msgstr "Volba TCP_KEEPIDLE není na této platformě podporována (soket {} č. {}); použije se výchozí hodnota systému."
+
+msgid "Unable to set TCP_KEEPINTVL on {} socket {}: {}!"
+msgstr "Nepodařilo se nastavit TCP_KEEPINTVL na soketu {} č. {}: {}!"
+
+msgid "TCP_KEEPINTVL option is not supported on this platform ({} socket {}); using system default."
+msgstr "Volba TCP_KEEPINTVL není na této platformě podporována (soket {} č. {}); použije se výchozí hodnota systému."
+
+msgid "TCP_KEEPIDLE/TCP_KEEPINTVL options are not supported on this platform ({} socket {}); using system defaults."
+msgstr "Volby TCP_KEEPIDLE/TCP_KEEPINTVL nejsou na této platformě podporovány (soket {} č. {}); použijí se výchozí hodnoty systému."
+
+msgid "Unable to set TCP_KEEPCNT on {} socket {}: {}!"
+msgstr "Nepodařilo se nastavit TCP_KEEPCNT na soketu {} č. {}: {}!"
+
+msgid "TCP_KEEPCNT option is not supported on this platform ({} socket {}); using system default."
+msgstr "Volba TCP_KEEPCNT není na této platformě podporována (soket {} č. {}); použije se výchozí hodnota systému."
+
+msgid "Unable to configure heartbeats (SCTP_PEER_ADDR_PARAMS option) on SCTP socket {}: {}!"
+msgstr "Nepodařilo se nastavit signály aktivity (volba SCTP_PEER_ADDR_PARAMS) na soketu SCTP č. {}: {}!"
+
+msgid "Unable to configure retransmissions (SCTP_ASSOCINFO option) on SCTP socket {}: {}!"
+msgstr "Nepodařilo se nastavit opakované přenosy (volba SCTP_ASSOCINFO) na soketu SCTP č. {}: {}!"
+
+msgid "Unable to configure Nagle algorithm (TCP_NODELAY option) on {} socket {}: {}!"
+msgstr "Nepodařilo se nastavit Nagleův algoritmus (volba TCP_NODELAY) na soketu {} č. {}: {}!"
+
+msgid "Unable to configure congestion control {} (TCP_CONGESTION option) on {} socket {}: {}!"
+msgstr "Nepodařilo se nastavit řízení zahlcení {} (volba TCP_CONGESTION) na soketu {} č. {}: {}!"
+
+msgid "Congestion control configuration to {} is not supported by {} socket {}!"
+msgstr "Nastavení řízení zahlcení na {} není podporováno soketem {} č. {}!"
+
+msgid "hbassocmaxrtx is not applicable to {} socket {}!"
+msgstr "Parametr hbassocmaxrtx nelze použít pro soket {} č. {}!"
+
+msgid "Unable to configure Nagle algorithm (SCTP_NODELAY option) on SCTP socket {}: {}!"
+msgstr "Nepodařilo se nastavit Nagleův algoritmus (volba SCTP_NODELAY) na soketu SCTP č. {}: {}!"
+
+msgid "Unable to configure CMT usage (SCTP_CMT_ON_OFF option) on SCTP socket {}: {}!"
+msgstr "Nepodařilo se nastavit použití CMT (volba SCTP_CMT_ON_OFF) na soketu SCTP č. {}: {}!"
+
+msgid "CMT usage on SCTP socket {} configured, but not supported by this system!"
+msgstr "Použití CMT bylo nastaveno na soketu SCTP č. {}, ale tento systém jej nepodporuje!"
+
+msgid "Unable to configure CCID {} (DCCP_SOCKOPT_CCID option) on DCCP socket {}: {}!"
+msgstr "Nepodařilo se nastavit CCID {} (volba DCCP_SOCKOPT_CCID) na soketu DCCP č. {}: {}!"
+
+msgid "Unable to configure DCCP service code {} (DCCP_SOCKOPT_SERVICE option) on DCCP socket {}: {}!"
+msgstr "Nepodařilo se nastavit kód služby DCCP {} (volba DCCP_SOCKOPT_SERVICE) na soketu DCCP č. {}: {}!"
+
+msgid "Unable to configure DCCP TX queue length {} (DCCP_SOCKOPT_QPOLICY_TXQLEN option) on DCCP socket {}: {}!"
+msgstr "Nepodařilo se nastavit délku odesílací fronty DCCP {} (volba DCCP_SOCKOPT_QPOLICY_TXQLEN) na soketu DCCP č. {}: {}!"
+
+msgid "Unable to obtain configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "Nepodařilo se získat konfiguraci (volba QUIC_SOCKOPT_CONFIG) na soketu QUIC č. {}: {}!"
+
+msgid "Invalid congestion control {} for QUIC requested on QUIC socket {}!"
+msgstr "Vyžádáno neplatné řízení zahlcení {} pro QUIC na soketu QUIC č. {}!"
+
+msgid "QUIC keep-alive minimum probe interval is 5000 ms; clamping {} ms on QUIC socket {}!"
+msgstr "Minimální interval sondy QUIC keep-alive je 5000 ms; hodnota {} ms se omezuje na soketu QUIC č. {}!"
+
+msgid "Unable to set configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "Nepodařilo se nastavit konfiguraci (volba QUIC_SOCKOPT_CONFIG) na soketu QUIC č. {}: {}!"
+
+msgid "Unable to configure QUIC idle timeout on QUIC socket {}: {}!"
+msgstr "Nepodařilo se nastavit časový limit nečinnosti QUIC na soketu QUIC č. {}: {}!"
+
+msgid "Heartbeat/keep-alive options are not supported for {} socket {}!"
+msgstr "Volby signálů aktivity / keep-alive nejsou podporovány pro soket {} č. {}!"
+
+msgid "FlowManager:"
+msgstr "Správce toků:"
+
+msgid "ERROR: Failed to prepare output files for measurement ${:x}: {}!"
+msgstr "CHYBA: Nepodařilo se připravit výstupní soubory pro měření ${:x}: {}!"
+
+msgid "ERROR: Failed to prepare measurement ${:x}: {}!"
+msgstr "CHYBA: Nepodařilo se připravit měření ${:x}: {}!"
+
+msgid "Prepared measurement ${:x} on {} socket {}:"
+msgstr "Připraveno měření ${:x} na soketu {} č. {}:"
+
+msgid "Stopped measurement ${:x} on {} socket {}"
+msgstr "Zastaveno měření ${:x} na soketu {} č. {}"
+
+msgid "Measurements:"
+msgstr "Měření:"
+
+msgid "Closing disconnected {} socket {} from {}!"
+msgstr "Zavírá se odpojený soket {} č. {} od {}!"
+
+msgid "Shutdown of still unidentified incoming connection on {} socket {} from {}!"
+msgstr "Ukončení dosud neidentifikovaného příchozího spojení na soketu {} č. {} od {}!"
+
+msgid "Unable to configure send buffer size {} (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "Nepodařilo se nastavit velikost odesílací vyrovnávací paměti {} (volba SO_SNDBUF) na soketu {} č. {}: {}!"
+
+msgid "Unable to obtain send buffer size (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "Nepodařilo se zjistit velikost odesílací vyrovnávací paměti (volba SO_SNDBUF) na soketu {} č. {}: {}!"
+
+msgid "Actual send buffer size {} < configured send buffer size {} on {} socket {}!"
+msgstr "Skutečná velikost odesílací vyrovnávací paměti {} < nastavená velikost {} na soketu {} č. {}!"
+
+msgid "Unable to configure receive buffer size {} (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "Nepodařilo se nastavit velikost přijímací vyrovnávací paměti {} (volba SO_RCVBUF) na soketu {} č. {}: {}!"
+
+msgid "Unable to obtain receive buffer size (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "Nepodařilo se zjistit velikost přijímací vyrovnávací paměti (volba SO_RCVBUF) na soketu {} č. {}: {}!"
+
+msgid "Actual receive buffer size {} < configured receive buffer size {} on {} socket {}!"
+msgstr "Skutečná velikost přijímací vyrovnávací paměti {} < nastavená velikost {} na soketu {} č. {}!"
+
+msgid "Unable to configure socket reuse (SO_REUSEADDR option) on {} socket {}: {}!"
+msgstr "Nepodařilo se nastavit opětovné použití soketu (volba SO_REUSEADDR) na soketu {} č. {}: {}!"
+
+msgid "{:1.6f} (constant)"
+msgstr "{:1.6f} (konstantní)"
+
+msgid "mean={:1.6f} (neg. exp.)"
+msgstr "průměr={:1.6f} (neg. exp.)"
+
+msgid "interval=[{:1.6f}, {:1.6f}) (uniform)"
+msgstr "interval=[{:1.6f}, {:1.6f}) (rovnoměrné)"
+
+msgid "location={:1.6f}, shape={:1.6f} (pareto)"
+msgstr "poloha={:1.6f}, tvar={:1.6f} (Paretovo)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (normal)"
+msgstr "průměr={:1.6f}, sm. odch.={:1.6f} (normální)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (truncated normal)"
+msgstr "průměr={:1.6f}, sm. odch.={:1.6f} (oříznuté normální)"
+
+msgid "unknown?!"
+msgstr "neznámé?!"
+
+msgid "Receive Buffer Size"
+msgstr "Velikost přijímací vyrovnávací paměti"
+
+msgid "Send Buffer Size"
+msgstr "Velikost odesílací vyrovnávací paměti"
+
+msgid "Max. Message Size"
+msgstr "Max. velikost zprávy"
+
+msgid "Defragment Timeout"
+msgstr "Časový limit defragmentace"
+
+msgid "{} ms"
+msgstr "{} ms"
+
+msgid "Outbound Frame Rate"
+msgstr "Frekvence odchozích rámců"
+
+msgid "Outbound Frame Size"
+msgstr "Velikost odchozího rámce"
+
+msgid "Inbound Frame Rate"
+msgstr "Frekvence příchozích rámců"
+
+msgid "Inbound Frame Size"
+msgstr "Velikost příchozího rámce"
+
+msgid "Ordered Mode"
+msgstr "Uspořádaný režim"
+
+msgid "{:1.3f}%"
+msgstr "{:1.3f}%"
+
+msgid "Reliable Mode"
+msgstr "Spolehlivý režim"
+
+msgid "unlimited"
+msgstr "neomezeně"
+
+msgid "{} trials"
+msgstr "{} pokusů"
+
+msgid "Retransmissions"
+msgstr "Opakované přenosy"
+
+msgid "On/Off"
+msgstr "Zap./Vyp."
+
+msgid "🟢on"
+msgstr "🟢zap."
+
+msgid "🔴off"
+msgstr "🔴vyp."
+
+msgid "Repeat On/Off"
+msgstr "Opakovat Zap./Vyp."
+
+msgid "yes"
+msgstr "ano"
+
+msgid "no"
+msgstr "ne"
+
+msgid "Error on Abort"
+msgstr "Chyba při přerušení"
+
+msgid "No Delay"
+msgstr "Bez zpoždění (No Delay)"
+
+msgid "Congestion Control"
+msgstr "Řízení zahlcení"
+
+msgid "(off)"
+msgstr "(vyp.)"
+
+msgid "CMT"
+msgstr "CMT"
+
+msgid "#{}"
+msgstr "#{}"
+
+msgid "#{} {}"
+msgstr "#{} {}"
+
+msgid "CCID"
+msgstr "CCID"
+
+msgid "Traffic Class"
+msgstr "Třída provozu"
+
+msgid "Flow Label"
+msgstr "Značka toku"
+
+msgid "default"
+msgstr "výchozí"
+
+msgid "disabled"
+msgstr "zakázáno"
+
+msgid "Heartbeats"
+msgstr "Signály aktivity"
+
+msgid "{} per path / {} per association / {}"
+msgstr "{} na cestu / {} na asociaci / {}"
+
+msgid "Logging started, log level is {}."
+msgstr "Zaznamenávání spuštěno, úroveň záznamu je {}."
+
+msgid "Logging finished."
+msgstr "Zaznamenávání ukončeno."
+
+msgid "FATAL ERROR - ABORTING!"
+msgstr "KRITICKÁ CHYBA - PŘERUŠUJE SE!"
+
+msgid "Message size < TLV size in message on {} socket {} from {}!"
+msgstr "Velikost zprávy < velikost TLV ve zprávě na soketu {} č. {} od {}!"
+
+msgid "Message too large to fit buffer for message on {} socket {} from {}!"
+msgstr "Zpráva je příliš velká pro vyrovnávací paměť na soketu {} č. {} od {}!"
+
+msgid "Buffer size is too small (buffer {}, message {}) for message on {} socket {} from {}!"
+msgstr "Velikost vyrovnávací paměti je příliš malá (paměť {}, zpráva {}) pro zprávu na soketu {} č. {} od {}!"
+
+msgid "{} socket {} should be new, but MessageReader already has a state!"
+msgstr "Soket {} č. {} by měl být nový, ale MessageReader pro něj již má stav!"
+
+msgid "SCTP message end before TLV message end (read {}, expected {}) for message on {} socket {} from {}!"
+msgstr "Konec zprávy SCTP před koncem zprávy TLV (přečteno {}, očekáváno {}) pro zprávu na soketu {} č. {} od {}!"
+
+msgid "TLV message end does not match SCTP message end in message on {} socket {} from {}!"
+msgstr "Konec zprávy TLV neodpovídá konci zprávy SCTP ve zprávě na soketu {} č. {} od {}!"
+
+msgid "Invalid socket {}!"
+msgstr "Neplatný soket {}!"
+
+msgid "Usage:"
+msgstr "Použití:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "Další informace naleznete v manuálové stránce příkazu {0}, v dokumentaci na {1}, ve zdrojovém kódu na {2} nebo se poraďte se svým oblíbeným LLM."
+
+msgid "ERROR: Unable to read {} file \"{}\": {}!"
+msgstr "CHYBA: Nepodařilo se přečíst soubor {} \"{}\": {}!"
+
+msgid "ERROR: Unable to stat {} file \"{}\": {}!"
+msgstr "CHYBA: Nepodařilo se zjistit stav (stat) souboru {} \"{}\": {}!"
+
+msgid "ERROR: Invalid {} file \"{}\": {}!"
+msgstr "CHYBA: Neplatný soubor {} \"{}\": {}!"
+
+msgid "ERROR: SCTP support is not compiled in!"
+msgstr "CHYBA: Podpora SCTP není zakompilována!"
+
+msgid "ERROR: MPTCP support is not compiled in!"
+msgstr "CHYBA: Podpora MPTCP není zakompilována!"
+
+msgid "ERROR: QUIC support is not compiled in!"
+msgstr "CHYBA: Podpora QUIC není zakompilována!"
+
+msgid "ERROR: Bad address {} for local data endpoint! Use format <address:port>."
+msgstr "CHYBA: Nesprávná adresa {} pro místní datový koncový bod! Použijte formát <adresa:port>."
+
+msgid "ERROR: Bad address {} for local control endpoint! Use format <address:port>."
+msgstr "CHYBA: Nesprávná adresa {} pro místní řídicí koncový bod! Použijte formát <adresa:port>."
+
+msgid "ERROR: Invalid flow count {}!"
+msgstr "CHYBA: Neplatný počet toků {}!"
+
+msgid "ERROR: DCCP support is not compiled in!"
+msgstr "CHYBA: Podpora DCCP není zakompilována!"
+
+msgid "ERROR: Unable to initialise log file {}!"
+msgstr "CHYBA: Nepodařilo se inicializovat soubor záznamu {}!"
+
+msgid "ERROR: Invalid Traffic Class \"{}\" for --control-tc!"
+msgstr "CHYBA: Neplatná třída provozu \"{}\" pro --control-tc!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in --control-tc \"{}\" (using 0x{:02x})!"
+msgstr "VAROVÁNÍ: Spodní 2 bity ECN byly vynulovány v --control-tc \"{}\" (použije se 0x{:02x})!"
+
+msgid "ERROR: Invalid IPv6 Flow Label \"{}\" for --control-fl!"
+msgstr "CHYBA: Neplatná značka toku IPv6 \"{}\" pro --control-fl!"
+
+msgid "ERROR: At least one control channel protocol must be enabled!"
+msgstr "CHYBA: Musí být povolen alespoň jeden protokol řídicího kanálu!"
+
+msgid "ERROR: Both --tls-cert and --tls-key must be specified together!"
+msgstr "CHYBA: Volby --tls-cert a --tls-key musí být zadány společně!"
+
+msgid "(any)"
+msgstr "(libovolná)"
+
+msgid "Global Parameters:"
+msgstr "Globální parametry:"
+
+msgid "until manual stop"
+msgstr "do ručního zastavení"
+
+msgid "Runtime"
+msgstr "Doba běhu"
+
+msgid "Minimum Logging Level"
+msgstr "Minimální úroveň záznamu"
+
+msgid "Active Node Name"
+msgstr "Název aktivního uzlu"
+
+msgid "Passive Node Name"
+msgstr "Název pasivního uzlu"
+
+msgid "Local Data Address(es)"
+msgstr "Místní datové adresy"
+
+msgid "Local Control Address(es)"
+msgstr "Místní řídicí adresy"
+
+msgid "Control Traffic Class"
+msgstr "Třída provozu řízení"
+
+msgid "Control Flow Label"
+msgstr "Značka toku řízení"
+
+msgid "Control Heartbeats"
+msgstr "Signály aktivity řízení"
+
+msgid "ERROR: Invalid parameters {}!"
+msgstr "CHYBA: Neplatné parametry {}!"
+
+msgid "ERROR: Bad probability for \"ordered\" option in {}!"
+msgstr "CHYBA: Nesprávná pravděpodobnost pro volbu \"ordered\" v parametru {}!"
+
+msgid "ERROR: Bad probability for \"unordered\" option in {}!"
+msgstr "CHYBA: Nesprávná pravděpodobnost pro volbu \"unordered\" v parametru {}!"
+
+msgid "ERROR: Bad probability for \"reliable\" option in {}!"
+msgstr "CHYBA: Nesprávná pravděpodobnost pro volbu \"reliable\" v parametru {}!"
+
+msgid "ERROR: Bad probability for \"unreliable\" option in {}!"
+msgstr "CHYBA: Nesprávná pravděpodobnost pro volbu \"unreliable\" v parametru {}!"
+
+msgid "ERROR: Invalid \"cmt\" setting: {}!"
+msgstr "CHYBA: Neplatné nastavení \"cmt\": {}!"
+
+msgid "ERROR: Invalid \"ccid\" setting: {}!"
+msgstr "CHYBA: Neplatné nastavení \"ccid\": {}!"
+
+msgid "ERROR: Invalid \"error_on_abort\" setting: {}!"
+msgstr "CHYBA: Neplatné nastavení \"error_on_abort\": {}!"
+
+msgid "ERROR: Repeated on/off traffic needs even number of events!"
+msgstr "CHYBA: Opakovaný provoz zap./vyp. vyžaduje sudý počet událostí!"
+
+msgid "ERROR: Repeated on/off traffic needs relative times!"
+msgstr "CHYBA: Opakovaný provoz zap./vyp. vyžaduje relativní časy!"
+
+msgid "ERROR: Invalid \"nodelay\" setting: {}!"
+msgstr "CHYBA: Neplatné nastavení \"nodelay\": {}!"
+
+msgid "ERROR: Invalid \"debug\" setting: {}!"
+msgstr "CHYBA: Neplatné nastavení \"debug\": {}!"
+
+msgid "ERROR: Invalid \"cc\" setting: {} - name too long!"
+msgstr "CHYBA: Neplatné nastavení \"cc\": {} - název je příliš dlouhý!"
+
+msgid "ERROR: Invalid \"tc\" setting: {}!"
+msgstr "CHYBA: Neplatné nastavení \"tc\": {}!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in \"tc={}\" (using 0x{:02x})!"
+msgstr "VAROVÁNÍ: Spodní 2 bity ECN byly vynulovány v \"tc={}\" (použije se 0x{:02x})!"
+
+msgid "ERROR: Invalid \"fl\" setting: {}!"
+msgstr "CHYBA: Neplatné nastavení \"fl\": {}!"
+
+msgid "ERROR: Invalid option \"{}\"!"
+msgstr "CHYBA: Neplatná volba \"{}\"!"
+
+msgid "Flow {}"
+msgstr "Tok {}"
+
+msgid "ERROR: Invalid \"cmt\" setting ({}) for MPTCP!"
+msgstr "CHYBA: Neplatné nastavení \"cmt\" ({}) pro MPTCP!"
+
+msgid "ERROR: Different Traffic Class settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "CHYBA: Rozdílná nastavení třídy provozu ({} oproti {}) na tocích sdílejících tentýž soket {}!"
+
+msgid "ERROR: Different Flow Label settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "CHYBA: Rozdílná nastavení značky toku ({} oproti {}) na tocích sdílejících tentýž soket {}!"
+
+msgid "ERROR: Different heartbeat/keep-alive settings on flows sharing the same {} socket!"
+msgstr "CHYBA: Rozdílná nastavení signálů aktivity / keep-alive na tocích sdílejících tentýž soket {}!"
+
+msgid "ERROR: Flow ID {} is used twice. Ensure correct id=<ID> parameters!"
+msgstr "CHYBA: ID toku {} je použito dvakrát. Zkontrolujte správnost parametrů id=<ID>!"
+
+msgid "Flow #{}: connecting {} socket to "
+msgstr "Tok #{}: připojuje se soket {} k adrese "
+
+msgid " from "
+msgstr " z adresy "
+
+msgid "Flow #{}: connected {} socket {}"
+msgstr "Tok #{}: připojen soket {} č. {}"
+
+msgid "ERROR: Unable to create {} socket - {}!"
+msgstr "CHYBA: Nepodařilo se vytvořit soket {} - {}!"
+
+msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
+msgstr "Nepodařilo se povolit PR-SCTP (volba SCTP_PRSCTP) na soketu SCTP č. {}: {}!"
+
+msgid "ERROR: Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "CHYBA: Nepodařilo se nastavit parametry INIT (volba SCTP_INITMSG) na soketu SCTP č. {}: {}!"
+
+msgid "ERROR: Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "CHYBA: Nepodařilo se nastavit události (volba SCTP_EVENTS) na soketu SCTP č. {}: {}!"
+
+msgid "ERROR: Unable to connect {} socket {}: {}!"
+msgstr "CHYBA: Nepodařilo se připojit soket {} č. {}: {}!"
+
+msgid "Unable to set TCP_NODELAY on {} control socket {}: {}!"
+msgstr "Nepodařilo se nastavit TCP_NODELAY na řídicím soketu {} č. {}: {}!"
+
+msgid "Accept on SCTP control socket {} -> new SCTP control connection {} from {}"
+msgstr "Přijetí na řídicím soketu SCTP č. {} -> nové řídicí spojení SCTP č. {} od {}"
+
+msgid "Unable to configure default send parameters (SCTP_DEFAULT_SEND_PARAM option) on SCTP control socket {}: {}!"
+msgstr "Nepodařilo se nastavit výchozí parametry odesílání (volba SCTP_DEFAULT_SEND_PARAM) na řídicím soketu SCTP č. {}: {}!"
+
+msgid "Accept on SCTP control socket {} failed: {}!"
+msgstr "Přijetí na řídicím soketu SCTP č. {} selhalo: {}!"
+
+msgid "Accept on {} control socket {} -> new {} control connection {} from {}"
+msgstr "Přijetí na řídicím soketu {} č. {} -> nové řídicí spojení {} č. {} od {}"
+
+msgid "Accept on {} control socket {} failed: {}!"
+msgstr "Přijetí na řídicím soketu {} č. {} selhalo: {}!"
+
+msgid "Accept on TCP6 control socket {} -> new TCP6 control connection {} from {}"
+msgstr "Přijetí na řídicím soketu TCP6 č. {} -> nové řídicí spojení TCP6 č. {} od {}"
+
+msgid "Accept on TCP6 control socket {} failed: {}!"
+msgstr "Přijetí na řídicím soketu TCP6 č. {} selhalo: {}!"
+
+msgid "Accept on QUIC control socket {} -> new QUIC control connection {} from {}"
+msgstr "Přijetí na řídicím soketu QUIC č. {} -> nové řídicí spojení QUIC č. {} od {}"
+
+msgid "QUIC handshake failed on incoming QUIC control socket {} from {}!"
+msgstr "Navázání spojení (handshake) QUIC selhalo na příchozím řídicím soketu QUIC č. {} od {}!"
+
+msgid "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+msgstr "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+
+msgid "Accept on QUIC control socket {} failed: {}!"
+msgstr "Přijetí na řídicím soketu QUIC č. {} selhalo: {}!"
+
+msgid "Accept on TCP data socket {} -> new TCP data connection {} from {}"
+msgstr "Přijetí na datovém soketu TCP č. {} -> nové datové spojení TCP č. {} od {}"
+
+msgid "Accept on TCP6 data socket {} -> new TCP6 data connection {} from {}"
+msgstr "Přijetí na datovém soketu TCP6 č. {} -> nové datové spojení TCP6 č. {} od {}"
+
+msgid "Accept on MPTCP data socket {} -> new MPTCP data connection {} from {}"
+msgstr "Přijetí na datovém soketu MPTCP č. {} -> nové datové spojení MPTCP č. {} od {}"
+
+msgid "Accept on SCTP data socket {} -> new SCTP data connection {} from {}"
+msgstr "Přijetí na datovém soketu SCTP č. {} -> nové datové spojení SCTP č. {} od {}"
+
+msgid "Accept on DCCP data socket {} -> new DCCP data connection {} from {}"
+msgstr "Přijetí na datovém soketu DCCP č. {} -> nové datové spojení DCCP č. {} od {}"
+
+msgid "Accept on QUIC data socket {} -> new QUIC data connection {} from {}"
+msgstr "Přijetí na datovém soketu QUIC č. {} -> nové datové spojení QUIC č. {} od {}"
+
+msgid "QUIC handshake failed on incoming QUIC data socket {} from {}!"
+msgstr "Navázání spojení (handshake) QUIC selhalo na příchozím datovém soketu QUIC č. {} od {}!"
+
+msgid "WARNING: This machine seems to have an interface with address 172.17.0.1! This is typically used by Docker setups. If you connect from another machine having the same configuration, in an environment with only private addresses SCTP may try to use this address -> OOTB ABORT."
+msgstr "VAROVÁNÍ: Zdá se, že tento počítač má síťové rozhraní s adresou 172.17.0.1! Tato adresa se obvykle používá v prostředích Docker. Pokud se připojujete z jiného počítače se stejnou konfigurací v prostředí pouze se soukromými adresami, SCTP se může pokusit tuto adresu použít -> OOTB ABORT."
+
+msgid "Unable to set SCTP_NODELAY on SCTP control socket {}: {}!"
+msgstr "Nepodařilo se nastavit SCTP_NODELAY na řídicím soketu SCTP č. {}: {}!"
+
+msgid "Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "Nepodařilo se nastavit události (volba SCTP_EVENTS) na soketu SCTP č. {}: {}!"
+
+msgid "Unable to create and bind SCTP control socket on port {}: {}!"
+msgstr "Nepodařilo se vytvořit a navázat řídicí soket SCTP na portu {}: {}!"
+
+msgid "SCTP is not available => Try -y|--control-over-tcp for control over TCP!"
+msgstr "Protokol SCTP není dostupný => Zkuste -y|--control-over-tcp pro řízení přes TCP!"
+
+msgid "WARNING: SCTP is not available => no control connections via SCTP possible!"
+msgstr "VAROVÁNÍ: Protokol SCTP není dostupný => řídicí spojení přes SCTP nejsou možná!"
+
+msgid "SCTP can be disabled by -X|--no-control-over-sctp."
+msgstr "SCTP lze zakázat pomocí -X|--no-control-over-sctp."
+
+msgid "Unable to create and bind {} control socket on port {}: {}!"
+msgstr "Nepodařilo se vytvořit a navázat řídicí soket {} na portu {}: {}!"
+
+msgid "Unable to create and bind TCP6 control socket on port {}: {}!"
+msgstr "Nepodařilo se vytvořit a navázat řídicí soket TCP6 na portu {}: {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC control socket {}: {}!"
+msgstr "Nepodařilo se nastavit QUIC ALPN (volba QUIC_SOCKOPT_ALPN) na řídicím soketu QUIC č. {}: {}!"
+
+msgid "Unable to enable listening on QUIC control socket {}: {}!"
+msgstr "Nepodařilo se povolit naslouchání na řídicím soketu QUIC č. {}: {}!"
+
+msgid "Unable to create and bind QUIC control socket on port {}: {}!"
+msgstr "Nepodařilo se vytvořit a navázat řídicí soket QUIC na portu {}: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC control socket on port {}!"
+msgstr "Protokol QUIC není dostupný ({}); zakazuje se řídicí soket QUIC na portu {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC control socket on port {}!"
+msgstr "QUIC vyžaduje --tls-cert a --tls-key; zakazuje se řídicí soket QUIC na portu {}!"
+
+msgid "No control channel socket is available!"
+msgstr "Není dostupný žádný soket řídicího kanálu!"
+
+msgid "Unable to create and bind TCP socket on port {}: {}!"
+msgstr "Nepodařilo se vytvořit a navázat soket TCP na portu {}: {}!"
+
+msgid "Unable to configure buffer sizes on TCP socket {}: {}!"
+msgstr "Nepodařilo se nastavit velikosti vyrovnávacích pamětí na soketu TCP č. {}: {}!"
+
+msgid "Unable to create and bind TCP6 socket on port {}: {}!"
+msgstr "Nepodařilo se vytvořit a navázat soket TCP6 na portu {}: {}!"
+
+msgid "Unable to configure buffer sizes on TCP6 socket {}: {}!"
+msgstr "Nepodařilo se nastavit velikosti vyrovnávacích pamětí na soketu TCP6 č. {}: {}!"
+
+msgid "MPTCP is unavailable ({}); disabling MPTCP socket on port {}!"
+msgstr "Protokol MPTCP není dostupný ({}); zakazuje se soket MPTCP na portu {}!"
+
+msgid "Unable to configure buffer sizes on MPTCP socket {}: {}!"
+msgstr "Nepodařilo se nastavit velikosti vyrovnávacích pamětí na soketu MPTCP č. {}: {}!"
+
+msgid "Unable to create and bind UDP socket on port {}: {}!"
+msgstr "Nepodařilo se vytvořit a navázat soket UDP na portu {}: {}!"
+
+msgid "Unable to create and bind UDP6 socket on port {}: {}!"
+msgstr "Nepodařilo se vytvořit a navázat soket UDP6 na portu {}: {}!"
+
+msgid "DCCP is unavailable ({}); disabling DCCP socket on port {}!"
+msgstr "Protokol DCCP není dostupný ({}); zakazuje se soket DCCP na portu {}!"
+
+msgid "Unable to configure buffer sizes on DCCP socket {}: {}!"
+msgstr "Nepodařilo se nastavit velikosti vyrovnávacích pamětí na soketu DCCP č. {}: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC socket on port {}!"
+msgstr "Protokol QUIC není dostupný ({}); zakazuje se soket QUIC na portu {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC socket {}: {}!"
+msgstr "Nepodařilo se nastavit QUIC ALPN (volba QUIC_SOCKOPT_ALPN) na soketu QUIC č. {}: {}!"
+
+msgid "Unable to configure buffer sizes on QUIC socket {}: {}!"
+msgstr "Nepodařilo se nastavit velikosti vyrovnávacích pamětí na soketu QUIC č. {}: {}!"
+
+msgid "Unable to enable listening on QUIC socket {}: {}!"
+msgstr "Nepodařilo se povolit naslouchání na soketu QUIC č. {}: {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC socket on port {}!"
+msgstr "QUIC vyžaduje --tls-cert a --tls-key; zakazuje se soket QUIC na portu {}!"
+
+msgid "Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "Nepodařilo se nastavit parametry INIT (volba SCTP_INITMSG) na soketu SCTP č. {}: {}!"
+
+msgid "Unable to configure buffer sizes on SCTP socket {}: {}!"
+msgstr "Nepodařilo se nastavit velikosti vyrovnávacích pamětí na soketu SCTP č. {}: {}!"
+
+msgid "Unable to enable listening on SCTP socket {}: {}!"
+msgstr "Nepodařilo se povolit naslouchání na soketu SCTP č. {}: {}!"
+
+msgid "Unable to create and bind SCTP socket on port {}: {}!"
+msgstr "Nepodařilo se vytvořit a navázat soket SCTP na portu {}: {}!"
+
+msgid ", and {} on port {}"
+msgstr " a {} na portu {}"
+
+msgid "Passive Mode: Waiting for incoming connections:"
+msgstr "Pasivní režim: čeká se na příchozí spojení:"
+
+msgid "Control Channel"
+msgstr "Řídicí kanál"
+
+msgid "{} on port {}"
+msgstr "{} na portu {}"
+
+msgid "Data Channel"
+msgstr "Datový kanál"
+
+msgid "{} on port {}{}"
+msgstr "{} na portu {}{}"
+
+msgid "ERROR: Invalid remote address {}!"
+msgstr "CHYBA: Neplatná vzdálená adresa {}!"
+
+msgid "Active Mode:"
+msgstr "Aktivní režim:"
+
+msgid "Measurement ID"
+msgstr "ID měření"
+
+msgid "${:x}"
+msgstr "${:x}"
+
+msgid "Remote Address"
+msgstr "Vzdálená adresa"
+
+msgid " - connecting via {} ..."
+msgstr " - připojuje se přes {} ..."
+
+msgid "Control Address"
+msgstr "Řídicí adresa"
+
+msgid "Unable to create and bind {} control socket: {}!"
+msgstr "Nepodařilo se vytvořit a navázat řídicí soket {}: {}!"
+
+msgid "Unable to establish {} control association: {}!"
+msgstr "Nepodařilo se navázat řídicí asociaci {}: {}!"
+
+msgid "NOTE: Try -y|--control-over-tcp for control over TCP in case of NAT traversal or restrictive firewalls!"
+msgstr "POZNÁMKA: Zkuste -y|--control-over-tcp pro řízení přes TCP v případě průchodu přes NAT nebo omezujících firewallů!"
+
+msgid "Unable to complete QUIC handshake on control connection!"
+msgstr "Nepodařilo se dokončit navázání spojení (handshake) QUIC na řídicím spojení!"
+
+msgid "ERROR: Unable to add flow to remote node!"
+msgstr "CHYBA: Nepodařilo se přidat tok na vzdálený uzel!"
+
+msgid "ERROR: Unable to start measurement!"
+msgstr "CHYBA: Nepodařilo se spustit měření!"
+
+msgid "*** Aborted ***"
+msgstr "*** Přerušeno ***"
+
+msgid "Shutdown"
+msgstr "Ukončení"
+
+msgid "ERROR: Unable to stop measurement and download the results!"
+msgstr "CHYBA: Nepodařilo se zastavit měření a stáhnout výsledky!"
+
+msgid "ERROR: No flows specified!"
+msgstr "CHYBA: Nebyly zadány žádné toky!"
+
+msgid "Network Performance Meter {} in {}"
+msgstr "Network Performance Meter {} ({})"
+
+msgid "Passive Mode"
+msgstr "Pasivní režim"
+
+msgid "Active Mode"
+msgstr "Aktivní režim"
+
+msgid "ERROR: QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "CHYBA: Spojení QUIC uzavřeno: kód={}, rámec={}, důvod=\"{}\"!"
+
+msgid "QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "Spojení QUIC uzavřeno: kód={}, rámec={}, důvod=\"{}\"!"
+
+msgid "Server certificate and private key are required for QUIC!"
+msgstr "Pro QUIC je vyžadován serverový certifikát a soukromý klíč!"
+
+msgid "TLS setup failed: {}!"
+msgstr "Nastavení TLS selhalo: {}!"
+
+msgid "Loading CA certificate from {} failed!"
+msgstr "Načtení certifikátu CA ze souboru {} selhalo!"
+
+msgid "Loading server certificate from {} and key from {} failed: {}!"
+msgstr "Načtení serverového certifikátu ze souboru {} a klíče ze souboru {} selhalo: {}!"
+
+msgid "ERROR: TLS setup failed: {}!"
+msgstr "CHYBA: Nastavení TLS selhalo: {}!"
+
+msgid "ERROR: Loading CA certificate from {} failed!"
+msgstr "CHYBA: Načtení certifikátu CA ze souboru {} selhalo!"
+
+msgid "ERROR: Loading system CA certificates failed: {}!"
+msgstr "CHYBA: Načtení systémových certifikátů CA selhalo: {}!"
+
+msgid "ERROR: Loading client certificate from {} and key from {} failed: {}!"
+msgstr "CHYBA: Načtení klientského certifikátu ze souboru {} a klíče ze souboru {} selhalo: {}!"
+
+msgid "Unable to start new thread: {}!"
+msgstr "Nepodařilo se spustit nové vlákno: {}!"
+
+msgid "Thread is already running!"
+msgstr "Vlákno již běží!"
+
+msgid "(unspecified)"
+msgstr "(neurčeno)"
+
+msgid "(invalid!)"
+msgstr "(neplatné!)"
+
+msgid "(unknown)"
+msgstr "(neznámé)"
+
+msgid "WARNING: Currently, MPTCP does not support TCP_MULTIPATH_ADD. Binding to ANY address instead ..."
+msgstr "VAROVÁNÍ: MPTCP v současnosti nepodporuje TCP_MULTIPATH_ADD. Namísto toho se navazuje na libovolnou adresu (ANY) ..."
+
+msgid "*** Break ***    Signal #{}"
+msgstr "*** Přerušení ***    Signál #{}"
+
+msgid "Per-packet UDP Traffic Class via sendmsg() is unsupported on this OS ({}); falling back to plain send!"
+msgstr "Třída provozu UDP pro jednotlivé pakety přes sendmsg() není v tomto OS podporována ({}); přechází se na běžné odesílání!"
+
+msgid "SCTP option SCTP_PR_SCTP_RTX is not supported on this platform; sending reliably!"
+msgstr "Volba SCTP SCTP_PR_SCTP_RTX není na této platformě podporována; odesílá se spolehlivě!"
+
+msgid "Flow #{} on {} socket {} to {} has been aborted: {}!"
+msgstr "Tok #{} na soketu {} č. {} pro {} byl přerušen: {}!"
+
+msgid "End of input for flow #{} on {} socket {} from {}!"
+msgstr "Konec vstupu pro tok #{} na soketu {} č. {} od {}!"
+
+msgid "End of input for unidentified flow on {} socket {} from {}!"
+msgstr "Konec vstupu pro neidentifikovaný tok na soketu {} č. {} od {}!"
+
+msgid "Failed handling NETPERFMETER_IDENTIFY_FLOW on {} socket {} from {}!"
+msgstr "Zpracování NETPERFMETER_IDENTIFY_FLOW selhalo na soketu {} č. {} od {}!"
+
+msgid "Received NETPERFMETER_DATA for unknown flow on {} socket {} from {}!"
+msgstr "Přijato NETPERFMETER_DATA pro neznámý tok na soketu {} č. {} od {}!"
+
+msgid "Received garbage on {} socket {} from {}!"
+msgstr "Přijata poškozená data na soketu {} č. {} od {}!"

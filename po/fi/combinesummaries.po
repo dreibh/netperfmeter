@@ -1,0 +1,105 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2026 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 20:05+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Finnish\n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Usage:"
+msgstr "Käyttö:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "Lisätietoja saat komennon {0} man-ohjesivulta, lukemalla dokumentaation osoitteessa {1}, tutustumalla lähdekoodiin osoitteessa {2} tai kysymällä suosikki-LLM:ltäsi."
+
+msgid "ERROR: Invalid quotation in variable names string!"
+msgstr "VIRHE: Virheelliset lainausmerkit muuttujien nimimerkkijonossa!"
+
+msgid "ERROR: Invalid option {}!"
+msgstr "VIRHE: Virheellinen valitsin {}!"
+
+msgid "ERROR: Compression level {} is invalid for format {}!"
+msgstr "VIRHE: Pakkaustaso {} on virheellinen muodolle {}!"
+
+msgid "Compression level for Plain format must be 0."
+msgstr "Pakkaustason on oltava 0 Plain-muodolle."
+
+msgid "Allowed range: {} to {}"
+msgstr "Sallittu vaihteluväli: {} .. {}"
+
+msgid "Interactive Mode"
+msgstr "Vuorovaikutteinen tila"
+
+msgid "on"
+msgstr "päällä"
+
+msgid "off"
+msgstr "pois"
+
+msgid "Output Format"
+msgstr "Tulostemuoto"
+
+msgid "Compression Level"
+msgstr "Pakkaustaso"
+
+msgid "Separator"
+msgstr "Erotin"
+
+msgid "Line Numbers"
+msgstr "Rivinumerot"
+
+msgid "Processing input ..."
+msgstr "Käsitellään syötettä ..."
+
+msgid "ERROR: Invalid quotation in variable values string!"
+msgstr "VIRHE: Virheelliset lainausmerkit muuttujien arvomerkkijonossa!"
+
+msgid "ERROR: No values given (parameter --values=...)!"
+msgstr "VIRHE: Arvoja ei ole annettu (parametri --values=...)!"
+
+msgid "ERROR: Invalid command \"{}\"!"
+msgstr "VIRHE: Virheellinen komento \"{}\"!"
+
+msgid "Examples:"
+msgstr "Esimerkit:"
+
+msgid "Wrote {} lines"
+msgstr "Kirjoitettiin {} riviä"

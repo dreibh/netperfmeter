@@ -1,0 +1,159 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2026 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 19:20+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Albanian\n"
+"Language: sq\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Skipping entry {}"
+msgstr "Po anashkalohet zëri {}"
+
+msgid "ERROR: File \"{}\", line {} - Object name expected for \"scalar\"!"
+msgstr "GABIM: Skedari \"{}\", rreshti {} - Pritej emri i objektit për \"scalar\"!"
+
+msgid "ERROR: File \"{}\", line {} - Statistics name expected for \"scalar\"!"
+msgstr "GABIM: Skedari \"{}\", rreshti {} - Pritej emri i statistikës për \"scalar\"!"
+
+msgid "ERROR: File \"{}\", line {} - Value expected!"
+msgstr "GABIM: Skedari \"{}\", rreshti {} - Pritej një vlerë!"
+
+msgid "ERROR: File \"{}\", line {} - \"field\" without \"statistic\"!"
+msgstr "GABIM: Skedari \"{}\", rreshti {} - \"field\" pa \"statistic\"!"
+
+msgid "ERROR: File \"{}\", line {} - Statistics name expected for \"statistic\"!"
+msgstr "GABIM: Skedari \"{}\", rreshti {} - Pritej emri i statistikës për \"statistic\"!"
+
+msgid "ERROR: File \"{}\", line {} - Object name expected for \"statistic\"!"
+msgstr "GABIM: Skedari \"{}\", rreshti {} - Pritej emri i objektit për \"statistic\"!"
+
+msgid "NOTE: {}:{} - Ignoring line \"{}\""
+msgstr "SHËNIM: {}:{} - Po shpërfillet rreshti \"{}\""
+
+msgid "{} lines"
+msgstr "{} rreshta"
+
+msgid "Statistics \"{}\" ..."
+msgstr "Statistika \"{}\" ..."
+
+msgid "Wrote {} lines into {} files"
+msgstr "U shkruan {} rreshta në {} skedarë"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Usage:"
+msgstr "Përdorimi:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "Për më shumë informacion, shihni faqen e manualit (man) për {0}, lexoni dokumentacionin në {1}, shqyrtoni kodin burimor në {2}, ose këshillohuni me LLM-në tuaj të parapëlqyer."
+
+msgid "ERROR: Invalid output format \"{}\"!"
+msgstr "GABIM: Format daljeje i pavlefshëm \"{}\"!"
+
+msgid "Allowed formats: plain, bz2, gzip, xz, lzma, zstd"
+msgstr "Formatet e lejuara: plain, bz2, gzip, xz, lzma, zstd"
+
+msgid "ERROR: Compression level {} is invalid for format {}!"
+msgstr "GABIM: Niveli i ngjeshjes {} është i pavlefshëm për formatin {}!"
+
+msgid "Compression level for Plain format must be 0."
+msgstr "Niveli i ngjeshjes për formatin Plain duhet të jetë 0."
+
+msgid "Allowed range: {} to {}"
+msgstr "Intervali i lejuar: {} deri në {}"
+
+msgid "ERROR: Invalid quotation in variable names string!"
+msgstr "GABIM: Thonjëza të pavlefshme në vargun e emrave të ndryshoreve!"
+
+msgid "ERROR: Invalid option {}!"
+msgstr "GABIM: Mundësi e pavlefshme {}!"
+
+msgid "Interactive Mode"
+msgstr "Mënyra ndërvepruese"
+
+msgid "on"
+msgstr "aktiv"
+
+msgid "off"
+msgstr "joaktiv"
+
+msgid "Output Format"
+msgstr "Formati i daljes"
+
+msgid "Compression Level"
+msgstr "Niveli i ngjeshjes"
+
+msgid "Separator"
+msgstr "Ndarësi"
+
+msgid "Line Numbers"
+msgstr "Numrat e rreshtave"
+
+msgid "Scalar Splitting"
+msgstr "Ndarja e skalarëve"
+
+msgid "Processing input ..."
+msgstr "Po përpunohet hyrja ..."
+
+msgid "ERROR: Invalid quotation in variable values string!"
+msgstr "GABIM: Thonjëza të pavlefshme në vargun e vlerave të ndryshoreve!"
+
+msgid "ERROR: No values given (parameter --values=...)!"
+msgstr "GABIM: Nuk u dha asnjë vlerë (parametri --values=...)!"
+
+msgid " => see logfile {}"
+msgstr " => shihni skedarin e regjistrit {}"
+
+msgid "Removing status file; restart simulation to re-create this run!"
+msgstr "Po hiqet skedari i gjendjes; rinisni simulimin për ta rikrijuar këtë ekzekutim!"
+
+msgid "ERROR: Invalid command \"{}\"!"
+msgstr "GABIM: Komandë e pavlefshme \"{}\"!"
+
+msgid "Examples:"
+msgstr "Shembuj:"
+
+msgid "ERROR: Not all scalar files have been read -> aborting!"
+msgstr "GABIM: Jo të gjithë skedarët skalarë janë lexuar -> po ndërpritet!"
+
+msgid "WARNING: Not all scalar files have been read -> continuing!"
+msgstr "PARALAJMËRIM: Jo të gjithë skedarët skalarë janë lexuar -> po vazhdohet!"
+
+msgid "Writing scalar files ..."
+msgstr "Po shkruhen skedarët skalarë ..."

@@ -1,0 +1,1095 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2026 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 21:22+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Georgian\n"
+"Language: ka\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Unable to create file {}: {}!"
+msgstr "ვერ მოხერხდა ფაილის {} შექმნა: {}!"
+
+msgid "Received unexpected message type ${:02x} on {} socket {}!"
+msgstr "მიღებულია მოულოდნელი შეტყობინების ტიპი ${:02x} {}-სოკეტზე {}!"
+
+msgid "Received malformed NETPERFMETER_RESULTS message!"
+msgstr "მიღებულია დაზიანებული NETPERFMETER_RESULTS შეტყობინება!"
+
+msgid "Unable to write results to file {}: {}!"
+msgstr "ვერ მოხერხდა შედეგების ჩაწერა ფაილში {}: {}!"
+
+msgid "No results received for file {} from {} socket {}!"
+msgstr "ფაილისთვის {} შედეგები არ მიღებულა {}-სოკეტიდან {}!"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_RESULTS [{}] on {} socket {} from {}!"
+msgstr "დროის ლიმიტი ამოიწურა ({} მწმ) NETPERFMETER_RESULTS-ის [{}] მოლოდინში {}-სოკეტზე {} მისამართიდან {}!"
+
+msgid "Unable to download results from {} socket {}: {}!"
+msgstr "ვერ მოხერხდა შედეგების ჩამოტვირთვა {}-სოკეტიდან {}: {}!"
+
+msgid "ERROR: Failed to transform downloaded BZip2 file <{}> to target format: {}!"
+msgstr "შეცდომა: ვერ მოხერხდა ჩამოტვირთული BZip2 ფაილის <{}> გარდაქმნა სამიზნე ფორმატში: {}!"
+
+msgid "Downloading results [{}] from {} socket {}"
+msgstr "მიმდინარეობს შედეგების [{}] ჩამოტვირთვა {}-სოკეტიდან {}"
+
+msgid "Sending message failed on {} socket {}: {}!"
+msgstr "შეტყობინების გაგზავნა ვერ მოხერხდა {}-სოკეტზე {}: {}!"
+
+msgid "Receiving message failed on {} socket {}: {}!"
+msgstr "შეტყობინების მიღება ვერ მოხერხდა {}-სოკეტზე {}: {}!"
+
+msgid "Unable to create config file {}: {}!"
+msgstr "ვერ მოხერხდა კონფიგურაციის ფაილის {} შექმნა: {}!"
+
+msgid "Starting measurement ${:x} on {} socket {} ..."
+msgstr "იწყება გაზომვა ${:x} {}-სოკეტზე {} ..."
+
+msgid "ERROR: Failed to finish vector file <{}>: {}!"
+msgstr "შეცდომა: ვერ მოხერხდა ვექტორული ფაილის <{}> დასრულება: {}!"
+
+msgid "Stopping measurement on {} socket {} ..."
+msgstr "ჩერდება გაზომვა {}-სოკეტზე {} ..."
+
+msgid "Downloading vector results [{}] from {} socket {}"
+msgstr "მიმდინარეობს ვექტორული შედეგების [{}] ჩამოტვირთვა {}-სოკეტიდან {}"
+
+msgid "Downloading scalar results [{}] from {} socket {}"
+msgstr "მიმდინარეობს სკალარული შედეგების [{}] ჩამოტვირთვა {}-სოკეტიდან {}"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_ACKNOWLEDGE on {} socket {} from {}!"
+msgstr "დროის ლიმიტი ამოიწურა ({} მწმ) NETPERFMETER_ACKNOWLEDGE-ის მოლოდინში {}-სოკეტზე {} მისამართიდან {}!"
+
+msgid "Received message type ${:02x} instead of NETPERFMETER_ACKNOWLEDGE on {} socket {}!"
+msgstr "მიღებულია შეტყობინების ტიპი ${:02x} NETPERFMETER_ACKNOWLEDGE-ის ნაცვლად {}-სოკეტზე {}!"
+
+msgid "Received NETPERFMETER_ACKNOWLEDGE for wrong measurement/flow/stream on {} socket {}!"
+msgstr "მიღებულია NETPERFMETER_ACKNOWLEDGE არასწორი გაზომვის/ნაკადის/სტრიმისთვის {}-სოკეტზე {}!"
+
+msgid "Uploading results on {} socket {} ..."
+msgstr "მიმდინარეობს შედეგების ატვირთვა {}-სოკეტზე {} ..."
+
+msgid "Unable to read results from {}: {}!"
+msgstr "ვერ მოხერხდა შედეგების წაკითხვა ფაილიდან {}: {}!"
+
+msgid "Timeout ({} ms) uploading results on {} socket {} to {}!"
+msgstr "დროის ლიმიტი ამოიწურა ({} მწმ) შედეგების ატვირთვისას {}-სოკეტზე {} მისამართზე {}!"
+
+msgid "Unable to upload results on {} socket {}: {}!"
+msgstr "ვერ მოხერხდა შედეგების ატვირთვა {}-სოკეტზე {}: {}!"
+
+msgid "Received malformed NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "მიღებულია დაზიანებული საკონტროლო შეტყობინება NETPERFMETER_ADD_FLOW {}-სოკეტზე {} მისამართიდან {}!"
+
+msgid "Too few start/stop entries in NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "ძალიან ცოტა დაწყების/გაჩერების ჩანაწერია საკონტროლო შეტყობინებაში NETPERFMETER_ADD_FLOW {}-სოკეტზე {} მისამართიდან {}!"
+
+msgid "NETPERFMETER_ADD_FLOW tried to add already-existing flow on {} socket {}!"
+msgstr "NETPERFMETER_ADD_FLOW შეეცადა უკვე არსებული ნაკადის დამატებას {}-სოკეტზე {}!"
+
+msgid "Received malformed NETPERFMETER_REMOVE_FLOW control message on {} socket {} from {}!"
+msgstr "მიღებულია დაზიანებული საკონტროლო შეტყობინება NETPERFMETER_REMOVE_FLOW {}-სოკეტზე {} მისამართიდან {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW tried to remove non-existent flow on {} socket {}!"
+msgstr "NETPERFMETER_REMOVE_FLOW შეეცადა არარსებული ნაკადის წაშლას {}-სოკეტზე {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW received while measurement is still running on {} socket {} from {}!"
+msgstr "მიღებულია NETPERFMETER_REMOVE_FLOW, სანამ გაზომვა ჯერ კიდევ მიმდინარეობს {}-სოკეტზე {} მისამართიდან {}!"
+
+msgid "Received malformed NETPERFMETER_START control message on {} socket {} from {}!"
+msgstr "მიღებულია დაზიანებული საკონტროლო შეტყობინება NETPERFMETER_START {}-სოკეტზე {} მისამართიდან {}!"
+
+msgid "Received malformed NETPERFMETER_STOP control message on {} socket {} from {}!"
+msgstr "მიღებულია დაზიანებული საკონტროლო შეტყობინება NETPERFMETER_STOP {}-სოკეტზე {} მისამართიდან {}!"
+
+msgid "Stopping measurement ${:x} on {} socket {} ..."
+msgstr "ჩერდება გაზომვა ${:x} {}-სოკეტზე {} ..."
+
+msgid "ERROR: Failed to finish measurement output files: {}!"
+msgstr "შეცდომა: ვერ მოხერხდა გაზომვის გამომავალი ფაილების დასრულება: {}!"
+
+msgid "Control connection is broken on {} socket {} from {}!"
+msgstr "საკონტროლო კავშირი გაწყვეტილია {}-სოკეტზე {} მისამართიდან {}!"
+
+msgid "Truncated or unrecognised control message on {} socket {} from {}!"
+msgstr "წაკვეთილი ან ამოუცნობი საკონტროლო შეტყობინება {}-სოკეტზე {} მისამართიდან {}!"
+
+msgid "End of input on {} control socket {} from {}."
+msgstr "შეყვანის დასასრული საკონტროლო {}-სოკეტზე {} მისამართიდან {}."
+
+msgid "Received malformed control message on {} socket {} from {}: expected length {}, but received length {}!"
+msgstr "მიღებულია დაზიანებული საკონტროლო შეტყობინება {}-სოკეტზე {} მისამართიდან {}: მოსალოდნელი სიგრძე {}, მაგრამ მიღებულია სიგრძე {}!"
+
+msgid "Received invalid control message of type ${:02x} on {} socket {} from {}!"
+msgstr "მიღებულია არასწორი საკონტროლო შეტყობინება ტიპით ${:02x} {}-სოკეტზე {} მისამართიდან {}!"
+
+msgid "NETPERFMETER_IDENTIFY_FLOW message for unknown flow on {} socket {} from {}!"
+msgstr "შეტყობინება NETPERFMETER_IDENTIFY_FLOW უცნობი ნაკადისთვის {}-სოკეტზე {} მისამართიდან {}!"
+
+msgid "Unable to open /proc/stat!"
+msgstr "ვერ მოხერხდა /proc/stat-ის გახსნა!"
+
+msgid "mach_host_self() failed!"
+msgstr "mach_host_self()-ის გამოძახება ვერ მოხერხდა!"
+
+msgid "host_info() failed with error code {}!"
+msgstr "host_info()-ის გამოძახება დასრულდა შეცდომის კოდით {}!"
+
+msgid "Unable to read from /proc/stat!"
+msgstr "ვერ მოხერხდა წაკითხვა /proc/stat-დან!"
+
+msgid "Bad input format in /proc/stat!"
+msgstr "შეყვანის არასწორი ფორმატი /proc/stat-ში!"
+
+msgid "Unable to obtain kern.cp_times!"
+msgstr "ვერ მოხერხდა kern.cp_times-ის მიღება!"
+
+msgid "Unable to obtain per-core KERN_CPTIME2 for core {}!"
+msgstr "ვერ მოხერხდა ბირთვების მიხედვით KERN_CPTIME2-ის მიღება ბირთვისთვის {}!"
+
+msgid "Unable to open kstat!"
+msgstr "ვერ მოხერხდა kstat-ის გახსნა!"
+
+msgid "host_processor_info() failed with error code {}!"
+msgstr "host_processor_info()-ის გამოძახება დასრულდა შეცდომის კოდით {}!"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Duration"
+msgstr "ხანგრძლივობა"
+
+msgid "{} s"
+msgstr "{} წმ"
+
+msgid "Bytes"
+msgstr "ბაიტები"
+
+msgid "{} B"
+msgstr "{} ბაიტი"
+
+msgid "{} B/s"
+msgstr "{} ბაიტი/წმ"
+
+msgid "Bits"
+msgstr "ბიტები"
+
+msgid "{} bit"
+msgstr "{} ბიტი"
+
+msgid "{} bit/s"
+msgstr "{} ბიტი/წმ"
+
+msgid "Packets"
+msgstr "პაკეტები"
+
+msgid "{} packets"
+msgstr "{} პაკეტი"
+
+msgid "{} packets/s"
+msgstr "{} პაკეტი/წმ"
+
+msgid "Frames"
+msgstr "კადრები"
+
+msgid "{} frames"
+msgstr "{} კადრი"
+
+msgid "{} frames/s"
+msgstr "{} კადრი/წმ"
+
+msgid "{} -> {}"
+msgstr "{} -> {}"
+
+msgid "Transmission:"
+msgstr "გადაცემა:"
+
+msgid "Reception:"
+msgstr "მიღება:"
+
+msgid "Loss:"
+msgstr "დანაკარგი:"
+
+msgid "+ {} Flow (Flow #{} \"{}\" of Measurement ${:x}):"
+msgstr "+ {} ნაკადი (ნაკადი #{} \"{}\" გაზომვიდან ${:x}):"
+
+msgid "+ {} Flow (of Measurement ${:x}):"
+msgstr "+ {} ნაკადი (გაზომვიდან ${:x}):"
+
+msgid "Stream #{} (Flow ID #{} \"{}\" of Measurement ${:x}):"
+msgstr "სტრიმი #{} (ნაკადის ID #{} \"{}\" გაზომვიდან ${:x}):"
+
+msgid "Unable to configure send timeout (SO_SNDTIMEO option) on SCTP socket {}: {}!"
+msgstr "ვერ მოხერხდა გაგზავნის დროის ლიმიტის (პარამეტრი SO_SNDTIMEO) კონფიგურაცია SCTP-სოკეტზე {}: {}!"
+
+msgid "Schedule is more than 10s behind clock time! Check on/off parameters!"
+msgstr "განრიგი საათის დროს 10 წმ-ზე მეტით ჩამორჩება! შეამოწმეთ ჩართ./გამორთ. (on/off) პარამეტრები!"
+
+msgid "Unable to determine address family of {} socket {}: {}!"
+msgstr "ვერ მოხერხდა მისამართების ოჯახის განსაზღვრა {}-სოკეტისთვის {}: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on {} socket {}: {}!"
+msgstr "ვერ მოხერხდა ტრაფიკის კლასის 0x{:02x} (პარამეტრი IPV6_TCLASS) კონფიგურაცია {}-სოკეტზე {}: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on {} socket {}: {}!"
+msgstr "ვერ მოხერხდა ტრაფიკის კლასის 0x{:02x} (პარამეტრი IP_TOS) კონფიგურაცია {}-სოკეტზე {}: {}!"
+
+msgid "IP_TOS socket option is not supported on this platform!"
+msgstr "სოკეტის პარამეტრი IP_TOS არ არის მხარდაჭერილი ამ პლატფორმაზე!"
+
+msgid "IPV6_TCLASS socket option is not supported on this platform!"
+msgstr "სოკეტის პარამეტრი IPV6_TCLASS არ არის მხარდაჭერილი ამ პლატფორმაზე!"
+
+msgid "Unable to configure IPv4 Traffic Class 0x{:02x} (IP_TOS option) on dual-stack {} socket {}: {}!"
+msgstr "ვერ მოხერხდა IPv4 ტრაფიკის კლასის 0x{:02x} (პარამეტრი IP_TOS) კონფიგურაცია ორსტეკიან {}-სოკეტზე {}: {}!"
+
+msgid "IPv6 Flow Label ignored on non-IPv6 {} socket {}!"
+msgstr "IPv6 ნაკადის ჭდე უგულებელყოფილია არა-IPv6 {}-სოკეტზე {}!"
+
+msgid "IPv6 Flow Label ignored for IPv4 peer on {} socket {}!"
+msgstr "IPv6 ნაკადის ჭდე უგულებელყოფილია IPv4 კვანძისთვის {}-სოკეტზე {}!"
+
+msgid "Unable to enable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "ვერ მოხერხდა IPV6_AUTOFLOWLABEL-ის ჩართვა {}-სოკეტზე {}: {}!"
+
+msgid "IPV6_AUTOFLOWLABEL is not supported on this platform!"
+msgstr "პარამეტრი IPV6_AUTOFLOWLABEL არ არის მხარდაჭერილი ამ პლატფორმაზე!"
+
+msgid "Unable to enable IPv6 Flow Label reflection on {} socket {}: {}!"
+msgstr "ვერ მოხერხდა IPv6 ნაკადის ჭდის არეკვლის ჩართვა {}-სოკეტზე {}: {}!"
+
+msgid "IPv6 Flow Label reflection is not supported on this platform!"
+msgstr "IPv6 ნაკადის ჭდის არეკვლა არ არის მხარდაჭერილი ამ პლატფორმაზე!"
+
+msgid "Unable to disable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "ვერ მოხერხდა IPV6_AUTOFLOWLABEL-ის გამორთვა {}-სოკეტზე {}: {}!"
+
+msgid "Custom IPv6 Flow Label 0x{:05x} cannot be applied to accepted {} socket {} on this OS!"
+msgstr "მორგებული IPv6 ნაკადის ჭდე 0x{:05x} ვერ გამოიყენება მიღებულ {}-სოკეტზე {} ამ ოპერაციულ სისტემაში!"
+
+msgid "Unable to enable IPV6_FLOWINFO_SEND on {} socket {}: {}!"
+msgstr "ვერ მოხერხდა IPV6_FLOWINFO_SEND-ის ჩართვა {}-სოკეტზე {}: {}!"
+
+msgid "Unable to acquire IPv6 Flow Label 0x{:05x} (IPV6_FLOWLABEL_MGR) on {} socket {}: {}!"
+msgstr "ვერ მოხერხდა IPv6 ნაკადის ჭდის 0x{:05x} (IPV6_FLOWLABEL_MGR) მიღება {}-სოკეტზე {}: {}!"
+
+msgid "IPv6 Flow Label configuration is not supported on this platform ({} socket {})!"
+msgstr "IPv6 ნაკადის ჭდის კონფიგურაცია არ არის მხარდაჭერილი ამ პლატფორმაზე ({}-სოკეტი {})!"
+
+msgid "Unable to disable SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "ვერ მოხერხდა SO_KEEPALIVE-ის გამორთვა {}-სოკეტზე {}: {}!"
+
+msgid "Unable to set SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "ვერ მოხერხდა SO_KEEPALIVE-ის დაყენება {}-სოკეტზე {}: {}!"
+
+msgid "TCP keep-alive uses whole seconds; rounding {} ms on {} socket {}!"
+msgstr "TCP keep-alive იყენებს მთელ წამებს; მრგვალდება {} მწმ {}-სოკეტზე {}!"
+
+msgid "Unable to set TCP_KEEPIDLE on {} socket {}: {}!"
+msgstr "ვერ მოხერხდა TCP_KEEPIDLE-ის დაყენება {}-სოკეტზე {}: {}!"
+
+msgid "Unable to set TCP_KEEPALIVE on {} socket {}: {}!"
+msgstr "ვერ მოხერხდა TCP_KEEPALIVE-ის დაყენება {}-სოკეტზე {}: {}!"
+
+msgid "TCP_KEEPIDLE option is not supported on this platform ({} socket {}); using system default."
+msgstr "პარამეტრი TCP_KEEPIDLE არ არის მხარდაჭერილი ამ პლატფორმაზე ({}-სოკეტი {}); გამოიყენება სისტემის ნაგულისხმევი მნიშვნელობა."
+
+msgid "Unable to set TCP_KEEPINTVL on {} socket {}: {}!"
+msgstr "ვერ მოხერხდა TCP_KEEPINTVL-ის დაყენება {}-სოკეტზე {}: {}!"
+
+msgid "TCP_KEEPINTVL option is not supported on this platform ({} socket {}); using system default."
+msgstr "პარამეტრი TCP_KEEPINTVL არ არის მხარდაჭერილი ამ პლატფორმაზე ({}-სოკეტი {}); გამოიყენება სისტემის ნაგულისხმევი მნიშვნელობა."
+
+msgid "TCP_KEEPIDLE/TCP_KEEPINTVL options are not supported on this platform ({} socket {}); using system defaults."
+msgstr "პარამეტრები TCP_KEEPIDLE/TCP_KEEPINTVL არ არის მხარდაჭერილი ამ პლატფორმაზე ({}-სოკეტი {}); გამოიყენება სისტემის ნაგულისხმევი მნიშვნელობები."
+
+msgid "Unable to set TCP_KEEPCNT on {} socket {}: {}!"
+msgstr "ვერ მოხერხდა TCP_KEEPCNT-ის დაყენება {}-სოკეტზე {}: {}!"
+
+msgid "TCP_KEEPCNT option is not supported on this platform ({} socket {}); using system default."
+msgstr "პარამეტრი TCP_KEEPCNT არ არის მხარდაჭერილი ამ პლატფორმაზე ({}-სოკეტი {}); გამოიყენება სისტემის ნაგულისხმევი მნიშვნელობა."
+
+msgid "Unable to configure heartbeats (SCTP_PEER_ADDR_PARAMS option) on SCTP socket {}: {}!"
+msgstr "ვერ მოხერხდა გულისცემის სიგნალების (პარამეტრი SCTP_PEER_ADDR_PARAMS) კონფიგურაცია SCTP-სოკეტზე {}: {}!"
+
+msgid "Unable to configure retransmissions (SCTP_ASSOCINFO option) on SCTP socket {}: {}!"
+msgstr "ვერ მოხერხდა ხელახალი გადაცემების (პარამეტრი SCTP_ASSOCINFO) კონფიგურაცია SCTP-სოკეტზე {}: {}!"
+
+msgid "Unable to configure Nagle algorithm (TCP_NODELAY option) on {} socket {}: {}!"
+msgstr "ვერ მოხერხდა Nagle-ის ალგორითმის (პარამეტრი TCP_NODELAY) კონფიგურაცია {}-სოკეტზე {}: {}!"
+
+msgid "Unable to configure congestion control {} (TCP_CONGESTION option) on {} socket {}: {}!"
+msgstr "ვერ მოხერხდა გადატვირთვის კონტროლის {} (პარამეტრი TCP_CONGESTION) კონფიგურაცია {}-სოკეტზე {}: {}!"
+
+msgid "Congestion control configuration to {} is not supported by {} socket {}!"
+msgstr "გადატვირთვის კონტროლის დაყენება მნიშვნელობაზე {} არ არის მხარდაჭერილი {}-სოკეტის {} მიერ!"
+
+msgid "hbassocmaxrtx is not applicable to {} socket {}!"
+msgstr "პარამეტრი hbassocmaxrtx არ გამოიყენება {}-სოკეტისთვის {}!"
+
+msgid "Unable to configure Nagle algorithm (SCTP_NODELAY option) on SCTP socket {}: {}!"
+msgstr "ვერ მოხერხდა Nagle-ის ალგორითმის (პარამეტრი SCTP_NODELAY) კონფიგურაცია SCTP-სოკეტზე {}: {}!"
+
+msgid "Unable to configure CMT usage (SCTP_CMT_ON_OFF option) on SCTP socket {}: {}!"
+msgstr "ვერ მოხერხდა CMT-ის გამოყენების (პარამეტრი SCTP_CMT_ON_OFF) კონფიგურაცია SCTP-სოკეტზე {}: {}!"
+
+msgid "CMT usage on SCTP socket {} configured, but not supported by this system!"
+msgstr "CMT-ის გამოყენება კონფიგურირებულია SCTP-სოკეტზე {}, მაგრამ არ არის მხარდაჭერილი ამ სისტემის მიერ!"
+
+msgid "Unable to configure CCID {} (DCCP_SOCKOPT_CCID option) on DCCP socket {}: {}!"
+msgstr "ვერ მოხერხდა CCID-ის {} (პარამეტრი DCCP_SOCKOPT_CCID) კონფიგურაცია DCCP-სოკეტზე {}: {}!"
+
+msgid "Unable to configure DCCP service code {} (DCCP_SOCKOPT_SERVICE option) on DCCP socket {}: {}!"
+msgstr "ვერ მოხერხდა DCCP სერვისის კოდის {} (პარამეტრი DCCP_SOCKOPT_SERVICE) კონფიგურაცია DCCP-სოკეტზე {}: {}!"
+
+msgid "Unable to configure DCCP TX queue length {} (DCCP_SOCKOPT_QPOLICY_TXQLEN option) on DCCP socket {}: {}!"
+msgstr "ვერ მოხერხდა DCCP გაგზავნის რიგის სიგრძის {} (პარამეტრი DCCP_SOCKOPT_QPOLICY_TXQLEN) კონფიგურაცია DCCP-სოკეტზე {}: {}!"
+
+msgid "Unable to obtain configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "ვერ მოხერხდა კონფიგურაციის (პარამეტრი QUIC_SOCKOPT_CONFIG) მიღება QUIC-სოკეტზე {}: {}!"
+
+msgid "Invalid congestion control {} for QUIC requested on QUIC socket {}!"
+msgstr "მოთხოვნილია არასწორი გადატვირთვის კონტროლი {} QUIC-ისთვის QUIC-სოკეტზე {}!"
+
+msgid "QUIC keep-alive minimum probe interval is 5000 ms; clamping {} ms on QUIC socket {}!"
+msgstr "QUIC keep-alive-ის შემოწმების მინიმალური ინტერვალია 5000 მწმ; იზღუდება {} მწმ QUIC-სოკეტზე {}!"
+
+msgid "Unable to set configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "ვერ მოხერხდა კონფიგურაციის (პარამეტრი QUIC_SOCKOPT_CONFIG) დაყენება QUIC-სოკეტზე {}: {}!"
+
+msgid "Unable to configure QUIC idle timeout on QUIC socket {}: {}!"
+msgstr "ვერ მოხერხდა QUIC უმოქმედობის დროის ლიმიტის კონფიგურაცია QUIC-სოკეტზე {}: {}!"
+
+msgid "Heartbeat/keep-alive options are not supported for {} socket {}!"
+msgstr "გულისცემის სიგნალების / keep-alive პარამეტრები არ არის მხარდაჭერილი {}-სოკეტისთვის {}!"
+
+msgid "FlowManager:"
+msgstr "ნაკადების მმართველი:"
+
+msgid "ERROR: Failed to prepare output files for measurement ${:x}: {}!"
+msgstr "შეცდომა: ვერ მოხერხდა გამომავალი ფაილების მომზადება გაზომვისთვის ${:x}: {}!"
+
+msgid "ERROR: Failed to prepare measurement ${:x}: {}!"
+msgstr "შეცდომა: ვერ მოხერხდა გაზომვის ${:x} მომზადება: {}!"
+
+msgid "Prepared measurement ${:x} on {} socket {}:"
+msgstr "მომზადდა გაზომვა ${:x} {}-სოკეტზე {}:"
+
+msgid "Stopped measurement ${:x} on {} socket {}"
+msgstr "გაჩერდა გაზომვა ${:x} {}-სოკეტზე {}"
+
+msgid "Measurements:"
+msgstr "გაზომვები:"
+
+msgid "Closing disconnected {} socket {} from {}!"
+msgstr "იხურება გათიშული {}-სოკეტი {} მისამართიდან {}!"
+
+msgid "Shutdown of still unidentified incoming connection on {} socket {} from {}!"
+msgstr "ჯერ კიდევ ამოუცნობი შემომავალი კავშირის დახურვა {}-სოკეტზე {} მისამართიდან {}!"
+
+msgid "Unable to configure send buffer size {} (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "ვერ მოხერხდა გაგზავნის ბუფერის ზომის {} (პარამეტრი SO_SNDBUF) კონფიგურაცია {}-სოკეტზე {}: {}!"
+
+msgid "Unable to obtain send buffer size (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "ვერ მოხერხდა გაგზავნის ბუფერის ზომის (პარამეტრი SO_SNDBUF) მიღება {}-სოკეტზე {}: {}!"
+
+msgid "Actual send buffer size {} < configured send buffer size {} on {} socket {}!"
+msgstr "გაგზავნის ბუფერის ფაქტობრივი ზომა {} < გაგზავნის ბუფერის კონფიგურირებული ზომა {} {}-სოკეტზე {}!"
+
+msgid "Unable to configure receive buffer size {} (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "ვერ მოხერხდა მიღების ბუფერის ზომის {} (პარამეტრი SO_RCVBUF) კონფიგურაცია {}-სოკეტზე {}: {}!"
+
+msgid "Unable to obtain receive buffer size (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "ვერ მოხერხდა მიღების ბუფერის ზომის (პარამეტრი SO_RCVBUF) მიღება {}-სოკეტზე {}: {}!"
+
+msgid "Actual receive buffer size {} < configured receive buffer size {} on {} socket {}!"
+msgstr "მიღების ბუფერის ფაქტობრივი ზომა {} < მიღების ბუფერის კონფიგურირებული ზომა {} {}-სოკეტზე {}!"
+
+msgid "Unable to configure socket reuse (SO_REUSEADDR option) on {} socket {}: {}!"
+msgstr "ვერ მოხერხდა სოკეტის ხელახალი გამოყენების (პარამეტრი SO_REUSEADDR) კონფიგურაცია {}-სოკეტზე {}: {}!"
+
+msgid "{:1.6f} (constant)"
+msgstr "{:1.6f} (მუდმივი)"
+
+msgid "mean={:1.6f} (neg. exp.)"
+msgstr "საშუალო={:1.6f} (უარყ. ექსპ.)"
+
+msgid "interval=[{:1.6f}, {:1.6f}) (uniform)"
+msgstr "ინტერვალი=[{:1.6f}, {:1.6f}) (თანაბარი)"
+
+msgid "location={:1.6f}, shape={:1.6f} (pareto)"
+msgstr "მდებარეობა={:1.6f}, ფორმა={:1.6f} (პარეტო)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (normal)"
+msgstr "საშუალო={:1.6f}, სტანდ. გადახრა={:1.6f} (ნორმალური)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (truncated normal)"
+msgstr "საშუალო={:1.6f}, სტანდ. გადახრა={:1.6f} (წაკვეთილი ნორმალური)"
+
+msgid "unknown?!"
+msgstr "უცნობი?!"
+
+msgid "Receive Buffer Size"
+msgstr "მიღების ბუფერის ზომა"
+
+msgid "Send Buffer Size"
+msgstr "გაგზავნის ბუფერის ზომა"
+
+msgid "Max. Message Size"
+msgstr "შეტყობინების მაქს. ზომა"
+
+msgid "Defragment Timeout"
+msgstr "დეფრაგმენტაციის დროის ლიმიტი"
+
+msgid "{} ms"
+msgstr "{} მწმ"
+
+msgid "Outbound Frame Rate"
+msgstr "გამავალი კადრების სიხშირე"
+
+msgid "Outbound Frame Size"
+msgstr "გამავალი კადრის ზომა"
+
+msgid "Inbound Frame Rate"
+msgstr "შემომავალი კადრების სიხშირე"
+
+msgid "Inbound Frame Size"
+msgstr "შემომავალი კადრის ზომა"
+
+msgid "Ordered Mode"
+msgstr "მოწესრიგებული რეჟიმი"
+
+msgid "{:1.3f}%"
+msgstr "{:1.3f}%"
+
+msgid "Reliable Mode"
+msgstr "საიმედო რეჟიმი"
+
+msgid "unlimited"
+msgstr "შეუზღუდავი"
+
+msgid "{} trials"
+msgstr "{} მცდელობა"
+
+msgid "Retransmissions"
+msgstr "ხელახალი გადაცემები"
+
+msgid "On/Off"
+msgstr "ჩართ./გამორთ."
+
+msgid "🟢on"
+msgstr "🟢ჩართ."
+
+msgid "🔴off"
+msgstr "🔴გამორთ."
+
+msgid "Repeat On/Off"
+msgstr "ჩართ./გამორთ. გამეორება"
+
+msgid "yes"
+msgstr "დიახ"
+
+msgid "no"
+msgstr "არა"
+
+msgid "Error on Abort"
+msgstr "შეცდომა შეწყვეტისას"
+
+msgid "No Delay"
+msgstr "დაყოვნების გარეშე (No Delay)"
+
+msgid "Congestion Control"
+msgstr "გადატვირთვის კონტროლი"
+
+msgid "(off)"
+msgstr "(გამორთ.)"
+
+msgid "CMT"
+msgstr "CMT"
+
+msgid "#{}"
+msgstr "#{}"
+
+msgid "#{} {}"
+msgstr "#{} {}"
+
+msgid "CCID"
+msgstr "CCID"
+
+msgid "Traffic Class"
+msgstr "ტრაფიკის კლასი"
+
+msgid "Flow Label"
+msgstr "ნაკადის ჭდე"
+
+msgid "default"
+msgstr "ნაგულისხმევი"
+
+msgid "disabled"
+msgstr "გამორთული"
+
+msgid "Heartbeats"
+msgstr "გულისცემის სიგნალები"
+
+msgid "{} per path / {} per association / {}"
+msgstr "{} თითო ბილიკზე / {} თითო ასოციაციაზე / {}"
+
+msgid "Logging started, log level is {}."
+msgstr "ჟურნალირება დაიწყო, ჟურნალის დონეა {}."
+
+msgid "Logging finished."
+msgstr "ჟურნალირება დასრულდა."
+
+msgid "FATAL ERROR - ABORTING!"
+msgstr "კრიტიკული შეცდომა - შეწყვეტა!"
+
+msgid "Message size < TLV size in message on {} socket {} from {}!"
+msgstr "შეტყობინების ზომა < TLV-ის ზომა შეტყობინებაში {}-სოკეტზე {} მისამართიდან {}!"
+
+msgid "Message too large to fit buffer for message on {} socket {} from {}!"
+msgstr "შეტყობინება მეტისმეტად დიდია ბუფერისთვის {}-სოკეტზე {} მისამართიდან {}!"
+
+msgid "Buffer size is too small (buffer {}, message {}) for message on {} socket {} from {}!"
+msgstr "ბუფერის ზომა მეტისმეტად მცირეა (ბუფერი {}, შეტყობინება {}) შეტყობინებისთვის {}-სოკეტზე {} მისამართიდან {}!"
+
+msgid "{} socket {} should be new, but MessageReader already has a state!"
+msgstr "{}-სოკეტი {} ახალი უნდა იყოს, მაგრამ MessageReader-ს უკვე აქვს მდგომარეობა!"
+
+msgid "SCTP message end before TLV message end (read {}, expected {}) for message on {} socket {} from {}!"
+msgstr "SCTP შეტყობინების დასასრული TLV შეტყობინების დასასრულამდე (წაკითხულია {}, მოსალოდნელი იყო {}) შეტყობინებისთვის {}-სოკეტზე {} მისამართიდან {}!"
+
+msgid "TLV message end does not match SCTP message end in message on {} socket {} from {}!"
+msgstr "TLV შეტყობინების დასასრული არ ემთხვევა SCTP შეტყობინების დასასრულს შეტყობინებაში {}-სოკეტზე {} მისამართიდან {}!"
+
+msgid "Invalid socket {}!"
+msgstr "არასწორი სოკეტი {}!"
+
+msgid "Usage:"
+msgstr "გამოყენება:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "დამატებითი ინფორმაციისთვის იხილეთ სახელმძღვანელოს გვერდი (man) ბრძანებისთვის {0}, წაიკითხეთ დოკუმენტაცია მისამართზე {1}, შეისწავლეთ საწყისი კოდი მისამართზე {2}, ან მიმართეთ თქვენს საყვარელ LLM-ს."
+
+msgid "ERROR: Unable to read {} file \"{}\": {}!"
+msgstr "შეცდომა: ვერ მოხერხდა {} ფაილის \"{}\" წაკითხვა: {}!"
+
+msgid "ERROR: Unable to stat {} file \"{}\": {}!"
+msgstr "შეცდომა: ვერ მოხერხდა {} ფაილის \"{}\" მდგომარეობის (stat) მიღება: {}!"
+
+msgid "ERROR: Invalid {} file \"{}\": {}!"
+msgstr "შეცდომა: არასწორი {} ფაილი \"{}\": {}!"
+
+msgid "ERROR: SCTP support is not compiled in!"
+msgstr "შეცდომა: SCTP-ის მხარდაჭერა არ არის ჩაკომპილირებული!"
+
+msgid "ERROR: MPTCP support is not compiled in!"
+msgstr "შეცდომა: MPTCP-ის მხარდაჭერა არ არის ჩაკომპილირებული!"
+
+msgid "ERROR: QUIC support is not compiled in!"
+msgstr "შეცდომა: QUIC-ის მხარდაჭერა არ არის ჩაკომპილირებული!"
+
+msgid "ERROR: Bad address {} for local data endpoint! Use format <address:port>."
+msgstr "შეცდომა: არასწორი მისამართი {} მონაცემთა ლოკალური საბოლოო წერტილისთვის! გამოიყენეთ ფორმატი <მისამართი:პორტი>."
+
+msgid "ERROR: Bad address {} for local control endpoint! Use format <address:port>."
+msgstr "შეცდომა: არასწორი მისამართი {} მართვის ლოკალური საბოლოო წერტილისთვის! გამოიყენეთ ფორმატი <მისამართი:პორტი>."
+
+msgid "ERROR: Invalid flow count {}!"
+msgstr "შეცდომა: ნაკადების არასწორი რაოდენობა {}!"
+
+msgid "ERROR: DCCP support is not compiled in!"
+msgstr "შეცდომა: DCCP-ის მხარდაჭერა არ არის ჩაკომპილირებული!"
+
+msgid "ERROR: Unable to initialise log file {}!"
+msgstr "შეცდომა: ვერ მოხერხდა ჟურნალის ფაილის {} ინიციალიზაცია!"
+
+msgid "ERROR: Invalid Traffic Class \"{}\" for --control-tc!"
+msgstr "შეცდომა: არასწორი ტრაფიკის კლასი \"{}\" პარამეტრისთვის --control-tc!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in --control-tc \"{}\" (using 0x{:02x})!"
+msgstr "გაფრთხილება: ქვედა 2 ECN ბიტი გასუფთავდა პარამეტრში --control-tc \"{}\" (გამოიყენება 0x{:02x})!"
+
+msgid "ERROR: Invalid IPv6 Flow Label \"{}\" for --control-fl!"
+msgstr "შეცდომა: არასწორი IPv6 ნაკადის ჭდე \"{}\" პარამეტრისთვის --control-fl!"
+
+msgid "ERROR: At least one control channel protocol must be enabled!"
+msgstr "შეცდომა: საკონტროლო არხის ერთი პროტოკოლი მაინც უნდა იყოს ჩართული!"
+
+msgid "ERROR: Both --tls-cert and --tls-key must be specified together!"
+msgstr "შეცდომა: პარამეტრები --tls-cert და --tls-key ერთად უნდა იყოს მითითებული!"
+
+msgid "(any)"
+msgstr "(ნებისმიერი)"
+
+msgid "Global Parameters:"
+msgstr "გლობალური პარამეტრები:"
+
+msgid "until manual stop"
+msgstr "ხელით გაჩერებამდე"
+
+msgid "Runtime"
+msgstr "მუშაობის დრო"
+
+msgid "Minimum Logging Level"
+msgstr "ჟურნალირების მინიმალური დონე"
+
+msgid "Active Node Name"
+msgstr "აქტიური კვანძის სახელი"
+
+msgid "Passive Node Name"
+msgstr "პასიური კვანძის სახელი"
+
+msgid "Local Data Address(es)"
+msgstr "მონაცემთა ლოკალური მისამართები"
+
+msgid "Local Control Address(es)"
+msgstr "მართვის ლოკალური მისამართები"
+
+msgid "Control Traffic Class"
+msgstr "მართვის ტრაფიკის კლასი"
+
+msgid "Control Flow Label"
+msgstr "მართვის ნაკადის ჭდე"
+
+msgid "Control Heartbeats"
+msgstr "მართვის გულისცემის სიგნალები"
+
+msgid "ERROR: Invalid parameters {}!"
+msgstr "შეცდომა: არასწორი პარამეტრები {}!"
+
+msgid "ERROR: Bad probability for \"ordered\" option in {}!"
+msgstr "შეცდომა: არასწორი ალბათობა პარამეტრისთვის \"ordered\" მნიშვნელობაში {}!"
+
+msgid "ERROR: Bad probability for \"unordered\" option in {}!"
+msgstr "შეცდომა: არასწორი ალბათობა პარამეტრისთვის \"unordered\" მნიშვნელობაში {}!"
+
+msgid "ERROR: Bad probability for \"reliable\" option in {}!"
+msgstr "შეცდომა: არასწორი ალბათობა პარამეტრისთვის \"reliable\" მნიშვნელობაში {}!"
+
+msgid "ERROR: Bad probability for \"unreliable\" option in {}!"
+msgstr "შეცდომა: არასწორი ალბათობა პარამეტრისთვის \"unreliable\" მნიშვნელობაში {}!"
+
+msgid "ERROR: Invalid \"cmt\" setting: {}!"
+msgstr "შეცდომა: არასწორი \"cmt\" პარამეტრი: {}!"
+
+msgid "ERROR: Invalid \"ccid\" setting: {}!"
+msgstr "შეცდომა: არასწორი \"ccid\" პარამეტრი: {}!"
+
+msgid "ERROR: Invalid \"error_on_abort\" setting: {}!"
+msgstr "შეცდომა: არასწორი \"error_on_abort\" პარამეტრი: {}!"
+
+msgid "ERROR: Repeated on/off traffic needs even number of events!"
+msgstr "შეცდომა: განმეორებადი ჩართ./გამორთ. ტრაფიკი მოითხოვს მოვლენების ლუწ რაოდენობას!"
+
+msgid "ERROR: Repeated on/off traffic needs relative times!"
+msgstr "შეცდომა: განმეორებადი ჩართ./გამორთ. ტრაფიკი მოითხოვს ფარდობით დროებს!"
+
+msgid "ERROR: Invalid \"nodelay\" setting: {}!"
+msgstr "შეცდომა: არასწორი \"nodelay\" პარამეტრი: {}!"
+
+msgid "ERROR: Invalid \"debug\" setting: {}!"
+msgstr "შეცდომა: არასწორი \"debug\" პარამეტრი: {}!"
+
+msgid "ERROR: Invalid \"cc\" setting: {} - name too long!"
+msgstr "შეცდომა: არასწორი \"cc\" პარამეტრი: {} - სახელი მეტისმეტად გრძელია!"
+
+msgid "ERROR: Invalid \"tc\" setting: {}!"
+msgstr "შეცდომა: არასწორი \"tc\" პარამეტრი: {}!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in \"tc={}\" (using 0x{:02x})!"
+msgstr "გაფრთხილება: ქვედა 2 ECN ბიტი გასუფთავდა პარამეტრში \"tc={}\" (გამოიყენება 0x{:02x})!"
+
+msgid "ERROR: Invalid \"fl\" setting: {}!"
+msgstr "შეცდომა: არასწორი \"fl\" პარამეტრი: {}!"
+
+msgid "ERROR: Invalid option \"{}\"!"
+msgstr "შეცდომა: არასწორი პარამეტრი \"{}\"!"
+
+msgid "Flow {}"
+msgstr "ნაკადი {}"
+
+msgid "ERROR: Invalid \"cmt\" setting ({}) for MPTCP!"
+msgstr "შეცდომა: არასწორი \"cmt\" პარამეტრი ({}) MPTCP-ისთვის!"
+
+msgid "ERROR: Different Traffic Class settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "შეცდომა: ტრაფიკის კლასის განსხვავებული პარამეტრები ({} და {}) ნაკადებზე, რომლებიც იზიარებენ ერთსა და იმავე {}-სოკეტს!"
+
+msgid "ERROR: Different Flow Label settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "შეცდომა: ნაკადის ჭდის განსხვავებული პარამეტრები ({} და {}) ნაკადებზე, რომლებიც იზიარებენ ერთსა და იმავე {}-სოკეტს!"
+
+msgid "ERROR: Different heartbeat/keep-alive settings on flows sharing the same {} socket!"
+msgstr "შეცდომა: გულისცემის სიგნალების / keep-alive-ის განსხვავებული პარამეტრები ნაკადებზე, რომლებიც იზიარებენ ერთსა და იმავე {}-სოკეტს!"
+
+msgid "ERROR: Flow ID {} is used twice. Ensure correct id=<ID> parameters!"
+msgstr "შეცდომა: ნაკადის ID {} ორჯერ არის გამოყენებული. შეამოწმეთ id=<ID> პარამეტრების სისწორე!"
+
+msgid "Flow #{}: connecting {} socket to "
+msgstr "ნაკადი #{}: {}-სოკეტის დაკავშირება მისამართთან "
+
+msgid " from "
+msgstr " მისამართიდან "
+
+msgid "Flow #{}: connected {} socket {}"
+msgstr "ნაკადი #{}: დაკავშირებულია {}-სოკეტი {}"
+
+msgid "ERROR: Unable to create {} socket - {}!"
+msgstr "შეცდომა: ვერ მოხერხდა {}-სოკეტის შექმნა - {}!"
+
+msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
+msgstr "ვერ მოხერხდა PR-SCTP-ის (პარამეტრი SCTP_PRSCTP) ჩართვა SCTP-სოკეტზე {}: {}!"
+
+msgid "ERROR: Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "შეცდომა: ვერ მოხერხდა INIT პარამეტრების (პარამეტრი SCTP_INITMSG) კონფიგურაცია SCTP-სოკეტზე {}: {}!"
+
+msgid "ERROR: Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "შეცდომა: ვერ მოხერხდა მოვლენების (პარამეტრი SCTP_EVENTS) კონფიგურაცია SCTP-სოკეტზე {}: {}!"
+
+msgid "ERROR: Unable to connect {} socket {}: {}!"
+msgstr "შეცდომა: ვერ მოხერხდა {}-სოკეტის {} დაკავშირება: {}!"
+
+msgid "Unable to set TCP_NODELAY on {} control socket {}: {}!"
+msgstr "ვერ მოხერხდა TCP_NODELAY-ის დაყენება საკონტროლო {}-სოკეტზე {}: {}!"
+
+msgid "Accept on SCTP control socket {} -> new SCTP control connection {} from {}"
+msgstr "კავშირის მიღება საკონტროლო SCTP-სოკეტზე {} -> ახალი საკონტროლო SCTP-კავშირი {} მისამართიდან {}"
+
+msgid "Unable to configure default send parameters (SCTP_DEFAULT_SEND_PARAM option) on SCTP control socket {}: {}!"
+msgstr "ვერ მოხერხდა გაგზავნის ნაგულისხმევი პარამეტრების (პარამეტრი SCTP_DEFAULT_SEND_PARAM) კონფიგურაცია საკონტროლო SCTP-სოკეტზე {}: {}!"
+
+msgid "Accept on SCTP control socket {} failed: {}!"
+msgstr "კავშირის მიღება საკონტროლო SCTP-სოკეტზე {} ვერ მოხერხდა: {}!"
+
+msgid "Accept on {} control socket {} -> new {} control connection {} from {}"
+msgstr "კავშირის მიღება საკონტროლო {}-სოკეტზე {} -> ახალი საკონტროლო {}-კავშირი {} მისამართიდან {}"
+
+msgid "Accept on {} control socket {} failed: {}!"
+msgstr "კავშირის მიღება საკონტროლო {}-სოკეტზე {} ვერ მოხერხდა: {}!"
+
+msgid "Accept on TCP6 control socket {} -> new TCP6 control connection {} from {}"
+msgstr "კავშირის მიღება საკონტროლო TCP6-სოკეტზე {} -> ახალი საკონტროლო TCP6-კავშირი {} მისამართიდან {}"
+
+msgid "Accept on TCP6 control socket {} failed: {}!"
+msgstr "კავშირის მიღება საკონტროლო TCP6-სოკეტზე {} ვერ მოხერხდა: {}!"
+
+msgid "Accept on QUIC control socket {} -> new QUIC control connection {} from {}"
+msgstr "კავშირის მიღება საკონტროლო QUIC-სოკეტზე {} -> ახალი საკონტროლო QUIC-კავშირი {} მისამართიდან {}"
+
+msgid "QUIC handshake failed on incoming QUIC control socket {} from {}!"
+msgstr "QUIC ხელის ჩამორთმევა ვერ მოხერხდა შემომავალ საკონტროლო QUIC-სოკეტზე {} მისამართიდან {}!"
+
+msgid "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+msgstr "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+
+msgid "Accept on QUIC control socket {} failed: {}!"
+msgstr "კავშირის მიღება საკონტროლო QUIC-სოკეტზე {} ვერ მოხერხდა: {}!"
+
+msgid "Accept on TCP data socket {} -> new TCP data connection {} from {}"
+msgstr "კავშირის მიღება მონაცემთა TCP-სოკეტზე {} -> მონაცემთა ახალი TCP-კავშირი {} მისამართიდან {}"
+
+msgid "Accept on TCP6 data socket {} -> new TCP6 data connection {} from {}"
+msgstr "კავშირის მიღება მონაცემთა TCP6-სოკეტზე {} -> მონაცემთა ახალი TCP6-კავშირი {} მისამართიდან {}"
+
+msgid "Accept on MPTCP data socket {} -> new MPTCP data connection {} from {}"
+msgstr "კავშირის მიღება მონაცემთა MPTCP-სოკეტზე {} -> მონაცემთა ახალი MPTCP-კავშირი {} მისამართიდან {}"
+
+msgid "Accept on SCTP data socket {} -> new SCTP data connection {} from {}"
+msgstr "კავშირის მიღება მონაცემთა SCTP-სოკეტზე {} -> მონაცემთა ახალი SCTP-კავშირი {} მისამართიდან {}"
+
+msgid "Accept on DCCP data socket {} -> new DCCP data connection {} from {}"
+msgstr "კავშირის მიღება მონაცემთა DCCP-სოკეტზე {} -> მონაცემთა ახალი DCCP-კავშირი {} მისამართიდან {}"
+
+msgid "Accept on QUIC data socket {} -> new QUIC data connection {} from {}"
+msgstr "კავშირის მიღება მონაცემთა QUIC-სოკეტზე {} -> მონაცემთა ახალი QUIC-კავშირი {} მისამართიდან {}"
+
+msgid "QUIC handshake failed on incoming QUIC data socket {} from {}!"
+msgstr "QUIC ხელის ჩამორთმევა ვერ მოხერხდა შემომავალ მონაცემთა QUIC-სოკეტზე {} მისამართიდან {}!"
+
+msgid "WARNING: This machine seems to have an interface with address 172.17.0.1! This is typically used by Docker setups. If you connect from another machine having the same configuration, in an environment with only private addresses SCTP may try to use this address -> OOTB ABORT."
+msgstr "გაფრთხილება: როგორც ჩანს, ამ მანქანას აქვს ქსელის ინტერფეისი მისამართით 172.17.0.1! ის, როგორც წესი, გამოიყენება Docker-ის გარემოში. თუ უკავშირდებით სხვა მანქანიდან იგივე კონფიგურაციით გარემოში, სადაც მხოლოდ პირადი მისამართებია, SCTP-მ შეიძლება სცადოს ამ მისამართის გამოყენება -> OOTB ABORT."
+
+msgid "Unable to set SCTP_NODELAY on SCTP control socket {}: {}!"
+msgstr "ვერ მოხერხდა SCTP_NODELAY-ის დაყენება საკონტროლო SCTP-სოკეტზე {}: {}!"
+
+msgid "Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "ვერ მოხერხდა მოვლენების (პარამეტრი SCTP_EVENTS) კონფიგურაცია SCTP-სოკეტზე {}: {}!"
+
+msgid "Unable to create and bind SCTP control socket on port {}: {}!"
+msgstr "ვერ მოხერხდა საკონტროლო SCTP-სოკეტის შექმნა და მიბმა პორტზე {}: {}!"
+
+msgid "SCTP is not available => Try -y|--control-over-tcp for control over TCP!"
+msgstr "SCTP მიუწვდომელია => სცადეთ -y|--control-over-tcp TCP-ით მართვისთვის!"
+
+msgid "WARNING: SCTP is not available => no control connections via SCTP possible!"
+msgstr "გაფრთხილება: SCTP მიუწვდომელია => საკონტროლო კავშირები SCTP-ის მეშვეობით შეუძლებელია!"
+
+msgid "SCTP can be disabled by -X|--no-control-over-sctp."
+msgstr "SCTP-ის გამორთვა შესაძლებელია პარამეტრით -X|--no-control-over-sctp."
+
+msgid "Unable to create and bind {} control socket on port {}: {}!"
+msgstr "ვერ მოხერხდა საკონტროლო {}-სოკეტის შექმნა და მიბმა პორტზე {}: {}!"
+
+msgid "Unable to create and bind TCP6 control socket on port {}: {}!"
+msgstr "ვერ მოხერხდა საკონტროლო TCP6-სოკეტის შექმნა და მიბმა პორტზე {}: {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC control socket {}: {}!"
+msgstr "ვერ მოხერხდა QUIC ALPN-ის (პარამეტრი QUIC_SOCKOPT_ALPN) კონფიგურაცია საკონტროლო QUIC-სოკეტზე {}: {}!"
+
+msgid "Unable to enable listening on QUIC control socket {}: {}!"
+msgstr "ვერ მოხერხდა მოსმენის ჩართვა საკონტროლო QUIC-სოკეტზე {}: {}!"
+
+msgid "Unable to create and bind QUIC control socket on port {}: {}!"
+msgstr "ვერ მოხერხდა საკონტროლო QUIC-სოკეტის შექმნა და მიბმა პორტზე {}: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC control socket on port {}!"
+msgstr "QUIC მიუწვდომელია ({}); ითიშება საკონტროლო QUIC-სოკეტი პორტზე {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC control socket on port {}!"
+msgstr "QUIC მოითხოვს --tls-cert და --tls-key პარამეტრებს; ითიშება საკონტროლო QUIC-სოკეტი პორტზე {}!"
+
+msgid "No control channel socket is available!"
+msgstr "საკონტროლო არხის არცერთი სოკეტი არ არის ხელმისაწვდომი!"
+
+msgid "Unable to create and bind TCP socket on port {}: {}!"
+msgstr "ვერ მოხერხდა TCP-სოკეტის შექმნა და მიბმა პორტზე {}: {}!"
+
+msgid "Unable to configure buffer sizes on TCP socket {}: {}!"
+msgstr "ვერ მოხერხდა ბუფერის ზომების კონფიგურაცია TCP-სოკეტზე {}: {}!"
+
+msgid "Unable to create and bind TCP6 socket on port {}: {}!"
+msgstr "ვერ მოხერხდა TCP6-სოკეტის შექმნა და მიბმა პორტზე {}: {}!"
+
+msgid "Unable to configure buffer sizes on TCP6 socket {}: {}!"
+msgstr "ვერ მოხერხდა ბუფერის ზომების კონფიგურაცია TCP6-სოკეტზე {}: {}!"
+
+msgid "MPTCP is unavailable ({}); disabling MPTCP socket on port {}!"
+msgstr "MPTCP მიუწვდომელია ({}); ითიშება MPTCP-სოკეტი პორტზე {}!"
+
+msgid "Unable to configure buffer sizes on MPTCP socket {}: {}!"
+msgstr "ვერ მოხერხდა ბუფერის ზომების კონფიგურაცია MPTCP-სოკეტზე {}: {}!"
+
+msgid "Unable to create and bind UDP socket on port {}: {}!"
+msgstr "ვერ მოხერხდა UDP-სოკეტის შექმნა და მიბმა პორტზე {}: {}!"
+
+msgid "Unable to create and bind UDP6 socket on port {}: {}!"
+msgstr "ვერ მოხერხდა UDP6-სოკეტის შექმნა და მიბმა პორტზე {}: {}!"
+
+msgid "DCCP is unavailable ({}); disabling DCCP socket on port {}!"
+msgstr "DCCP მიუწვდომელია ({}); ითიშება DCCP-სოკეტი პორტზე {}!"
+
+msgid "Unable to configure buffer sizes on DCCP socket {}: {}!"
+msgstr "ვერ მოხერხდა ბუფერის ზომების კონფიგურაცია DCCP-სოკეტზე {}: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC socket on port {}!"
+msgstr "QUIC მიუწვდომელია ({}); ითიშება QUIC-სოკეტი პორტზე {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC socket {}: {}!"
+msgstr "ვერ მოხერხდა QUIC ALPN-ის (პარამეტრი QUIC_SOCKOPT_ALPN) კონფიგურაცია QUIC-სოკეტზე {}: {}!"
+
+msgid "Unable to configure buffer sizes on QUIC socket {}: {}!"
+msgstr "ვერ მოხერხდა ბუფერის ზომების კონფიგურაცია QUIC-სოკეტზე {}: {}!"
+
+msgid "Unable to enable listening on QUIC socket {}: {}!"
+msgstr "ვერ მოხერხდა მოსმენის ჩართვა QUIC-სოკეტზე {}: {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC socket on port {}!"
+msgstr "QUIC მოითხოვს --tls-cert და --tls-key პარამეტრებს; ითიშება QUIC-სოკეტი პორტზე {}!"
+
+msgid "Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "ვერ მოხერხდა INIT პარამეტრების (პარამეტრი SCTP_INITMSG) კონფიგურაცია SCTP-სოკეტზე {}: {}!"
+
+msgid "Unable to configure buffer sizes on SCTP socket {}: {}!"
+msgstr "ვერ მოხერხდა ბუფერის ზომების კონფიგურაცია SCTP-სოკეტზე {}: {}!"
+
+msgid "Unable to enable listening on SCTP socket {}: {}!"
+msgstr "ვერ მოხერხდა მოსმენის ჩართვა SCTP-სოკეტზე {}: {}!"
+
+msgid "Unable to create and bind SCTP socket on port {}: {}!"
+msgstr "ვერ მოხერხდა SCTP-სოკეტის შექმნა და მიბმა პორტზე {}: {}!"
+
+msgid ", and {} on port {}"
+msgstr " და {} პორტზე {}"
+
+msgid "Passive Mode: Waiting for incoming connections:"
+msgstr "პასიური რეჟიმი: შემომავალი კავშირების მოლოდინი:"
+
+msgid "Control Channel"
+msgstr "საკონტროლო არხი"
+
+msgid "{} on port {}"
+msgstr "{} პორტზე {}"
+
+msgid "Data Channel"
+msgstr "მონაცემთა არხი"
+
+msgid "{} on port {}{}"
+msgstr "{} პორტზე {}{}"
+
+msgid "ERROR: Invalid remote address {}!"
+msgstr "შეცდომა: არასწორი დაშორებული მისამართი {}!"
+
+msgid "Active Mode:"
+msgstr "აქტიური რეჟიმი:"
+
+msgid "Measurement ID"
+msgstr "გაზომვის ID"
+
+msgid "${:x}"
+msgstr "${:x}"
+
+msgid "Remote Address"
+msgstr "დაშორებული მისამართი"
+
+msgid " - connecting via {} ..."
+msgstr " - დაკავშირება {} პროტოკოლით ..."
+
+msgid "Control Address"
+msgstr "საკონტროლო მისამართი"
+
+msgid "Unable to create and bind {} control socket: {}!"
+msgstr "ვერ მოხერხდა საკონტროლო {}-სოკეტის შექმნა და მიბმა: {}!"
+
+msgid "Unable to establish {} control association: {}!"
+msgstr "ვერ მოხერხდა საკონტროლო {}-ასოციაციის დამყარება: {}!"
+
+msgid "NOTE: Try -y|--control-over-tcp for control over TCP in case of NAT traversal or restrictive firewalls!"
+msgstr "შენიშვნა: NAT-ის გავლის ან შემზღუდავი ქსელური ფარების შემთხვევაში სცადეთ -y|--control-over-tcp TCP-ით მართვისთვის!"
+
+msgid "Unable to complete QUIC handshake on control connection!"
+msgstr "ვერ მოხერხდა QUIC ხელის ჩამორთმევის დასრულება საკონტროლო კავშირზე!"
+
+msgid "ERROR: Unable to add flow to remote node!"
+msgstr "შეცდომა: ვერ მოხერხდა ნაკადის დამატება დაშორებულ კვანძზე!"
+
+msgid "ERROR: Unable to start measurement!"
+msgstr "შეცდომა: ვერ მოხერხდა გაზომვის დაწყება!"
+
+msgid "*** Aborted ***"
+msgstr "*** შეწყვეტილია ***"
+
+msgid "Shutdown"
+msgstr "გამორთვა"
+
+msgid "ERROR: Unable to stop measurement and download the results!"
+msgstr "შეცდომა: ვერ მოხერხდა გაზომვის გაჩერება და შედეგების ჩამოტვირთვა!"
+
+msgid "ERROR: No flows specified!"
+msgstr "შეცდომა: ნაკადები არ არის მითითებული!"
+
+msgid "Network Performance Meter {} in {}"
+msgstr "Network Performance Meter {} ({})"
+
+msgid "Passive Mode"
+msgstr "პასიური რეჟიმი"
+
+msgid "Active Mode"
+msgstr "აქტიური რეჟიმი"
+
+msgid "ERROR: QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "შეცდომა: QUIC-კავშირი დაიხურა: შეცდომის კოდი={}, კადრი={}, მიზეზი=\"{}\"!"
+
+msgid "QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "QUIC-კავშირი დაიხურა: შეცდომის კოდი={}, კადრი={}, მიზეზი=\"{}\"!"
+
+msgid "Server certificate and private key are required for QUIC!"
+msgstr "QUIC-ისთვის აუცილებელია სერვერის სერტიფიკატი და პირადი გასაღები!"
+
+msgid "TLS setup failed: {}!"
+msgstr "TLS-ის გამართვა ვერ მოხერხდა: {}!"
+
+msgid "Loading CA certificate from {} failed!"
+msgstr "CA სერტიფიკატის ჩატვირთვა ფაილიდან {} ვერ მოხერხდა!"
+
+msgid "Loading server certificate from {} and key from {} failed: {}!"
+msgstr "სერვერის სერტიფიკატის ჩატვირთვა ფაილიდან {} და გასაღების ჩატვირთვა ფაილიდან {} ვერ მოხერხდა: {}!"
+
+msgid "ERROR: TLS setup failed: {}!"
+msgstr "შეცდომა: TLS-ის გამართვა ვერ მოხერხდა: {}!"
+
+msgid "ERROR: Loading CA certificate from {} failed!"
+msgstr "შეცდომა: CA სერტიფიკატის ჩატვირთვა ფაილიდან {} ვერ მოხერხდა!"
+
+msgid "ERROR: Loading system CA certificates failed: {}!"
+msgstr "შეცდომა: სისტემური CA სერტიფიკატების ჩატვირთვა ვერ მოხერხდა: {}!"
+
+msgid "ERROR: Loading client certificate from {} and key from {} failed: {}!"
+msgstr "შეცდომა: კლიენტის სერტიფიკატის ჩატვირთვა ფაილიდან {} და გასაღების ჩატვირთვა ფაილიდან {} ვერ მოხერხდა: {}!"
+
+msgid "Unable to start new thread: {}!"
+msgstr "ვერ მოხერხდა ახალი ძაფის გაშვება: {}!"
+
+msgid "Thread is already running!"
+msgstr "ძაფი უკვე გაშვებულია!"
+
+msgid "(unspecified)"
+msgstr "(მიუთითებელი)"
+
+msgid "(invalid!)"
+msgstr "(არასწორი!)"
+
+msgid "(unknown)"
+msgstr "(უცნობი)"
+
+msgid "WARNING: Currently, MPTCP does not support TCP_MULTIPATH_ADD. Binding to ANY address instead ..."
+msgstr "გაფრთხილება: ამჟამად MPTCP არ უჭერს მხარს TCP_MULTIPATH_ADD-ს. სანაცვლოდ სრულდება მიბმა ნებისმიერ მისამართზე (ANY) ..."
+
+msgid "*** Break ***    Signal #{}"
+msgstr "*** შეწყვეტა ***    სიგნალი #{}"
+
+msgid "Per-packet UDP Traffic Class via sendmsg() is unsupported on this OS ({}); falling back to plain send!"
+msgstr "თითოეული პაკეტისთვის UDP ტრაფიკის კლასის მითითება sendmsg()-ით არ არის მხარდაჭერილი ამ ოპერაციულ სისტემაში ({}); გადართვა ჩვეულებრივ გაგზავნაზე!"
+
+msgid "SCTP option SCTP_PR_SCTP_RTX is not supported on this platform; sending reliably!"
+msgstr "SCTP პარამეტრი SCTP_PR_SCTP_RTX არ არის მხარდაჭერილი ამ პლატფორმაზე; იგზავნება საიმედო რეჟიმში!"
+
+msgid "Flow #{} on {} socket {} to {} has been aborted: {}!"
+msgstr "ნაკადი #{} {}-სოკეტზე {} მისამართისკენ {} შეწყდა: {}!"
+
+msgid "End of input for flow #{} on {} socket {} from {}!"
+msgstr "შეყვანის დასასრული ნაკადისთვის #{} {}-სოკეტზე {} მისამართიდან {}!"
+
+msgid "End of input for unidentified flow on {} socket {} from {}!"
+msgstr "შეყვანის დასასრული ამოუცნობი ნაკადისთვის {}-სოკეტზე {} მისამართიდან {}!"
+
+msgid "Failed handling NETPERFMETER_IDENTIFY_FLOW on {} socket {} from {}!"
+msgstr "ვერ მოხერხდა NETPERFMETER_IDENTIFY_FLOW-ის დამუშავება {}-სოკეტზე {} მისამართიდან {}!"
+
+msgid "Received NETPERFMETER_DATA for unknown flow on {} socket {} from {}!"
+msgstr "მიღებულია NETPERFMETER_DATA უცნობი ნაკადისთვის {}-სოკეტზე {} მისამართიდან {}!"
+
+msgid "Received garbage on {} socket {} from {}!"
+msgstr "მიღებულია დაზიანებული მონაცემები {}-სოკეტზე {} მისამართიდან {}!"

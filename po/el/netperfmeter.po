@@ -1,0 +1,1095 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2026 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 19:56+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Greek\n"
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Unable to create file {}: {}!"
+msgstr "Αδυναμία δημιουργίας του αρχείου {}: {}!"
+
+msgid "Received unexpected message type ${:02x} on {} socket {}!"
+msgstr "Ελήφθη μη αναμενόμενος τύπος μηνύματος ${:02x} στην υποδοχή {} {}!"
+
+msgid "Received malformed NETPERFMETER_RESULTS message!"
+msgstr "Ελήφθη κακοδιατυπωμένο μήνυμα NETPERFMETER_RESULTS!"
+
+msgid "Unable to write results to file {}: {}!"
+msgstr "Αδυναμία εγγραφής αποτελεσμάτων στο αρχείο {}: {}!"
+
+msgid "No results received for file {} from {} socket {}!"
+msgstr "Δεν ελήφθησαν αποτελέσματα για το αρχείο {} από την υποδοχή {} {}!"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_RESULTS [{}] on {} socket {} from {}!"
+msgstr "Λήξη χρονικού ορίου ({} ms) κατά την αναμονή για NETPERFMETER_RESULTS [{}] στην υποδοχή {} {} από {}!"
+
+msgid "Unable to download results from {} socket {}: {}!"
+msgstr "Αδυναμία λήψης αποτελεσμάτων από την υποδοχή {} {}: {}!"
+
+msgid "ERROR: Failed to transform downloaded BZip2 file <{}> to target format: {}!"
+msgstr "ΣΦΑΛΜΑ: Αποτυχία μετατροπής του ληφθέντος αρχείου BZip2 <{}> στη μορφή προορισμού: {}!"
+
+msgid "Downloading results [{}] from {} socket {}"
+msgstr "Λήψη αποτελεσμάτων [{}] από την υποδοχή {} {}"
+
+msgid "Sending message failed on {} socket {}: {}!"
+msgstr "Η αποστολή μηνύματος απέτυχε στην υποδοχή {} {}: {}!"
+
+msgid "Receiving message failed on {} socket {}: {}!"
+msgstr "Η λήψη μηνύματος απέτυχε στην υποδοχή {} {}: {}!"
+
+msgid "Unable to create config file {}: {}!"
+msgstr "Αδυναμία δημιουργίας του αρχείου ρυθμίσεων {}: {}!"
+
+msgid "Starting measurement ${:x} on {} socket {} ..."
+msgstr "Έναρξη μέτρησης ${:x} στην υποδοχή {} {} ..."
+
+msgid "ERROR: Failed to finish vector file <{}>: {}!"
+msgstr "ΣΦΑΛΜΑ: Αποτυχία ολοκλήρωσης του διανυσματικού αρχείου <{}>: {}!"
+
+msgid "Stopping measurement on {} socket {} ..."
+msgstr "Διακοπή μέτρησης στην υποδοχή {} {} ..."
+
+msgid "Downloading vector results [{}] from {} socket {}"
+msgstr "Λήψη διανυσματικών αποτελεσμάτων [{}] από την υποδοχή {} {}"
+
+msgid "Downloading scalar results [{}] from {} socket {}"
+msgstr "Λήψη βαθμωτών αποτελεσμάτων [{}] από την υποδοχή {} {}"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_ACKNOWLEDGE on {} socket {} from {}!"
+msgstr "Λήξη χρονικού ορίου ({} ms) κατά την αναμονή για NETPERFMETER_ACKNOWLEDGE στην υποδοχή {} {} από {}!"
+
+msgid "Received message type ${:02x} instead of NETPERFMETER_ACKNOWLEDGE on {} socket {}!"
+msgstr "Ελήφθη τύπος μηνύματος ${:02x} αντί του NETPERFMETER_ACKNOWLEDGE στην υποδοχή {} {}!"
+
+msgid "Received NETPERFMETER_ACKNOWLEDGE for wrong measurement/flow/stream on {} socket {}!"
+msgstr "Ελήφθη NETPERFMETER_ACKNOWLEDGE για εσφαλμένη μέτρηση/ροή/ρεύμα στην υποδοχή {} {}!"
+
+msgid "Uploading results on {} socket {} ..."
+msgstr "Μεταφόρτωση αποτελεσμάτων στην υποδοχή {} {} ..."
+
+msgid "Unable to read results from {}: {}!"
+msgstr "Αδυναμία ανάγνωσης αποτελεσμάτων από {}: {}!"
+
+msgid "Timeout ({} ms) uploading results on {} socket {} to {}!"
+msgstr "Λήξη χρονικού ορίου ({} ms) κατά τη μεταφόρτωση αποτελεσμάτων στην υποδοχή {} {} προς {}!"
+
+msgid "Unable to upload results on {} socket {}: {}!"
+msgstr "Αδυναμία μεταφόρτωσης αποτελεσμάτων στην υποδοχή {} {}: {}!"
+
+msgid "Received malformed NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "Ελήφθη κακοδιατυπωμένο μήνυμα ελέγχου NETPERFMETER_ADD_FLOW στην υποδοχή {} {} από {}!"
+
+msgid "Too few start/stop entries in NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "Πολύ λίγες εγγραφές έναρξης/διακοπής στο μήνυμα ελέγχου NETPERFMETER_ADD_FLOW στην υποδοχή {} {} από {}!"
+
+msgid "NETPERFMETER_ADD_FLOW tried to add already-existing flow on {} socket {}!"
+msgstr "Το NETPERFMETER_ADD_FLOW επιχείρησε να προσθέσει ήδη υπάρχουσα ροή στην υποδοχή {} {}!"
+
+msgid "Received malformed NETPERFMETER_REMOVE_FLOW control message on {} socket {} from {}!"
+msgstr "Ελήφθη κακοδιατυπωμένο μήνυμα ελέγχου NETPERFMETER_REMOVE_FLOW στην υποδοχή {} {} από {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW tried to remove non-existent flow on {} socket {}!"
+msgstr "Το NETPERFMETER_REMOVE_FLOW επιχείρησε να αφαιρέσει ανύπαρκτη ροή στην υποδοχή {} {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW received while measurement is still running on {} socket {} from {}!"
+msgstr "Ελήφθη NETPERFMETER_REMOVE_FLOW ενώ η μέτρηση εξακολουθεί να εκτελείται στην υποδοχή {} {} από {}!"
+
+msgid "Received malformed NETPERFMETER_START control message on {} socket {} from {}!"
+msgstr "Ελήφθη κακοδιατυπωμένο μήνυμα ελέγχου NETPERFMETER_START στην υποδοχή {} {} από {}!"
+
+msgid "Received malformed NETPERFMETER_STOP control message on {} socket {} from {}!"
+msgstr "Ελήφθη κακοδιατυπωμένο μήνυμα ελέγχου NETPERFMETER_STOP στην υποδοχή {} {} από {}!"
+
+msgid "Stopping measurement ${:x} on {} socket {} ..."
+msgstr "Διακοπή μέτρησης ${:x} στην υποδοχή {} {} ..."
+
+msgid "ERROR: Failed to finish measurement output files: {}!"
+msgstr "ΣΦΑΛΜΑ: Αποτυχία ολοκλήρωσης των αρχείων εξόδου της μέτρησης: {}!"
+
+msgid "Control connection is broken on {} socket {} from {}!"
+msgstr "Η σύνδεση ελέγχου διακόπηκε στην υποδοχή {} {} από {}!"
+
+msgid "Truncated or unrecognised control message on {} socket {} from {}!"
+msgstr "Περικομμένο ή μη αναγνωρίσιμο μήνυμα ελέγχου στην υποδοχή {} {} από {}!"
+
+msgid "End of input on {} control socket {} from {}."
+msgstr "Τέλος εισόδου στην υποδοχή ελέγχου {} {} από {}."
+
+msgid "Received malformed control message on {} socket {} from {}: expected length {}, but received length {}!"
+msgstr "Ελήφθη κακοδιατυπωμένο μήνυμα ελέγχου στην υποδοχή {} {} από {}: αναμενόμενο μήκος {}, αλλά ελήφθη μήκος {}!"
+
+msgid "Received invalid control message of type ${:02x} on {} socket {} from {}!"
+msgstr "Ελήφθη μη έγκυρο μήνυμα ελέγχου τύπου ${:02x} στην υποδοχή {} {} από {}!"
+
+msgid "NETPERFMETER_IDENTIFY_FLOW message for unknown flow on {} socket {} from {}!"
+msgstr "Μήνυμα NETPERFMETER_IDENTIFY_FLOW για άγνωστη ροή στην υποδοχή {} {} από {}!"
+
+msgid "Unable to open /proc/stat!"
+msgstr "Αδυναμία ανοίγματος του /proc/stat!"
+
+msgid "mach_host_self() failed!"
+msgstr "Η κλήση mach_host_self() απέτυχε!"
+
+msgid "host_info() failed with error code {}!"
+msgstr "Η κλήση host_info() απέτυχε με κωδικό σφάλματος {}!"
+
+msgid "Unable to read from /proc/stat!"
+msgstr "Αδυναμία ανάγνωσης από το /proc/stat!"
+
+msgid "Bad input format in /proc/stat!"
+msgstr "Εσφαλμένη μορφή εισόδου στο /proc/stat!"
+
+msgid "Unable to obtain kern.cp_times!"
+msgstr "Αδυναμία ανάκτησης του kern.cp_times!"
+
+msgid "Unable to obtain per-core KERN_CPTIME2 for core {}!"
+msgstr "Αδυναμία ανάκτησης του KERN_CPTIME2 ανά πυρήνα για τον πυρήνα {}!"
+
+msgid "Unable to open kstat!"
+msgstr "Αδυναμία ανοίγματος του kstat!"
+
+msgid "host_processor_info() failed with error code {}!"
+msgstr "Η κλήση host_processor_info() απέτυχε με κωδικό σφάλματος {}!"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Duration"
+msgstr "Διάρκεια"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "Bytes"
+msgstr "Bytes"
+
+msgid "{} B"
+msgstr "{} B"
+
+msgid "{} B/s"
+msgstr "{} B/s"
+
+msgid "Bits"
+msgstr "Bits"
+
+msgid "{} bit"
+msgstr "{} bit"
+
+msgid "{} bit/s"
+msgstr "{} bit/s"
+
+msgid "Packets"
+msgstr "Πακέτα"
+
+msgid "{} packets"
+msgstr "{} πακ."
+
+msgid "{} packets/s"
+msgstr "{} πακ./s"
+
+msgid "Frames"
+msgstr "Πλαίσια"
+
+msgid "{} frames"
+msgstr "{} πλ."
+
+msgid "{} frames/s"
+msgstr "{} πλ./s"
+
+msgid "{} -> {}"
+msgstr "{} -> {}"
+
+msgid "Transmission:"
+msgstr "Μετάδοση:"
+
+msgid "Reception:"
+msgstr "Λήψη:"
+
+msgid "Loss:"
+msgstr "Απώλειες:"
+
+msgid "+ {} Flow (Flow #{} \"{}\" of Measurement ${:x}):"
+msgstr "+ Ροή {} (Ροή #{} \"{}\" της μέτρησης ${:x}):"
+
+msgid "+ {} Flow (of Measurement ${:x}):"
+msgstr "+ Ροή {} (της μέτρησης ${:x}):"
+
+msgid "Stream #{} (Flow ID #{} \"{}\" of Measurement ${:x}):"
+msgstr "Ρεύμα #{} (ID ροής #{} \"{}\" της μέτρησης ${:x}):"
+
+msgid "Unable to configure send timeout (SO_SNDTIMEO option) on SCTP socket {}: {}!"
+msgstr "Αδυναμία ρύθμισης χρονικού ορίου αποστολής (επιλογή SO_SNDTIMEO) στην υποδοχή SCTP {}: {}!"
+
+msgid "Schedule is more than 10s behind clock time! Check on/off parameters!"
+msgstr "Το χρονοδιάγραμμα καθυστερεί πάνω από 10 s σε σχέση με το ρολόι συστήματος! Ελέγξτε τις παραμέτρους ενεργό/ανενεργό (on/off)!"
+
+msgid "Unable to determine address family of {} socket {}: {}!"
+msgstr "Αδυναμία προσδιορισμού της οικογένειας διευθύνσεων της υποδοχής {} {}: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on {} socket {}: {}!"
+msgstr "Αδυναμία ρύθμισης της κλάσης κίνησης 0x{:02x} (επιλογή IPV6_TCLASS) στην υποδοχή {} {}: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on {} socket {}: {}!"
+msgstr "Αδυναμία ρύθμισης της κλάσης κίνησης 0x{:02x} (επιλογή IP_TOS) στην υποδοχή {} {}: {}!"
+
+msgid "IP_TOS socket option is not supported on this platform!"
+msgstr "Η επιλογή υποδοχής IP_TOS δεν υποστηρίζεται σε αυτήν την πλατφόρμα!"
+
+msgid "IPV6_TCLASS socket option is not supported on this platform!"
+msgstr "Η επιλογή υποδοχής IPV6_TCLASS δεν υποστηρίζεται σε αυτήν την πλατφόρμα!"
+
+msgid "Unable to configure IPv4 Traffic Class 0x{:02x} (IP_TOS option) on dual-stack {} socket {}: {}!"
+msgstr "Αδυναμία ρύθμισης της κλάσης κίνησης IPv4 0x{:02x} (επιλογή IP_TOS) στην υποδοχή διπλής στοίβας {} {}: {}!"
+
+msgid "IPv6 Flow Label ignored on non-IPv6 {} socket {}!"
+msgstr "Η ετικέτα ροής IPv6 αγνοήθηκε στη μη-IPv6 υποδοχή {} {}!"
+
+msgid "IPv6 Flow Label ignored for IPv4 peer on {} socket {}!"
+msgstr "Η ετικέτα ροής IPv6 αγνοήθηκε για τον ομότιμο κόμβο IPv4 στην υποδοχή {} {}!"
+
+msgid "Unable to enable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "Αδυναμία ενεργοποίησης του IPV6_AUTOFLOWLABEL στην υποδοχή {} {}: {}!"
+
+msgid "IPV6_AUTOFLOWLABEL is not supported on this platform!"
+msgstr "Το IPV6_AUTOFLOWLABEL δεν υποστηρίζεται σε αυτήν την πλατφόρμα!"
+
+msgid "Unable to enable IPv6 Flow Label reflection on {} socket {}: {}!"
+msgstr "Αδυναμία ενεργοποίησης της ανάκλασης ετικέτας ροής IPv6 στην υποδοχή {} {}: {}!"
+
+msgid "IPv6 Flow Label reflection is not supported on this platform!"
+msgstr "Η ανάκλαση ετικέτας ροής IPv6 δεν υποστηρίζεται σε αυτήν την πλατφόρμα!"
+
+msgid "Unable to disable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "Αδυναμία απενεργοποίησης του IPV6_AUTOFLOWLABEL στην υποδοχή {} {}: {}!"
+
+msgid "Custom IPv6 Flow Label 0x{:05x} cannot be applied to accepted {} socket {} on this OS!"
+msgstr "Η προσαρμοσμένη ετικέτα ροής IPv6 0x{:05x} δεν μπορεί να εφαρμοστεί στην αποδεκτή υποδοχή {} {} σε αυτό το λειτουργικό σύστημα!"
+
+msgid "Unable to enable IPV6_FLOWINFO_SEND on {} socket {}: {}!"
+msgstr "Αδυναμία ενεργοποίησης του IPV6_FLOWINFO_SEND στην υποδοχή {} {}: {}!"
+
+msgid "Unable to acquire IPv6 Flow Label 0x{:05x} (IPV6_FLOWLABEL_MGR) on {} socket {}: {}!"
+msgstr "Αδυναμία απόκτησης της ετικέτας ροής IPv6 0x{:05x} (IPV6_FLOWLABEL_MGR) στην υποδοχή {} {}: {}!"
+
+msgid "IPv6 Flow Label configuration is not supported on this platform ({} socket {})!"
+msgstr "Η ρύθμιση ετικέτας ροής IPv6 δεν υποστηρίζεται σε αυτήν την πλατφόρμα (υποδοχή {} {})!"
+
+msgid "Unable to disable SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "Αδυναμία απενεργοποίησης του SO_KEEPALIVE στην υποδοχή {} {}: {}!"
+
+msgid "Unable to set SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "Αδυναμία ορισμού του SO_KEEPALIVE στην υποδοχή {} {}: {}!"
+
+msgid "TCP keep-alive uses whole seconds; rounding {} ms on {} socket {}!"
+msgstr "Το TCP keep-alive χρησιμοποιεί ακέραια δευτερόλεπτα· στρογγυλοποίηση των {} ms στην υποδοχή {} {}!"
+
+msgid "Unable to set TCP_KEEPIDLE on {} socket {}: {}!"
+msgstr "Αδυναμία ορισμού του TCP_KEEPIDLE στην υποδοχή {} {}: {}!"
+
+msgid "Unable to set TCP_KEEPALIVE on {} socket {}: {}!"
+msgstr "Αδυναμία ορισμού του TCP_KEEPALIVE στην υποδοχή {} {}: {}!"
+
+msgid "TCP_KEEPIDLE option is not supported on this platform ({} socket {}); using system default."
+msgstr "Η επιλογή TCP_KEEPIDLE δεν υποστηρίζεται σε αυτήν την πλατφόρμα (υποδοχή {} {})· χρήση προεπιλογής συστήματος."
+
+msgid "Unable to set TCP_KEEPINTVL on {} socket {}: {}!"
+msgstr "Αδυναμία ορισμού του TCP_KEEPINTVL στην υποδοχή {} {}: {}!"
+
+msgid "TCP_KEEPINTVL option is not supported on this platform ({} socket {}); using system default."
+msgstr "Η επιλογή TCP_KEEPINTVL δεν υποστηρίζεται σε αυτήν την πλατφόρμα (υποδοχή {} {})· χρήση προεπιλογής συστήματος."
+
+msgid "TCP_KEEPIDLE/TCP_KEEPINTVL options are not supported on this platform ({} socket {}); using system defaults."
+msgstr "Οι επιλογές TCP_KEEPIDLE/TCP_KEEPINTVL δεν υποστηρίζονται σε αυτήν την πλατφόρμα (υποδοχή {} {})· χρήση προεπιλογών συστήματος."
+
+msgid "Unable to set TCP_KEEPCNT on {} socket {}: {}!"
+msgstr "Αδυναμία ορισμού του TCP_KEEPCNT στην υποδοχή {} {}: {}!"
+
+msgid "TCP_KEEPCNT option is not supported on this platform ({} socket {}); using system default."
+msgstr "Η επιλογή TCP_KEEPCNT δεν υποστηρίζεται σε αυτήν την πλατφόρμα (υποδοχή {} {})· χρήση προεπιλογής συστήματος."
+
+msgid "Unable to configure heartbeats (SCTP_PEER_ADDR_PARAMS option) on SCTP socket {}: {}!"
+msgstr "Αδυναμία ρύθμισης σημάτων ενεργότητας (επιλογή SCTP_PEER_ADDR_PARAMS) στην υποδοχή SCTP {}: {}!"
+
+msgid "Unable to configure retransmissions (SCTP_ASSOCINFO option) on SCTP socket {}: {}!"
+msgstr "Αδυναμία ρύθμισης επαναμεταδόσεων (επιλογή SCTP_ASSOCINFO) στην υποδοχή SCTP {}: {}!"
+
+msgid "Unable to configure Nagle algorithm (TCP_NODELAY option) on {} socket {}: {}!"
+msgstr "Αδυναμία ρύθμισης του αλγορίθμου Nagle (επιλογή TCP_NODELAY) στην υποδοχή {} {}: {}!"
+
+msgid "Unable to configure congestion control {} (TCP_CONGESTION option) on {} socket {}: {}!"
+msgstr "Αδυναμία ρύθμισης ελέγχου συμφόρησης {} (επιλογή TCP_CONGESTION) στην υποδοχή {} {}: {}!"
+
+msgid "Congestion control configuration to {} is not supported by {} socket {}!"
+msgstr "Η ρύθμιση ελέγχου συμφόρησης σε {} δεν υποστηρίζεται από την υποδοχή {} {}!"
+
+msgid "hbassocmaxrtx is not applicable to {} socket {}!"
+msgstr "Η παράμετρος hbassocmaxrtx δεν εφαρμόζεται στην υποδοχή {} {}!"
+
+msgid "Unable to configure Nagle algorithm (SCTP_NODELAY option) on SCTP socket {}: {}!"
+msgstr "Αδυναμία ρύθμισης του αλγορίθμου Nagle (επιλογή SCTP_NODELAY) στην υποδοχή SCTP {}: {}!"
+
+msgid "Unable to configure CMT usage (SCTP_CMT_ON_OFF option) on SCTP socket {}: {}!"
+msgstr "Αδυναμία ρύθμισης της χρήσης CMT (επιλογή SCTP_CMT_ON_OFF) στην υποδοχή SCTP {}: {}!"
+
+msgid "CMT usage on SCTP socket {} configured, but not supported by this system!"
+msgstr "Η χρήση CMT ρυθμίστηκε στην υποδοχή SCTP {}, αλλά δεν υποστηρίζεται από αυτό το σύστημα!"
+
+msgid "Unable to configure CCID {} (DCCP_SOCKOPT_CCID option) on DCCP socket {}: {}!"
+msgstr "Αδυναμία ρύθμισης του CCID {} (επιλογή DCCP_SOCKOPT_CCID) στην υποδοχή DCCP {}: {}!"
+
+msgid "Unable to configure DCCP service code {} (DCCP_SOCKOPT_SERVICE option) on DCCP socket {}: {}!"
+msgstr "Αδυναμία ρύθμισης του κωδικού υπηρεσίας DCCP {} (επιλογή DCCP_SOCKOPT_SERVICE) στην υποδοχή DCCP {}: {}!"
+
+msgid "Unable to configure DCCP TX queue length {} (DCCP_SOCKOPT_QPOLICY_TXQLEN option) on DCCP socket {}: {}!"
+msgstr "Αδυναμία ρύθμισης του μήκους ουράς εκπομπής DCCP {} (επιλογή DCCP_SOCKOPT_QPOLICY_TXQLEN) στην υποδοχή DCCP {}: {}!"
+
+msgid "Unable to obtain configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "Αδυναμία ανάκτησης ρυθμίσεων (επιλογή QUIC_SOCKOPT_CONFIG) στην υποδοχή QUIC {}: {}!"
+
+msgid "Invalid congestion control {} for QUIC requested on QUIC socket {}!"
+msgstr "Ζητήθηκε μη έγκυρος έλεγχος συμφόρησης {} για το QUIC στην υποδοχή QUIC {}!"
+
+msgid "QUIC keep-alive minimum probe interval is 5000 ms; clamping {} ms on QUIC socket {}!"
+msgstr "Το ελάχιστο διάστημα ελέγχου QUIC keep-alive είναι 5000 ms· περιορισμός των {} ms στην υποδοχή QUIC {}!"
+
+msgid "Unable to set configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "Αδυναμία ορισμού ρυθμίσεων (επιλογή QUIC_SOCKOPT_CONFIG) στην υποδοχή QUIC {}: {}!"
+
+msgid "Unable to configure QUIC idle timeout on QUIC socket {}: {}!"
+msgstr "Αδυναμία ρύθμισης χρονικού ορίου αδράνειας QUIC στην υποδοχή QUIC {}: {}!"
+
+msgid "Heartbeat/keep-alive options are not supported for {} socket {}!"
+msgstr "Οι επιλογές σημάτων ενεργότητας/keep-alive δεν υποστηρίζονται για την υποδοχή {} {}!"
+
+msgid "FlowManager:"
+msgstr "Διαχειριστής ροών:"
+
+msgid "ERROR: Failed to prepare output files for measurement ${:x}: {}!"
+msgstr "ΣΦΑΛΜΑ: Αποτυχία προετοιμασίας αρχείων εξόδου για τη μέτρηση ${:x}: {}!"
+
+msgid "ERROR: Failed to prepare measurement ${:x}: {}!"
+msgstr "ΣΦΑΛΜΑ: Αποτυχία προετοιμασίας της μέτρησης ${:x}: {}!"
+
+msgid "Prepared measurement ${:x} on {} socket {}:"
+msgstr "Προετοιμάστηκε η μέτρηση ${:x} στην υποδοχή {} {}:"
+
+msgid "Stopped measurement ${:x} on {} socket {}"
+msgstr "Διακόπηκε η μέτρηση ${:x} στην υποδοχή {} {}"
+
+msgid "Measurements:"
+msgstr "Μετρήσεις:"
+
+msgid "Closing disconnected {} socket {} from {}!"
+msgstr "Κλείσιμο της αποσυνδεδεμένης υποδοχής {} {} από {}!"
+
+msgid "Shutdown of still unidentified incoming connection on {} socket {} from {}!"
+msgstr "Τερματισμός εισερχόμενης σύνδεσης που δεν έχει ακόμη ταυτοποιηθεί στην υποδοχή {} {} από {}!"
+
+msgid "Unable to configure send buffer size {} (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "Αδυναμία ρύθμισης μεγέθους ενδιάμεσης μνήμης αποστολής {} (επιλογή SO_SNDBUF) στην υποδοχή {} {}: {}!"
+
+msgid "Unable to obtain send buffer size (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "Αδυναμία ανάκτησης μεγέθους ενδιάμεσης μνήμης αποστολής (επιλογή SO_SNDBUF) στην υποδοχή {} {}: {}!"
+
+msgid "Actual send buffer size {} < configured send buffer size {} on {} socket {}!"
+msgstr "Πραγματικό μέγεθος ενδιάμεσης μνήμης αποστολής {} < ρυθμισμένο μέγεθος {} στην υποδοχή {} {}!"
+
+msgid "Unable to configure receive buffer size {} (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "Αδυναμία ρύθμισης μεγέθους ενδιάμεσης μνήμης λήψης {} (επιλογή SO_RCVBUF) στην υποδοχή {} {}: {}!"
+
+msgid "Unable to obtain receive buffer size (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "Αδυναμία ανάκτησης μεγέθους ενδιάμεσης μνήμης λήψης (επιλογή SO_RCVBUF) στην υποδοχή {} {}: {}!"
+
+msgid "Actual receive buffer size {} < configured receive buffer size {} on {} socket {}!"
+msgstr "Πραγματικό μέγεθος ενδιάμεσης μνήμης λήψης {} < ρυθμισμένο μέγεθος {} στην υποδοχή {} {}!"
+
+msgid "Unable to configure socket reuse (SO_REUSEADDR option) on {} socket {}: {}!"
+msgstr "Αδυναμία ρύθμισης επαναχρησιμοποίησης υποδοχής (επιλογή SO_REUSEADDR) στην υποδοχή {} {}: {}!"
+
+msgid "{:1.6f} (constant)"
+msgstr "{:1.6f} (σταθερή)"
+
+msgid "mean={:1.6f} (neg. exp.)"
+msgstr "μέση τιμή={:1.6f} (αρν. εκθ.)"
+
+msgid "interval=[{:1.6f}, {:1.6f}) (uniform)"
+msgstr "διάστημα=[{:1.6f}, {:1.6f}) (ομοιόμορφη)"
+
+msgid "location={:1.6f}, shape={:1.6f} (pareto)"
+msgstr "θέση={:1.6f}, σχήμα={:1.6f} (Pareto)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (normal)"
+msgstr "μέση τιμή={:1.6f}, τυπ. απόκλ.={:1.6f} (κανονική)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (truncated normal)"
+msgstr "μέση τιμή={:1.6f}, τυπ. απόκλ.={:1.6f} (περικομμένη κανονική)"
+
+msgid "unknown?!"
+msgstr "άγνωστο;!"
+
+msgid "Receive Buffer Size"
+msgstr "Μέγεθος ενδιάμεσης μνήμης λήψης"
+
+msgid "Send Buffer Size"
+msgstr "Μέγεθος ενδιάμεσης μνήμης αποστολής"
+
+msgid "Max. Message Size"
+msgstr "Μέγ. μέγεθος μηνύματος"
+
+msgid "Defragment Timeout"
+msgstr "Χρονικό όριο ανασύνθεσης"
+
+msgid "{} ms"
+msgstr "{} ms"
+
+msgid "Outbound Frame Rate"
+msgstr "Ρυθμός εξερχόμενων πλαισίων"
+
+msgid "Outbound Frame Size"
+msgstr "Μέγεθος εξερχόμενου πλαισίου"
+
+msgid "Inbound Frame Rate"
+msgstr "Ρυθμός εισερχόμενων πλαισίων"
+
+msgid "Inbound Frame Size"
+msgstr "Μέγεθος εισερχόμενου πλαισίου"
+
+msgid "Ordered Mode"
+msgstr "Διατεταγμένη λειτουργία"
+
+msgid "{:1.3f}%"
+msgstr "{:1.3f}%"
+
+msgid "Reliable Mode"
+msgstr "Αξιόπιστη λειτουργία"
+
+msgid "unlimited"
+msgstr "απεριόριστο"
+
+msgid "{} trials"
+msgstr "{} προσπάθειες"
+
+msgid "Retransmissions"
+msgstr "Επαναμεταδόσεις"
+
+msgid "On/Off"
+msgstr "Ενεργό/Ανενεργό"
+
+msgid "🟢on"
+msgstr "🟢ενεργό"
+
+msgid "🔴off"
+msgstr "🔴ανενεργό"
+
+msgid "Repeat On/Off"
+msgstr "Επανάληψη Ενεργό/Ανενεργό"
+
+msgid "yes"
+msgstr "ναι"
+
+msgid "no"
+msgstr "όχι"
+
+msgid "Error on Abort"
+msgstr "Σφάλμα κατά τη ματαίωση"
+
+msgid "No Delay"
+msgstr "Χωρίς καθυστέρηση (No Delay)"
+
+msgid "Congestion Control"
+msgstr "Έλεγχος συμφόρησης"
+
+msgid "(off)"
+msgstr "(ανενεργό)"
+
+msgid "CMT"
+msgstr "CMT"
+
+msgid "#{}"
+msgstr "#{}"
+
+msgid "#{} {}"
+msgstr "#{} {}"
+
+msgid "CCID"
+msgstr "CCID"
+
+msgid "Traffic Class"
+msgstr "Κλάση κίνησης"
+
+msgid "Flow Label"
+msgstr "Ετικέτα ροής"
+
+msgid "default"
+msgstr "προεπιλογή"
+
+msgid "disabled"
+msgstr "απενεργοποιημένο"
+
+msgid "Heartbeats"
+msgstr "Σήματα ενεργότητας"
+
+msgid "{} per path / {} per association / {}"
+msgstr "{} ανά διαδρομή / {} ανά συσχέτιση / {}"
+
+msgid "Logging started, log level is {}."
+msgstr "Η καταγραφή ξεκίνησε, το επίπεδο καταγραφής είναι {}."
+
+msgid "Logging finished."
+msgstr "Η καταγραφή ολοκληρώθηκε."
+
+msgid "FATAL ERROR - ABORTING!"
+msgstr "ΜΟΙΡΑΙΟ ΣΦΑΛΜΑ - ΜΑΤΑΙΩΣΗ!"
+
+msgid "Message size < TLV size in message on {} socket {} from {}!"
+msgstr "Μέγεθος μηνύματος < μέγεθος TLV σε μήνυμα στην υποδοχή {} {} από {}!"
+
+msgid "Message too large to fit buffer for message on {} socket {} from {}!"
+msgstr "Το μήνυμα είναι πολύ μεγάλο για την ενδιάμεση μνήμη στην υποδοχή {} {} από {}!"
+
+msgid "Buffer size is too small (buffer {}, message {}) for message on {} socket {} from {}!"
+msgstr "Το μέγεθος ενδιάμεσης μνήμης είναι πολύ μικρό (μνήμη {}, μήνυμα {}) για μήνυμα στην υποδοχή {} {} από {}!"
+
+msgid "{} socket {} should be new, but MessageReader already has a state!"
+msgstr "Η υποδοχή {} {} έπρεπε να είναι νέα, αλλά ο MessageReader έχει ήδη κατάσταση!"
+
+msgid "SCTP message end before TLV message end (read {}, expected {}) for message on {} socket {} from {}!"
+msgstr "Τέλος μηνύματος SCTP πριν από το τέλος μηνύματος TLV (διαβάστηκαν {}, αναμένονταν {}) για μήνυμα στην υποδοχή {} {} από {}!"
+
+msgid "TLV message end does not match SCTP message end in message on {} socket {} from {}!"
+msgstr "Το τέλος μηνύματος TLV δεν συμφωνεί με το τέλος μηνύματος SCTP σε μήνυμα στην υποδοχή {} {} από {}!"
+
+msgid "Invalid socket {}!"
+msgstr "Μη έγκυρη υποδοχή {}!"
+
+msgid "Usage:"
+msgstr "Χρήση:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "Για περισσότερες πληροφορίες, ανατρέξτε στη σελίδα εγχειριδίου (man) για το {0}, διαβάστε την τεκμηρίωση στο {1}, εξετάστε τον πηγαίο κώδικα στο {2} ή συμβουλευτείτε το αγαπημένο σας LLM."
+
+msgid "ERROR: Unable to read {} file \"{}\": {}!"
+msgstr "ΣΦΑΛΜΑ: Αδυναμία ανάγνωσης του αρχείου {} \"{}\": {}!"
+
+msgid "ERROR: Unable to stat {} file \"{}\": {}!"
+msgstr "ΣΦΑΛΜΑ: Αδυναμία λήψης κατάστασης (stat) του αρχείου {} \"{}\": {}!"
+
+msgid "ERROR: Invalid {} file \"{}\": {}!"
+msgstr "ΣΦΑΛΜΑ: Μη έγκυρο αρχείο {} \"{}\": {}!"
+
+msgid "ERROR: SCTP support is not compiled in!"
+msgstr "ΣΦΑΛΜΑ: Η υποστήριξη SCTP δεν έχει ενσωματωθεί κατά τη μεταγλώττιση!"
+
+msgid "ERROR: MPTCP support is not compiled in!"
+msgstr "ΣΦΑΛΜΑ: Η υποστήριξη MPTCP δεν έχει ενσωματωθεί κατά τη μεταγλώττιση!"
+
+msgid "ERROR: QUIC support is not compiled in!"
+msgstr "ΣΦΑΛΜΑ: Η υποστήριξη QUIC δεν έχει ενσωματωθεί κατά τη μεταγλώττιση!"
+
+msgid "ERROR: Bad address {} for local data endpoint! Use format <address:port>."
+msgstr "ΣΦΑΛΜΑ: Εσφαλμένη διεύθυνση {} για τοπικό τελικό σημείο δεδομένων! Χρησιμοποιήστε τη μορφή <διεύθυνση:θύρα>."
+
+msgid "ERROR: Bad address {} for local control endpoint! Use format <address:port>."
+msgstr "ΣΦΑΛΜΑ: Εσφαλμένη διεύθυνση {} για τοπικό τελικό σημείο ελέγχου! Χρησιμοποιήστε τη μορφή <διεύθυνση:θύρα>."
+
+msgid "ERROR: Invalid flow count {}!"
+msgstr "ΣΦΑΛΜΑ: Μη έγκυρο πλήθος ροών {}!"
+
+msgid "ERROR: DCCP support is not compiled in!"
+msgstr "ΣΦΑΛΜΑ: Η υποστήριξη DCCP δεν έχει ενσωματωθεί κατά τη μεταγλώττιση!"
+
+msgid "ERROR: Unable to initialise log file {}!"
+msgstr "ΣΦΑΛΜΑ: Αδυναμία αρχικοποίησης του αρχείου καταγραφής {}!"
+
+msgid "ERROR: Invalid Traffic Class \"{}\" for --control-tc!"
+msgstr "ΣΦΑΛΜΑ: Μη έγκυρη κλάση κίνησης \"{}\" για το --control-tc!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in --control-tc \"{}\" (using 0x{:02x})!"
+msgstr "ΠΡΟΕΙΔΟΠΟΙΗΣΗ: Τα 2 κατώτερα bit ECN μηδενίστηκαν στο --control-tc \"{}\" (χρήση 0x{:02x})!"
+
+msgid "ERROR: Invalid IPv6 Flow Label \"{}\" for --control-fl!"
+msgstr "ΣΦΑΛΜΑ: Μη έγκυρη ετικέτα ροής IPv6 \"{}\" για το --control-fl!"
+
+msgid "ERROR: At least one control channel protocol must be enabled!"
+msgstr "ΣΦΑΛΜΑ: Πρέπει να είναι ενεργοποιημένο τουλάχιστον ένα πρωτόκολλο καναλιού ελέγχου!"
+
+msgid "ERROR: Both --tls-cert and --tls-key must be specified together!"
+msgstr "ΣΦΑΛΜΑ: Οι επιλογές --tls-cert και --tls-key πρέπει να καθορίζονται μαζί!"
+
+msgid "(any)"
+msgstr "(οποιαδήποτε)"
+
+msgid "Global Parameters:"
+msgstr "Καθολικές παράμετροι:"
+
+msgid "until manual stop"
+msgstr "μέχρι τη χειροκίνητη διακοπή"
+
+msgid "Runtime"
+msgstr "Χρόνος εκτέλεσης"
+
+msgid "Minimum Logging Level"
+msgstr "Ελάχιστο επίπεδο καταγραφής"
+
+msgid "Active Node Name"
+msgstr "Όνομα ενεργού κόμβου"
+
+msgid "Passive Node Name"
+msgstr "Όνομα παθητικού κόμβου"
+
+msgid "Local Data Address(es)"
+msgstr "Τοπικές διευθύνσεις δεδομένων"
+
+msgid "Local Control Address(es)"
+msgstr "Τοπικές διευθύνσεις ελέγχου"
+
+msgid "Control Traffic Class"
+msgstr "Κλάση κίνησης ελέγχου"
+
+msgid "Control Flow Label"
+msgstr "Ετικέτα ροής ελέγχου"
+
+msgid "Control Heartbeats"
+msgstr "Σήματα ενεργότητας ελέγχου"
+
+msgid "ERROR: Invalid parameters {}!"
+msgstr "ΣΦΑΛΜΑ: Μη έγκυρες παράμετροι {}!"
+
+msgid "ERROR: Bad probability for \"ordered\" option in {}!"
+msgstr "ΣΦΑΛΜΑ: Εσφαλμένη πιθανότητα για την επιλογή \"ordered\" στο {}!"
+
+msgid "ERROR: Bad probability for \"unordered\" option in {}!"
+msgstr "ΣΦΑΛΜΑ: Εσφαλμένη πιθανότητα για την επιλογή \"unordered\" στο {}!"
+
+msgid "ERROR: Bad probability for \"reliable\" option in {}!"
+msgstr "ΣΦΑΛΜΑ: Εσφαλμένη πιθανότητα για την επιλογή \"reliable\" στο {}!"
+
+msgid "ERROR: Bad probability for \"unreliable\" option in {}!"
+msgstr "ΣΦΑΛΜΑ: Εσφαλμένη πιθανότητα για την επιλογή \"unreliable\" στο {}!"
+
+msgid "ERROR: Invalid \"cmt\" setting: {}!"
+msgstr "ΣΦΑΛΜΑ: Μη έγκυρη ρύθμιση \"cmt\": {}!"
+
+msgid "ERROR: Invalid \"ccid\" setting: {}!"
+msgstr "ΣΦΑΛΜΑ: Μη έγκυρη ρύθμιση \"ccid\": {}!"
+
+msgid "ERROR: Invalid \"error_on_abort\" setting: {}!"
+msgstr "ΣΦΑΛΜΑ: Μη έγκυρη ρύθμιση \"error_on_abort\": {}!"
+
+msgid "ERROR: Repeated on/off traffic needs even number of events!"
+msgstr "ΣΦΑΛΜΑ: Η επαναλαμβανόμενη κίνηση ενεργό/ανενεργό απαιτεί άρτιο αριθμό συμβάντων!"
+
+msgid "ERROR: Repeated on/off traffic needs relative times!"
+msgstr "ΣΦΑΛΜΑ: Η επαναλαμβανόμενη κίνηση ενεργό/ανενεργό απαιτεί σχετικούς χρόνους!"
+
+msgid "ERROR: Invalid \"nodelay\" setting: {}!"
+msgstr "ΣΦΑΛΜΑ: Μη έγκυρη ρύθμιση \"nodelay\": {}!"
+
+msgid "ERROR: Invalid \"debug\" setting: {}!"
+msgstr "ΣΦΑΛΜΑ: Μη έγκυρη ρύθμιση \"debug\": {}!"
+
+msgid "ERROR: Invalid \"cc\" setting: {} - name too long!"
+msgstr "ΣΦΑΛΜΑ: Μη έγκυρη ρύθμιση \"cc\": {} - το όνομα είναι πολύ μεγάλο!"
+
+msgid "ERROR: Invalid \"tc\" setting: {}!"
+msgstr "ΣΦΑΛΜΑ: Μη έγκυρη ρύθμιση \"tc\": {}!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in \"tc={}\" (using 0x{:02x})!"
+msgstr "ΠΡΟΕΙΔΟΠΟΙΗΣΗ: Τα 2 κατώτερα bit ECN μηδενίστηκαν στο \"tc={}\" (χρήση 0x{:02x})!"
+
+msgid "ERROR: Invalid \"fl\" setting: {}!"
+msgstr "ΣΦΑΛΜΑ: Μη έγκυρη ρύθμιση \"fl\": {}!"
+
+msgid "ERROR: Invalid option \"{}\"!"
+msgstr "ΣΦΑΛΜΑ: Μη έγκυρη επιλογή \"{}\"!"
+
+msgid "Flow {}"
+msgstr "Ροή {}"
+
+msgid "ERROR: Invalid \"cmt\" setting ({}) for MPTCP!"
+msgstr "ΣΦΑΛΜΑ: Μη έγκυρη ρύθμιση \"cmt\" ({}) για το MPTCP!"
+
+msgid "ERROR: Different Traffic Class settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "ΣΦΑΛΜΑ: Διαφορετικές ρυθμίσεις κλάσης κίνησης ({} έναντι {}) σε ροές που μοιράζονται την ίδια υποδοχή {}!"
+
+msgid "ERROR: Different Flow Label settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "ΣΦΑΛΜΑ: Διαφορετικές ρυθμίσεις ετικέτας ροής ({} έναντι {}) σε ροές που μοιράζονται την ίδια υποδοχή {}!"
+
+msgid "ERROR: Different heartbeat/keep-alive settings on flows sharing the same {} socket!"
+msgstr "ΣΦΑΛΜΑ: Διαφορετικές ρυθμίσεις σημάτων ενεργότητας/keep-alive σε ροές που μοιράζονται την ίδια υποδοχή {}!"
+
+msgid "ERROR: Flow ID {} is used twice. Ensure correct id=<ID> parameters!"
+msgstr "ΣΦΑΛΜΑ: Το ID ροής {} χρησιμοποιείται δύο φορές. Βεβαιωθείτε ότι οι παράμετροι id=<ID> είναι σωστές!"
+
+msgid "Flow #{}: connecting {} socket to "
+msgstr "Ροή #{}: σύνδεση υποδοχής {} προς "
+
+msgid " from "
+msgstr " από "
+
+msgid "Flow #{}: connected {} socket {}"
+msgstr "Ροή #{}: συνδέθηκε η υποδοχή {} {}"
+
+msgid "ERROR: Unable to create {} socket - {}!"
+msgstr "ΣΦΑΛΜΑ: Αδυναμία δημιουργίας υποδοχής {} - {}!"
+
+msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
+msgstr "Αδυναμία ενεργοποίησης του PR-SCTP (επιλογή SCTP_PRSCTP) στην υποδοχή SCTP {}: {}!"
+
+msgid "ERROR: Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "ΣΦΑΛΜΑ: Αδυναμία ρύθμισης παραμέτρων INIT (επιλογή SCTP_INITMSG) στην υποδοχή SCTP {}: {}!"
+
+msgid "ERROR: Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "ΣΦΑΛΜΑ: Αδυναμία ρύθμισης συμβάντων (επιλογή SCTP_EVENTS) στην υποδοχή SCTP {}: {}!"
+
+msgid "ERROR: Unable to connect {} socket {}: {}!"
+msgstr "ΣΦΑΛΜΑ: Αδυναμία σύνδεσης της υποδοχής {} {}: {}!"
+
+msgid "Unable to set TCP_NODELAY on {} control socket {}: {}!"
+msgstr "Αδυναμία ορισμού του TCP_NODELAY στην υποδοχή ελέγχου {} {}: {}!"
+
+msgid "Accept on SCTP control socket {} -> new SCTP control connection {} from {}"
+msgstr "Αποδοχή στην υποδοχή ελέγχου SCTP {} -> νέα σύνδεση ελέγχου SCTP {} από {}"
+
+msgid "Unable to configure default send parameters (SCTP_DEFAULT_SEND_PARAM option) on SCTP control socket {}: {}!"
+msgstr "Αδυναμία ρύθμισης προεπιλεγμένων παραμέτρων αποστολής (επιλογή SCTP_DEFAULT_SEND_PARAM) στην υποδοχή ελέγχου SCTP {}: {}!"
+
+msgid "Accept on SCTP control socket {} failed: {}!"
+msgstr "Η αποδοχή στην υποδοχή ελέγχου SCTP {} απέτυχε: {}!"
+
+msgid "Accept on {} control socket {} -> new {} control connection {} from {}"
+msgstr "Αποδοχή στην υποδοχή ελέγχου {} {} -> νέα σύνδεση ελέγχου {} {} από {}"
+
+msgid "Accept on {} control socket {} failed: {}!"
+msgstr "Η αποδοχή στην υποδοχή ελέγχου {} {} απέτυχε: {}!"
+
+msgid "Accept on TCP6 control socket {} -> new TCP6 control connection {} from {}"
+msgstr "Αποδοχή στην υποδοχή ελέγχου TCP6 {} -> νέα σύνδεση ελέγχου TCP6 {} από {}"
+
+msgid "Accept on TCP6 control socket {} failed: {}!"
+msgstr "Η αποδοχή στην υποδοχή ελέγχου TCP6 {} απέτυχε: {}!"
+
+msgid "Accept on QUIC control socket {} -> new QUIC control connection {} from {}"
+msgstr "Αποδοχή στην υποδοχή ελέγχου QUIC {} -> νέα σύνδεση ελέγχου QUIC {} από {}"
+
+msgid "QUIC handshake failed on incoming QUIC control socket {} from {}!"
+msgstr "Η χειραψία QUIC απέτυχε στην εισερχόμενη υποδοχή ελέγχου QUIC {} από {}!"
+
+msgid "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+msgstr "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+
+msgid "Accept on QUIC control socket {} failed: {}!"
+msgstr "Η αποδοχή στην υποδοχή ελέγχου QUIC {} απέτυχε: {}!"
+
+msgid "Accept on TCP data socket {} -> new TCP data connection {} from {}"
+msgstr "Αποδοχή στην υποδοχή δεδομένων TCP {} -> νέα σύνδεση δεδομένων TCP {} από {}"
+
+msgid "Accept on TCP6 data socket {} -> new TCP6 data connection {} from {}"
+msgstr "Αποδοχή στην υποδοχή δεδομένων TCP6 {} -> νέα σύνδεση δεδομένων TCP6 {} από {}"
+
+msgid "Accept on MPTCP data socket {} -> new MPTCP data connection {} from {}"
+msgstr "Αποδοχή στην υποδοχή δεδομένων MPTCP {} -> νέα σύνδεση δεδομένων MPTCP {} από {}"
+
+msgid "Accept on SCTP data socket {} -> new SCTP data connection {} from {}"
+msgstr "Αποδοχή στην υποδοχή δεδομένων SCTP {} -> νέα σύνδεση δεδομένων SCTP {} από {}"
+
+msgid "Accept on DCCP data socket {} -> new DCCP data connection {} from {}"
+msgstr "Αποδοχή στην υποδοχή δεδομένων DCCP {} -> νέα σύνδεση δεδομένων DCCP {} από {}"
+
+msgid "Accept on QUIC data socket {} -> new QUIC data connection {} from {}"
+msgstr "Αποδοχή στην υποδοχή δεδομένων QUIC {} -> νέα σύνδεση δεδομένων QUIC {} από {}"
+
+msgid "QUIC handshake failed on incoming QUIC data socket {} from {}!"
+msgstr "Η χειραψία QUIC απέτυχε στην εισερχόμενη υποδοχή δεδομένων QUIC {} από {}!"
+
+msgid "WARNING: This machine seems to have an interface with address 172.17.0.1! This is typically used by Docker setups. If you connect from another machine having the same configuration, in an environment with only private addresses SCTP may try to use this address -> OOTB ABORT."
+msgstr "ΠΡΟΕΙΔΟΠΟΙΗΣΗ: Αυτό το μηχάνημα φαίνεται να διαθέτει διεπαφή δικτύου με διεύθυνση 172.17.0.1! Αυτή χρησιμοποιείται συνήθως από εγκαταστάσεις Docker. Εάν συνδεθείτε από άλλο μηχάνημα με την ίδια ρύθμιση σε περιβάλλον μόνο με ιδιωτικές διευθύνσεις, το SCTP ενδέχεται να επιχειρήσει να χρησιμοποιήσει αυτήν τη διεύθυνση -> OOTB ABORT."
+
+msgid "Unable to set SCTP_NODELAY on SCTP control socket {}: {}!"
+msgstr "Αδυναμία ορισμού του SCTP_NODELAY στην υποδοχή ελέγχου SCTP {}: {}!"
+
+msgid "Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "Αδυναμία ρύθμισης συμβάντων (επιλογή SCTP_EVENTS) στην υποδοχή SCTP {}: {}!"
+
+msgid "Unable to create and bind SCTP control socket on port {}: {}!"
+msgstr "Αδυναμία δημιουργίας και δέσμευσης υποδοχής ελέγχου SCTP στη θύρα {}: {}!"
+
+msgid "SCTP is not available => Try -y|--control-over-tcp for control over TCP!"
+msgstr "Το SCTP δεν είναι διαθέσιμο => Δοκιμάστε -y|--control-over-tcp για έλεγχο μέσω TCP!"
+
+msgid "WARNING: SCTP is not available => no control connections via SCTP possible!"
+msgstr "ΠΡΟΕΙΔΟΠΟΙΗΣΗ: Το SCTP δεν είναι διαθέσιμο => δεν είναι δυνατές οι συνδέσεις ελέγχου μέσω SCTP!"
+
+msgid "SCTP can be disabled by -X|--no-control-over-sctp."
+msgstr "Το SCTP μπορεί να απενεργοποιηθεί με το -X|--no-control-over-sctp."
+
+msgid "Unable to create and bind {} control socket on port {}: {}!"
+msgstr "Αδυναμία δημιουργίας και δέσμευσης υποδοχής ελέγχου {} στη θύρα {}: {}!"
+
+msgid "Unable to create and bind TCP6 control socket on port {}: {}!"
+msgstr "Αδυναμία δημιουργίας και δέσμευσης υποδοχής ελέγχου TCP6 στη θύρα {}: {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC control socket {}: {}!"
+msgstr "Αδυναμία ρύθμισης του QUIC ALPN (επιλογή QUIC_SOCKOPT_ALPN) στην υποδοχή ελέγχου QUIC {}: {}!"
+
+msgid "Unable to enable listening on QUIC control socket {}: {}!"
+msgstr "Αδυναμία ενεργοποίησης ακρόασης στην υποδοχή ελέγχου QUIC {}: {}!"
+
+msgid "Unable to create and bind QUIC control socket on port {}: {}!"
+msgstr "Αδυναμία δημιουργίας και δέσμευσης υποδοχής ελέγχου QUIC στη θύρα {}: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC control socket on port {}!"
+msgstr "Το QUIC δεν είναι διαθέσιμο ({})· απενεργοποίηση της υποδοχής ελέγχου QUIC στη θύρα {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC control socket on port {}!"
+msgstr "Το QUIC απαιτεί τα --tls-cert και --tls-key· απενεργοποίηση της υποδοχής ελέγχου QUIC στη θύρα {}!"
+
+msgid "No control channel socket is available!"
+msgstr "Δεν υπάρχει διαθέσιμη υποδοχή καναλιού ελέγχου!"
+
+msgid "Unable to create and bind TCP socket on port {}: {}!"
+msgstr "Αδυναμία δημιουργίας και δέσμευσης υποδοχής TCP στη θύρα {}: {}!"
+
+msgid "Unable to configure buffer sizes on TCP socket {}: {}!"
+msgstr "Αδυναμία ρύθμισης μεγεθών ενδιάμεσης μνήμης στην υποδοχή TCP {}: {}!"
+
+msgid "Unable to create and bind TCP6 socket on port {}: {}!"
+msgstr "Αδυναμία δημιουργίας και δέσμευσης υποδοχής TCP6 στη θύρα {}: {}!"
+
+msgid "Unable to configure buffer sizes on TCP6 socket {}: {}!"
+msgstr "Αδυναμία ρύθμισης μεγεθών ενδιάμεσης μνήμης στην υποδοχή TCP6 {}: {}!"
+
+msgid "MPTCP is unavailable ({}); disabling MPTCP socket on port {}!"
+msgstr "Το MPTCP δεν είναι διαθέσιμο ({})· απενεργοποίηση της υποδοχής MPTCP στη θύρα {}!"
+
+msgid "Unable to configure buffer sizes on MPTCP socket {}: {}!"
+msgstr "Αδυναμία ρύθμισης μεγεθών ενδιάμεσης μνήμης στην υποδοχή MPTCP {}: {}!"
+
+msgid "Unable to create and bind UDP socket on port {}: {}!"
+msgstr "Αδυναμία δημιουργίας και δέσμευσης υποδοχής UDP στη θύρα {}: {}!"
+
+msgid "Unable to create and bind UDP6 socket on port {}: {}!"
+msgstr "Αδυναμία δημιουργίας και δέσμευσης υποδοχής UDP6 στη θύρα {}: {}!"
+
+msgid "DCCP is unavailable ({}); disabling DCCP socket on port {}!"
+msgstr "Το DCCP δεν είναι διαθέσιμο ({})· απενεργοποίηση της υποδοχής DCCP στη θύρα {}!"
+
+msgid "Unable to configure buffer sizes on DCCP socket {}: {}!"
+msgstr "Αδυναμία ρύθμισης μεγεθών ενδιάμεσης μνήμης στην υποδοχή DCCP {}: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC socket on port {}!"
+msgstr "Το QUIC δεν είναι διαθέσιμο ({})· απενεργοποίηση της υποδοχής QUIC στη θύρα {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC socket {}: {}!"
+msgstr "Αδυναμία ρύθμισης του QUIC ALPN (επιλογή QUIC_SOCKOPT_ALPN) στην υποδοχή QUIC {}: {}!"
+
+msgid "Unable to configure buffer sizes on QUIC socket {}: {}!"
+msgstr "Αδυναμία ρύθμισης μεγεθών ενδιάμεσης μνήμης στην υποδοχή QUIC {}: {}!"
+
+msgid "Unable to enable listening on QUIC socket {}: {}!"
+msgstr "Αδυναμία ενεργοποίησης ακρόασης στην υποδοχή QUIC {}: {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC socket on port {}!"
+msgstr "Το QUIC απαιτεί τα --tls-cert και --tls-key· απενεργοποίηση της υποδοχής QUIC στη θύρα {}!"
+
+msgid "Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "Αδυναμία ρύθμισης παραμέτρων INIT (επιλογή SCTP_INITMSG) στην υποδοχή SCTP {}: {}!"
+
+msgid "Unable to configure buffer sizes on SCTP socket {}: {}!"
+msgstr "Αδυναμία ρύθμισης μεγεθών ενδιάμεσης μνήμης στην υποδοχή SCTP {}: {}!"
+
+msgid "Unable to enable listening on SCTP socket {}: {}!"
+msgstr "Αδυναμία ενεργοποίησης ακρόασης στην υποδοχή SCTP {}: {}!"
+
+msgid "Unable to create and bind SCTP socket on port {}: {}!"
+msgstr "Αδυναμία δημιουργίας και δέσμευσης υποδοχής SCTP στη θύρα {}: {}!"
+
+msgid ", and {} on port {}"
+msgstr ", και {} στη θύρα {}"
+
+msgid "Passive Mode: Waiting for incoming connections:"
+msgstr "Παθητική λειτουργία: Αναμονή για εισερχόμενες συνδέσεις:"
+
+msgid "Control Channel"
+msgstr "Κανάλι ελέγχου"
+
+msgid "{} on port {}"
+msgstr "{} στη θύρα {}"
+
+msgid "Data Channel"
+msgstr "Κανάλι δεδομένων"
+
+msgid "{} on port {}{}"
+msgstr "{} στη θύρα {}{}"
+
+msgid "ERROR: Invalid remote address {}!"
+msgstr "ΣΦΑΛΜΑ: Μη έγκυρη απομακρυσμένη διεύθυνση {}!"
+
+msgid "Active Mode:"
+msgstr "Ενεργή λειτουργία:"
+
+msgid "Measurement ID"
+msgstr "ID μέτρησης"
+
+msgid "${:x}"
+msgstr "${:x}"
+
+msgid "Remote Address"
+msgstr "Απομακρυσμένη διεύθυνση"
+
+msgid " - connecting via {} ..."
+msgstr " - σύνδεση μέσω {} ..."
+
+msgid "Control Address"
+msgstr "Διεύθυνση ελέγχου"
+
+msgid "Unable to create and bind {} control socket: {}!"
+msgstr "Αδυναμία δημιουργίας και δέσμευσης υποδοχής ελέγχου {}: {}!"
+
+msgid "Unable to establish {} control association: {}!"
+msgstr "Αδυναμία εγκαθίδρυσης συσχέτισης ελέγχου {}: {}!"
+
+msgid "NOTE: Try -y|--control-over-tcp for control over TCP in case of NAT traversal or restrictive firewalls!"
+msgstr "ΣΗΜΕΙΩΣΗ: Δοκιμάστε -y|--control-over-tcp για έλεγχο μέσω TCP σε περίπτωση διέλευσης NAT ή περιοριστικών τειχών προστασίας!"
+
+msgid "Unable to complete QUIC handshake on control connection!"
+msgstr "Αδυναμία ολοκλήρωσης της χειραψίας QUIC στη σύνδεση ελέγχου!"
+
+msgid "ERROR: Unable to add flow to remote node!"
+msgstr "ΣΦΑΛΜΑ: Αδυναμία προσθήκης ροής στον απομακρυσμένο κόμβο!"
+
+msgid "ERROR: Unable to start measurement!"
+msgstr "ΣΦΑΛΜΑ: Αδυναμία έναρξης μέτρησης!"
+
+msgid "*** Aborted ***"
+msgstr "*** Ματαιώθηκε ***"
+
+msgid "Shutdown"
+msgstr "Τερματισμός"
+
+msgid "ERROR: Unable to stop measurement and download the results!"
+msgstr "ΣΦΑΛΜΑ: Αδυναμία διακοπής της μέτρησης και λήψης των αποτελεσμάτων!"
+
+msgid "ERROR: No flows specified!"
+msgstr "ΣΦΑΛΜΑ: Δεν καθορίστηκαν ροές!"
+
+msgid "Network Performance Meter {} in {}"
+msgstr "Network Performance Meter {} ({})"
+
+msgid "Passive Mode"
+msgstr "Παθητική λειτουργία"
+
+msgid "Active Mode"
+msgstr "Ενεργή λειτουργία"
+
+msgid "ERROR: QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "ΣΦΑΛΜΑ: Η σύνδεση QUIC έκλεισε: κωδικός={}, πλαίσιο={}, αιτία=\"{}\"!"
+
+msgid "QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "Η σύνδεση QUIC έκλεισε: κωδικός={}, πλαίσιο={}, αιτία=\"{}\"!"
+
+msgid "Server certificate and private key are required for QUIC!"
+msgstr "Απαιτούνται πιστοποιητικό διακομιστή και ιδιωτικό κλειδί για το QUIC!"
+
+msgid "TLS setup failed: {}!"
+msgstr "Η ρύθμιση TLS απέτυχε: {}!"
+
+msgid "Loading CA certificate from {} failed!"
+msgstr "Η φόρτωση του πιστοποιητικού CA από το {} απέτυχε!"
+
+msgid "Loading server certificate from {} and key from {} failed: {}!"
+msgstr "Η φόρτωση του πιστοποιητικού διακομιστή από το {} και του κλειδιού από το {} απέτυχε: {}!"
+
+msgid "ERROR: TLS setup failed: {}!"
+msgstr "ΣΦΑΛΜΑ: Η ρύθμιση TLS απέτυχε: {}!"
+
+msgid "ERROR: Loading CA certificate from {} failed!"
+msgstr "ΣΦΑΛΜΑ: Η φόρτωση του πιστοποιητικού CA από το {} απέτυχε!"
+
+msgid "ERROR: Loading system CA certificates failed: {}!"
+msgstr "ΣΦΑΛΜΑ: Η φόρτωση των πιστοποιητικών CA συστήματος απέτυχε: {}!"
+
+msgid "ERROR: Loading client certificate from {} and key from {} failed: {}!"
+msgstr "ΣΦΑΛΜΑ: Η φόρτωση του πιστοποιητικού πελάτη από το {} και του κλειδιού από το {} απέτυχε: {}!"
+
+msgid "Unable to start new thread: {}!"
+msgstr "Αδυναμία εκκίνησης νέου νήματος: {}!"
+
+msgid "Thread is already running!"
+msgstr "Το νήμα εκτελείται ήδη!"
+
+msgid "(unspecified)"
+msgstr "(ακαθόριστο)"
+
+msgid "(invalid!)"
+msgstr "(μη έγκυρο!)"
+
+msgid "(unknown)"
+msgstr "(άγνωστο)"
+
+msgid "WARNING: Currently, MPTCP does not support TCP_MULTIPATH_ADD. Binding to ANY address instead ..."
+msgstr "ΠΡΟΕΙΔΟΠΟΙΗΣΗ: Προς το παρόν, το MPTCP δεν υποστηρίζει το TCP_MULTIPATH_ADD. Δέσμευση σε οποιαδήποτε διεύθυνση (ANY) αντ' αυτού ..."
+
+msgid "*** Break ***    Signal #{}"
+msgstr "*** Διακοπή ***    Σήμα #{}"
+
+msgid "Per-packet UDP Traffic Class via sendmsg() is unsupported on this OS ({}); falling back to plain send!"
+msgstr "Η κλάση κίνησης UDP ανά πακέτο μέσω sendmsg() δεν υποστηρίζεται σε αυτό το λειτουργικό σύστημα ({})· μετάβαση σε απλή αποστολή!"
+
+msgid "SCTP option SCTP_PR_SCTP_RTX is not supported on this platform; sending reliably!"
+msgstr "Η επιλογή SCTP SCTP_PR_SCTP_RTX δεν υποστηρίζεται σε αυτήν την πλατφόρμα· αποστολή σε αξιόπιστη λειτουργία!"
+
+msgid "Flow #{} on {} socket {} to {} has been aborted: {}!"
+msgstr "Η ροή #{} στην υποδοχή {} {} προς {} ματαιώθηκε: {}!"
+
+msgid "End of input for flow #{} on {} socket {} from {}!"
+msgstr "Τέλος εισόδου για τη ροή #{} στην υποδοχή {} {} από {}!"
+
+msgid "End of input for unidentified flow on {} socket {} from {}!"
+msgstr "Τέλος εισόδου για μη ταυτοποιημένη ροή στην υποδοχή {} {} από {}!"
+
+msgid "Failed handling NETPERFMETER_IDENTIFY_FLOW on {} socket {} from {}!"
+msgstr "Αποτυχία διαχείρισης του NETPERFMETER_IDENTIFY_FLOW στην υποδοχή {} {} από {}!"
+
+msgid "Received NETPERFMETER_DATA for unknown flow on {} socket {} from {}!"
+msgstr "Ελήφθη NETPERFMETER_DATA για άγνωστη ροή στην υποδοχή {} {} από {}!"
+
+msgid "Received garbage on {} socket {} from {}!"
+msgstr "Ελήφθησαν ακατάληπτα δεδομένα στην υποδοχή {} {} από {}!"

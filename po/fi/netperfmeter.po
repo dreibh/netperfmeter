@@ -1,0 +1,1095 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2026 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 20:05+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Finnish\n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Unable to create file {}: {}!"
+msgstr "Tiedostoa {} ei voitu luoda: {}!"
+
+msgid "Received unexpected message type ${:02x} on {} socket {}!"
+msgstr "Vastaanotettiin odottamaton viestityyppi ${:02x} {}-pistokkeessa {}!"
+
+msgid "Received malformed NETPERFMETER_RESULTS message!"
+msgstr "Vastaanotettiin virheellisen muotoinen NETPERFMETER_RESULTS-viesti!"
+
+msgid "Unable to write results to file {}: {}!"
+msgstr "Tuloksia ei voitu kirjoittaa tiedostoon {}: {}!"
+
+msgid "No results received for file {} from {} socket {}!"
+msgstr "Tiedostolle {} ei vastaanotettu tuloksia {}-pistokkeesta {}!"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_RESULTS [{}] on {} socket {} from {}!"
+msgstr "Aikakatkaisu ({} ms) odotettaessa viestiä NETPERFMETER_RESULTS [{}] {}-pistokkeessa {} osoitteesta {}!"
+
+msgid "Unable to download results from {} socket {}: {}!"
+msgstr "Tuloksia ei voitu ladata {}-pistokkeesta {}: {}!"
+
+msgid "ERROR: Failed to transform downloaded BZip2 file <{}> to target format: {}!"
+msgstr "VIRHE: Ladatun BZip2-tiedoston <{}> muuntaminen kohdemuotoon epäonnistui: {}!"
+
+msgid "Downloading results [{}] from {} socket {}"
+msgstr "Ladataan tuloksia [{}] {}-pistokkeesta {}"
+
+msgid "Sending message failed on {} socket {}: {}!"
+msgstr "Viestin lähetys epäonnistui {}-pistokkeessa {}: {}!"
+
+msgid "Receiving message failed on {} socket {}: {}!"
+msgstr "Viestin vastaanotto epäonnistui {}-pistokkeessa {}: {}!"
+
+msgid "Unable to create config file {}: {}!"
+msgstr "Asetustiedostoa {} ei voitu luoda: {}!"
+
+msgid "Starting measurement ${:x} on {} socket {} ..."
+msgstr "Käynnistetään mittaus ${:x} {}-pistokkeessa {} ..."
+
+msgid "ERROR: Failed to finish vector file <{}>: {}!"
+msgstr "VIRHE: Vektoritiedoston <{}> viimeistely epäonnistui: {}!"
+
+msgid "Stopping measurement on {} socket {} ..."
+msgstr "Pysäytetään mittaus {}-pistokkeessa {} ..."
+
+msgid "Downloading vector results [{}] from {} socket {}"
+msgstr "Ladataan vektorituloksia [{}] {}-pistokkeesta {}"
+
+msgid "Downloading scalar results [{}] from {} socket {}"
+msgstr "Ladataan skalaarituloksia [{}] {}-pistokkeesta {}"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_ACKNOWLEDGE on {} socket {} from {}!"
+msgstr "Aikakatkaisu ({} ms) odotettaessa viestiä NETPERFMETER_ACKNOWLEDGE {}-pistokkeessa {} osoitteesta {}!"
+
+msgid "Received message type ${:02x} instead of NETPERFMETER_ACKNOWLEDGE on {} socket {}!"
+msgstr "Vastaanotettiin viestityyppi ${:02x} viestin NETPERFMETER_ACKNOWLEDGE sijaan {}-pistokkeessa {}!"
+
+msgid "Received NETPERFMETER_ACKNOWLEDGE for wrong measurement/flow/stream on {} socket {}!"
+msgstr "Vastaanotettiin NETPERFMETER_ACKNOWLEDGE väärälle mittaukselle/virralle/alivirralle {}-pistokkeessa {}!"
+
+msgid "Uploading results on {} socket {} ..."
+msgstr "Lähetetään tuloksia {}-pistokkeessa {} ..."
+
+msgid "Unable to read results from {}: {}!"
+msgstr "Tuloksia ei voitu lukea tiedostosta {}: {}!"
+
+msgid "Timeout ({} ms) uploading results on {} socket {} to {}!"
+msgstr "Aikakatkaisu ({} ms) lähetettäessä tuloksia {}-pistokkeessa {} osoitteeseen {}!"
+
+msgid "Unable to upload results on {} socket {}: {}!"
+msgstr "Tuloksia ei voitu lähettää {}-pistokkeessa {}: {}!"
+
+msgid "Received malformed NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "Vastaanotettiin virheellisen muotoinen NETPERFMETER_ADD_FLOW-ohjausviesti {}-pistokkeessa {} osoitteesta {}!"
+
+msgid "Too few start/stop entries in NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "Liian vähän käynnistys-/pysäytystietueita NETPERFMETER_ADD_FLOW-ohjausviestissä {}-pistokkeessa {} osoitteesta {}!"
+
+msgid "NETPERFMETER_ADD_FLOW tried to add already-existing flow on {} socket {}!"
+msgstr "NETPERFMETER_ADD_FLOW yritti lisätä jo olemassa olevan virran {}-pistokkeessa {}!"
+
+msgid "Received malformed NETPERFMETER_REMOVE_FLOW control message on {} socket {} from {}!"
+msgstr "Vastaanotettiin virheellisen muotoinen NETPERFMETER_REMOVE_FLOW-ohjausviesti {}-pistokkeessa {} osoitteesta {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW tried to remove non-existent flow on {} socket {}!"
+msgstr "NETPERFMETER_REMOVE_FLOW yritti poistaa olemattoman virran {}-pistokkeessa {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW received while measurement is still running on {} socket {} from {}!"
+msgstr "Vastaanotettiin NETPERFMETER_REMOVE_FLOW mittauksen ollessa yhä käynnissä {}-pistokkeessa {} osoitteesta {}!"
+
+msgid "Received malformed NETPERFMETER_START control message on {} socket {} from {}!"
+msgstr "Vastaanotettiin virheellisen muotoinen NETPERFMETER_START-ohjausviesti {}-pistokkeessa {} osoitteesta {}!"
+
+msgid "Received malformed NETPERFMETER_STOP control message on {} socket {} from {}!"
+msgstr "Vastaanotettiin virheellisen muotoinen NETPERFMETER_STOP-ohjausviesti {}-pistokkeessa {} osoitteesta {}!"
+
+msgid "Stopping measurement ${:x} on {} socket {} ..."
+msgstr "Pysäytetään mittaus ${:x} {}-pistokkeessa {} ..."
+
+msgid "ERROR: Failed to finish measurement output files: {}!"
+msgstr "VIRHE: Mittauksen tulostetiedostojen viimeistely epäonnistui: {}!"
+
+msgid "Control connection is broken on {} socket {} from {}!"
+msgstr "Ohjausyhteys on katkennut {}-pistokkeessa {} osoitteesta {}!"
+
+msgid "Truncated or unrecognised control message on {} socket {} from {}!"
+msgstr "Typistetty tai tunnistamaton ohjausviesti {}-pistokkeessa {} osoitteesta {}!"
+
+msgid "End of input on {} control socket {} from {}."
+msgstr "Syötteen loppu {}-ohjauspistokkeessa {} osoitteesta {}."
+
+msgid "Received malformed control message on {} socket {} from {}: expected length {}, but received length {}!"
+msgstr "Vastaanotettiin virheellisen muotoinen ohjausviesti {}-pistokkeessa {} osoitteesta {}: odotettu pituus {}, mutta vastaanotettiin pituus {}!"
+
+msgid "Received invalid control message of type ${:02x} on {} socket {} from {}!"
+msgstr "Vastaanotettiin virheellinen tyypin ${:02x} ohjausviesti {}-pistokkeessa {} osoitteesta {}!"
+
+msgid "NETPERFMETER_IDENTIFY_FLOW message for unknown flow on {} socket {} from {}!"
+msgstr "NETPERFMETER_IDENTIFY_FLOW-viesti tuntemattomalle virralle {}-pistokkeessa {} osoitteesta {}!"
+
+msgid "Unable to open /proc/stat!"
+msgstr "Tiedostoa /proc/stat ei voitu avata!"
+
+msgid "mach_host_self() failed!"
+msgstr "Kutsu mach_host_self() epäonnistui!"
+
+msgid "host_info() failed with error code {}!"
+msgstr "Kutsu host_info() epäonnistui virhekoodilla {}!"
+
+msgid "Unable to read from /proc/stat!"
+msgstr "Tiedostosta /proc/stat ei voitu lukea!"
+
+msgid "Bad input format in /proc/stat!"
+msgstr "Virheellinen syötemuoto tiedostossa /proc/stat!"
+
+msgid "Unable to obtain kern.cp_times!"
+msgstr "Arvoa kern.cp_times ei voitu hakea!"
+
+msgid "Unable to obtain per-core KERN_CPTIME2 for core {}!"
+msgstr "Ydinkohtaista arvoa KERN_CPTIME2 ei voitu hakea ytimelle {}!"
+
+msgid "Unable to open kstat!"
+msgstr "Kohdetta kstat ei voitu avata!"
+
+msgid "host_processor_info() failed with error code {}!"
+msgstr "Kutsu host_processor_info() epäonnistui virhekoodilla {}!"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Duration"
+msgstr "Kesto"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "Bytes"
+msgstr "Tavut"
+
+msgid "{} B"
+msgstr "{} B"
+
+msgid "{} B/s"
+msgstr "{} B/s"
+
+msgid "Bits"
+msgstr "Bitit"
+
+msgid "{} bit"
+msgstr "{} bit"
+
+msgid "{} bit/s"
+msgstr "{} bit/s"
+
+msgid "Packets"
+msgstr "Paketit"
+
+msgid "{} packets"
+msgstr "{} pakettia"
+
+msgid "{} packets/s"
+msgstr "{} pakettia/s"
+
+msgid "Frames"
+msgstr "Kehykset"
+
+msgid "{} frames"
+msgstr "{} kehystä"
+
+msgid "{} frames/s"
+msgstr "{} kehystä/s"
+
+msgid "{} -> {}"
+msgstr "{} -> {}"
+
+msgid "Transmission:"
+msgstr "Lähetys:"
+
+msgid "Reception:"
+msgstr "Vastaanotto:"
+
+msgid "Loss:"
+msgstr "Hävikki:"
+
+msgid "+ {} Flow (Flow #{} \"{}\" of Measurement ${:x}):"
+msgstr "+ {}-virta (Virta #{} \"{}\" mittauksessa ${:x}):"
+
+msgid "+ {} Flow (of Measurement ${:x}):"
+msgstr "+ {}-virta (mittauksessa ${:x}):"
+
+msgid "Stream #{} (Flow ID #{} \"{}\" of Measurement ${:x}):"
+msgstr "Alivirta #{} (Virta-ID #{} \"{}\" mittauksessa ${:x}):"
+
+msgid "Unable to configure send timeout (SO_SNDTIMEO option) on SCTP socket {}: {}!"
+msgstr "Lähetyksen aikakatkaisua (valitsin SO_SNDTIMEO) ei voitu määrittää SCTP-pistokkeessa {}: {}!"
+
+msgid "Schedule is more than 10s behind clock time! Check on/off parameters!"
+msgstr "Aikataulu on yli 10 s jäljessä kellonajasta! Tarkista päällä/pois (on/off) -parametrit!"
+
+msgid "Unable to determine address family of {} socket {}: {}!"
+msgstr "Osoiteperhettä ei voitu selvittää {}-pistokkeelle {}: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on {} socket {}: {}!"
+msgstr "Liikenneluokkaa 0x{:02x} (valitsin IPV6_TCLASS) ei voitu määrittää {}-pistokkeessa {}: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on {} socket {}: {}!"
+msgstr "Liikenneluokkaa 0x{:02x} (valitsin IP_TOS) ei voitu määrittää {}-pistokkeessa {}: {}!"
+
+msgid "IP_TOS socket option is not supported on this platform!"
+msgstr "Pistokevalitsinta IP_TOS ei tueta tällä alustalla!"
+
+msgid "IPV6_TCLASS socket option is not supported on this platform!"
+msgstr "Pistokevalitsinta IPV6_TCLASS ei tueta tällä alustalla!"
+
+msgid "Unable to configure IPv4 Traffic Class 0x{:02x} (IP_TOS option) on dual-stack {} socket {}: {}!"
+msgstr "IPv4-liikenneluokkaa 0x{:02x} (valitsin IP_TOS) ei voitu määrittää kaksoispinon {}-pistokkeessa {}: {}!"
+
+msgid "IPv6 Flow Label ignored on non-IPv6 {} socket {}!"
+msgstr "IPv6-virtatunniste ohitettiin muussa kuin IPv6-tyyppisessä {}-pistokkeessa {}!"
+
+msgid "IPv6 Flow Label ignored for IPv4 peer on {} socket {}!"
+msgstr "IPv6-virtatunniste ohitettiin IPv4-vastapäälle {}-pistokkeessa {}!"
+
+msgid "Unable to enable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "Valitsinta IPV6_AUTOFLOWLABEL ei voitu ottaa käyttöön {}-pistokkeessa {}: {}!"
+
+msgid "IPV6_AUTOFLOWLABEL is not supported on this platform!"
+msgstr "Valitsinta IPV6_AUTOFLOWLABEL ei tueta tällä alustalla!"
+
+msgid "Unable to enable IPv6 Flow Label reflection on {} socket {}: {}!"
+msgstr "IPv6-virtatunnisteen heijastusta ei voitu ottaa käyttöön {}-pistokkeessa {}: {}!"
+
+msgid "IPv6 Flow Label reflection is not supported on this platform!"
+msgstr "IPv6-virtatunnisteen heijastusta ei tueta tällä alustalla!"
+
+msgid "Unable to disable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "Valitsinta IPV6_AUTOFLOWLABEL ei voitu poistaa käytöstä {}-pistokkeessa {}: {}!"
+
+msgid "Custom IPv6 Flow Label 0x{:05x} cannot be applied to accepted {} socket {} on this OS!"
+msgstr "Mukautettua IPv6-virtatunnistetta 0x{:05x} ei voi käyttää hyväksytyssä {}-pistokkeessa {} tässä käyttöjärjestelmässä!"
+
+msgid "Unable to enable IPV6_FLOWINFO_SEND on {} socket {}: {}!"
+msgstr "Valitsinta IPV6_FLOWINFO_SEND ei voitu ottaa käyttöön {}-pistokkeessa {}: {}!"
+
+msgid "Unable to acquire IPv6 Flow Label 0x{:05x} (IPV6_FLOWLABEL_MGR) on {} socket {}: {}!"
+msgstr "IPv6-virtatunnistetta 0x{:05x} (IPV6_FLOWLABEL_MGR) ei voitu varata {}-pistokkeessa {}: {}!"
+
+msgid "IPv6 Flow Label configuration is not supported on this platform ({} socket {})!"
+msgstr "IPv6-virtatunnisteen määritystä ei tueta tällä alustalla ({}-pistoke {})!"
+
+msgid "Unable to disable SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "Valitsinta SO_KEEPALIVE ei voitu poistaa käytöstä {}-pistokkeessa {}: {}!"
+
+msgid "Unable to set SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "Valitsinta SO_KEEPALIVE ei voitu asettaa {}-pistokkeessa {}: {}!"
+
+msgid "TCP keep-alive uses whole seconds; rounding {} ms on {} socket {}!"
+msgstr "TCP keep-alive käyttää täysiä sekunteja; pyöristetään {} ms {}-pistokkeessa {}!"
+
+msgid "Unable to set TCP_KEEPIDLE on {} socket {}: {}!"
+msgstr "Valitsinta TCP_KEEPIDLE ei voitu asettaa {}-pistokkeessa {}: {}!"
+
+msgid "Unable to set TCP_KEEPALIVE on {} socket {}: {}!"
+msgstr "Valitsinta TCP_KEEPALIVE ei voitu asettaa {}-pistokkeessa {}: {}!"
+
+msgid "TCP_KEEPIDLE option is not supported on this platform ({} socket {}); using system default."
+msgstr "Valitsinta TCP_KEEPIDLE ei tueta tällä alustalla ({}-pistoke {}); käytetään järjestelmän oletusarvoa."
+
+msgid "Unable to set TCP_KEEPINTVL on {} socket {}: {}!"
+msgstr "Valitsinta TCP_KEEPINTVL ei voitu asettaa {}-pistokkeessa {}: {}!"
+
+msgid "TCP_KEEPINTVL option is not supported on this platform ({} socket {}); using system default."
+msgstr "Valitsinta TCP_KEEPINTVL ei tueta tällä alustalla ({}-pistoke {}); käytetään järjestelmän oletusarvoa."
+
+msgid "TCP_KEEPIDLE/TCP_KEEPINTVL options are not supported on this platform ({} socket {}); using system defaults."
+msgstr "Valitsimia TCP_KEEPIDLE/TCP_KEEPINTVL ei tueta tällä alustalla ({}-pistoke {}); käytetään järjestelmän oletusarvoja."
+
+msgid "Unable to set TCP_KEEPCNT on {} socket {}: {}!"
+msgstr "Valitsinta TCP_KEEPCNT ei voitu asettaa {}-pistokkeessa {}: {}!"
+
+msgid "TCP_KEEPCNT option is not supported on this platform ({} socket {}); using system default."
+msgstr "Valitsinta TCP_KEEPCNT ei tueta tällä alustalla ({}-pistoke {}); käytetään järjestelmän oletusarvoa."
+
+msgid "Unable to configure heartbeats (SCTP_PEER_ADDR_PARAMS option) on SCTP socket {}: {}!"
+msgstr "Sykeviestejä (valitsin SCTP_PEER_ADDR_PARAMS) ei voitu määrittää SCTP-pistokkeessa {}: {}!"
+
+msgid "Unable to configure retransmissions (SCTP_ASSOCINFO option) on SCTP socket {}: {}!"
+msgstr "Uudelleenlähetyksiä (valitsin SCTP_ASSOCINFO) ei voitu määrittää SCTP-pistokkeessa {}: {}!"
+
+msgid "Unable to configure Nagle algorithm (TCP_NODELAY option) on {} socket {}: {}!"
+msgstr "Naglen algoritmia (valitsin TCP_NODELAY) ei voitu määrittää {}-pistokkeessa {}: {}!"
+
+msgid "Unable to configure congestion control {} (TCP_CONGESTION option) on {} socket {}: {}!"
+msgstr "Ruuhkanhallintaa {} (valitsin TCP_CONGESTION) ei voitu määrittää {}-pistokkeessa {}: {}!"
+
+msgid "Congestion control configuration to {} is not supported by {} socket {}!"
+msgstr "Ruuhkanhallinnan määritystä arvoon {} ei tueta {}-pistokkeessa {}!"
+
+msgid "hbassocmaxrtx is not applicable to {} socket {}!"
+msgstr "Parametri hbassocmaxrtx ei sovellu {}-pistokkeelle {}!"
+
+msgid "Unable to configure Nagle algorithm (SCTP_NODELAY option) on SCTP socket {}: {}!"
+msgstr "Naglen algoritmia (valitsin SCTP_NODELAY) ei voitu määrittää SCTP-pistokkeessa {}: {}!"
+
+msgid "Unable to configure CMT usage (SCTP_CMT_ON_OFF option) on SCTP socket {}: {}!"
+msgstr "CMT-käyttöä (valitsin SCTP_CMT_ON_OFF) ei voitu määrittää SCTP-pistokkeessa {}: {}!"
+
+msgid "CMT usage on SCTP socket {} configured, but not supported by this system!"
+msgstr "CMT-käyttö on määritetty SCTP-pistokkeessa {}, mutta tämä järjestelmä ei tue sitä!"
+
+msgid "Unable to configure CCID {} (DCCP_SOCKOPT_CCID option) on DCCP socket {}: {}!"
+msgstr "Arvoa CCID {} (valitsin DCCP_SOCKOPT_CCID) ei voitu määrittää DCCP-pistokkeessa {}: {}!"
+
+msgid "Unable to configure DCCP service code {} (DCCP_SOCKOPT_SERVICE option) on DCCP socket {}: {}!"
+msgstr "DCCP-palvelukoodia {} (valitsin DCCP_SOCKOPT_SERVICE) ei voitu määrittää DCCP-pistokkeessa {}: {}!"
+
+msgid "Unable to configure DCCP TX queue length {} (DCCP_SOCKOPT_QPOLICY_TXQLEN option) on DCCP socket {}: {}!"
+msgstr "DCCP-lähetysjonon pituutta {} (valitsin DCCP_SOCKOPT_QPOLICY_TXQLEN) ei voitu määrittää DCCP-pistokkeessa {}: {}!"
+
+msgid "Unable to obtain configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "Asetuksia (valitsin QUIC_SOCKOPT_CONFIG) ei voitu hakea QUIC-pistokkeesta {}: {}!"
+
+msgid "Invalid congestion control {} for QUIC requested on QUIC socket {}!"
+msgstr "Virheellinen ruuhkanhallinta {} pyydetty QUIC-protokollalle QUIC-pistokkeessa {}!"
+
+msgid "QUIC keep-alive minimum probe interval is 5000 ms; clamping {} ms on QUIC socket {}!"
+msgstr "QUIC keep-alive -tarkistuksen vähimmäisväli on 5000 ms; rajoitetaan arvo {} ms QUIC-pistokkeessa {}!"
+
+msgid "Unable to set configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "Asetuksia (valitsin QUIC_SOCKOPT_CONFIG) ei voitu asettaa QUIC-pistokkeessa {}: {}!"
+
+msgid "Unable to configure QUIC idle timeout on QUIC socket {}: {}!"
+msgstr "QUIC-joutokäynnin aikakatkaisua ei voitu määrittää QUIC-pistokkeessa {}: {}!"
+
+msgid "Heartbeat/keep-alive options are not supported for {} socket {}!"
+msgstr "Sykeviesti-/keep-alive-valitsimia ei tueta {}-pistokkeelle {}!"
+
+msgid "FlowManager:"
+msgstr "Virranhallinta:"
+
+msgid "ERROR: Failed to prepare output files for measurement ${:x}: {}!"
+msgstr "VIRHE: Tulostetiedostojen valmistelu mittaukselle ${:x} epäonnistui: {}!"
+
+msgid "ERROR: Failed to prepare measurement ${:x}: {}!"
+msgstr "VIRHE: Mittauksen ${:x} valmistelu epäonnistui: {}!"
+
+msgid "Prepared measurement ${:x} on {} socket {}:"
+msgstr "Valmisteltiin mittaus ${:x} {}-pistokkeessa {}:"
+
+msgid "Stopped measurement ${:x} on {} socket {}"
+msgstr "Pysäytettiin mittaus ${:x} {}-pistokkeessa {}"
+
+msgid "Measurements:"
+msgstr "Mittaukset:"
+
+msgid "Closing disconnected {} socket {} from {}!"
+msgstr "Suljetaan katkennut {}-pistoke {} osoitteesta {}!"
+
+msgid "Shutdown of still unidentified incoming connection on {} socket {} from {}!"
+msgstr "Suljetaan yhä tunnistamaton saapuva yhteys {}-pistokkeessa {} osoitteesta {}!"
+
+msgid "Unable to configure send buffer size {} (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "Lähetyspuskurin kokoa {} (valitsin SO_SNDBUF) ei voitu määrittää {}-pistokkeessa {}: {}!"
+
+msgid "Unable to obtain send buffer size (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "Lähetyspuskurin kokoa (valitsin SO_SNDBUF) ei voitu hakea {}-pistokkeesta {}: {}!"
+
+msgid "Actual send buffer size {} < configured send buffer size {} on {} socket {}!"
+msgstr "Todellinen lähetyspuskurin koko {} < määritetty lähetyspuskurin koko {} {}-pistokkeessa {}!"
+
+msgid "Unable to configure receive buffer size {} (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "Vastaanottopuskurin kokoa {} (valitsin SO_RCVBUF) ei voitu määrittää {}-pistokkeessa {}: {}!"
+
+msgid "Unable to obtain receive buffer size (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "Vastaanottopuskurin kokoa (valitsin SO_RCVBUF) ei voitu hakea {}-pistokkeesta {}: {}!"
+
+msgid "Actual receive buffer size {} < configured receive buffer size {} on {} socket {}!"
+msgstr "Todellinen vastaanottopuskurin koko {} < määritetty vastaanottopuskurin koko {} {}-pistokkeessa {}!"
+
+msgid "Unable to configure socket reuse (SO_REUSEADDR option) on {} socket {}: {}!"
+msgstr "Pistokkeen uudelleenkäyttöä (valitsin SO_REUSEADDR) ei voitu määrittää {}-pistokkeessa {}: {}!"
+
+msgid "{:1.6f} (constant)"
+msgstr "{:1.6f} (vakio)"
+
+msgid "mean={:1.6f} (neg. exp.)"
+msgstr "keskiarvo={:1.6f} (neg. eksp.)"
+
+msgid "interval=[{:1.6f}, {:1.6f}) (uniform)"
+msgstr "väli=[{:1.6f}, {:1.6f}) (tasajakauma)"
+
+msgid "location={:1.6f}, shape={:1.6f} (pareto)"
+msgstr "sijainti={:1.6f}, muoto={:1.6f} (Pareto)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (normal)"
+msgstr "keskiarvo={:1.6f}, keskihajonta={:1.6f} (normaalijakauma)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (truncated normal)"
+msgstr "keskiarvo={:1.6f}, keskihajonta={:1.6f} (katkaistu normaalijakauma)"
+
+msgid "unknown?!"
+msgstr "tuntematon?!"
+
+msgid "Receive Buffer Size"
+msgstr "Vastaanottopuskurin koko"
+
+msgid "Send Buffer Size"
+msgstr "Lähetyspuskurin koko"
+
+msgid "Max. Message Size"
+msgstr "Enimmäisviestikoko"
+
+msgid "Defragment Timeout"
+msgstr "Uudelleenkokoamisen aikakatkaisu"
+
+msgid "{} ms"
+msgstr "{} ms"
+
+msgid "Outbound Frame Rate"
+msgstr "Lähtevien kehysten taajuus"
+
+msgid "Outbound Frame Size"
+msgstr "Lähtevän kehyksen koko"
+
+msgid "Inbound Frame Rate"
+msgstr "Saapuvien kehysten taajuus"
+
+msgid "Inbound Frame Size"
+msgstr "Saapuvan kehyksen koko"
+
+msgid "Ordered Mode"
+msgstr "Järjestetty tila"
+
+msgid "{:1.3f}%"
+msgstr "{:1.3f}%"
+
+msgid "Reliable Mode"
+msgstr "Luotettava tila"
+
+msgid "unlimited"
+msgstr "rajoittamaton"
+
+msgid "{} trials"
+msgstr "{} yritystä"
+
+msgid "Retransmissions"
+msgstr "Uudelleenlähetykset"
+
+msgid "On/Off"
+msgstr "Päällä/Pois"
+
+msgid "🟢on"
+msgstr "🟢päällä"
+
+msgid "🔴off"
+msgstr "🔴pois"
+
+msgid "Repeat On/Off"
+msgstr "Toista Päällä/Pois"
+
+msgid "yes"
+msgstr "kyllä"
+
+msgid "no"
+msgstr "ei"
+
+msgid "Error on Abort"
+msgstr "Virhe keskeytyksessä"
+
+msgid "No Delay"
+msgstr "Ei viivettä (No Delay)"
+
+msgid "Congestion Control"
+msgstr "Ruuhkanhallinta"
+
+msgid "(off)"
+msgstr "(pois)"
+
+msgid "CMT"
+msgstr "CMT"
+
+msgid "#{}"
+msgstr "#{}"
+
+msgid "#{} {}"
+msgstr "#{} {}"
+
+msgid "CCID"
+msgstr "CCID"
+
+msgid "Traffic Class"
+msgstr "Liikenneluokka"
+
+msgid "Flow Label"
+msgstr "Virtatunniste"
+
+msgid "default"
+msgstr "oletus"
+
+msgid "disabled"
+msgstr "pois käytöstä"
+
+msgid "Heartbeats"
+msgstr "Sykeviestit"
+
+msgid "{} per path / {} per association / {}"
+msgstr "{} polkua kohti / {} assosiaatiota kohti / {}"
+
+msgid "Logging started, log level is {}."
+msgstr "Lokikirjaus aloitettu, lokitaso on {}."
+
+msgid "Logging finished."
+msgstr "Lokikirjaus päättyi."
+
+msgid "FATAL ERROR - ABORTING!"
+msgstr "VAKAVA VIRHE - KESKEYTETÄÄN!"
+
+msgid "Message size < TLV size in message on {} socket {} from {}!"
+msgstr "Viestin koko < TLV-koko viestissä {}-pistokkeessa {} osoitteesta {}!"
+
+msgid "Message too large to fit buffer for message on {} socket {} from {}!"
+msgstr "Viesti on liian suuri mahtuakseen puskuriin {}-pistokkeessa {} osoitteesta {}!"
+
+msgid "Buffer size is too small (buffer {}, message {}) for message on {} socket {} from {}!"
+msgstr "Puskurin koko on liian pieni (puskuri {}, viesti {}) viestille {}-pistokkeessa {} osoitteesta {}!"
+
+msgid "{} socket {} should be new, but MessageReader already has a state!"
+msgstr "Pistokkeen ({}-pistoke {}) pitäisi olla uusi, mutta MessageReader-oliolla on jo tila!"
+
+msgid "SCTP message end before TLV message end (read {}, expected {}) for message on {} socket {} from {}!"
+msgstr "SCTP-viesti päättyi ennen TLV-viestin loppua (luettu {}, odotettu {}) viestille {}-pistokkeessa {} osoitteesta {}!"
+
+msgid "TLV message end does not match SCTP message end in message on {} socket {} from {}!"
+msgstr "TLV-viestin loppu ei täsmää SCTP-viestin loppuun viestissä {}-pistokkeessa {} osoitteesta {}!"
+
+msgid "Invalid socket {}!"
+msgstr "Virheellinen pistoke {}!"
+
+msgid "Usage:"
+msgstr "Käyttö:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "Lisätietoja saat komennon {0} man-ohjesivulta, lukemalla dokumentaation osoitteessa {1}, tutustumalla lähdekoodiin osoitteessa {2} tai kysymällä suosikki-LLM:ltäsi."
+
+msgid "ERROR: Unable to read {} file \"{}\": {}!"
+msgstr "VIRHE: Tiedostoa ({}: \"{}\") ei voitu lukea: {}!"
+
+msgid "ERROR: Unable to stat {} file \"{}\": {}!"
+msgstr "VIRHE: Tiedoston ({}: \"{}\") tilatietoja (stat) ei voitu hakea: {}!"
+
+msgid "ERROR: Invalid {} file \"{}\": {}!"
+msgstr "VIRHE: Virheellinen tiedosto ({}: \"{}\"): {}!"
+
+msgid "ERROR: SCTP support is not compiled in!"
+msgstr "VIRHE: SCTP-tukea ei ole käännetty mukaan ohjelmaan!"
+
+msgid "ERROR: MPTCP support is not compiled in!"
+msgstr "VIRHE: MPTCP-tukea ei ole käännetty mukaan ohjelmaan!"
+
+msgid "ERROR: QUIC support is not compiled in!"
+msgstr "VIRHE: QUIC-tukea ei ole käännetty mukaan ohjelmaan!"
+
+msgid "ERROR: Bad address {} for local data endpoint! Use format <address:port>."
+msgstr "VIRHE: Virheellinen osoite {} paikalliselle datapäätepisteelle! Käytä muotoa <osoite:portti>."
+
+msgid "ERROR: Bad address {} for local control endpoint! Use format <address:port>."
+msgstr "VIRHE: Virheellinen osoite {} paikalliselle ohjauspäätepisteelle! Käytä muotoa <osoite:portti>."
+
+msgid "ERROR: Invalid flow count {}!"
+msgstr "VIRHE: Virheellinen virtojen lukumäärä {}!"
+
+msgid "ERROR: DCCP support is not compiled in!"
+msgstr "VIRHE: DCCP-tukea ei ole käännetty mukaan ohjelmaan!"
+
+msgid "ERROR: Unable to initialise log file {}!"
+msgstr "VIRHE: Lokitiedostoa {} ei voitu alustaa!"
+
+msgid "ERROR: Invalid Traffic Class \"{}\" for --control-tc!"
+msgstr "VIRHE: Virheellinen liikenneluokka \"{}\" valitsimelle --control-tc!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in --control-tc \"{}\" (using 0x{:02x})!"
+msgstr "VAROITUS: Alimmat 2 ECN-bittiä nollattiin valitsimessa --control-tc \"{}\" (käytetään arvoa 0x{:02x})!"
+
+msgid "ERROR: Invalid IPv6 Flow Label \"{}\" for --control-fl!"
+msgstr "VIRHE: Virheellinen IPv6-virtatunniste \"{}\" valitsimelle --control-fl!"
+
+msgid "ERROR: At least one control channel protocol must be enabled!"
+msgstr "VIRHE: Vähintään yhden ohjauskanavaprotokollan on oltava käytössä!"
+
+msgid "ERROR: Both --tls-cert and --tls-key must be specified together!"
+msgstr "VIRHE: Valitsimet --tls-cert ja --tls-key on määritettävä yhdessä!"
+
+msgid "(any)"
+msgstr "(mikä tahansa)"
+
+msgid "Global Parameters:"
+msgstr "Yleiset parametrit:"
+
+msgid "until manual stop"
+msgstr "käsinkeskeytykseen asti"
+
+msgid "Runtime"
+msgstr "Ajoaika"
+
+msgid "Minimum Logging Level"
+msgstr "Vähimmäislokitaso"
+
+msgid "Active Node Name"
+msgstr "Aktiivisen solmun nimi"
+
+msgid "Passive Node Name"
+msgstr "Passiivisen solmun nimi"
+
+msgid "Local Data Address(es)"
+msgstr "Paikalliset dataosoitteet"
+
+msgid "Local Control Address(es)"
+msgstr "Paikalliset ohjausosoitteet"
+
+msgid "Control Traffic Class"
+msgstr "Ohjauksen liikenneluokka"
+
+msgid "Control Flow Label"
+msgstr "Ohjauksen virtatunniste"
+
+msgid "Control Heartbeats"
+msgstr "Ohjauksen sykeviestit"
+
+msgid "ERROR: Invalid parameters {}!"
+msgstr "VIRHE: Virheelliset parametrit {}!"
+
+msgid "ERROR: Bad probability for \"ordered\" option in {}!"
+msgstr "VIRHE: Virheellinen todennäköisyys valitsimelle \"ordered\" kohteessa {}!"
+
+msgid "ERROR: Bad probability for \"unordered\" option in {}!"
+msgstr "VIRHE: Virheellinen todennäköisyys valitsimelle \"unordered\" kohteessa {}!"
+
+msgid "ERROR: Bad probability for \"reliable\" option in {}!"
+msgstr "VIRHE: Virheellinen todennäköisyys valitsimelle \"reliable\" kohteessa {}!"
+
+msgid "ERROR: Bad probability for \"unreliable\" option in {}!"
+msgstr "VIRHE: Virheellinen todennäköisyys valitsimelle \"unreliable\" kohteessa {}!"
+
+msgid "ERROR: Invalid \"cmt\" setting: {}!"
+msgstr "VIRHE: Virheellinen \"cmt\"-asetus: {}!"
+
+msgid "ERROR: Invalid \"ccid\" setting: {}!"
+msgstr "VIRHE: Virheellinen \"ccid\"-asetus: {}!"
+
+msgid "ERROR: Invalid \"error_on_abort\" setting: {}!"
+msgstr "VIRHE: Virheellinen \"error_on_abort\"-asetus: {}!"
+
+msgid "ERROR: Repeated on/off traffic needs even number of events!"
+msgstr "VIRHE: Toistuva päällä/pois-liikenne vaatii parillisen määrän tapahtumia!"
+
+msgid "ERROR: Repeated on/off traffic needs relative times!"
+msgstr "VIRHE: Toistuva päällä/pois-liikenne vaatii suhteelliset ajat!"
+
+msgid "ERROR: Invalid \"nodelay\" setting: {}!"
+msgstr "VIRHE: Virheellinen \"nodelay\"-asetus: {}!"
+
+msgid "ERROR: Invalid \"debug\" setting: {}!"
+msgstr "VIRHE: Virheellinen \"debug\"-asetus: {}!"
+
+msgid "ERROR: Invalid \"cc\" setting: {} - name too long!"
+msgstr "VIRHE: Virheellinen \"cc\"-asetus: {} - nimi on liian pitkä!"
+
+msgid "ERROR: Invalid \"tc\" setting: {}!"
+msgstr "VIRHE: Virheellinen \"tc\"-asetus: {}!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in \"tc={}\" (using 0x{:02x})!"
+msgstr "VAROITUS: Alimmat 2 ECN-bittiä nollattiin asetuksessa \"tc={}\" (käytetään arvoa 0x{:02x})!"
+
+msgid "ERROR: Invalid \"fl\" setting: {}!"
+msgstr "VIRHE: Virheellinen \"fl\"-asetus: {}!"
+
+msgid "ERROR: Invalid option \"{}\"!"
+msgstr "VIRHE: Virheellinen valitsin \"{}\"!"
+
+msgid "Flow {}"
+msgstr "Virta {}"
+
+msgid "ERROR: Invalid \"cmt\" setting ({}) for MPTCP!"
+msgstr "VIRHE: Virheellinen \"cmt\"-asetus ({}) MPTCP:lle!"
+
+msgid "ERROR: Different Traffic Class settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "VIRHE: Eri liikenneluokka-asetukset ({} vs. {}) virroilla, jotka jakavat saman {}-pistokkeen!"
+
+msgid "ERROR: Different Flow Label settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "VIRHE: Eri virtatunnisteasetukset ({} vs. {}) virroilla, jotka jakavat saman {}-pistokkeen!"
+
+msgid "ERROR: Different heartbeat/keep-alive settings on flows sharing the same {} socket!"
+msgstr "VIRHE: Eri sykeviesti-/keep-alive-asetukset virroilla, jotka jakavat saman {}-pistokkeen!"
+
+msgid "ERROR: Flow ID {} is used twice. Ensure correct id=<ID> parameters!"
+msgstr "VIRHE: Virta-ID {} on käytössä kahdesti. Varmista oikeat id=<ID>-parametrit!"
+
+msgid "Flow #{}: connecting {} socket to "
+msgstr "Virta #{}: yhdistetään {}-pistoke kohteeseen "
+
+msgid " from "
+msgstr " osoitteesta "
+
+msgid "Flow #{}: connected {} socket {}"
+msgstr "Virta #{}: yhdistetty {}-pistoke {}"
+
+msgid "ERROR: Unable to create {} socket - {}!"
+msgstr "VIRHE: Ei voitu luoda {}-pistoketta - {}!"
+
+msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
+msgstr "Valitsinta PR-SCTP (SCTP_PRSCTP) ei voitu ottaa käyttöön SCTP-pistokkeessa {}: {}!"
+
+msgid "ERROR: Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "VIRHE: INIT-parametreja (valitsin SCTP_INITMSG) ei voitu määrittää SCTP-pistokkeessa {}: {}!"
+
+msgid "ERROR: Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "VIRHE: Tapahtumia (valitsin SCTP_EVENTS) ei voitu määrittää SCTP-pistokkeessa {}: {}!"
+
+msgid "ERROR: Unable to connect {} socket {}: {}!"
+msgstr "VIRHE: Ei voitu yhdistää {}-pistoketta {}: {}!"
+
+msgid "Unable to set TCP_NODELAY on {} control socket {}: {}!"
+msgstr "Valitsinta TCP_NODELAY ei voitu asettaa {}-ohjauspistokkeessa {}: {}!"
+
+msgid "Accept on SCTP control socket {} -> new SCTP control connection {} from {}"
+msgstr "Yhteyden hyväksyntä SCTP-ohjauspistokkeessa {} -> uusi SCTP-ohjausyhteys {} osoitteesta {}"
+
+msgid "Unable to configure default send parameters (SCTP_DEFAULT_SEND_PARAM option) on SCTP control socket {}: {}!"
+msgstr "Oletuslähetysparametreja (valitsin SCTP_DEFAULT_SEND_PARAM) ei voitu määrittää SCTP-ohjauspistokkeessa {}: {}!"
+
+msgid "Accept on SCTP control socket {} failed: {}!"
+msgstr "Yhteyden hyväksyntä SCTP-ohjauspistokkeessa {} epäonnistui: {}!"
+
+msgid "Accept on {} control socket {} -> new {} control connection {} from {}"
+msgstr "Yhteyden hyväksyntä {}-ohjauspistokkeessa {} -> uusi {}-ohjausyhteys {} osoitteesta {}"
+
+msgid "Accept on {} control socket {} failed: {}!"
+msgstr "Yhteyden hyväksyntä {}-ohjauspistokkeessa {} epäonnistui: {}!"
+
+msgid "Accept on TCP6 control socket {} -> new TCP6 control connection {} from {}"
+msgstr "Yhteyden hyväksyntä TCP6-ohjauspistokkeessa {} -> uusi TCP6-ohjausyhteys {} osoitteesta {}"
+
+msgid "Accept on TCP6 control socket {} failed: {}!"
+msgstr "Yhteyden hyväksyntä TCP6-ohjauspistokkeessa {} epäonnistui: {}!"
+
+msgid "Accept on QUIC control socket {} -> new QUIC control connection {} from {}"
+msgstr "Yhteyden hyväksyntä QUIC-ohjauspistokkeessa {} -> uusi QUIC-ohjausyhteys {} osoitteesta {}"
+
+msgid "QUIC handshake failed on incoming QUIC control socket {} from {}!"
+msgstr "QUIC-kättely epäonnistui saapuvassa QUIC-ohjauspistokkeessa {} osoitteesta {}!"
+
+msgid "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+msgstr "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+
+msgid "Accept on QUIC control socket {} failed: {}!"
+msgstr "Yhteyden hyväksyntä QUIC-ohjauspistokkeessa {} epäonnistui: {}!"
+
+msgid "Accept on TCP data socket {} -> new TCP data connection {} from {}"
+msgstr "Yhteyden hyväksyntä TCP-datapistokkeessa {} -> uusi TCP-datayhteys {} osoitteesta {}"
+
+msgid "Accept on TCP6 data socket {} -> new TCP6 data connection {} from {}"
+msgstr "Yhteyden hyväksyntä TCP6-datapistokkeessa {} -> uusi TCP6-datayhteys {} osoitteesta {}"
+
+msgid "Accept on MPTCP data socket {} -> new MPTCP data connection {} from {}"
+msgstr "Yhteyden hyväksyntä MPTCP-datapistokkeessa {} -> uusi MPTCP-datayhteys {} osoitteesta {}"
+
+msgid "Accept on SCTP data socket {} -> new SCTP data connection {} from {}"
+msgstr "Yhteyden hyväksyntä SCTP-datapistokkeessa {} -> uusi SCTP-datayhteys {} osoitteesta {}"
+
+msgid "Accept on DCCP data socket {} -> new DCCP data connection {} from {}"
+msgstr "Yhteyden hyväksyntä DCCP-datapistokkeessa {} -> uusi DCCP-datayhteys {} osoitteesta {}"
+
+msgid "Accept on QUIC data socket {} -> new QUIC data connection {} from {}"
+msgstr "Yhteyden hyväksyntä QUIC-datapistokkeessa {} -> uusi QUIC-datayhteys {} osoitteesta {}"
+
+msgid "QUIC handshake failed on incoming QUIC data socket {} from {}!"
+msgstr "QUIC-kättely epäonnistui saapuvassa QUIC-datapistokkeessa {} osoitteesta {}!"
+
+msgid "WARNING: This machine seems to have an interface with address 172.17.0.1! This is typically used by Docker setups. If you connect from another machine having the same configuration, in an environment with only private addresses SCTP may try to use this address -> OOTB ABORT."
+msgstr "VAROITUS: Tässä koneessa näyttää olevan verkkoliitäntä osoitteella 172.17.0.1! Tätä käytetään tyypillisesti Docker-ympäristöissä. Jos yhdistät toiselta koneelta, jolla on sama määritys, vain yksityisiä osoitteita käyttävässä ympäristössä SCTP saattaa yrittää käyttää tätä osoitetta -> OOTB ABORT."
+
+msgid "Unable to set SCTP_NODELAY on SCTP control socket {}: {}!"
+msgstr "Valitsinta SCTP_NODELAY ei voitu asettaa SCTP-ohjauspistokkeessa {}: {}!"
+
+msgid "Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "Tapahtumia (valitsin SCTP_EVENTS) ei voitu määrittää SCTP-pistokkeessa {}: {}!"
+
+msgid "Unable to create and bind SCTP control socket on port {}: {}!"
+msgstr "SCTP-ohjauspistoketta ei voitu luoda ja sitoa porttiin {}: {}!"
+
+msgid "SCTP is not available => Try -y|--control-over-tcp for control over TCP!"
+msgstr "SCTP ei ole käytettävissä => Kokeile valitsinta -y|--control-over-tcp ohjaukseen TCP:n yli!"
+
+msgid "WARNING: SCTP is not available => no control connections via SCTP possible!"
+msgstr "VAROITUS: SCTP ei ole käytettävissä => ohjausyhteydet SCTP:n kautta eivät ole mahdollisia!"
+
+msgid "SCTP can be disabled by -X|--no-control-over-sctp."
+msgstr "SCTP voidaan poistaa käytöstä valitsimella -X|--no-control-over-sctp."
+
+msgid "Unable to create and bind {} control socket on port {}: {}!"
+msgstr "Ei voitu luoda ja sitoa {}-ohjauspistoketta porttiin {}: {}!"
+
+msgid "Unable to create and bind TCP6 control socket on port {}: {}!"
+msgstr "TCP6-ohjauspistoketta ei voitu luoda ja sitoa porttiin {}: {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC control socket {}: {}!"
+msgstr "Arvoa QUIC ALPN (valitsin QUIC_SOCKOPT_ALPN) ei voitu määrittää QUIC-ohjauspistokkeessa {}: {}!"
+
+msgid "Unable to enable listening on QUIC control socket {}: {}!"
+msgstr "Kuuntelua ei voitu ottaa käyttöön QUIC-ohjauspistokkeessa {}: {}!"
+
+msgid "Unable to create and bind QUIC control socket on port {}: {}!"
+msgstr "QUIC-ohjauspistoketta ei voitu luoda ja sitoa porttiin {}: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC control socket on port {}!"
+msgstr "QUIC ei ole käytettävissä ({}); poistetaan käytöstä QUIC-ohjauspistoke portissa {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC control socket on port {}!"
+msgstr "QUIC vaatii valitsimet --tls-cert ja --tls-key; poistetaan käytöstä QUIC-ohjauspistoke portissa {}!"
+
+msgid "No control channel socket is available!"
+msgstr "Yhtään ohjauskanavan pistoketta ei ole käytettävissä!"
+
+msgid "Unable to create and bind TCP socket on port {}: {}!"
+msgstr "TCP-pistoketta ei voitu luoda ja sitoa porttiin {}: {}!"
+
+msgid "Unable to configure buffer sizes on TCP socket {}: {}!"
+msgstr "Puskurikokoja ei voitu määrittää TCP-pistokkeessa {}: {}!"
+
+msgid "Unable to create and bind TCP6 socket on port {}: {}!"
+msgstr "TCP6-pistoketta ei voitu luoda ja sitoa porttiin {}: {}!"
+
+msgid "Unable to configure buffer sizes on TCP6 socket {}: {}!"
+msgstr "Puskurikokoja ei voitu määrittää TCP6-pistokkeessa {}: {}!"
+
+msgid "MPTCP is unavailable ({}); disabling MPTCP socket on port {}!"
+msgstr "MPTCP ei ole käytettävissä ({}); poistetaan käytöstä MPTCP-pistoke portissa {}!"
+
+msgid "Unable to configure buffer sizes on MPTCP socket {}: {}!"
+msgstr "Puskurikokoja ei voitu määrittää MPTCP-pistokkeessa {}: {}!"
+
+msgid "Unable to create and bind UDP socket on port {}: {}!"
+msgstr "UDP-pistoketta ei voitu luoda ja sitoa porttiin {}: {}!"
+
+msgid "Unable to create and bind UDP6 socket on port {}: {}!"
+msgstr "UDP6-pistoketta ei voitu luoda ja sitoa porttiin {}: {}!"
+
+msgid "DCCP is unavailable ({}); disabling DCCP socket on port {}!"
+msgstr "DCCP ei ole käytettävissä ({}); poistetaan käytöstä DCCP-pistoke portissa {}!"
+
+msgid "Unable to configure buffer sizes on DCCP socket {}: {}!"
+msgstr "Puskurikokoja ei voitu määrittää DCCP-pistokkeessa {}: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC socket on port {}!"
+msgstr "QUIC ei ole käytettävissä ({}); poistetaan käytöstä QUIC-pistoke portissa {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC socket {}: {}!"
+msgstr "Arvoa QUIC ALPN (valitsin QUIC_SOCKOPT_ALPN) ei voitu määrittää QUIC-pistokkeessa {}: {}!"
+
+msgid "Unable to configure buffer sizes on QUIC socket {}: {}!"
+msgstr "Puskurikokoja ei voitu määrittää QUIC-pistokkeessa {}: {}!"
+
+msgid "Unable to enable listening on QUIC socket {}: {}!"
+msgstr "Kuuntelua ei voitu ottaa käyttöön QUIC-pistokkeessa {}: {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC socket on port {}!"
+msgstr "QUIC vaatii valitsimet --tls-cert ja --tls-key; poistetaan käytöstä QUIC-pistoke portissa {}!"
+
+msgid "Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "INIT-parametreja (valitsin SCTP_INITMSG) ei voitu määrittää SCTP-pistokkeessa {}: {}!"
+
+msgid "Unable to configure buffer sizes on SCTP socket {}: {}!"
+msgstr "Puskurikokoja ei voitu määrittää SCTP-pistokkeessa {}: {}!"
+
+msgid "Unable to enable listening on SCTP socket {}: {}!"
+msgstr "Kuuntelua ei voitu ottaa käyttöön SCTP-pistokkeessa {}: {}!"
+
+msgid "Unable to create and bind SCTP socket on port {}: {}!"
+msgstr "SCTP-pistoketta ei voitu luoda ja sitoa porttiin {}: {}!"
+
+msgid ", and {} on port {}"
+msgstr ", sekä {} portissa {}"
+
+msgid "Passive Mode: Waiting for incoming connections:"
+msgstr "Passiivinen tila: Odotetaan saapuvia yhteyksiä:"
+
+msgid "Control Channel"
+msgstr "Ohjauskanava"
+
+msgid "{} on port {}"
+msgstr "{} portissa {}"
+
+msgid "Data Channel"
+msgstr "Datakanava"
+
+msgid "{} on port {}{}"
+msgstr "{} portissa {}{}"
+
+msgid "ERROR: Invalid remote address {}!"
+msgstr "VIRHE: Virheellinen etäosoite {}!"
+
+msgid "Active Mode:"
+msgstr "Aktiivinen tila:"
+
+msgid "Measurement ID"
+msgstr "Mittaus-ID"
+
+msgid "${:x}"
+msgstr "${:x}"
+
+msgid "Remote Address"
+msgstr "Etäosoite"
+
+msgid " - connecting via {} ..."
+msgstr " - yhdistetään protokollalla {} ..."
+
+msgid "Control Address"
+msgstr "Ohjausosoite"
+
+msgid "Unable to create and bind {} control socket: {}!"
+msgstr "Ei voitu luoda ja sitoa {}-ohjauspistoketta: {}!"
+
+msgid "Unable to establish {} control association: {}!"
+msgstr "Ei voitu muodostaa {}-ohjausassosiaatiota: {}!"
+
+msgid "NOTE: Try -y|--control-over-tcp for control over TCP in case of NAT traversal or restrictive firewalls!"
+msgstr "HUOMAUTUS: Kokeile valitsinta -y|--control-over-tcp ohjaukseen TCP:n yli NAT-läpäisyn tai rajoittavien palomuurien tapauksessa!"
+
+msgid "Unable to complete QUIC handshake on control connection!"
+msgstr "QUIC-kättelyä ei voitu suorittaa loppuun ohjausyhteydessä!"
+
+msgid "ERROR: Unable to add flow to remote node!"
+msgstr "VIRHE: Virtaa ei voitu lisätä etäsolmuun!"
+
+msgid "ERROR: Unable to start measurement!"
+msgstr "VIRHE: Mittausta ei voitu käynnistää!"
+
+msgid "*** Aborted ***"
+msgstr "*** Keskeytetty ***"
+
+msgid "Shutdown"
+msgstr "Sammutus"
+
+msgid "ERROR: Unable to stop measurement and download the results!"
+msgstr "VIRHE: Mittausta ei voitu pysäyttää eikä tuloksia ladata!"
+
+msgid "ERROR: No flows specified!"
+msgstr "VIRHE: Virtoja ei ole määritetty!"
+
+msgid "Network Performance Meter {} in {}"
+msgstr "Network Performance Meter {} ({})"
+
+msgid "Passive Mode"
+msgstr "Passiivinen tila"
+
+msgid "Active Mode"
+msgstr "Aktiivinen tila"
+
+msgid "ERROR: QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "VIRHE: QUIC-yhteys suljettiin: virhekoodi={}, kehys={}, syy=\"{}\"!"
+
+msgid "QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "QUIC-yhteys suljettiin: virhekoodi={}, kehys={}, syy=\"{}\"!"
+
+msgid "Server certificate and private key are required for QUIC!"
+msgstr "QUIC vaatii palvelinvarmenteen ja yksityisen avaimen!"
+
+msgid "TLS setup failed: {}!"
+msgstr "TLS-alustus epäonnistui: {}!"
+
+msgid "Loading CA certificate from {} failed!"
+msgstr "CA-varmenteen lataaminen tiedostosta {} epäonnistui!"
+
+msgid "Loading server certificate from {} and key from {} failed: {}!"
+msgstr "Palvelinvarmenteen lataaminen tiedostosta {} ja avaimen lataaminen tiedostosta {} epäonnistui: {}!"
+
+msgid "ERROR: TLS setup failed: {}!"
+msgstr "VIRHE: TLS-alustus epäonnistui: {}!"
+
+msgid "ERROR: Loading CA certificate from {} failed!"
+msgstr "VIRHE: CA-varmenteen lataaminen tiedostosta {} epäonnistui!"
+
+msgid "ERROR: Loading system CA certificates failed: {}!"
+msgstr "VIRHE: Järjestelmän CA-varmenteiden lataaminen epäonnistui: {}!"
+
+msgid "ERROR: Loading client certificate from {} and key from {} failed: {}!"
+msgstr "VIRHE: Asiakasvarmenteen lataaminen tiedostosta {} ja avaimen lataaminen tiedostosta {} epäonnistui: {}!"
+
+msgid "Unable to start new thread: {}!"
+msgstr "Uutta säiettä ei voitu käynnistää: {}!"
+
+msgid "Thread is already running!"
+msgstr "Säie on jo käynnissä!"
+
+msgid "(unspecified)"
+msgstr "(määrittämätön)"
+
+msgid "(invalid!)"
+msgstr "(virheellinen!)"
+
+msgid "(unknown)"
+msgstr "(tuntematon)"
+
+msgid "WARNING: Currently, MPTCP does not support TCP_MULTIPATH_ADD. Binding to ANY address instead ..."
+msgstr "VAROITUS: Tällä hetkellä MPTCP ei tue valitsinta TCP_MULTIPATH_ADD. Sidotaan sen sijaan mihin tahansa osoitteeseen (ANY) ..."
+
+msgid "*** Break ***    Signal #{}"
+msgstr "*** Keskeytys ***    Signaali #{}"
+
+msgid "Per-packet UDP Traffic Class via sendmsg() is unsupported on this OS ({}); falling back to plain send!"
+msgstr "Pakettikohtaista UDP-liikenneluokkaa sendmsg()-kutsun kautta ei tueta tässä käyttöjärjestelmässä ({}); palataan tavalliseen lähetykseen!"
+
+msgid "SCTP option SCTP_PR_SCTP_RTX is not supported on this platform; sending reliably!"
+msgstr "SCTP-valitsinta SCTP_PR_SCTP_RTX ei tueta tällä alustalla; lähetetään luotettavassa tilassa!"
+
+msgid "Flow #{} on {} socket {} to {} has been aborted: {}!"
+msgstr "Virta #{} {}-pistokkeessa {} osoitteeseen {} on keskeytetty: {}!"
+
+msgid "End of input for flow #{} on {} socket {} from {}!"
+msgstr "Syötteen loppu virralle #{} {}-pistokkeessa {} osoitteesta {}!"
+
+msgid "End of input for unidentified flow on {} socket {} from {}!"
+msgstr "Syötteen loppu tunnistamattomalle virralle {}-pistokkeessa {} osoitteesta {}!"
+
+msgid "Failed handling NETPERFMETER_IDENTIFY_FLOW on {} socket {} from {}!"
+msgstr "Viestin NETPERFMETER_IDENTIFY_FLOW käsittely epäonnistui {}-pistokkeessa {} osoitteesta {}!"
+
+msgid "Received NETPERFMETER_DATA for unknown flow on {} socket {} from {}!"
+msgstr "Vastaanotettiin NETPERFMETER_DATA tuntemattomalle virralle {}-pistokkeessa {} osoitteesta {}!"
+
+msgid "Received garbage on {} socket {} from {}!"
+msgstr "Vastaanotettiin kelvotonta dataa {}-pistokkeessa {} osoitteesta {}!"

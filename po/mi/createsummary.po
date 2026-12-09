@@ -1,0 +1,159 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2026 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 19:13+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Maori\n"
+"Language: mi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Skipping entry {}"
+msgstr "E tīpoka ana i te tāurunga {}"
+
+msgid "ERROR: File \"{}\", line {} - Object name expected for \"scalar\"!"
+msgstr "HAPA: Kōnae \"{}\", rārangi {} - E tūmanakohia ana he ingoa ahanoa mō \"scalar\"!"
+
+msgid "ERROR: File \"{}\", line {} - Statistics name expected for \"scalar\"!"
+msgstr "HAPA: Kōnae \"{}\", rārangi {} - E tūmanakohia ana he ingoa tatauranga mō \"scalar\"!"
+
+msgid "ERROR: File \"{}\", line {} - Value expected!"
+msgstr "HAPA: Kōnae \"{}\", rārangi {} - E tūmanakohia ana he uara!"
+
+msgid "ERROR: File \"{}\", line {} - \"field\" without \"statistic\"!"
+msgstr "HAPA: Kōnae \"{}\", rārangi {} - He \"field\" kāore ōna \"statistic\"!"
+
+msgid "ERROR: File \"{}\", line {} - Statistics name expected for \"statistic\"!"
+msgstr "HAPA: Kōnae \"{}\", rārangi {} - E tūmanakohia ana he ingoa tatauranga mō \"statistic\"!"
+
+msgid "ERROR: File \"{}\", line {} - Object name expected for \"statistic\"!"
+msgstr "HAPA: Kōnae \"{}\", rārangi {} - E tūmanakohia ana he ingoa ahanoa mō \"statistic\"!"
+
+msgid "NOTE: {}:{} - Ignoring line \"{}\""
+msgstr "TUHIPOKA: {}:{} - E waiho ana i te rārangi \"{}\""
+
+msgid "{} lines"
+msgstr "{} ngā rārangi"
+
+msgid "Statistics \"{}\" ..."
+msgstr "Tatauranga \"{}\" ..."
+
+msgid "Wrote {} lines into {} files"
+msgstr "Kua tuhia kia {} ngā rārangi ki roto i ngā kōnae e {}"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Usage:"
+msgstr "Whakamahinga:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "Mō ētahi atu pārongo, tirohia te whārangi ā-ringa (man) mō {0}, pānuitia ngā tuhinga i {1}, tirohia te waehere pūtake i {2}, ui atu rānei ki tō LLM tino pai."
+
+msgid "ERROR: Invalid output format \"{}\"!"
+msgstr "HAPA: Hōputu tāputa muhu \"{}\"!"
+
+msgid "Allowed formats: plain, bz2, gzip, xz, lzma, zstd"
+msgstr "Ngā hōputu e whakaaetia ana: plain, bz2, gzip, xz, lzma, zstd"
+
+msgid "ERROR: Compression level {} is invalid for format {}!"
+msgstr "HAPA: He muhu te taumata kōpeketanga {} mō te hōputu {}!"
+
+msgid "Compression level for Plain format must be 0."
+msgstr "Me 0 te taumata kōpeketanga mō te hōputu Plain."
+
+msgid "Allowed range: {} to {}"
+msgstr "Awhe e whakaaetia ana: {} ki te {}"
+
+msgid "ERROR: Invalid quotation in variable names string!"
+msgstr "HAPA: He muhu ngā tohu kīanga i roto i te aho ingoa taurangi!"
+
+msgid "ERROR: Invalid option {}!"
+msgstr "HAPA: Kōwhiringa muhu {}!"
+
+msgid "Interactive Mode"
+msgstr "Aratau Pāhekoheko"
+
+msgid "on"
+msgstr "kā"
+
+msgid "off"
+msgstr "weto"
+
+msgid "Output Format"
+msgstr "Hōputu Tāputa"
+
+msgid "Compression Level"
+msgstr "Taumata Kōpeketanga"
+
+msgid "Separator"
+msgstr "Kaiwehe"
+
+msgid "Line Numbers"
+msgstr "Ngā Tau Rārangi"
+
+msgid "Scalar Splitting"
+msgstr "Wehenga Tauine"
+
+msgid "Processing input ..."
+msgstr "E tukatuka ana i te tāuru ..."
+
+msgid "ERROR: Invalid quotation in variable values string!"
+msgstr "HAPA: He muhu ngā tohu kīanga i roto i te aho uara taurangi!"
+
+msgid "ERROR: No values given (parameter --values=...)!"
+msgstr "HAPA: Kāore he uara i hoatu (tawhā --values=...)!"
+
+msgid " => see logfile {}"
+msgstr " => tirohia te kōnae rangitaki {}"
+
+msgid "Removing status file; restart simulation to re-create this run!"
+msgstr "E tango ana i te kōnae tūnga; tīmatahia anō te whakatauira hei waihanga anō i tēnei rerenga!"
+
+msgid "ERROR: Invalid command \"{}\"!"
+msgstr "HAPA: Whakahau muhu \"{}\"!"
+
+msgid "Examples:"
+msgstr "Ngā Tauira:"
+
+msgid "ERROR: Not all scalar files have been read -> aborting!"
+msgstr "HAPA: Kāore i pānuitia ngā kōnae tauine katoa -> e whakakore ana!"
+
+msgid "WARNING: Not all scalar files have been read -> continuing!"
+msgstr "WHAKATŪPATO: Kāore i pānuitia ngā kōnae tauine katoa -> e haere tonu ana!"
+
+msgid "Writing scalar files ..."
+msgstr "E tuhi ana i ngā kōnae tauine ..."

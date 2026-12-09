@@ -1,0 +1,159 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2026 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 19:56+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Greek\n"
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Skipping entry {}"
+msgstr "Παράλειψη εγγραφής {}"
+
+msgid "ERROR: File \"{}\", line {} - Object name expected for \"scalar\"!"
+msgstr "ΣΦΑΛΜΑ: Αρχείο \"{}\", γραμμή {} - αναμενόταν όνομα αντικειμένου για το \"scalar\"!"
+
+msgid "ERROR: File \"{}\", line {} - Statistics name expected for \"scalar\"!"
+msgstr "ΣΦΑΛΜΑ: Αρχείο \"{}\", γραμμή {} - αναμενόταν όνομα στατιστικής για το \"scalar\"!"
+
+msgid "ERROR: File \"{}\", line {} - Value expected!"
+msgstr "ΣΦΑΛΜΑ: Αρχείο \"{}\", γραμμή {} - αναμενόταν τιμή!"
+
+msgid "ERROR: File \"{}\", line {} - \"field\" without \"statistic\"!"
+msgstr "ΣΦΑΛΜΑ: Αρχείο \"{}\", γραμμή {} - βρέθηκε \"field\" χωρίς \"statistic\"!"
+
+msgid "ERROR: File \"{}\", line {} - Statistics name expected for \"statistic\"!"
+msgstr "ΣΦΑΛΜΑ: Αρχείο \"{}\", γραμμή {} - αναμενόταν όνομα στατιστικής για το \"statistic\"!"
+
+msgid "ERROR: File \"{}\", line {} - Object name expected for \"statistic\"!"
+msgstr "ΣΦΑΛΜΑ: Αρχείο \"{}\", γραμμή {} - αναμενόταν όνομα αντικειμένου για το \"statistic\"!"
+
+msgid "NOTE: {}:{} - Ignoring line \"{}\""
+msgstr "ΣΗΜΕΙΩΣΗ: {}:{} - αγνοείται η γραμμή \"{}\""
+
+msgid "{} lines"
+msgstr "{} γραμμές"
+
+msgid "Statistics \"{}\" ..."
+msgstr "Στατιστική \"{}\" ..."
+
+msgid "Wrote {} lines into {} files"
+msgstr "Εγγράφηκαν {} γραμμές σε {} αρχεία"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Usage:"
+msgstr "Χρήση:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "Για περισσότερες πληροφορίες, ανατρέξτε στη σελίδα εγχειριδίου (man) για το {0}, διαβάστε την τεκμηρίωση στο {1}, εξετάστε τον πηγαίο κώδικα στο {2} ή συμβουλευτείτε το αγαπημένο σας LLM."
+
+msgid "ERROR: Invalid output format \"{}\"!"
+msgstr "ΣΦΑΛΜΑ: Μη έγκυρη μορφή εξόδου \"{}\"!"
+
+msgid "Allowed formats: plain, bz2, gzip, xz, lzma, zstd"
+msgstr "Επιτρεπόμενες μορφές: plain, bz2, gzip, xz, lzma, zstd"
+
+msgid "ERROR: Compression level {} is invalid for format {}!"
+msgstr "ΣΦΑΛΜΑ: Το επίπεδο συμπίεσης {} δεν είναι έγκυρο για τη μορφή {}!"
+
+msgid "Compression level for Plain format must be 0."
+msgstr "Το επίπεδο συμπίεσης για τη μορφή Plain πρέπει να είναι 0."
+
+msgid "Allowed range: {} to {}"
+msgstr "Επιτρεπόμενο εύρος: {} έως {}"
+
+msgid "ERROR: Invalid quotation in variable names string!"
+msgstr "ΣΦΑΛΜΑ: Μη έγκυρα εισαγωγικά στη συμβολοσειρά ονομάτων μεταβλητών!"
+
+msgid "ERROR: Invalid option {}!"
+msgstr "ΣΦΑΛΜΑ: Μη έγκυρη επιλογή {}!"
+
+msgid "Interactive Mode"
+msgstr "Διαδραστική λειτουργία"
+
+msgid "on"
+msgstr "ενεργό"
+
+msgid "off"
+msgstr "ανενεργό"
+
+msgid "Output Format"
+msgstr "Μορφή εξόδου"
+
+msgid "Compression Level"
+msgstr "Επίπεδο συμπίεσης"
+
+msgid "Separator"
+msgstr "Διαχωριστικό"
+
+msgid "Line Numbers"
+msgstr "Αριθμοί γραμμών"
+
+msgid "Scalar Splitting"
+msgstr "Διαχωρισμός βαθμωτών"
+
+msgid "Processing input ..."
+msgstr "Επεξεργασία εισόδου ..."
+
+msgid "ERROR: Invalid quotation in variable values string!"
+msgstr "ΣΦΑΛΜΑ: Μη έγκυρα εισαγωγικά στη συμβολοσειρά τιμών μεταβλητών!"
+
+msgid "ERROR: No values given (parameter --values=...)!"
+msgstr "ΣΦΑΛΜΑ: Δεν δόθηκαν τιμές (παράμετρος --values=...)!"
+
+msgid " => see logfile {}"
+msgstr " => δείτε το αρχείο καταγραφής {}"
+
+msgid "Removing status file; restart simulation to re-create this run!"
+msgstr "Αφαίρεση αρχείου κατάστασης· επανεκκινήστε την προσομοίωση για να αναδημιουργήσετε αυτήν την εκτέλεση!"
+
+msgid "ERROR: Invalid command \"{}\"!"
+msgstr "ΣΦΑΛΜΑ: Μη έγκυρη εντολή \"{}\"!"
+
+msgid "Examples:"
+msgstr "Παραδείγματα:"
+
+msgid "ERROR: Not all scalar files have been read -> aborting!"
+msgstr "ΣΦΑΛΜΑ: Δεν διαβάστηκαν όλα τα βαθμωτά αρχεία -> ματαίωση!"
+
+msgid "WARNING: Not all scalar files have been read -> continuing!"
+msgstr "ΠΡΟΕΙΔΟΠΟΙΗΣΗ: Δεν διαβάστηκαν όλα τα βαθμωτά αρχεία -> συνέχεια!"
+
+msgid "Writing scalar files ..."
+msgstr "Εγγραφή βαθμωτών αρχείων ..."
