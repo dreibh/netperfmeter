@@ -843,7 +843,7 @@ IF (WITH_I18N)
             " * NetBSD:        sudo pkgin -y install gettext\n"
             " * OpenBSD:       sudo pkg_add gettext-runtime gettext-tools\n"
             " * Solaris:       sudo pkg install gnu-gettext\n"
-            " * Apple:         brew install gettext"
+            " * Apple:         brew install gettext\n"
             " * Windows:       vcpkg install gettext[core,tools]:x64-windows\n")
    ENDIF()
 

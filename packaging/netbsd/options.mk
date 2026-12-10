@@ -49,7 +49,7 @@ PKG_FAIL_REASON+=	"Option 'plot-programs' requires 'combinesummaries', 'pdfembed
 # ====== Native Language Support (i18n) =====================================
 .if !empty(PKG_OPTIONS:Mnls)
 PLIST.nls=		yes
-TOOL_DEPENDS+=		gettext-tools>=0.19:../../devel/gettext-tools
+DEPENDS+=		gettext-tools>=0.19:../../devel/gettext-tools
 CMAKE_CONFIGURE_ARGS+=	-DWITH_I18N:BOOL=ON
 CMAKE_CONFIGURE_ARGS+=	-DXGETTEXT:FILEPATH=${PREFIX}/bin/xgettext
 CMAKE_CONFIGURE_ARGS+=	-DMSGMERGE:FILEPATH=${PREFIX}/bin/msgmerge
@@ -171,6 +171,13 @@ REPLACE_PERL+=		src/setpdfmetadata
 CMAKE_CONFIGURE_ARGS+=	-DWITH_SETPDFMETADATA:BOOL=OFF
 .endif
 
+# ====== Rscript interpreter replacement ====================================
+.if !empty(PKG_OPTIONS:Mplot-programs) || !empty(PKG_OPTIONS:Mexample-scripts)
+REPLACE_INTERPRETER+=	Rscript
+REPLACE.Rscript.old=	.*Rscript
+REPLACE.Rscript.new=	${PREFIX}/bin/Rscript
+.endif
+
 # ====== plot-programs ======================================================
 .if !empty(PKG_OPTIONS:Mplot-programs)
 PLIST.plot_programs=	yes
@@ -181,10 +188,7 @@ DEPENDS+=		R-ggplot2-[0-9]*:../../graphics/R-ggplot2
 DEPENDS+=		getopt-[0-9]*:../../misc/getopt
 USE_TOOLS+=		bash:run
 REPLACE_BASH+=		src/plot-netperfmeter-results
-REPLACE_INTERPRETER+=	Rscript
-REPLACE.Rscript.old=	.*Rscript
-REPLACE.Rscript.new=	${PREFIX}/bin/Rscript
-REPLACE_FILES.Rscript=	src/plot-netperfmeter-results.R
+REPLACE_FILES.Rscript+=	src/plot-netperfmeter-results.R
 .else
 CMAKE_CONFIGURE_ARGS+=	-DWITH_PLOT_PROGRAMS:BOOL=OFF
 .endif
@@ -193,10 +197,10 @@ CMAKE_CONFIGURE_ARGS+=	-DWITH_PLOT_PROGRAMS:BOOL=OFF
 .if !empty(PKG_OPTIONS:Mexample-scripts)
 PLIST.example_scripts=	yes
 CMAKE_CONFIGURE_ARGS+=	-DWITH_EXAMPLE_SCRIPTS:BOOL=ON
-DEPENDS+=		getopt-[0-9]*:../../misc/getopt
-USE_TOOLS+=		bash:run
-REPLACE_BASH+=		src/examples/plot-experiment
-REPLACE_BASH+=		src/examples/run-experiment1
+DEPENDS+=		R-data.table-[0-9]*:../../textproc/R-data.table
+DEPENDS+=		R-dplyr-[0-9]*:../../math/R-dplyr
+DEPENDS+=		R-ggplot2-[0-9]*:../../graphics/R-ggplot2
+REPLACE_FILES.Rscript+=	src/examples/plot-experiment
 .else
 CMAKE_CONFIGURE_ARGS+=	-DWITH_EXAMPLE_SCRIPTS:BOOL=OFF
 .endif

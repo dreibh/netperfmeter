@@ -6,19 +6,38 @@ pkgdesc="Network performance meter for UDP, TCP, MPTCP, SCTP, DCCP and QUIC prot
 url="https://www.nntb.no/~dreibh/netperfmeter/"
 arch="all"
 license="GPL-3.0-or-later"
-depends=""
+depends="bash util-linux-misc"
 makedepends="
 	bzip2-dev
 	cmake
+	g++
+	gcc
+	gettext
+	gettext-dev
 	ghostscript
-	imagemagick
+	graphicsmagick
+	linux-headers
 	lksctp-tools-dev
 	mupdf-tools
 	ninja
+	xz-dev
+	zlib-dev
+	zstd-dev
+"
+checkdepends="
+	bash
+	perl
+	perl-locale-gettext
+	perl-pdf-api2
+	qpdf
+	util-linux-misc
 "
 subpackages="
+	libfileio:_libfileio
+	$pkgname-dev
 	$pkgname-bash-completion
 	$pkgname-doc
+	$pkgname-lang
 	$pkgname-common:common:noarch
 	$pkgname-examples:examples:noarch
 	$pkgname-systemd:_systemd:noarch
@@ -30,30 +49,49 @@ source="https://www.nntb.no/~dreibh/netperfmeter/download/$pkgname-$pkgver.tar.x
 builddir="$srcdir/$pkgname-$pkgver"
 
 build() {
-	cmake -B build -G Ninja               \
-		-DCMAKE_INSTALL_PREFIX:PATH=/usr     \
+	cmake -B build -G Ninja \
+		-DCMAKE_INSTALL_PREFIX:PATH=/usr \
 		-DCMAKE_INSTALL_SYSCONFDIR:PATH=/etc \
-		-DCMAKE_BUILD_TYPE=None              \
-		-DWITH_ICONS=ON                      \
-		-DWITH_PLOT_PROGRAMS=ON              \
-		-DWITH_EXAMPLE_SCRIPTS=ON            \
+		-DCMAKE_BUILD_TYPE=None \
+		-DWITH_I18N=ON \
+		-DWITH_ICONS=ON \
+		-DWITH_PLOT_PROGRAMS=ON \
+		-DWITH_EXAMPLE_SCRIPTS=ON \
 		-DWITH_EXAMPLE_RESULTS=ON
 	cmake --build build
+}
+
+check() {
+	ctest --test-dir build --output-on-failure
 }
 
 package() {
 	DESTDIR="$pkgdir" cmake --install build
 
-	# Apply shebang fix for scripts matching Alpine's environment paths
+	# Apply shebang fix for scripts matching Alpine's environment paths (skip ELF binaries)
 	for directory in usr/bin usr/share/netperfmeter ; do
 		if [ -d "$pkgdir/$directory" ]; then
-			find "$pkgdir/$directory" -type f -exec sed -i \
-				-e 's|^#!/usr/bin/env bash|#!/bin/bash|' \
-				-e 's|^#!/usr/bin/env python3|#!/bin/python3|' \
-				-e 's|^#!/usr/bin/env Rscript|#!/usr/bin/Rscript|' \
-				{} +
+			find "$pkgdir/$directory" -type f -exec sh -c '
+				for f in "$@" ; do
+					if [ "$(head -c 2 "$f" 2>/dev/null | tr -d "\0")" = "#!" ] ; then
+						sed -i \
+							-e "s|^#!/usr/bin/env bash|#!/bin/bash|" \
+							-e "s|^#!/usr/bin/env perl|#!/usr/bin/perl|" \
+							-e "s|^#!/usr/bin/env python3|#!/usr/bin/python3|" \
+							-e "s|^#!/usr/bin/env Rscript|#!/usr/bin/Rscript|" \
+							"$f"
+					fi
+				done
+			' _ {} +
 		fi
 	done
+}
+
+_libfileio() {
+	pkgdesc="File I/O helper library for NetPerfMeter"
+
+	mkdir -p "$subpkgdir"/usr/lib
+	mv "$pkgdir"/usr/lib/libfileio.so.* "$subpkgdir"/usr/lib/
 }
 
 common() {
@@ -85,7 +123,6 @@ _systemd() {
 	pkgdesc="Network Performance Meter (systemd service configuration)"
 	depends="$pkgname=$pkgver-r$pkgrel"
 
-	# Moves the entire systemd directory, cleaning out both service files safely
 	mkdir -p "$subpkgdir/usr/lib"
 	mv "$pkgdir/usr/lib/systemd" "$subpkgdir/usr/lib/"
 
@@ -95,7 +132,7 @@ _systemd() {
 
 pdfproctools() {
 	pkgdesc="PDF Processing Tools"
-	depends="ghostscript perl perl-pdf-api2 qpdf"
+	depends="bash gettext ghostscript perl perl-locale-gettext perl-pdf-api2 qpdf util-linux-misc"
 
 	mkdir -p "$subpkgdir"/usr/bin
 	mv "$pkgdir/usr/bin/pdfembedfonts" "$subpkgdir/usr/bin/"
@@ -104,7 +141,7 @@ pdfproctools() {
 
 plotting() {
 	pkgdesc="Network Performance Meter (plotting program)"
-	depends="$pkgname=$pkgver-r$pkgrel $pkgname-pdfproctools=$pkgver-r$pkgrel r-core r-data.table r-dplyr r-ggplot2"
+	depends="$pkgname=$pkgver-r$pkgrel $pkgname-pdfproctools=$pkgver-r$pkgrel bash gettext r-core r-data.table r-dplyr r-ggplot2 util-linux-misc"
 
 	mkdir -p "$subpkgdir/usr/bin"
 	mv "$pkgdir/usr/bin/plot-netperfmeter-results" "$subpkgdir/usr/bin/"
@@ -118,6 +155,8 @@ _all() {
 	pkgdesc="NetPerfMeter metapackage for all sub-packages"
 	depends="
 		$pkgname=$pkgver-r$pkgrel
+		libfileio=$pkgver-r$pkgrel
+		$pkgname-dev=$pkgver-r$pkgrel
 		$pkgname-common=$pkgver-r$pkgrel
 		$pkgname-examples=$pkgver-r$pkgrel
 		$pkgname-plotting=$pkgver-r$pkgrel
@@ -125,6 +164,7 @@ _all() {
 		$pkgname-systemd=$pkgver-r$pkgrel
 		$pkgname-bash-completion=$pkgver-r$pkgrel
 		$pkgname-doc=$pkgver-r$pkgrel
+		$pkgname-lang=$pkgver-r$pkgrel
 	"
 	mkdir -p "$subpkgdir"
 }

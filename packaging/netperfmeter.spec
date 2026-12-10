@@ -20,6 +20,7 @@ BuildRequires: lksctp-tools-devel
 BuildRequires: pdf2svg
 BuildRequires: (perl-interpreter or perl)
 BuildRequires: perl(IO::Socket::IP)
+BuildRequires: perl(Locale::gettext)
 BuildRequires: perl(strict)
 BuildRequires: perl(subs)
 BuildRequires: perl(warnings)
@@ -90,22 +91,39 @@ This package contains the measurement program.
 
 %install
 %cmake_install
-%find_lang %{name} --all-name
+%find_lang combinesummaries
+%find_lang createsummary
+%find_lang extractvectors
+%find_lang getabstime
+%find_lang getrelativepath
+%find_lang netperfmeter
+%find_lang pdfembedfonts
+%find_lang plot-netperfmeter-results
+%find_lang runtimeestimator
+%find_lang setpdfmetadata
 
-# ====== Apply shebang fix for scripts ======================================
+# ====== Apply shebang fix for scripts (skip ELF binaries) ==================
 for directory in %{_bindir} %{_datadir}/netperfmeter ; do
-   find "%{buildroot}/$directory" -type f -exec sed -i \
-      -e 's|^#!/usr/bin/env bash|#!/usr/bin/bash|' \
-      -e 's|^#!/usr/bin/env python3|#!/usr/bin/python3|' \
-      -e 's|^#!/usr/bin/env Rscript|#!/usr/bin/Rscript|' \
-      {} +
+   [ -d "%{buildroot}${directory}" ] || continue
+   find "%{buildroot}${directory}" -type f -exec sh -c '
+      for f in "$@" ; do
+         if [ "$(head -c 2 "$f" 2>/dev/null | tr -d "\0")" = "#!" ] ; then
+            sed -i \
+               -e "s|^#!/usr/bin/env bash|#!/usr/bin/bash|" \
+               -e "s|^#!/usr/bin/env perl|#!/usr/bin/perl|" \
+               -e "s|^#!/usr/bin/env python3|#!/usr/bin/python3|" \
+               -e "s|^#!/usr/bin/env Rscript|#!/usr/bin/Rscript|" \
+               "$f"
+         fi
+      done
+   ' _ {} +
 done
 # ===========================================================================
 
 %check
 %ctest
 
-%files -f %{name}.lang
+%files -f combinesummaries.lang -f createsummary.lang -f extractvectors.lang -f getabstime.lang -f getrelativepath.lang -f netperfmeter.lang -f runtimeestimator.lang
 %{_bindir}/combinesummaries
 %{_bindir}/createsummary
 %{_bindir}/extractvectors
@@ -267,8 +285,11 @@ This package sets up a service running a NetPerfMeter server instance.
 Summary: PDF Processing Tools
 Group: Applications/Internet
 BuildArch: noarch
+Requires: bash
+Requires: gettext-runtime
 Requires: ghostscript
 Requires: (perl-interpreter or perl)
+Requires: perl(Locale::gettext)
 Requires: perl(strict)
 Requires: perl(subs)
 Requires: perl(warnings)
@@ -285,7 +306,7 @@ PDFEmbedFonts embeds all referenced fonts into a PDF file. Optionally, it
 can also linearize the PDF file for online publication
 ("fast web view", "optimized").
 
-%files pdfproctools
+%files pdfproctools -f pdfembedfonts.lang -f setpdfmetadata.lang
 %{_bindir}/pdfembedfonts
 %{_bindir}/setpdfmetadata
 %{_datadir}/bash-completion/completions/pdfembedfonts
@@ -300,6 +321,9 @@ Group: Applications/Internet
 BuildArch: noarch
 Requires: %{name} = %{version}-%{release}
 Requires: %{name}-pdfproctools = %{version}-%{release}
+Requires: bash
+Requires: gettext-runtime
+Requires: util-linux
 %if 0%{?suse_version}
 Requires: R-base
 Recommends: R-data.table
@@ -332,7 +356,7 @@ Wireshark network protocol analyser provides out-of-the-box support for
 analysing NetPerfMeter packet traffic.
 This package contains a plotting program for the results.
 
-%files plotting
+%files plotting -f plot-netperfmeter-results.lang
 %{_bindir}/plot-netperfmeter-results
 %{_datadir}/bash-completion/completions/plot-netperfmeter-results
 %{_datadir}/netperfmeter/plot-netperfmeter-results.R

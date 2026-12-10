@@ -15,9 +15,14 @@ TEST_DEPENDS=	bash:shells/bash \
 
 USES=		cmake:testing compiler:c++20-lang pathfix shebangfix tar:xz
 
-SHEBANG_FILES=	src/netperfmeter-module-loader \
+SHEBANG_LANG=	Rscript
+Rscript_OLD_CMD="/usr/bin/env Rscript"
+Rscript_CMD=	${LOCALBASE}/bin/Rscript
+SHEBANG_FILES=	src/examples/plot-experiment \
+		src/netperfmeter-module-loader \
 		src/pdfembedfonts \
 		src/plot-netperfmeter-results \
+		src/plot-netperfmeter-results.R \
 		src/setpdfmetadata
 
 # Work-around for build issue on ARM:
@@ -59,7 +64,9 @@ CREATESUMMARY_CMAKE_BOOL=	WITH_CREATESUMMARY
 
 EXAMPLE_RESULTS_CMAKE_BOOL=	WITH_EXAMPLE_RESULTS
 
-EXAMPLE_SCRIPTS_RUN_DEPENDS=	bash:shells/bash \
+EXAMPLE_SCRIPTS_RUN_DEPENDS=	R-cran-data.table>0:devel/R-cran-data.table \
+				R-cran-dplyr>0:math/R-cran-dplyr \
+				bash:shells/bash \
 				getopt>=0:misc/getopt
 EXAMPLE_SCRIPTS_CMAKE_BOOL=	WITH_EXAMPLE_SCRIPTS
 
