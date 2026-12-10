@@ -31,6 +31,7 @@
 #include "tools.h"
 
 #include <algorithm>
+#include <displaywidth.h>
 #include <string_view>
 
 
@@ -122,14 +123,15 @@ static void addTrafficSection(PropertyFormatter& formatter,
         formatText(gettext("{} frames/s"), frameRate) }
    };
 
-   size_t maxTotalLen = 0;
+   size_t maxTotalWidth = 0;
    for(const auto& row : rows) {
-      maxTotalLen = std::max(maxTotalLen, row.total.size());
+      maxTotalWidth = std::max(maxTotalWidth, computeDisplayWidth(row.total));
    }
    for(const auto& row : rows) {
-      std::string paddedTotal = row.total;
-      if(paddedTotal.size() < maxTotalLen) {
-         paddedTotal.append(maxTotalLen - paddedTotal.size(), ' ');
+      std::string  paddedTotal = row.total;
+      const size_t totalWidth  = computeDisplayWidth(row.total);
+      if(totalWidth < maxTotalWidth) {
+         paddedTotal.append(maxTotalWidth - totalWidth, ' ');
       }
       // TRANSLATORS: Format combining total count and rate (e.g. "1000 B -> 500 B/s"). Placeholders: {} 1: total value with unit, 2: rate value with unit. RTL languages may reverse the arrow.
       formatter.add(level + 1, row.label, formatText(gettext("{} -> {}"), paddedTotal, row.rate));
