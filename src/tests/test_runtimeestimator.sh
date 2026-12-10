@@ -32,7 +32,8 @@
 set -eu
 
 LC_ALL=C.UTF-8
-export LC_ALL
+LANGUAGE=C
+export LC_ALL LANGUAGE
 
 RUNTIMEESTIMATOR="${1:-runtimeestimator}"
 TMP_DIR=$(mktemp -d 2>/dev/null || mktemp -d -t 'npm_runtimeestimator_test')

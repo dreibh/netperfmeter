@@ -32,7 +32,8 @@
 set -eu
 
 LC_ALL=C.UTF-8
-export LC_ALL
+LANGUAGE=C
+export LC_ALL LANGUAGE
 
 NETPERFMETER="${1:-netperfmeter}"
 PORT="${2:-25000}"

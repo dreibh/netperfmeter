@@ -31,6 +31,10 @@
 
 set -eu
 
+LC_ALL=C.UTF-8
+LANGUAGE=C
+export LC_ALL LANGUAGE
+
 SETPDFMETADATA="${1:-setpdfmetadata}"
 TMP_DIR=$(mktemp -d 2>/dev/null || mktemp -d -t 'npm_setpdfmetadata_test')
 

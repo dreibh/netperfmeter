@@ -35,19 +35,29 @@ ADD_TOOL_CLI_TESTS(combinesummaries)
 ADD_TOOL_CLI_TESTS(createsummary)
 ADD_TOOL_CLI_TESTS(extractvectors)
 ADD_TOOL_CLI_TESTS(getabstime)
+ADD_TOOL_CLI_TESTS(getrelativepath)
 ADD_TOOL_CLI_TESTS(runtimeestimator)
 
 # ====== 2. Companion Scripts (.versioned) ==================================
-ADD_SCRIPT_CLI_TESTS(netperfmeter-module-loader)
-ADD_SCRIPT_CLI_TESTS(pdfembedfonts)
-ADD_SCRIPT_CLI_TESTS(plot-netperfmeter-results)
-ADD_SCRIPT_CLI_TESTS(setpdfmetadata)
+IF(WITH_NETPERFMETER)
+   ADD_SCRIPT_CLI_TESTS(netperfmeter-module-loader)
+ENDIF()
+IF(WITH_PDFEMBEDFONTS)
+   ADD_SCRIPT_CLI_TESTS(pdfembedfonts)
+ENDIF()
+IF(WITH_PLOT_PROGRAMS)
+   ADD_SCRIPT_CLI_TESTS(plot-netperfmeter-results)
+ENDIF()
+IF(WITH_SETPDFMETADATA)
+   ADD_SCRIPT_CLI_TESTS(setpdfmetadata)
+ENDIF()
 
 
 #############################################################################
 #### NEGATIVE / ERROR HANDLING TESTS                                     ####
 #############################################################################
 
+IF(TARGET netperfmeter)
 # Invocation without arguments must exit with code 1
 ADD_NETPERFMETER_FAIL_TEST(fail_no_args)
 
@@ -129,6 +139,7 @@ IF (HAVE_QUIC_FOR_TESTS)
    ADD_NETPERFMETER_FAIL_TEST(fail_quic_multistream_hb_mismatch      127.0.0.1:9000 -quic default:hbinterval=5000 default:hbinterval=0)
    ADD_NETPERFMETER_FAIL_TEST(fail_quic_multistream_hbassoc_mismatch 127.0.0.1:9000 -quic default:hbassocmaxrtx=4 default:hbassocmaxrtx=8)
 ENDIF()
+ENDIF()
 
 
 #############################################################################
@@ -142,7 +153,7 @@ IF(TARGET createsummary)
          $<TARGET_FILE:createsummary>
    )
    SET_TESTS_PROPERTIES(util_createsummary_summarize PROPERTIES
-      ENVIRONMENT "LC_ALL=C.UTF-8;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
+      ENVIRONMENT "LC_ALL=C.UTF-8;LANGUAGE=C;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
       FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:;FAIL:"
       LABELS "cli;utility;createsummary"
       TIMEOUT 15
@@ -156,7 +167,7 @@ IF(TARGET combinesummaries)
          $<TARGET_FILE:combinesummaries>
    )
    SET_TESTS_PROPERTIES(util_combinesummaries_combine PROPERTIES
-      ENVIRONMENT "LC_ALL=C.UTF-8;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
+      ENVIRONMENT "LC_ALL=C.UTF-8;LANGUAGE=C;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
       FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:;FAIL:"
       LABELS "cli;utility;combinesummaries"
       TIMEOUT 15
@@ -170,7 +181,7 @@ IF(TARGET extractvectors)
          $<TARGET_FILE:extractvectors>
    )
    SET_TESTS_PROPERTIES(util_extractvectors_extract PROPERTIES
-      ENVIRONMENT "LC_ALL=C.UTF-8;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
+      ENVIRONMENT "LC_ALL=C.UTF-8;LANGUAGE=C;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
       FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:;FAIL:"
       LABELS "cli;utility;extractvectors"
       TIMEOUT 15
@@ -184,7 +195,7 @@ IF(TARGET getabstime)
          $<TARGET_FILE:getabstime>
    )
    SET_TESTS_PROPERTIES(util_getabstime_timestamp PROPERTIES
-      ENVIRONMENT "LC_ALL=C.UTF-8;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
+      ENVIRONMENT "LC_ALL=C.UTF-8;LANGUAGE=C;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
       FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:;FAIL:"
       LABELS "cli;utility;getabstime"
       TIMEOUT 15
@@ -198,14 +209,14 @@ IF(TARGET runtimeestimator)
          $<TARGET_FILE:runtimeestimator>
    )
    SET_TESTS_PROPERTIES(util_runtimeestimator_estimate PROPERTIES
-      ENVIRONMENT "LC_ALL=C.UTF-8;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
+      ENVIRONMENT "LC_ALL=C.UTF-8;LANGUAGE=C;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
       FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:;FAIL:"
       LABELS "cli;utility;runtimeestimator"
       TIMEOUT 15
    )
 ENDIF()
 
-IF(WITH_PLOT_PROGRAMS)
+IF(WITH_PDFEMBEDFONTS)
    SET(PDFEMBEDFONTS_SCRIPT "${CMAKE_CURRENT_BINARY_DIR}/../pdfembedfonts.versioned")
    IF(NOT EXISTS "${PDFEMBEDFONTS_SCRIPT}")
       SET(PDFEMBEDFONTS_SCRIPT "${PROJECT_BINARY_DIR}/src/pdfembedfonts.versioned")
@@ -217,12 +228,14 @@ IF(WITH_PLOT_PROGRAMS)
          "${PDFEMBEDFONTS_SCRIPT}"
    )
    SET_TESTS_PROPERTIES(util_pdfembedfonts_embed PROPERTIES
-      ENVIRONMENT "LC_ALL=C.UTF-8;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
+      ENVIRONMENT "LC_ALL=C.UTF-8;LANGUAGE=C;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
       FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:;FAIL:"
       LABELS "cli;script;utility;pdfembedfonts"
       TIMEOUT 60
    )
+ENDIF()
 
+IF(WITH_SETPDFMETADATA)
    SET(SETPDFMETADATA_SCRIPT "${CMAKE_CURRENT_BINARY_DIR}/../setpdfmetadata.versioned")
    IF(NOT EXISTS "${SETPDFMETADATA_SCRIPT}")
       SET(SETPDFMETADATA_SCRIPT "${PROJECT_BINARY_DIR}/src/setpdfmetadata.versioned")
@@ -234,7 +247,7 @@ IF(WITH_PLOT_PROGRAMS)
          "${SETPDFMETADATA_SCRIPT}"
    )
    SET_TESTS_PROPERTIES(util_setpdfmetadata_update PROPERTIES
-      ENVIRONMENT "LC_ALL=C.UTF-8;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
+      ENVIRONMENT "LC_ALL=C.UTF-8;LANGUAGE=C;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
       FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:;FAIL:"
       LABELS "cli;script;utility;setpdfmetadata"
       TIMEOUT 60
@@ -242,7 +255,7 @@ IF(WITH_PLOT_PROGRAMS)
 ENDIF()
 
 
-IF(TARGET combinesummaries AND TARGET netperfmeter)
+IF(WITH_PLOT_PROGRAMS AND TARGET combinesummaries AND TARGET netperfmeter)
    GET_NEXT_TEST_PORT(PLOT_TEST_PORT)
    SET(PLOT_SCRIPT "${CMAKE_CURRENT_BINARY_DIR}/../plot-netperfmeter-results.versioned")
    IF(NOT EXISTS "${PLOT_SCRIPT}")
@@ -259,7 +272,7 @@ IF(TARGET combinesummaries AND TARGET netperfmeter)
          ${PLOT_TEST_PORT}
    )
    SET_TESTS_PROPERTIES(util_plot_netperfmeter_results PROPERTIES
-      ENVIRONMENT "LC_ALL=C.UTF-8;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
+      ENVIRONMENT "LC_ALL=C.UTF-8;LANGUAGE=C;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
       FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:;FAIL:"
       LABELS "cli;script;utility;plot-netperfmeter-results"
       TIMEOUT 300

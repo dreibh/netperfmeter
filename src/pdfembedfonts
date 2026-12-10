@@ -31,10 +31,16 @@ set -euo pipefail
 
 # gettext options:
 export TEXTDOMAIN="pdfembedfonts"
-[[ "@CMAKE_INSTALL_FULL_DATADIR@" != @* ]] && export TEXTDOMAINDIR="${TEXTDOMAINDIR:-@CMAKE_INSTALL_FULL_DATADIR@/locale}"
-
-# shellcheck disable=SC1091
-. gettext.sh
+if [ -z "${TEXTDOMAINDIR:-}" ] && [[ "@CMAKE_INSTALL_FULL_DATADIR@" != @* ]] ; then
+   export TEXTDOMAINDIR="@CMAKE_INSTALL_FULL_DATADIR@/locale"
+fi
+if command -v gettext.sh >/dev/null 2>&1 ; then
+   # shellcheck disable=SC1091
+   . gettext.sh
+else
+   gettext () { printf "%s" "$1"; }
+   eval_gettext () { eval "printf '%s' \"$1\""; }
+fi
 
 
 # ------ BEGIN-OF-USAGE-BLOCK ------
@@ -116,15 +122,13 @@ case "${UNAME}" in
       GETOPT="$(command -v getopt || true)"
       ;;
 esac
-if "${GETOPT}" -T >/dev/null 2>&1 || [[ $? -ne 4 ]]; then
+if [ -z "${GETOPT}" ] || "${GETOPT}" -T >/dev/null 2>&1 || [[ $? -ne 4 ]]; then
    # TRANSLATORS: Error message when GNU/enhanced getopt is not available on the system.
    gettext >&2 "ERROR: Enhanced/GNU getopt is required!"
    echo >&2
    exit 1
 fi
-options="$(${GETOPT} -o Ohv --long optimise,optimize,help,version -a -- "$@")"
-# shellcheck disable=SC2181
-if [[ $? -ne 0 ]]; then
+if ! options="$("${GETOPT}" -o Ohv --long optimise,optimize,help,version -a -- "$@")"; then
    usage "$0" 1
 fi
 

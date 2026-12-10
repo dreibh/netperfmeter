@@ -31,6 +31,10 @@
 
 set -eu
 
+LC_ALL=C.UTF-8
+LANGUAGE=C
+export LC_ALL LANGUAGE
+
 NETPERFMETER="${1:-netperfmeter}"
 PORT="${2:-25000}"
 ADDRESS="${3:-127.0.0.1}"

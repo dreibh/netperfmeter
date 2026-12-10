@@ -32,7 +32,8 @@
 set -eu
 
 LC_ALL=C.UTF-8
-export LC_ALL
+LANGUAGE=C
+export LC_ALL LANGUAGE
 
 CREATESUMMARY="${1:-createsummary}"
 TMP_DIR=$(mktemp -d 2>/dev/null || mktemp -d -t 'npm_createsummary_test')

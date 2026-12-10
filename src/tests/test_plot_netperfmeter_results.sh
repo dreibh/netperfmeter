@@ -31,6 +31,10 @@
 
 set -eu
 
+LC_ALL=C.UTF-8
+LANGUAGE=C
+export LC_ALL LANGUAGE
+
 PLOT_SCRIPT="${1:-plot-netperfmeter-results}"
 COMBINESUMMARIES_BIN="${2:-combinesummaries}"
 PLOT_R_DIR="${3:-.}"
