@@ -19,7 +19,7 @@ The [Wireshark](https://www.wireshark.org/) network protocol analyser provides o
  A NetPerfMeter Run with an SCTP Flow
 </p>
 
-NetPerfMeter provides internationalisation&nbsp;(i18n) support using [GNU gettext](https://www.gnu.org/software/gettext/). That is, translation files for the output of the programs are supported. You can support the project by contributing translations for your language. See [Internationalisation&nbsp;(I18N)](#internationalisation) for details!
+NetPerfMeter provides internationalisation&nbsp;(i18n) support using [GNU gettext](https://www.gnu.org/software/gettext/). That is, translation files for the output of the programs are supported (currently in 48&nbsp;languages across all 10&nbsp;program domains). You can support the project by contributing or improving translations for your language. See [Internationalisation&nbsp;(I18N)](#-internationalisation) for details!
 
 
 ## Design Goals and Features
@@ -28,7 +28,7 @@ The key goal of NetPerfMeter is to provide a tool for the performance comparison
 
    * [UDP](http://www.tcpipguide.com/free/t_TCPIPUserDatagramProtocolUDP.htm) (User Datagram Protocol; see [RFC&nbsp;768](https://www.rfc-editor.org/rfc/rfc768.html)),
    * [DCCP](https://www.kernel.org/doc/html/v5.8/networking/dccp.html) (Datagram Congestion Control Protocol; see [RFC&nbsp;4340](https://www.rfc-editor.org/rfc/rfc4340.html)),
-   * [TCP](http://www.tcpipguide.com/free/t_TCPIPTransmissionControlProtocolTCP.htm) (Transmission Control Protocol; see [RFC&nbsp;793](https://www.rfc-editor.org/rfc/rfc793.html)),
+   * [TCP](http://www.tcpipguide.com/free/t_TCPIPTransmissionControlProtocolTCP.htm) (Transmission Control Protocol; see [RFC&nbsp;9293](https://www.rfc-editor.org/rfc/rfc9293.html)),
    * [MPTCP](https://www.nntb.no/~dreibh/mptcp/) (Multipath TCP; see [RFC&nbsp;8684](https://www.rfc-editor.org/rfc/rfc8684.html)),
    * [SCTP](https://www.nntb.no/~dreibh/sctp/) (Stream Control Transmission Protocol; see [RFC&nbsp;9260](https://www.rfc-editor.org/rfc/rfc9260.html)),
    * [QUIC](https://www.rfc-editor.org/rfc/rfc9000.html) (Quick UDP Internet Connections; see [RFC&nbsp;9000](https://www.rfc-editor.org/rfc/rfc9000.html)).
@@ -101,7 +101,7 @@ After stopping the measurement, the passive NetPerfMeter instance sends its glob
 Then, the active NetPerfMeter instance sequentially removes the flows by using NPMP-CONTROL&nbsp;Remove&nbsp;Flow messages, which are acknowledged by NPMP-CONTROL Acknowledge messages. On flow removal, the passive instance sends its per-flow results for the corresponding flow, again by using NPMP-CONTROL&nbsp;Results messages.
 
 The active instance, as well, archives its local vector and scalar results data and stores them – together with the results received from its peer – locally.
-All result data is compressed by using BZip2 compression (see [bzip2](https://sourceware.org/bzip2/)), which may save a significant amount of bandwidth (of course, the passive node compresses the data *before* transfer) and disk space.
+Result data can be compressed on the fly using BZip2 (`.bz2`, see [bzip2](https://sourceware.org/bzip2/)), GZip (`.gz`), XZ/LZMA (`.xz`), or Zstandard (`.zst`), which may save a significant amount of bandwidth (of course, the passive node compresses the data *before* transfer) and disk space.
 
 
 ## Measurement Execution, Result Post-Processing and Visualisation
@@ -110,11 +110,11 @@ By using shell scripts, it is possible to apply NetPerfMeter for parameter studi
 
 When all measurement runs have eventually been processed, the results have to be visualised for analysis and interpretation. The NetPerfMeter package provides support to visualise the scalar results, which are distributed over the scalar files written by measurement runs. Therefore, the first step necessary is to bring the data from the various scalar files into an appropriate form for further post-processing. This step is denoted as *Summarisation*; an introduction is also provided in "[SimProcTC – The Design and Realization of a Powerful Tool-Chain for OMNeT++ Simulations](https://www.nntb.no/~dreibh/netperfmeter/#Publications-OMNeT__Workshop2009)".
 
-The summarisation task is performed by the tool `createsummary`. An external program – instead of just using [GNU&nbsp;R](https://www.r-project.org/) itself to perform this step – is used due to the requirements on memory and CPU power. `createsummary` iterates over all scalar files of a measurement&nbsp;M. Each file is read – with on-the-fly BZip2-decompression – and each scalar value as well as the configuration&nbsp;m∈M having led to this value – are stored in memory. Depending on the number of scalars, the required storage space may have a size of multiple&nbsp;GiB.
+The summarisation task is performed by the tool `createsummary`. An external program – instead of just using [GNU&nbsp;R](https://www.r-project.org/) itself to perform this step – is used due to the requirements on memory and CPU power. `createsummary` iterates over all scalar files of a measurement&nbsp;M. Each file is read – with transparent on-the-fly decompression (BZip2, GZip, XZ/LZMA, or Zstandard) – and each scalar value as well as the configuration&nbsp;m∈M having led to this value – are stored in memory. Depending on the number of scalars, the required storage space may have a size of multiple&nbsp;GiB.
 
 Since usually not all scalars of a measurement are required for analysis (e.g., for an SCTP measurement, it may be unnecessary to include unrelated statistics), a list of scalar name prefixes to be excluded from summarisation can be provided to `createsummary`, in the form of the so-called *Summary Skip List*. This feature may significantly reduce the memory and disk space requirements of the summarisation step. Since the skipped scalars still remain stored in the scalar files themselves, it is possible to simply re-run `createsummary` with an updated summary skip list later, in order to also include them.
 
-Having all relevant scalars stored in memory, a data file – which can be processed by [GNU&nbsp;R](https://www.r-project.org/), [LibreOffice](https://www.libreoffice.org/) or other programs – is written for each scalar. The data file is simply a table in text form, containing the column names on the first line. Each following line contains the data, with an optional line number and an entry for each column (separated by TAB characters by default); an example is provided in Listing&nbsp;3 of "[SimProcTC – The Design and Realization of a Powerful Tool-Chain for OMNeT++ Simulations](https://www.nntb.no/~dreibh/netperfmeter/#Publications-OMNeT__Workshop2009)". That is, each line consists of the settings of all parameters and the resulting scalar value. The data files are also BZip2-compressed on the fly, in order to reduce the storage space requirements.
+Having all relevant scalars stored in memory, a data file – which can be processed by [GNU&nbsp;R](https://www.r-project.org/), [LibreOffice](https://www.libreoffice.org/) or other programs – is written for each scalar. The data file is simply a table in text form, containing the column names on the first line. Each following line contains the data, with an optional line number and an entry for each column (separated by TAB characters by default); an example is provided in Listing&nbsp;3 of "[SimProcTC – The Design and Realization of a Powerful Tool-Chain for OMNeT++ Simulations](https://www.nntb.no/~dreibh/netperfmeter/#Publications-OMNeT__Workshop2009)". That is, each line consists of the settings of all parameters and the resulting scalar value. The data files are compressed on the fly as well (BZip2 by default, or GZip, XZ, Zstandard, or plain text via `-F`), in order to reduce the storage space requirements.
 
 
 # 😀 Examples
@@ -249,7 +249,7 @@ sudo systemctl stop netperfmeter-module-loader.service
 sudo systemctl disable netperfmeter-module-loader.service
 ```
 
-#### FreeBSD
+#### FreeBSD and NetBSD
 
 A NetPerfMeter service script for RC is available: [`netperfmeter.rc`](src/netperfmeter.rc).
 
@@ -335,10 +335,10 @@ sudo service netperfmeter-module-loader disable
   ```bash
   netperfmeter $SERVER:9000 -tcp const0:const0:const0:const1400
   ```
-  Setting both, frame rate and frame size to 0, means to send nothing in the corresponding direction.
+  Setting both frame rate and frame size to 0 means sending nothing in the corresponding direction.
 
 
-* Run an active instance (i.e., client side), with a upload-only TCP flow (client to server):
+* Run an active instance (i.e., client side), with an upload-only TCP flow (client to server):
 
   ```bash
   netperfmeter $SERVER:9000 -tcp const0:const1400:const0:const0
@@ -356,7 +356,7 @@ sudo service netperfmeter-module-loader disable
   netperfmeter $SERVER:9000 -udp const2:const200:const25:const5000
   ```
 
-  Setting both, frame rate and frame size to constant 0, which means to send nothing in the corresponding direction.
+  Setting both frame rate and frame size to constant 0 means sending nothing in the corresponding direction.
 
   Note: UDP does not have flow and congestion control. A saturated UDP flow is therefore <em>not</em> possible!
 
@@ -369,7 +369,7 @@ sudo service netperfmeter-module-loader disable
   ```bash
   netperfmeter $SERVER:9000 -dccp const10:const128:const25:const1200
   ```
-  Note: DCCP is only available when provided by the operating system kernel, and DCCP supports need to be compiled into NetPerfMeter.
+  Note: DCCP is only available when provided by the operating system kernel, and DCCP support needs to be compiled into NetPerfMeter.
 
 * Run an active instance (i.e., client side), with 2&nbsp;bidirectional SCTP flows over a single SCTP association (i.e., 2&nbsp;streams):
 
@@ -402,7 +402,7 @@ sudo service netperfmeter-module-loader disable
 
 ### DCCP Communication
 
-Only Linux provides DCCP support at the moment. While the DCCP protocol was removed from the mainline kernel in version&nbsp;6.16, there is a module port for current kernels versions (e.g., 7.3.0) available. This module can also be installed conveniently using Dynamic Kernel Module Support&nbsp;(DKMS). See the [Linux DCCP](https://github.com/dreibh/linux-dccp) repositoy for details.
+Only Linux provides DCCP support at the moment. While the DCCP protocol was removed from the mainline kernel in version&nbsp;6.16, there is a module port for current kernel versions (e.g., 7.3.0) available. This module can also be installed conveniently using Dynamic Kernel Module Support&nbsp;(DKMS). See the [Linux DCCP](https://github.com/dreibh/linux-dccp) repository for details.
 
 ### QUIC Communication
 
@@ -410,9 +410,9 @@ Only Linux provides DCCP support at the moment. While the DCCP protocol was remo
 
 * Install [Linux Kernel QUIC](https://github.com/lxin/quic) and load the QUIC kernel module. Also see the helper script [install-linux-quic](https://github.com/dreibh/netperfmeter/blob/master/src/install-linux-quic).
 
-* Build NetPerfMeter from sources (see [Build from Sources](#build-from-sources)). Make sure that Linux Kernel QUIC is detected during the CMake configuration!
+* Build NetPerfMeter from sources (see [Build from Sources](#-build-from-sources)). Make sure that Linux Kernel QUIC is detected during the CMake configuration!
 
-* Generate keys and corresponding [X.509](https://www.geeksforgeeks.org/computer-networks/public-key-infrastructure/) TLS certificates for the server (and optionally for the client when using mTLS). For details, see e.g., the various documentations and tutorials for [OpenSSL](https://www.openssl.org/), [Gnu TLS](https://www.gnutls.org/), or [NSS](https://nss-crypto.org/). Also, the directory [`src/quic-setup`](src/quic-setup) provides some example scripts. The following commands use these scripts to generate a test certification authority *TestCA*, signing a server certificate for *server.domain.example* (with the local machine's IP addresses in SubjectAltName) and an optional client certificate for *client.domain.example*:
+* Generate keys and corresponding [X.509](https://www.geeksforgeeks.org/computer-networks/public-key-infrastructure/) TLS certificates for the server (and optionally for the client when using mTLS). For details, see e.g., the various documentations and tutorials for [OpenSSL](https://www.openssl.org/), [GnuTLS](https://www.gnutls.org/), or [NSS](https://nss-crypto.org/). Also, the directory [`src/quic-setup`](src/quic-setup) provides some example scripts. The following commands use these scripts to generate a test certification authority *TestCA*, signing a server certificate for *server.domain.example* (with the local machine's IP addresses in SubjectAltName) and an optional client certificate for *client.domain.example*:
 
   ```bash
   cd src/quic-setup
@@ -515,9 +515,9 @@ Only Linux provides DCCP support at the moment. While the DCCP protocol was remo
 
 NetPerfMeter supports randomised frame rate and frame size, to create variable bitrate&nbsp;(VBR) flows. The following distributions are currently available:
 
-* <tt>const<em>&lt;value&gt;</em>,<em>&lt;b&gt;</em></tt>: Constant, i.e., always the same setting <em>&lt;value&gt;</em>. Example: a frame rate const1000 means that all frames have a size of 1000&nbsp;bytes.
+* <tt>const<em>&lt;value&gt;</em></tt>: Constant, i.e., always the same setting <em>&lt;value&gt;</em>. Example: a frame size const1000 means that all frames have a size of 1000&nbsp;bytes.
 * <tt>uniform<em>&lt;a&gt;</em>,<em>&lt;b&gt;</em></tt>: Uniform distribution from the interval [a,b). Example: uniform900,1100.
-* <tt>exp<em>&lt;p&gt;</em></tt>: Exponential distribution with mean <em>&lt;mean&gt;</em>. Example: exp1000.
+* <tt>exp<em>&lt;mean&gt;</em></tt>: Exponential distribution with mean <em>&lt;mean&gt;</em>. Example: exp1000.
 * <tt>pareto<em>&lt;location&gt;</em>,<em>&lt;shape&gt;</em></tt>: Pareto distribution with location <em>&lt;location&gt;</em> and shape <em>&lt;shape&gt;</em>. Example: pareto0.166667,1.5.
 * <tt>normal<em>&lt;mean&gt;</em>,<em>&lt;stddev&gt;</em></tt>: Normal distribution with mean <em>&lt;mean&gt;</em> and standard deviation <em>&lt;stddev&gt;</em>. Example: normal1000,500.
 Note that normal distribution may result in negative values, which may be ignored (frame size) or interpreted as saturated traffic (frame rate). Use truncnormal to prevent negative values.
@@ -526,7 +526,7 @@ Note that normal distribution may result in negative values, which may be ignore
 A configured distribution is used to determine:
 
 * The time for generating the next frame (when used for frame rate),
-* The size of the next frame (when used for frame size).
+* The size of the next frame (when used for frame size),
 * The next flow on/off time (when used for on/off flow configuration).
 
 Some examples:
@@ -554,12 +554,12 @@ Some examples:
 
 * Create 10 flows with the same parameters:
 
- ```bash
+  ```bash
   netperfmeter $SERVER:9000 \
      -runtime=60 \
      -count=10 \
      -tcp  const10:const4096:const10:const4096
- ```
+  ```
 
 * Run an active instance (i.e., client side), with 7&nbsp;flows, stopping the measurement after 60&nbsp;s:
 
@@ -663,7 +663,7 @@ Some examples:
       [`multi-active-00000008-0004.vec`](https://github.com/dreibh/netperfmeter/blob/master/src/results-examples/multi-active-00000008-0004.vec),
       [`multi-passive-00000008-0004.vec`](https://github.com/dreibh/netperfmeter/blob/master/src/results-examples/multi-passive-00000008-0004.vec).
 
-   The vector file format is a table, which can be read with CSV import of tools like [GNU&nbsp;R](https://www.r-project.org/), [LibreOffice](https://www.libreoffice.org/), etc.
+  The vector file format is a table, which can be read with CSV import of tools like [GNU&nbsp;R](https://www.r-project.org/), [LibreOffice](https://www.libreoffice.org/), etc.
 
 
 ## Miscellaneous
@@ -706,7 +706,7 @@ Some examples:
     + UDP, port 8999, 9000 and 9001 (data and control traffic over QUIC, and data traffic over UDP);
     + DCCP, port 9000 (`ip proto 33`; PCAP filtering does not support DCCP).
 
-* Run [Wireshark](https://www.wireshark.org/) network protocol analyser to display the packet flow of the <a href="#active-multi">multi-flows example</a> above in PCAP file [`multi.pcap.gz`](https://github.com/dreibh/netperfmeter/blob/master/src/results-examples/multi.pcap.gz):
+* Run [Wireshark](https://www.wireshark.org/) network protocol analyser to display the packet flow of the [multi-flows example](#multiple-flows-and-measurement-results-recording) above in PCAP file [`multi.pcap.gz`](https://github.com/dreibh/netperfmeter/blob/master/src/results-examples/multi.pcap.gz):
 
   ```bash
   wireshark multi.pcap.gz
@@ -720,7 +720,7 @@ Some examples:
 
   - To simplify SCTP packet filtering, it is recommended to activate "Enable association indexing" in the SCTP protocol settings (Preferences → Protocols/SCTP → Enable association indexing).
 
-  - [Coloring rules](https://www.wireshark.org/docs/wsug_html_chunked/ChCustColorizationSection.html#ChCustColoringRulesDialog), [filters](https://www.wireshark.org/docs/wsug_html_chunked/ChWorkDefineFilterSection.html) and ["Decode As" rules](https://www.wireshark.org/docs/wsug_html_chunked/ChCustProtocolDissectionSection.html#ChAdvDecodeAs) can be found in the directory [`netperfmeter/src/wireshark`](https://github.com/dreibh/netperfmeter/tree/master/src/wireshark). Simply copy [`colorfilters`](https://github.com/dreibh/netperfmeter/blob/master/src/wireshark/colorfilters), [`dfilters`](https://github.com/dreibh/netperfmeter/blob/master/src/wireshark/dfilters), [`decode_as_entries`](https://github.com/dreibh/netperfmeter/blob/master/src/wireshark/decode_as_entries), and optionally [`preferences`](https://github.com/dreibh/netperfmeter/blob/master/src/wireshark/preferences) to `$HOME/.wireshark`.
+  - [Coloring rules](https://www.wireshark.org/docs/wsug_html_chunked/ChCustColorizationSection.html#ChCustColoringRulesDialog), [filters](https://www.wireshark.org/docs/wsug_html_chunked/ChWorkDefineFilterSection.html) and ["Decode As" rules](https://www.wireshark.org/docs/wsug_html_chunked/ChCustProtocolDissectionSection.html#ChAdvDecodeAs) can be found in the directory [`netperfmeter/src/wireshark`](https://github.com/dreibh/netperfmeter/tree/master/src/wireshark). Simply copy [`colorfilters`](https://github.com/dreibh/netperfmeter/blob/master/src/wireshark/colorfilters), [`dfilters`](https://github.com/dreibh/netperfmeter/blob/master/src/wireshark/dfilters), [`decode_as_entries`](https://github.com/dreibh/netperfmeter/blob/master/src/wireshark/decode_as_entries), and optionally [`preferences`](https://github.com/dreibh/netperfmeter/blob/master/src/wireshark/preferences) to `$HOME/.config/wireshark` (or `$HOME/.wireshark` for older Wireshark versions).
 
 
 * To decode TLS-encrypted QUIC traffic (or other TLS-encrypted traffic), it is necessary to let QUIC/TLS log the session keys.
@@ -728,20 +728,20 @@ Some examples:
   1. Prepare a directory and file for key export:
 
      ```bash
-     mkdir -m700 -p /home/$USER/keylog
-     touch /home/$USER/keylog/sslkeylog.log
-     chmod 600 /home/$USER/keylog/sslkeylog.log
+     mkdir -m700 -p "$HOME/keylog"
+     touch "$HOME/keylog/sslkeylog.log"
+     chmod 600 "$HOME/keylog/sslkeylog.log"
      ```
 
   2. Configure Wireshark:
 
-     - Preferences → Protocols/TLS → (Pre)-Master Secret log filename: `/home/$USER/keylog/sslkeylog.log`.
+     - Preferences → Protocols/TLS → (Pre)-Master Secret log filename: `$HOME/keylog/sslkeylog.log` (use the expanded absolute path).
      - Preferences → Protocols/QUIC → QUIC UDP port(s): `8999-9001` (or your used ports).
 
   3. When running NetPerfMeter, set the environment variable `SSLKEYLOGFILE` to your session key logfile:
 
      ```bash
-     SSLKEYLOGFILE=/home/$USER/keylog/sslkeylog.log netperfmeter ...
+     SSLKEYLOGFILE="$HOME/keylog/sslkeylog.log" netperfmeter ...
      ```
 
   4. When recording a NetPerfMeter QUIC communication, make sure to also include the QUIC connection handshake!
@@ -755,7 +755,7 @@ The goal of many NetPerfMeter measurements is likely to perform larger-scale mea
 
 Example "experiment1":
 
-* Destinations: 10.10.10.10, 172.20.30.40, fd91:b3aa:b9c:beef::10, fdd8:c818:a429:cafe:40
+* Destinations: 10.10.10.10, 172.20.30.40, fd91:b3aa:b9c:beef::10, fdd8:c818:a429:cafe::40
 * Flows: const0:const1024:const0:const1024 (saturated, bidirectional)
 * Protocols: TCP, SCTP
 * Option 1: value1, value2, value3
@@ -770,7 +770,7 @@ The corresponding measurement can be implemented as a script (in arbitrary langu
 NAME="experiment1"
 RUNTIME=60
 CONTROL="--control-over-tcp"   # E.g.: --control-over-tcp --local=... --controllocal=...
-DESTINATIONS="10.10.10.10 172.20.30.40 fd91:b3aa:b9c:beef::10 fdd8:c818:a429:cafe:40"
+DESTINATIONS="10.10.10.10 172.20.30.40 fd91:b3aa:b9c:beef::10 fdd8:c818:a429:cafe::40"
 FLOWS="const0:const1024:const0:const1024"
 PROTOCOLS="tcp sctp"
 OPTION1="value1"
@@ -811,7 +811,7 @@ for destination in $DESTINATIONS ; do
                      --vector "run.vec.bz2" \
                      --runtime "$RUNTIME"   \
                      ${CONTROL}             \
-                     "--$protocol" const0:const1024:const0:const1024
+                     "--$protocol" "$flow"
                )
 
             done
@@ -825,7 +825,7 @@ Notes:
 
 * The current date (from `date -u -Iseconds`) is used to create a unique identifier for each run.
 * The parameter combination (in `run`) may contain special characters, e.g., spaces and slashes. To create a usable and reasonably short directory name, it is [SHA-1](https://www.rfc-editor.org/info/rfc3174/)-hashed, to assemble a directoryName in `directory`.
-* ⚠️Important: The example NetPerfMeter run could be extended by `--vector ...` to also write vector files. However, in larger-scale or high-bandwidth measurements, vectors are often unnecessary, and their output can be very large. Therefore, only apply it if necessary!
+* ⚠️Important: The example NetPerfMeter run includes `--vector "run.vec.bz2"` to write vector files. However, in larger-scale or high-bandwidth measurements, vectors are often unnecessary, and their output can be very large. Therefore, omit `--vector ...` unless time-series vector data is actually needed!
 
 The result of the script execution is a directory `experiment1`, with one subdirectory <tt>run-<em>&lt;HASH&gt;</em></tt> for each NetPerfMeter run. Each of these subdirectories will contain the scalar files `run-active.sca.bz2` (active-side results) and `run-passive.sca.bz2` (passive-side results), with all written scalars.
 
@@ -847,7 +847,7 @@ Clearly, the goal is to create a summary for each scalar, i.e., a table with col
  <tr> <td>1765557402276097</td> <td>10.10.10.10</td> <td>tcp</td> <td>...</td> <td>value1</td> <td>test1</td> <td>run-<em>&lt;HASH1&gt;</em></td> <td>12345678</td> </tr>
  <tr> <td>1765557493682363</td> <td>10.10.10.10</td> <td>tcp</td> <td>...</td> <td>value1</td> <td>test2</td> <td>run-<em>&lt;HASH2&gt;</em></td> <td>11111111</td> </tr>
  <tr> <td>1765557567874323</td> <td>...</td> <td>...</td> <td>...</td> <td>...</td> <td>...</td> <td>run-<em>&lt;HASH...&gt;</em></td> <td>...</td> </tr>
- <tr> <td>1765557789993130</td> <td>fdd8:c818:a429:cafe:40</td> <td>sctp</td> <td>...</td> <td>value3</td> <td>test3</td> <td>run-<em>&lt;HASH_LAST&gt;</em></td> <td>11223344</td> </tr>
+ <tr> <td>1765557789993130</td> <td>fdd8:c818:a429:cafe::40</td> <td>sctp</td> <td>...</td> <td>value3</td> <td>test3</td> <td>run-<em>&lt;HASH_LAST&gt;</em></td> <td>11223344</td> </tr>
 </table>
 
 The summarisation task can be realised by the tool CreateSummary. It generates the output tables (BZip2-compressed CSV format, using TAB as delimiter) from all the scalar files of the measurement. For this summarisation, it needs information about:
@@ -952,6 +952,17 @@ Note that this script is only a very basic example.
 
    The resulting PDF plot file will be `run.pdf`.
 
+## Additional Post-Processing and Helper Tools
+
+In addition to `createsummary`, `combinesummaries`, and `plot-netperfmeter-results`, NetPerfMeter includes the following companion utilities (see their `man` pages for full option details):
+
+* `extractvectors`: Extracts selected time-series vectors from OMNeT++/NetPerfMeter vector files into CSV/TSV tables (`man extractvectors`).
+* `runtimeestimator`: Estimates remaining batch-job runtime based on total and completed runs (`man runtimeestimator`).
+* `getabstime`: Prints the current Unix timestamp (e.g., in microseconds for measurement scripts; `man getabstime`).
+* `getrelativepath`: Computes a relative filesystem path between two paths (`man getrelativepath`).
+* `pdfembedfonts`: Embeds all referenced fonts into a PDF file and optionally linearises it (`man pdfembedfonts`).
+* `setpdfmetadata`: Updates PDF document metadata and hierarchical outline bookmarks (`man setpdfmetadata`).
+
 
 # 📦 Binary Package Installation
 
@@ -1042,8 +1053,8 @@ Add the PPA repository:
 . /etc/os-release
 [[ $VERSION_ID =~ ^[0-9]+\.[0-9]+$ ]] && DISTRIBUTION="${VERSION_ID}" || DISTRIBUTION="${NAME// /_}"
 URL="https://download.opensuse.org/repositories/home:/dreibh/${DISTRIBUTION}"
-rpm --import "${URL}/repodata/repomd.xml.key"
-zypper addrepo -f "${URL}/" dreibh-obs
+sudo rpm --import "${URL}/repodata/repomd.xml.key"
+sudo zypper addrepo -f "${URL}/" dreibh-obs
 ```
 
 For the basic NetPerfMeter (without the dependency-heavy plotting scripts and examples):
@@ -1067,7 +1078,7 @@ Add the PPA repository:
 ```bash
 DISTRIBUTION="Alpine_Latest_community"
 URL="https://download.opensuse.org/repositories/home:/dreibh"
-wget -O \
+sudo wget -O \
    /etc/apk/keys/home:dreibh@build.opensuse.org-527a4e72.rsa.pub \
    "${URL}/${DISTRIBUTION}/x86_64/home:dreibh%40build.opensuse.org-527a4e72.rsa.pub"
 if ! grep -q "^${URL}/${DISTRIBUTION}" /etc/apk/repositories ; then
@@ -1098,14 +1109,14 @@ sudo pkg install netperfmeter
 Alternatively, to compile it from the ports sources:
 
 ```bash
-cd /usr/ports/net/netperfmeter
+cd /usr/ports/benchmarks/netperfmeter
 make
 sudo make install
 ```
 
 ## NetBSD
 
-NetPerfMeter supports [NetBSD](https://netbsd.org/). However, there is no NetBSD packaging yet. Just build from sources!
+NetPerfMeter supports [NetBSD](https://netbsd.org/). A [pkgsrc](https://www.pkgsrc.org/) package definition is provided in [`packaging/netbsd`](packaging/netbsd), or you can build directly from sources!
 
 ## OpenBSD
 
@@ -1155,19 +1166,29 @@ cmake .
 make
 ```
 
+Optionally, to run the automated test suite:
+
+```bash
+ctest --output-on-failure
+```
+
 Optionally, for installation to the standard paths (usually under `/usr/local`):
 
 ```bash
 sudo make install
 ```
 
+CMake build options allow enabling or disabling individual components and features (all `ON` by default unless noted):
+`-DWITH_I18N=ON|OFF`, `-DWITH_ICONS=ON|OFF`, `-DWITH_LIBFILEIO=ON|OFF`, `-DWITH_NETPERFMETER=ON|OFF`, `-DWITH_CREATESUMMARY=ON|OFF`, `-DWITH_COMBINESUMMARIES=ON|OFF`, `-DWITH_EXTRACTVECTORS=ON|OFF`, `-DWITH_RUNTIMEESTIMATOR=ON|OFF`, `-DWITH_GETABSTIME=ON|OFF`, `-DWITH_GETRELATIVEPATH=ON|OFF`, `-DWITH_PLOT_PROGRAMS=ON|OFF`, `-DWITH_PDFEMBEDFONTS=ON|OFF`, `-DWITH_SETPDFMETADATA=ON|OFF`, `-DWITH_EXAMPLE_SCRIPTS=ON|OFF`, `-DWITH_EXAMPLE_RESULTS=ON|OFF`, `-DWITH_KERNEL_SCTP=ON|OFF`, `-DWITH_SHARED_LIBRARIES=ON|OFF`, `-DWITH_STATIC_LIBRARIES=ON|OFF`, `-DSTATIC_BUILD=OFF|ON`, and `-DBUILD_TESTING=ON|OFF`.
+
 Note: The script [`ci/get-dependencies`](https://github.com/dreibh/netperfmeter/blob/master/ci/get-dependencies) automatically installs the build dependencies under Debian/Ubuntu Linux, Fedora Linux, OpenSUSE Linux, Alpine Linux, FreeBSD, and Debian GNU/Hurd. For manual handling of the build dependencies, take a look at the packaging configuration files:
 
 * [`debian/control`](https://github.com/dreibh/netperfmeter/blob/master/debian/control) (Debian/Ubuntu Linux, Debian GNU/Hurd),
-* [`netperfmeter.spec`](https://github.com/dreibh/netperfmeter/blob/master/rpm/netperfmeter.spec) (Fedora Linux, OpenSUSE Linux),
-* [`APKBUILD`](https://github.com/dreibh/netperfmeter/blob/master/packaging/APKBUILD) (Alpine Linux),
-* [`Makefile`](https://github.com/dreibh/netperfmeter/blob/master/freebsd/netperfmeter/Makefile) (FreeBSD), and
-* [`netperfmeter.rb`](https://github.com/dreibh/netperfmeter/blob/master/packaging/netperfmeter.rb) (Homebrew).
+* [`packaging/netperfmeter.spec`](https://github.com/dreibh/netperfmeter/blob/master/packaging/netperfmeter.spec) (Fedora Linux, OpenSUSE Linux),
+* [`packaging/APKBUILD`](https://github.com/dreibh/netperfmeter/blob/master/packaging/APKBUILD) (Alpine Linux),
+* [`packaging/freebsd/Makefile`](https://github.com/dreibh/netperfmeter/blob/master/packaging/freebsd/Makefile) (FreeBSD),
+* [`packaging/netbsd/Makefile`](https://github.com/dreibh/netperfmeter/blob/master/packaging/netbsd/Makefile) (NetBSD pkgsrc), and
+* [`packaging/netperfmeter.rb`](https://github.com/dreibh/netperfmeter/blob/master/packaging/netperfmeter.rb) (Homebrew).
 
 Contributions:
 
@@ -1188,28 +1209,28 @@ See [https://www.nntb.no/~dreibh/netperfmeter/#current-stable-release](https://w
 
 # 🌏 Internationalisation
 
-To provide a translation of NetPerfMeter into your language, apply the following steps:
+To provide or improve a translation of one or more components of NetPerfMeter into your language, apply the following steps:
 
-1. Build NetPerfMeter from the Git sources (see [Development Version](#development-version)), i.e.&nbsp;use the "master" branch with the latest development version. The build will create a `.pot` (translation template) file under [`po`](po).
+1. Build NetPerfMeter from the Git sources (see [Development Version](#development-version)), i.e., use the "master" branch with the latest development version. The build will create `.pot` translation template files (`netperfmeter.pot`, `createsummary.pot`, `combinesummaries.pot`, `extractvectors.pot`, `runtimeestimator.pot`, `getabstime.pot`, `getrelativepath.pot`, `plot-netperfmeter-results.pot`, `pdfembedfonts.pot`, and `setpdfmetadata.pot`) under `po` in the build directory (i.e., [`po`](po) for an in-source build).
 
-2. Create a new Git branch for your translations, e.g.&nbsp;`my_username/translations_language_XX` (with `XX` the language code for your language, e.g. `da` for Danish):
+2. Create a new Git branch for your translations, e.g., `my_username/translations_language_XX` (where `XX` is the language code for your language, e.g., `da` for Danish):
 
    ```bash
    git branch my_username/translations_language_XX
    git checkout my_username/translations_language_XX
    ```
 
-3. Take a look at the existing `.po` files (translations files) in [`po/de`](po/de) (German) and [`po/nb`](po/nb) (Bokmål) as examples, e.g.&nbsp;[`po/de/netperfmeter.po`](po/de/netperfmeter.po) or [`po/nb/netperfmeter.po`](po/nb/netperfmeter.po). Then, prepare a translation for your language `XX` under [`po`](po):
+3. Take a look at the existing `.po` files (translation files) in [`po/de`](po/de) (German) and [`po/nb`](po/nb) (Bokmål) as examples, e.g., [`po/de/netperfmeter.po`](po/de/netperfmeter.po) or [`po/nb/netperfmeter.po`](po/nb/netperfmeter.po). Then, prepare a translation for program `PROGRAM` (e.g., `netperfmeter`; see the name of the `.pot` translation template file) for your language `XX` under [`po`](po):
 
    ```bash
    mkdir -p XX
-   msginit --input netperfmeter.pot \
+   msginit --input PROGRAM.pot \
            --locale XX.UTF-8 \
-           --output-file XX/netperfmeter.po
-   git add XX/netperfmeter.po
+           --output-file XX/PROGRAM.po
+   git add XX/PROGRAM.po
    ```
 
-4. Add your translations into `XX/netperfmeter.po`, with a text editor or PO file editor like [Poedit](https://poedit.com/).
+4. Add your translations into `XX/PROGRAM.po`, with a text editor or PO file editor like [Poedit](https://poedit.com/), making sure that the `"Language: XX\n"` header matches the directory name `XX`.
 
 5. Test, commit and push your changes.
 
