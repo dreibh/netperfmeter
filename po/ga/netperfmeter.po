@@ -1,0 +1,1095 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2027 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 20:36+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Irish\n"
+"Language: ga\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=5; plural=n==1 ? 0 : n==2 ? 1 : (n>2 && n<7) ? 2 : (n>6 && n<11) ? 3 : 4;\n"
+
+msgid "Unable to create file {}: {}!"
+msgstr "Ní féidir an comhad {} a chruthú: {}!"
+
+msgid "Received unexpected message type ${:02x} on {} socket {}!"
+msgstr "Fuarthas cineál teachtaireachta gan choinne ${:02x} ar shoicéad {} {}!"
+
+msgid "Received malformed NETPERFMETER_RESULTS message!"
+msgstr "Fuarthas teachtaireacht mhíchumtha NETPERFMETER_RESULTS!"
+
+msgid "Unable to write results to file {}: {}!"
+msgstr "Ní féidir torthaí a scríobh sa chomhad {}: {}!"
+
+msgid "No results received for file {} from {} socket {}!"
+msgstr "Ní bhfuarthas aon torthaí don chomhad {} ó shoicéad {} {}!"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_RESULTS [{}] on {} socket {} from {}!"
+msgstr "Teorainn ama ({} ms) sroichte ag fanacht le NETPERFMETER_RESULTS [{}] ar shoicéad {} {} ó {}!"
+
+msgid "Unable to download results from {} socket {}: {}!"
+msgstr "Ní féidir torthaí a íoslódáil ó shoicéad {} {}: {}!"
+
+msgid "ERROR: Failed to transform downloaded BZip2 file <{}> to target format: {}!"
+msgstr "EARRÁID: Theip ar thiontú an chomhaid BZip2 íoslódáilte <{}> go dtí an spriocfhormáid: {}!"
+
+msgid "Downloading results [{}] from {} socket {}"
+msgstr "Torthaí [{}] á n-íoslódáil ó shoicéad {} {}"
+
+msgid "Sending message failed on {} socket {}: {}!"
+msgstr "Theip ar sheoladh teachtaireachta ar shoicéad {} {}: {}!"
+
+msgid "Receiving message failed on {} socket {}: {}!"
+msgstr "Theip ar ghlacadh teachtaireachta ar shoicéad {} {}: {}!"
+
+msgid "Unable to create config file {}: {}!"
+msgstr "Ní féidir an comhad cumraíochta {} a chruthú: {}!"
+
+msgid "Starting measurement ${:x} on {} socket {} ..."
+msgstr "Ag tosú tomhais ${:x} ar shoicéad {} {} ..."
+
+msgid "ERROR: Failed to finish vector file <{}>: {}!"
+msgstr "EARRÁID: Theip ar chríochnú an chomhaid veicteora <{}>: {}!"
+
+msgid "Stopping measurement on {} socket {} ..."
+msgstr "Ag stopadh tomhais ar shoicéad {} {} ..."
+
+msgid "Downloading vector results [{}] from {} socket {}"
+msgstr "Torthaí veicteora [{}] á n-íoslódáil ó shoicéad {} {}"
+
+msgid "Downloading scalar results [{}] from {} socket {}"
+msgstr "Torthaí scálacha [{}] á n-íoslódáil ó shoicéad {} {}"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_ACKNOWLEDGE on {} socket {} from {}!"
+msgstr "Teorainn ama ({} ms) sroichte ag fanacht le NETPERFMETER_ACKNOWLEDGE ar shoicéad {} {} ó {}!"
+
+msgid "Received message type ${:02x} instead of NETPERFMETER_ACKNOWLEDGE on {} socket {}!"
+msgstr "Fuarthas cineál teachtaireachta ${:02x} in ionad NETPERFMETER_ACKNOWLEDGE ar shoicéad {} {}!"
+
+msgid "Received NETPERFMETER_ACKNOWLEDGE for wrong measurement/flow/stream on {} socket {}!"
+msgstr "Fuarthas NETPERFMETER_ACKNOWLEDGE do thomhas/sreabhadh/sruth mícheart ar shoicéad {} {}!"
+
+msgid "Uploading results on {} socket {} ..."
+msgstr "Torthaí á n-uaslódáil ar shoicéad {} {} ..."
+
+msgid "Unable to read results from {}: {}!"
+msgstr "Ní féidir torthaí a léamh ó {}: {}!"
+
+msgid "Timeout ({} ms) uploading results on {} socket {} to {}!"
+msgstr "Teorainn ama ({} ms) sroichte ag uaslódáil torthaí ar shoicéad {} {} chuig {}!"
+
+msgid "Unable to upload results on {} socket {}: {}!"
+msgstr "Ní féidir torthaí a uaslódáil ar shoicéad {} {}: {}!"
+
+msgid "Received malformed NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "Fuarthas teachtaireacht rialaithe NETPERFMETER_ADD_FLOW mhíchumtha ar shoicéad {} {} ó {}!"
+
+msgid "Too few start/stop entries in NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "Róbheagán iontrálacha tosaithe/stoptha sa teachtaireacht rialaithe NETPERFMETER_ADD_FLOW ar shoicéad {} {} ó {}!"
+
+msgid "NETPERFMETER_ADD_FLOW tried to add already-existing flow on {} socket {}!"
+msgstr "Rinne NETPERFMETER_ADD_FLOW iarracht sreabhadh atá ann cheana a chur leis ar shoicéad {} {}!"
+
+msgid "Received malformed NETPERFMETER_REMOVE_FLOW control message on {} socket {} from {}!"
+msgstr "Fuarthas teachtaireacht rialaithe NETPERFMETER_REMOVE_FLOW mhíchumtha ar shoicéad {} {} ó {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW tried to remove non-existent flow on {} socket {}!"
+msgstr "Rinne NETPERFMETER_REMOVE_FLOW iarracht sreabhadh nach bhfuil ann a bhaint ar shoicéad {} {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW received while measurement is still running on {} socket {} from {}!"
+msgstr "Fuarthas NETPERFMETER_REMOVE_FLOW fad is atá an tomhas fós ag rith ar shoicéad {} {} ó {}!"
+
+msgid "Received malformed NETPERFMETER_START control message on {} socket {} from {}!"
+msgstr "Fuarthas teachtaireacht rialaithe NETPERFMETER_START mhíchumtha ar shoicéad {} {} ó {}!"
+
+msgid "Received malformed NETPERFMETER_STOP control message on {} socket {} from {}!"
+msgstr "Fuarthas teachtaireacht rialaithe NETPERFMETER_STOP mhíchumtha ar shoicéad {} {} ó {}!"
+
+msgid "Stopping measurement ${:x} on {} socket {} ..."
+msgstr "Ag stopadh tomhais ${:x} ar shoicéad {} {} ..."
+
+msgid "ERROR: Failed to finish measurement output files: {}!"
+msgstr "EARRÁID: Theip ar chríochnú comhaid aschuir an tomhais: {}!"
+
+msgid "Control connection is broken on {} socket {} from {}!"
+msgstr "Tá an ceangal rialaithe briste ar shoicéad {} {} ó {}!"
+
+msgid "Truncated or unrecognised control message on {} socket {} from {}!"
+msgstr "Teachtaireacht rialaithe theascaithe nó anaithnid ar shoicéad {} {} ó {}!"
+
+msgid "End of input on {} control socket {} from {}."
+msgstr "Deireadh an ionchuir ar shoicéad rialaithe {} {} ó {}."
+
+msgid "Received malformed control message on {} socket {} from {}: expected length {}, but received length {}!"
+msgstr "Fuarthas teachtaireacht rialaithe mhíchumtha ar shoicéad {} {} ó {}: fad a rabhthas ag súil leis {}, ach fuarthas fad {}!"
+
+msgid "Received invalid control message of type ${:02x} on {} socket {} from {}!"
+msgstr "Fuarthas teachtaireacht rialaithe neamhbhailí de chineál ${:02x} ar shoicéad {} {} ó {}!"
+
+msgid "NETPERFMETER_IDENTIFY_FLOW message for unknown flow on {} socket {} from {}!"
+msgstr "Teachtaireacht NETPERFMETER_IDENTIFY_FLOW do shreabhadh anaithnid ar shoicéad {} {} ó {}!"
+
+msgid "Unable to open /proc/stat!"
+msgstr "Ní féidir /proc/stat a oscailt!"
+
+msgid "mach_host_self() failed!"
+msgstr "Theip ar mach_host_self()!"
+
+msgid "host_info() failed with error code {}!"
+msgstr "Theip ar host_info() le cód earráide {}!"
+
+msgid "Unable to read from /proc/stat!"
+msgstr "Ní féidir léamh ó /proc/stat!"
+
+msgid "Bad input format in /proc/stat!"
+msgstr "Drochfhormáid ionchuir i /proc/stat!"
+
+msgid "Unable to obtain kern.cp_times!"
+msgstr "Ní féidir kern.cp_times a fháil!"
+
+msgid "Unable to obtain per-core KERN_CPTIME2 for core {}!"
+msgstr "Ní féidir KERN_CPTIME2 in aghaidh an chroíleacáin a fháil do chroíleacán {}!"
+
+msgid "Unable to open kstat!"
+msgstr "Ní féidir kstat a oscailt!"
+
+msgid "host_processor_info() failed with error code {}!"
+msgstr "Theip ar host_processor_info() le cód earráide {}!"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Duration"
+msgstr "Fad"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "Bytes"
+msgstr "Bearta"
+
+msgid "{} B"
+msgstr "{} B"
+
+msgid "{} B/s"
+msgstr "{} B/s"
+
+msgid "Bits"
+msgstr "Giotáin"
+
+msgid "{} bit"
+msgstr "{} bit"
+
+msgid "{} bit/s"
+msgstr "{} bit/s"
+
+msgid "Packets"
+msgstr "Paicéid"
+
+msgid "{} packets"
+msgstr "{} paicéad"
+
+msgid "{} packets/s"
+msgstr "{} paicéad/s"
+
+msgid "Frames"
+msgstr "Frámaí"
+
+msgid "{} frames"
+msgstr "{} fráma"
+
+msgid "{} frames/s"
+msgstr "{} fráma/s"
+
+msgid "{} -> {}"
+msgstr "{} -> {}"
+
+msgid "Transmission:"
+msgstr "Tarchur:"
+
+msgid "Reception:"
+msgstr "Glacadh:"
+
+msgid "Loss:"
+msgstr "Caillteanas:"
+
+msgid "+ {} Flow (Flow #{} \"{}\" of Measurement ${:x}):"
+msgstr "+ Sreabhadh {} (Sreabhadh #{} \"{}\" de Thomhas ${:x}):"
+
+msgid "+ {} Flow (of Measurement ${:x}):"
+msgstr "+ Sreabhadh {} (de Thomhas ${:x}):"
+
+msgid "Stream #{} (Flow ID #{} \"{}\" of Measurement ${:x}):"
+msgstr "Sruth #{} (ID Sreafa #{} \"{}\" de Thomhas ${:x}):"
+
+msgid "Unable to configure send timeout (SO_SNDTIMEO option) on SCTP socket {}: {}!"
+msgstr "Ní féidir teorainn ama seolta (rogha SO_SNDTIMEO) a chumrú ar shoicéad SCTP {}: {}!"
+
+msgid "Schedule is more than 10s behind clock time! Check on/off parameters!"
+msgstr "Tá an sceideal níos mó ná 10 s taobh thiar d'am an chloig! Seiceáil na paraiméadair ar siúl/as (on/off)!"
+
+msgid "Unable to determine address family of {} socket {}: {}!"
+msgstr "Ní féidir fine seoltaí do shoicéad {} {} a chinneadh: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on {} socket {}: {}!"
+msgstr "Ní féidir Aicme Thráchta 0x{:02x} (rogha IPV6_TCLASS) a chumrú ar shoicéad {} {}: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on {} socket {}: {}!"
+msgstr "Ní féidir Aicme Thráchta 0x{:02x} (rogha IP_TOS) a chumrú ar shoicéad {} {}: {}!"
+
+msgid "IP_TOS socket option is not supported on this platform!"
+msgstr "Ní thacaítear le rogha shoicéid IP_TOS ar an ardán seo!"
+
+msgid "IPV6_TCLASS socket option is not supported on this platform!"
+msgstr "Ní thacaítear le rogha shoicéid IPV6_TCLASS ar an ardán seo!"
+
+msgid "Unable to configure IPv4 Traffic Class 0x{:02x} (IP_TOS option) on dual-stack {} socket {}: {}!"
+msgstr "Ní féidir Aicme Thráchta IPv4 0x{:02x} (rogha IP_TOS) a chumrú ar shoicéad déchruacha {} {}: {}!"
+
+msgid "IPv6 Flow Label ignored on non-IPv6 {} socket {}!"
+msgstr "Rinneadh neamhaird de Lipéad Sreafa IPv6 ar shoicéad neamh-IPv6 {} {}!"
+
+msgid "IPv6 Flow Label ignored for IPv4 peer on {} socket {}!"
+msgstr "Rinneadh neamhaird de Lipéad Sreafa IPv6 do chomhghleacaí IPv4 ar shoicéad {} {}!"
+
+msgid "Unable to enable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "Ní féidir IPV6_AUTOFLOWLABEL a chumasú ar shoicéad {} {}: {}!"
+
+msgid "IPV6_AUTOFLOWLABEL is not supported on this platform!"
+msgstr "Ní thacaítear le IPV6_AUTOFLOWLABEL ar an ardán seo!"
+
+msgid "Unable to enable IPv6 Flow Label reflection on {} socket {}: {}!"
+msgstr "Ní féidir frithchaitheamh Lipéad Sreafa IPv6 a chumasú ar shoicéad {} {}: {}!"
+
+msgid "IPv6 Flow Label reflection is not supported on this platform!"
+msgstr "Ní thacaítear le frithchaitheamh Lipéad Sreafa IPv6 ar an ardán seo!"
+
+msgid "Unable to disable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "Ní féidir IPV6_AUTOFLOWLABEL a dhíchumasú ar shoicéad {} {}: {}!"
+
+msgid "Custom IPv6 Flow Label 0x{:05x} cannot be applied to accepted {} socket {} on this OS!"
+msgstr "Ní féidir Lipéad Sreafa IPv6 saincheaptha 0x{:05x} a chur i bhfeidhm ar shoicéad glactha {} {} ar an OS seo!"
+
+msgid "Unable to enable IPV6_FLOWINFO_SEND on {} socket {}: {}!"
+msgstr "Ní féidir IPV6_FLOWINFO_SEND a chumasú ar shoicéad {} {}: {}!"
+
+msgid "Unable to acquire IPv6 Flow Label 0x{:05x} (IPV6_FLOWLABEL_MGR) on {} socket {}: {}!"
+msgstr "Ní féidir Lipéad Sreafa IPv6 0x{:05x} (IPV6_FLOWLABEL_MGR) a fháil ar shoicéad {} {}: {}!"
+
+msgid "IPv6 Flow Label configuration is not supported on this platform ({} socket {})!"
+msgstr "Ní thacaítear le cumrú Lipéad Sreafa IPv6 ar an ardán seo (soicéad {} {})!"
+
+msgid "Unable to disable SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "Ní féidir SO_KEEPALIVE a dhíchumasú ar shoicéad {} {}: {}!"
+
+msgid "Unable to set SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "Ní féidir SO_KEEPALIVE a shocrú ar shoicéad {} {}: {}!"
+
+msgid "TCP keep-alive uses whole seconds; rounding {} ms on {} socket {}!"
+msgstr "Úsáideann TCP keep-alive soicindí slána; ag slánú {} ms ar shoicéad {} {}!"
+
+msgid "Unable to set TCP_KEEPIDLE on {} socket {}: {}!"
+msgstr "Ní féidir TCP_KEEPIDLE a shocrú ar shoicéad {} {}: {}!"
+
+msgid "Unable to set TCP_KEEPALIVE on {} socket {}: {}!"
+msgstr "Ní féidir TCP_KEEPALIVE a shocrú ar shoicéad {} {}: {}!"
+
+msgid "TCP_KEEPIDLE option is not supported on this platform ({} socket {}); using system default."
+msgstr "Ní thacaítear leis an rogha TCP_KEEPIDLE ar an ardán seo (soicéad {} {}); ag úsáid réamhshocrú an chórais."
+
+msgid "Unable to set TCP_KEEPINTVL on {} socket {}: {}!"
+msgstr "Ní féidir TCP_KEEPINTVL a shocrú ar shoicéad {} {}: {}!"
+
+msgid "TCP_KEEPINTVL option is not supported on this platform ({} socket {}); using system default."
+msgstr "Ní thacaítear leis an rogha TCP_KEEPINTVL ar an ardán seo (soicéad {} {}); ag úsáid réamhshocrú an chórais."
+
+msgid "TCP_KEEPIDLE/TCP_KEEPINTVL options are not supported on this platform ({} socket {}); using system defaults."
+msgstr "Ní thacaítear leis na roghanna TCP_KEEPIDLE/TCP_KEEPINTVL ar an ardán seo (soicéad {} {}); ag úsáid réamhshocruithe an chórais."
+
+msgid "Unable to set TCP_KEEPCNT on {} socket {}: {}!"
+msgstr "Ní féidir TCP_KEEPCNT a shocrú ar shoicéad {} {}: {}!"
+
+msgid "TCP_KEEPCNT option is not supported on this platform ({} socket {}); using system default."
+msgstr "Ní thacaítear leis an rogha TCP_KEEPCNT ar an ardán seo (soicéad {} {}); ag úsáid réamhshocrú an chórais."
+
+msgid "Unable to configure heartbeats (SCTP_PEER_ADDR_PARAMS option) on SCTP socket {}: {}!"
+msgstr "Ní féidir buillí croí (rogha SCTP_PEER_ADDR_PARAMS) a chumrú ar shoicéad SCTP {}: {}!"
+
+msgid "Unable to configure retransmissions (SCTP_ASSOCINFO option) on SCTP socket {}: {}!"
+msgstr "Ní féidir atarchuir (rogha SCTP_ASSOCINFO) a chumrú ar shoicéad SCTP {}: {}!"
+
+msgid "Unable to configure Nagle algorithm (TCP_NODELAY option) on {} socket {}: {}!"
+msgstr "Ní féidir algartam Nagle (rogha TCP_NODELAY) a chumrú ar shoicéad {} {}: {}!"
+
+msgid "Unable to configure congestion control {} (TCP_CONGESTION option) on {} socket {}: {}!"
+msgstr "Ní féidir rialú plódaithe {} (rogha TCP_CONGESTION) a chumrú ar shoicéad {} {}: {}!"
+
+msgid "Congestion control configuration to {} is not supported by {} socket {}!"
+msgstr "Ní thacaítear le cumrú rialaithe plódaithe go {} ag soicéad {} {}!"
+
+msgid "hbassocmaxrtx is not applicable to {} socket {}!"
+msgstr "Ní bhaineann hbassocmaxrtx le soicéad {} {}!"
+
+msgid "Unable to configure Nagle algorithm (SCTP_NODELAY option) on SCTP socket {}: {}!"
+msgstr "Ní féidir algartam Nagle (rogha SCTP_NODELAY) a chumrú ar shoicéad SCTP {}: {}!"
+
+msgid "Unable to configure CMT usage (SCTP_CMT_ON_OFF option) on SCTP socket {}: {}!"
+msgstr "Ní féidir úsáid CMT (rogha SCTP_CMT_ON_OFF) a chumrú ar shoicéad SCTP {}: {}!"
+
+msgid "CMT usage on SCTP socket {} configured, but not supported by this system!"
+msgstr "Cumraíodh úsáid CMT ar shoicéad SCTP {}, ach ní thacaíonn an córas seo léi!"
+
+msgid "Unable to configure CCID {} (DCCP_SOCKOPT_CCID option) on DCCP socket {}: {}!"
+msgstr "Ní féidir CCID {} (rogha DCCP_SOCKOPT_CCID) a chumrú ar shoicéad DCCP {}: {}!"
+
+msgid "Unable to configure DCCP service code {} (DCCP_SOCKOPT_SERVICE option) on DCCP socket {}: {}!"
+msgstr "Ní féidir cód seirbhíse DCCP {} (rogha DCCP_SOCKOPT_SERVICE) a chumrú ar shoicéad DCCP {}: {}!"
+
+msgid "Unable to configure DCCP TX queue length {} (DCCP_SOCKOPT_QPOLICY_TXQLEN option) on DCCP socket {}: {}!"
+msgstr "Ní féidir fad scuaine tarchuir DCCP {} (rogha DCCP_SOCKOPT_QPOLICY_TXQLEN) a chumrú ar shoicéad DCCP {}: {}!"
+
+msgid "Unable to obtain configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "Ní féidir cumraíocht (rogha QUIC_SOCKOPT_CONFIG) a fháil ar shoicéad QUIC {}: {}!"
+
+msgid "Invalid congestion control {} for QUIC requested on QUIC socket {}!"
+msgstr "Iarradh rialú plódaithe neamhbhailí {} do QUIC ar shoicéad QUIC {}!"
+
+msgid "QUIC keep-alive minimum probe interval is 5000 ms; clamping {} ms on QUIC socket {}!"
+msgstr "Is é 5000 ms an t-íos-eatramh taiscéalaíochta do QUIC keep-alive; ag srianadh {} ms ar shoicéad QUIC {}!"
+
+msgid "Unable to set configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "Ní féidir cumraíocht (rogha QUIC_SOCKOPT_CONFIG) a shocrú ar shoicéad QUIC {}: {}!"
+
+msgid "Unable to configure QUIC idle timeout on QUIC socket {}: {}!"
+msgstr "Ní féidir teorainn ama díomhaointis QUIC a chumrú ar shoicéad QUIC {}: {}!"
+
+msgid "Heartbeat/keep-alive options are not supported for {} socket {}!"
+msgstr "Ní thacaítear le roghanna buille croí/keep-alive do shoicéad {} {}!"
+
+msgid "FlowManager:"
+msgstr "Bainisteoir Sreafa:"
+
+msgid "ERROR: Failed to prepare output files for measurement ${:x}: {}!"
+msgstr "EARRÁID: Theip ar ullmhú na gcomhad aschuir do thomhas ${:x}: {}!"
+
+msgid "ERROR: Failed to prepare measurement ${:x}: {}!"
+msgstr "EARRÁID: Theip ar ullmhú tomhais ${:x}: {}!"
+
+msgid "Prepared measurement ${:x} on {} socket {}:"
+msgstr "Ullmhaíodh tomhas ${:x} ar shoicéad {} {}:"
+
+msgid "Stopped measurement ${:x} on {} socket {}"
+msgstr "Stopadh tomhas ${:x} ar shoicéad {} {}"
+
+msgid "Measurements:"
+msgstr "Tomhais:"
+
+msgid "Closing disconnected {} socket {} from {}!"
+msgstr "Ag dúnadh soicéad dícheangailte {} {} ó {}!"
+
+msgid "Shutdown of still unidentified incoming connection on {} socket {} from {}!"
+msgstr "Múchadh ar cheangal isteach atá fós gan aithint ar shoicéad {} {} ó {}!"
+
+msgid "Unable to configure send buffer size {} (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "Ní féidir méid an mhaoláin sheolta {} (rogha SO_SNDBUF) a chumrú ar shoicéad {} {}: {}!"
+
+msgid "Unable to obtain send buffer size (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "Ní féidir méid an mhaoláin sheolta (rogha SO_SNDBUF) a fháil ar shoicéad {} {}: {}!"
+
+msgid "Actual send buffer size {} < configured send buffer size {} on {} socket {}!"
+msgstr "Méid iarbhír an mhaoláin sheolta {} < méid cumraithe an mhaoláin sheolta {} ar shoicéad {} {}!"
+
+msgid "Unable to configure receive buffer size {} (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "Ní féidir méid an mhaoláin ghlactha {} (rogha SO_RCVBUF) a chumrú ar shoicéad {} {}: {}!"
+
+msgid "Unable to obtain receive buffer size (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "Ní féidir méid an mhaoláin ghlactha (rogha SO_RCVBUF) a fháil ar shoicéad {} {}: {}!"
+
+msgid "Actual receive buffer size {} < configured receive buffer size {} on {} socket {}!"
+msgstr "Méid iarbhír an mhaoláin ghlactha {} < méid cumraithe an mhaoláin ghlactha {} ar shoicéad {} {}!"
+
+msgid "Unable to configure socket reuse (SO_REUSEADDR option) on {} socket {}: {}!"
+msgstr "Ní féidir athúsáid soicéid (rogha SO_REUSEADDR) a chumrú ar shoicéad {} {}: {}!"
+
+msgid "{:1.6f} (constant)"
+msgstr "{:1.6f} (tairiseach)"
+
+msgid "mean={:1.6f} (neg. exp.)"
+msgstr "meán={:1.6f} (easp. diúlt.)"
+
+msgid "interval=[{:1.6f}, {:1.6f}) (uniform)"
+msgstr "eatramh=[{:1.6f}, {:1.6f}) (aonfhoirmeach)"
+
+msgid "location={:1.6f}, shape={:1.6f} (pareto)"
+msgstr "suíomh={:1.6f}, cruth={:1.6f} (Pareto)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (normal)"
+msgstr "meán={:1.6f}, diall caighd.={:1.6f} (normalach)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (truncated normal)"
+msgstr "meán={:1.6f}, diall caighd.={:1.6f} (normalach teascaithe)"
+
+msgid "unknown?!"
+msgstr "anaithnid?!"
+
+msgid "Receive Buffer Size"
+msgstr "Méid an Mhaoláin Ghlactha"
+
+msgid "Send Buffer Size"
+msgstr "Méid an Mhaoláin Sheolta"
+
+msgid "Max. Message Size"
+msgstr "Uasmhéid Teachtaireachta"
+
+msgid "Defragment Timeout"
+msgstr "Teorainn Ama na Dí-ilroinnte"
+
+msgid "{} ms"
+msgstr "{} ms"
+
+msgid "Outbound Frame Rate"
+msgstr "Ráta Frámaí Amach"
+
+msgid "Outbound Frame Size"
+msgstr "Méid an Fhráma Amach"
+
+msgid "Inbound Frame Rate"
+msgstr "Ráta Frámaí Isteach"
+
+msgid "Inbound Frame Size"
+msgstr "Méid an Fhráma Isteach"
+
+msgid "Ordered Mode"
+msgstr "Mód Ordaithe"
+
+msgid "{:1.3f}%"
+msgstr "{:1.3f}%"
+
+msgid "Reliable Mode"
+msgstr "Mód Iontaofa"
+
+msgid "unlimited"
+msgstr "gan teorainn"
+
+msgid "{} trials"
+msgstr "{} iarracht"
+
+msgid "Retransmissions"
+msgstr "Atarchuir"
+
+msgid "On/Off"
+msgstr "Ar Siúl/As"
+
+msgid "🟢on"
+msgstr "🟢ar siúl"
+
+msgid "🔴off"
+msgstr "🔴as"
+
+msgid "Repeat On/Off"
+msgstr "Athdhéan Ar Siúl/As"
+
+msgid "yes"
+msgstr "tá"
+
+msgid "no"
+msgstr "níl"
+
+msgid "Error on Abort"
+msgstr "Earráid ar Thobscor"
+
+msgid "No Delay"
+msgstr "Gan Mhoill (No Delay)"
+
+msgid "Congestion Control"
+msgstr "Rialú Plódaithe"
+
+msgid "(off)"
+msgstr "(as)"
+
+msgid "CMT"
+msgstr "CMT"
+
+msgid "#{}"
+msgstr "#{}"
+
+msgid "#{} {}"
+msgstr "#{} {}"
+
+msgid "CCID"
+msgstr "CCID"
+
+msgid "Traffic Class"
+msgstr "Aicme Thráchta"
+
+msgid "Flow Label"
+msgstr "Lipéad Sreafa"
+
+msgid "default"
+msgstr "réamhshocrú"
+
+msgid "disabled"
+msgstr "díchumasaithe"
+
+msgid "Heartbeats"
+msgstr "Buillí Croí"
+
+msgid "{} per path / {} per association / {}"
+msgstr "{} in aghaidh na conaire / {} in aghaidh an chomhlachais / {}"
+
+msgid "Logging started, log level is {}."
+msgstr "Tosaíodh an logáil, is é {} an leibhéal logála."
+
+msgid "Logging finished."
+msgstr "Críochnaíodh an logáil."
+
+msgid "FATAL ERROR - ABORTING!"
+msgstr "EARRÁID MHARFACH - AG TOBSCOR!"
+
+msgid "Message size < TLV size in message on {} socket {} from {}!"
+msgstr "Méid na teachtaireachta < méid TLV i dteachtaireacht ar shoicéad {} {} ó {}!"
+
+msgid "Message too large to fit buffer for message on {} socket {} from {}!"
+msgstr "Tá an teachtaireacht rómhór don mhaolán do theachtaireacht ar shoicéad {} {} ó {}!"
+
+msgid "Buffer size is too small (buffer {}, message {}) for message on {} socket {} from {}!"
+msgstr "Tá méid an mhaoláin róbheag (maolán {}, teachtaireacht {}) do theachtaireacht ar shoicéad {} {} ó {}!"
+
+msgid "{} socket {} should be new, but MessageReader already has a state!"
+msgstr "Ba chóir go mbeadh soicéad {} {} nua, ach tá staid ag MessageReader cheana féin!"
+
+msgid "SCTP message end before TLV message end (read {}, expected {}) for message on {} socket {} from {}!"
+msgstr "Deireadh teachtaireachta SCTP roimh dheireadh teachtaireachta TLV (léadh {}, bhíothas ag súil le {}) do theachtaireacht ar shoicéad {} {} ó {}!"
+
+msgid "TLV message end does not match SCTP message end in message on {} socket {} from {}!"
+msgstr "Ní mheaitseálann deireadh teachtaireachta TLV le deireadh teachtaireachta SCTP i dteachtaireacht ar shoicéad {} {} ó {}!"
+
+msgid "Invalid socket {}!"
+msgstr "Soicéad neamhbhailí {}!"
+
+msgid "Usage:"
+msgstr "Úsáid:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "Chun tuilleadh eolais a fháil, féach ar an leathanach lámhleabhair (man) le haghaidh {0}, léigh an cháipéisíocht ag {1}, scrúdaigh an cód foinseach ag {2}, nó téigh i gcomhairle leis an LLM is fearr leat."
+
+msgid "ERROR: Unable to read {} file \"{}\": {}!"
+msgstr "EARRÁID: Ní féidir an comhad {} \"{}\" a léamh: {}!"
+
+msgid "ERROR: Unable to stat {} file \"{}\": {}!"
+msgstr "EARRÁID: Ní féidir stádas (stat) an chomhaid {} \"{}\" a fháil: {}!"
+
+msgid "ERROR: Invalid {} file \"{}\": {}!"
+msgstr "EARRÁID: Comhad neamhbhailí {} \"{}\": {}!"
+
+msgid "ERROR: SCTP support is not compiled in!"
+msgstr "EARRÁID: Níl tacaíocht SCTP tiomsaithe isteach!"
+
+msgid "ERROR: MPTCP support is not compiled in!"
+msgstr "EARRÁID: Níl tacaíocht MPTCP tiomsaithe isteach!"
+
+msgid "ERROR: QUIC support is not compiled in!"
+msgstr "EARRÁID: Níl tacaíocht QUIC tiomsaithe isteach!"
+
+msgid "ERROR: Bad address {} for local data endpoint! Use format <address:port>."
+msgstr "EARRÁID: Drochsheoladh {} don chríochphointe sonraí áitiúil! Úsáid an fhormáid <seoladh:port>."
+
+msgid "ERROR: Bad address {} for local control endpoint! Use format <address:port>."
+msgstr "EARRÁID: Drochsheoladh {} don chríochphointe rialaithe áitiúil! Úsáid an fhormáid <seoladh:port>."
+
+msgid "ERROR: Invalid flow count {}!"
+msgstr "EARRÁID: Líon neamhbhailí sreabhadh {}!"
+
+msgid "ERROR: DCCP support is not compiled in!"
+msgstr "EARRÁID: Níl tacaíocht DCCP tiomsaithe isteach!"
+
+msgid "ERROR: Unable to initialise log file {}!"
+msgstr "EARRÁID: Ní féidir an comhad logála {} a thúsú!"
+
+msgid "ERROR: Invalid Traffic Class \"{}\" for --control-tc!"
+msgstr "EARRÁID: Aicme Thráchta neamhbhailí \"{}\" le haghaidh --control-tc!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in --control-tc \"{}\" (using 0x{:02x})!"
+msgstr "RABHADH: Glanadh an 2 ghiotán ECN íochtair i --control-tc \"{}\" (ag úsáid 0x{:02x})!"
+
+msgid "ERROR: Invalid IPv6 Flow Label \"{}\" for --control-fl!"
+msgstr "EARRÁID: Lipéad Sreafa IPv6 neamhbhailí \"{}\" le haghaidh --control-fl!"
+
+msgid "ERROR: At least one control channel protocol must be enabled!"
+msgstr "EARRÁID: Caithfear prótacal cainéil rialaithe amháin ar a laghad a chumasú!"
+
+msgid "ERROR: Both --tls-cert and --tls-key must be specified together!"
+msgstr "EARRÁID: Caithfear --tls-cert agus --tls-key araon a shonrú le chéile!"
+
+msgid "(any)"
+msgstr "(ceann ar bith)"
+
+msgid "Global Parameters:"
+msgstr "Paraiméadair Dhomhanda:"
+
+msgid "until manual stop"
+msgstr "go dtí go stopfar de láimh é"
+
+msgid "Runtime"
+msgstr "Am Rite"
+
+msgid "Minimum Logging Level"
+msgstr "Íosleibhéal Logála"
+
+msgid "Active Node Name"
+msgstr "Ainm an Nóid Ghníomhaigh"
+
+msgid "Passive Node Name"
+msgstr "Ainm an Nóid Éighníomhaigh"
+
+msgid "Local Data Address(es)"
+msgstr "Seoltaí Sonraí Áitiúla"
+
+msgid "Local Control Address(es)"
+msgstr "Seoltaí Rialaithe Áitiúla"
+
+msgid "Control Traffic Class"
+msgstr "Aicme Tráchta Rialaithe"
+
+msgid "Control Flow Label"
+msgstr "Lipéad Sreafa Rialaithe"
+
+msgid "Control Heartbeats"
+msgstr "Buillí Croí Rialaithe"
+
+msgid "ERROR: Invalid parameters {}!"
+msgstr "EARRÁID: Paraiméadair neamhbhailí {}!"
+
+msgid "ERROR: Bad probability for \"ordered\" option in {}!"
+msgstr "EARRÁID: Drochdhóchúlacht don rogha \"ordered\" sa pharaiméadar {}!"
+
+msgid "ERROR: Bad probability for \"unordered\" option in {}!"
+msgstr "EARRÁID: Drochdhóchúlacht don rogha \"unordered\" sa pharaiméadar {}!"
+
+msgid "ERROR: Bad probability for \"reliable\" option in {}!"
+msgstr "EARRÁID: Drochdhóchúlacht don rogha \"reliable\" sa pharaiméadar {}!"
+
+msgid "ERROR: Bad probability for \"unreliable\" option in {}!"
+msgstr "EARRÁID: Drochdhóchúlacht don rogha \"unreliable\" sa pharaiméadar {}!"
+
+msgid "ERROR: Invalid \"cmt\" setting: {}!"
+msgstr "EARRÁID: Socrú neamhbhailí \"cmt\": {}!"
+
+msgid "ERROR: Invalid \"ccid\" setting: {}!"
+msgstr "EARRÁID: Socrú neamhbhailí \"ccid\": {}!"
+
+msgid "ERROR: Invalid \"error_on_abort\" setting: {}!"
+msgstr "EARRÁID: Socrú neamhbhailí \"error_on_abort\": {}!"
+
+msgid "ERROR: Repeated on/off traffic needs even number of events!"
+msgstr "EARRÁID: Teastaíonn ré-uimhir theagmhas ó thrácht athdhéanta ar siúl/as!"
+
+msgid "ERROR: Repeated on/off traffic needs relative times!"
+msgstr "EARRÁID: Teastaíonn amanna coibhneasta ó thrácht athdhéanta ar siúl/as!"
+
+msgid "ERROR: Invalid \"nodelay\" setting: {}!"
+msgstr "EARRÁID: Socrú neamhbhailí \"nodelay\": {}!"
+
+msgid "ERROR: Invalid \"debug\" setting: {}!"
+msgstr "EARRÁID: Socrú neamhbhailí \"debug\": {}!"
+
+msgid "ERROR: Invalid \"cc\" setting: {} - name too long!"
+msgstr "EARRÁID: Socrú neamhbhailí \"cc\": {} - tá an t-ainm rófhada!"
+
+msgid "ERROR: Invalid \"tc\" setting: {}!"
+msgstr "EARRÁID: Socrú neamhbhailí \"tc\": {}!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in \"tc={}\" (using 0x{:02x})!"
+msgstr "RABHADH: Glanadh an 2 ghiotán ECN íochtair i \"tc={}\" (ag úsáid 0x{:02x})!"
+
+msgid "ERROR: Invalid \"fl\" setting: {}!"
+msgstr "EARRÁID: Socrú neamhbhailí \"fl\": {}!"
+
+msgid "ERROR: Invalid option \"{}\"!"
+msgstr "EARRÁID: Rogha neamhbhailí \"{}\"!"
+
+msgid "Flow {}"
+msgstr "Sreabhadh {}"
+
+msgid "ERROR: Invalid \"cmt\" setting ({}) for MPTCP!"
+msgstr "EARRÁID: Socrú neamhbhailí \"cmt\" ({}) le haghaidh MPTCP!"
+
+msgid "ERROR: Different Traffic Class settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "EARRÁID: Socruithe éagsúla Aicme Thráchta ({} i gcoinne {}) ar shreabha a roinneann an soicéad céanna {}!"
+
+msgid "ERROR: Different Flow Label settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "EARRÁID: Socruithe éagsúla Lipéad Sreafa ({} i gcoinne {}) ar shreabha a roinneann an soicéad céanna {}!"
+
+msgid "ERROR: Different heartbeat/keep-alive settings on flows sharing the same {} socket!"
+msgstr "EARRÁID: Socruithe éagsúla buille croí/keep-alive ar shreabha a roinneann an soicéad céanna {}!"
+
+msgid "ERROR: Flow ID {} is used twice. Ensure correct id=<ID> parameters!"
+msgstr "EARRÁID: Úsáidtear ID Sreafa {} faoi dhó. Cinntigh go bhfuil na paraiméadair id=<ID> i gceart!"
+
+msgid "Flow #{}: connecting {} socket to "
+msgstr "Sreabhadh #{}: ag ceangal soicéad {} le "
+
+msgid " from "
+msgstr " ó "
+
+msgid "Flow #{}: connected {} socket {}"
+msgstr "Sreabhadh #{}: ceanglaíodh soicéad {} {}"
+
+msgid "ERROR: Unable to create {} socket - {}!"
+msgstr "EARRÁID: Ní féidir soicéad {} a chruthú - {}!"
+
+msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
+msgstr "Ní féidir PR-SCTP (rogha SCTP_PRSCTP) a chumasú ar shoicéad SCTP {}: {}!"
+
+msgid "ERROR: Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "EARRÁID: Ní féidir paraiméadair INIT (rogha SCTP_INITMSG) a chumrú ar shoicéad SCTP {}: {}!"
+
+msgid "ERROR: Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "EARRÁID: Ní féidir teagmhais (rogha SCTP_EVENTS) a chumrú ar shoicéad SCTP {}: {}!"
+
+msgid "ERROR: Unable to connect {} socket {}: {}!"
+msgstr "EARRÁID: Ní féidir soicéad {} {} a cheangal: {}!"
+
+msgid "Unable to set TCP_NODELAY on {} control socket {}: {}!"
+msgstr "Ní féidir TCP_NODELAY a shocrú ar shoicéad rialaithe {} {}: {}!"
+
+msgid "Accept on SCTP control socket {} -> new SCTP control connection {} from {}"
+msgstr "Glacadh ar shoicéad rialaithe SCTP {} -> ceangal rialaithe nua SCTP {} ó {}"
+
+msgid "Unable to configure default send parameters (SCTP_DEFAULT_SEND_PARAM option) on SCTP control socket {}: {}!"
+msgstr "Ní féidir paraiméadair sheolta réamhshocraithe (rogha SCTP_DEFAULT_SEND_PARAM) a chumrú ar shoicéad rialaithe SCTP {}: {}!"
+
+msgid "Accept on SCTP control socket {} failed: {}!"
+msgstr "Theip ar ghlacadh ar shoicéad rialaithe SCTP {}: {}!"
+
+msgid "Accept on {} control socket {} -> new {} control connection {} from {}"
+msgstr "Glacadh ar shoicéad rialaithe {} {} -> ceangal rialaithe nua {} {} ó {}"
+
+msgid "Accept on {} control socket {} failed: {}!"
+msgstr "Theip ar ghlacadh ar shoicéad rialaithe {} {}: {}!"
+
+msgid "Accept on TCP6 control socket {} -> new TCP6 control connection {} from {}"
+msgstr "Glacadh ar shoicéad rialaithe TCP6 {} -> ceangal rialaithe nua TCP6 {} ó {}"
+
+msgid "Accept on TCP6 control socket {} failed: {}!"
+msgstr "Theip ar ghlacadh ar shoicéad rialaithe TCP6 {}: {}!"
+
+msgid "Accept on QUIC control socket {} -> new QUIC control connection {} from {}"
+msgstr "Glacadh ar shoicéad rialaithe QUIC {} -> ceangal rialaithe nua QUIC {} ó {}"
+
+msgid "QUIC handshake failed on incoming QUIC control socket {} from {}!"
+msgstr "Theip ar chroitheadh láimhe QUIC ar shoicéad rialaithe QUIC isteach {} ó {}!"
+
+msgid "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+msgstr "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+
+msgid "Accept on QUIC control socket {} failed: {}!"
+msgstr "Theip ar ghlacadh ar shoicéad rialaithe QUIC {}: {}!"
+
+msgid "Accept on TCP data socket {} -> new TCP data connection {} from {}"
+msgstr "Glacadh ar shoicéad sonraí TCP {} -> ceangal sonraí nua TCP {} ó {}"
+
+msgid "Accept on TCP6 data socket {} -> new TCP6 data connection {} from {}"
+msgstr "Glacadh ar shoicéad sonraí TCP6 {} -> ceangal sonraí nua TCP6 {} ó {}"
+
+msgid "Accept on MPTCP data socket {} -> new MPTCP data connection {} from {}"
+msgstr "Glacadh ar shoicéad sonraí MPTCP {} -> ceangal sonraí nua MPTCP {} ó {}"
+
+msgid "Accept on SCTP data socket {} -> new SCTP data connection {} from {}"
+msgstr "Glacadh ar shoicéad sonraí SCTP {} -> ceangal sonraí nua SCTP {} ó {}"
+
+msgid "Accept on DCCP data socket {} -> new DCCP data connection {} from {}"
+msgstr "Glacadh ar shoicéad sonraí DCCP {} -> ceangal sonraí nua DCCP {} ó {}"
+
+msgid "Accept on QUIC data socket {} -> new QUIC data connection {} from {}"
+msgstr "Glacadh ar shoicéad sonraí QUIC {} -> ceangal sonraí nua QUIC {} ó {}"
+
+msgid "QUIC handshake failed on incoming QUIC data socket {} from {}!"
+msgstr "Theip ar chroitheadh láimhe QUIC ar shoicéad sonraí QUIC isteach {} ó {}!"
+
+msgid "WARNING: This machine seems to have an interface with address 172.17.0.1! This is typically used by Docker setups. If you connect from another machine having the same configuration, in an environment with only private addresses SCTP may try to use this address -> OOTB ABORT."
+msgstr "RABHADH: Dealraíonn sé go bhfuil comhéadan ag an meaisín seo leis an seoladh 172.17.0.1! Is gnách go n-úsáideann socruithe Docker é seo. Má cheanglaíonn tú ó mheaisín eile a bhfuil an chumraíocht chéanna aige, i dtimpeallacht nach bhfuil inti ach seoltaí príobháideacha, d'fhéadfadh SCTP iarracht a dhéanamh an seoladh seo a úsáid -> OOTB ABORT."
+
+msgid "Unable to set SCTP_NODELAY on SCTP control socket {}: {}!"
+msgstr "Ní féidir SCTP_NODELAY a shocrú ar shoicéad rialaithe SCTP {}: {}!"
+
+msgid "Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "Ní féidir teagmhais (rogha SCTP_EVENTS) a chumrú ar shoicéad SCTP {}: {}!"
+
+msgid "Unable to create and bind SCTP control socket on port {}: {}!"
+msgstr "Ní féidir soicéad rialaithe SCTP a chruthú agus a nascadh ar phort {}: {}!"
+
+msgid "SCTP is not available => Try -y|--control-over-tcp for control over TCP!"
+msgstr "Níl SCTP ar fáil => Bain triail as -y|--control-over-tcp le haghaidh rialaithe thar TCP!"
+
+msgid "WARNING: SCTP is not available => no control connections via SCTP possible!"
+msgstr "RABHADH: Níl SCTP ar fáil => ní féidir aon cheangail rialaithe a dhéanamh trí SCTP!"
+
+msgid "SCTP can be disabled by -X|--no-control-over-sctp."
+msgstr "Is féidir SCTP a dhíchumasú le -X|--no-control-over-sctp."
+
+msgid "Unable to create and bind {} control socket on port {}: {}!"
+msgstr "Ní féidir soicéad rialaithe {} a chruthú agus a nascadh ar phort {}: {}!"
+
+msgid "Unable to create and bind TCP6 control socket on port {}: {}!"
+msgstr "Ní féidir soicéad rialaithe TCP6 a chruthú agus a nascadh ar phort {}: {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC control socket {}: {}!"
+msgstr "Ní féidir QUIC ALPN (rogha QUIC_SOCKOPT_ALPN) a chumrú ar shoicéad rialaithe QUIC {}: {}!"
+
+msgid "Unable to enable listening on QUIC control socket {}: {}!"
+msgstr "Ní féidir éisteacht a chumasú ar shoicéad rialaithe QUIC {}: {}!"
+
+msgid "Unable to create and bind QUIC control socket on port {}: {}!"
+msgstr "Ní féidir soicéad rialaithe QUIC a chruthú agus a nascadh ar phort {}: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC control socket on port {}!"
+msgstr "Níl QUIC ar fáil ({}); ag díchumasú soicéad rialaithe QUIC ar phort {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC control socket on port {}!"
+msgstr "Teastaíonn --tls-cert agus --tls-key ó QUIC; ag díchumasú soicéad rialaithe QUIC ar phort {}!"
+
+msgid "No control channel socket is available!"
+msgstr "Níl aon soicéad cainéil rialaithe ar fáil!"
+
+msgid "Unable to create and bind TCP socket on port {}: {}!"
+msgstr "Ní féidir soicéad TCP a chruthú agus a nascadh ar phort {}: {}!"
+
+msgid "Unable to configure buffer sizes on TCP socket {}: {}!"
+msgstr "Ní féidir méideanna maoláin a chumrú ar shoicéad TCP {}: {}!"
+
+msgid "Unable to create and bind TCP6 socket on port {}: {}!"
+msgstr "Ní féidir soicéad TCP6 a chruthú agus a nascadh ar phort {}: {}!"
+
+msgid "Unable to configure buffer sizes on TCP6 socket {}: {}!"
+msgstr "Ní féidir méideanna maoláin a chumrú ar shoicéad TCP6 {}: {}!"
+
+msgid "MPTCP is unavailable ({}); disabling MPTCP socket on port {}!"
+msgstr "Níl MPTCP ar fáil ({}); ag díchumasú soicéad MPTCP ar phort {}!"
+
+msgid "Unable to configure buffer sizes on MPTCP socket {}: {}!"
+msgstr "Ní féidir méideanna maoláin a chumrú ar shoicéad MPTCP {}: {}!"
+
+msgid "Unable to create and bind UDP socket on port {}: {}!"
+msgstr "Ní féidir soicéad UDP a chruthú agus a nascadh ar phort {}: {}!"
+
+msgid "Unable to create and bind UDP6 socket on port {}: {}!"
+msgstr "Ní féidir soicéad UDP6 a chruthú agus a nascadh ar phort {}: {}!"
+
+msgid "DCCP is unavailable ({}); disabling DCCP socket on port {}!"
+msgstr "Níl DCCP ar fáil ({}); ag díchumasú soicéad DCCP ar phort {}!"
+
+msgid "Unable to configure buffer sizes on DCCP socket {}: {}!"
+msgstr "Ní féidir méideanna maoláin a chumrú ar shoicéad DCCP {}: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC socket on port {}!"
+msgstr "Níl QUIC ar fáil ({}); ag díchumasú soicéad QUIC ar phort {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC socket {}: {}!"
+msgstr "Ní féidir QUIC ALPN (rogha QUIC_SOCKOPT_ALPN) a chumrú ar shoicéad QUIC {}: {}!"
+
+msgid "Unable to configure buffer sizes on QUIC socket {}: {}!"
+msgstr "Ní féidir méideanna maoláin a chumrú ar shoicéad QUIC {}: {}!"
+
+msgid "Unable to enable listening on QUIC socket {}: {}!"
+msgstr "Ní féidir éisteacht a chumasú ar shoicéad QUIC {}: {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC socket on port {}!"
+msgstr "Teastaíonn --tls-cert agus --tls-key ó QUIC; ag díchumasú soicéad QUIC ar phort {}!"
+
+msgid "Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "Ní féidir paraiméadair INIT (rogha SCTP_INITMSG) a chumrú ar shoicéad SCTP {}: {}!"
+
+msgid "Unable to configure buffer sizes on SCTP socket {}: {}!"
+msgstr "Ní féidir méideanna maoláin a chumrú ar shoicéad SCTP {}: {}!"
+
+msgid "Unable to enable listening on SCTP socket {}: {}!"
+msgstr "Ní féidir éisteacht a chumasú ar shoicéad SCTP {}: {}!"
+
+msgid "Unable to create and bind SCTP socket on port {}: {}!"
+msgstr "Ní féidir soicéad SCTP a chruthú agus a nascadh ar phort {}: {}!"
+
+msgid ", and {} on port {}"
+msgstr " agus {} ar phort {}"
+
+msgid "Passive Mode: Waiting for incoming connections:"
+msgstr "Mód Éighníomhach: Ag fanacht le ceangail isteach:"
+
+msgid "Control Channel"
+msgstr "Cainéal Rialaithe"
+
+msgid "{} on port {}"
+msgstr "{} ar phort {}"
+
+msgid "Data Channel"
+msgstr "Cainéal Sonraí"
+
+msgid "{} on port {}{}"
+msgstr "{} ar phort {}{}"
+
+msgid "ERROR: Invalid remote address {}!"
+msgstr "EARRÁID: Seoladh cian neamhbhailí {}!"
+
+msgid "Active Mode:"
+msgstr "Mód Gníomhach:"
+
+msgid "Measurement ID"
+msgstr "ID Tomhais"
+
+msgid "${:x}"
+msgstr "${:x}"
+
+msgid "Remote Address"
+msgstr "Seoladh Cian"
+
+msgid " - connecting via {} ..."
+msgstr " - ag ceangal trí {} ..."
+
+msgid "Control Address"
+msgstr "Seoladh Rialaithe"
+
+msgid "Unable to create and bind {} control socket: {}!"
+msgstr "Ní féidir soicéad rialaithe {} a chruthú agus a nascadh: {}!"
+
+msgid "Unable to establish {} control association: {}!"
+msgstr "Ní féidir comhlachas rialaithe {} a bhunú: {}!"
+
+msgid "NOTE: Try -y|--control-over-tcp for control over TCP in case of NAT traversal or restrictive firewalls!"
+msgstr "NÓTA: Bain triail as -y|--control-over-tcp le haghaidh rialaithe thar TCP i gcás trasnaithe NAT nó ballaí dóiteáin sriantacha!"
+
+msgid "Unable to complete QUIC handshake on control connection!"
+msgstr "Ní féidir croitheadh láimhe QUIC a chríochnú ar an gceangal rialaithe!"
+
+msgid "ERROR: Unable to add flow to remote node!"
+msgstr "EARRÁID: Ní féidir sreabhadh a chur leis an gciannód!"
+
+msgid "ERROR: Unable to start measurement!"
+msgstr "EARRÁID: Ní féidir an tomhas a thosú!"
+
+msgid "*** Aborted ***"
+msgstr "*** Tobscortha ***"
+
+msgid "Shutdown"
+msgstr "Múchadh"
+
+msgid "ERROR: Unable to stop measurement and download the results!"
+msgstr "EARRÁID: Ní féidir an tomhas a stopadh agus na torthaí a íoslódáil!"
+
+msgid "ERROR: No flows specified!"
+msgstr "EARRÁID: Níor sonraíodh aon sreabha!"
+
+msgid "Network Performance Meter {} in {}"
+msgstr "Network Performance Meter {} i {}"
+
+msgid "Passive Mode"
+msgstr "Mód Éighníomhach"
+
+msgid "Active Mode"
+msgstr "Mód Gníomhach"
+
+msgid "ERROR: QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "EARRÁID: Dúnadh an ceangal QUIC: cód earráide={}, fráma={}, cúis=\"{}\"!"
+
+msgid "QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "Dúnadh an ceangal QUIC: cód earráide={}, fráma={}, cúis=\"{}\"!"
+
+msgid "Server certificate and private key are required for QUIC!"
+msgstr "Tá teastas freastalaí agus eochair phríobháideach ag teastáil le haghaidh QUIC!"
+
+msgid "TLS setup failed: {}!"
+msgstr "Theip ar shocrú TLS: {}!"
+
+msgid "Loading CA certificate from {} failed!"
+msgstr "Theip ar lódáil an teastais CA ó {}!"
+
+msgid "Loading server certificate from {} and key from {} failed: {}!"
+msgstr "Theip ar lódáil an teastais fhreastalaí ó {} agus na heochrach ó {}: {}!"
+
+msgid "ERROR: TLS setup failed: {}!"
+msgstr "EARRÁID: Theip ar shocrú TLS: {}!"
+
+msgid "ERROR: Loading CA certificate from {} failed!"
+msgstr "EARRÁID: Theip ar lódáil an teastais CA ó {}!"
+
+msgid "ERROR: Loading system CA certificates failed: {}!"
+msgstr "EARRÁID: Theip ar lódáil teastas CA an chórais: {}!"
+
+msgid "ERROR: Loading client certificate from {} and key from {} failed: {}!"
+msgstr "EARRÁID: Theip ar lódáil an teastais chliaint ó {} agus na heochrach ó {}: {}!"
+
+msgid "Unable to start new thread: {}!"
+msgstr "Ní féidir snáithe nua a thosú: {}!"
+
+msgid "Thread is already running!"
+msgstr "Tá an snáithe ag rith cheana féin!"
+
+msgid "(unspecified)"
+msgstr "(gan sonrú)"
+
+msgid "(invalid!)"
+msgstr "(neamhbhailí!)"
+
+msgid "(unknown)"
+msgstr "(anaithnid)"
+
+msgid "WARNING: Currently, MPTCP does not support TCP_MULTIPATH_ADD. Binding to ANY address instead ..."
+msgstr "RABHADH: Faoi láthair, ní thacaíonn MPTCP le TCP_MULTIPATH_ADD. Ag nascadh le seoladh ar bith (ANY) ina ionad sin ..."
+
+msgid "*** Break ***    Signal #{}"
+msgstr "*** Briseadh ***    Comhartha #{}"
+
+msgid "Per-packet UDP Traffic Class via sendmsg() is unsupported on this OS ({}); falling back to plain send!"
+msgstr "Ní thacaítear le hAicme Thráchta UDP in aghaidh an phaicéid trí sendmsg() ar an OS seo ({}); ag filleadh ar ghnáthsheoladh!"
+
+msgid "SCTP option SCTP_PR_SCTP_RTX is not supported on this platform; sending reliably!"
+msgstr "Ní thacaítear le rogha SCTP SCTP_PR_SCTP_RTX ar an ardán seo; ag seoladh go hiontaofa!"
+
+msgid "Flow #{} on {} socket {} to {} has been aborted: {}!"
+msgstr "Tobscoradh sreabhadh #{} ar shoicéad {} {} chuig {}: {}!"
+
+msgid "End of input for flow #{} on {} socket {} from {}!"
+msgstr "Deireadh an ionchuir do shreabhadh #{} ar shoicéad {} {} ó {}!"
+
+msgid "End of input for unidentified flow on {} socket {} from {}!"
+msgstr "Deireadh an ionchuir do shreabhadh gan aithint ar shoicéad {} {} ó {}!"
+
+msgid "Failed handling NETPERFMETER_IDENTIFY_FLOW on {} socket {} from {}!"
+msgstr "Theip ar láimhseáil NETPERFMETER_IDENTIFY_FLOW ar shoicéad {} {} ó {}!"
+
+msgid "Received NETPERFMETER_DATA for unknown flow on {} socket {} from {}!"
+msgstr "Fuarthas NETPERFMETER_DATA do shreabhadh anaithnid ar shoicéad {} {} ó {}!"
+
+msgid "Received garbage on {} socket {} from {}!"
+msgstr "Fuarthas sonraí truaillithe ar shoicéad {} {} ó {}!"

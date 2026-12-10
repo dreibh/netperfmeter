@@ -1,0 +1,1095 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2027 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 18:33+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Indonesian\n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Unable to create file {}: {}!"
+msgstr "Tidak dapat membuat berkas {}: {}!"
+
+msgid "Received unexpected message type ${:02x} on {} socket {}!"
+msgstr "Menerima jenis pesan tak terduga ${:02x} pada soket {} {}!"
+
+msgid "Received malformed NETPERFMETER_RESULTS message!"
+msgstr "Menerima pesan NETPERFMETER_RESULTS yang rusak!"
+
+msgid "Unable to write results to file {}: {}!"
+msgstr "Tidak dapat menulis hasil ke berkas {}: {}!"
+
+msgid "No results received for file {} from {} socket {}!"
+msgstr "Tidak ada hasil yang diterima untuk berkas {} dari soket {} {}!"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_RESULTS [{}] on {} socket {} from {}!"
+msgstr "Waktu habis ({} ms) saat menunggu NETPERFMETER_RESULTS [{}] pada soket {} {} dari {}!"
+
+msgid "Unable to download results from {} socket {}: {}!"
+msgstr "Tidak dapat mengunduh hasil dari soket {} {}: {}!"
+
+msgid "ERROR: Failed to transform downloaded BZip2 file <{}> to target format: {}!"
+msgstr "GALAT: Gagal mengubah berkas BZip2 yang diunduh <{}> ke format tujuan: {}!"
+
+msgid "Downloading results [{}] from {} socket {}"
+msgstr "Mengunduh hasil [{}] dari soket {} {}"
+
+msgid "Sending message failed on {} socket {}: {}!"
+msgstr "Pengiriman pesan gagal pada soket {} {}: {}!"
+
+msgid "Receiving message failed on {} socket {}: {}!"
+msgstr "Penerimaan pesan gagal pada soket {} {}: {}!"
+
+msgid "Unable to create config file {}: {}!"
+msgstr "Tidak dapat membuat berkas konfigurasi {}: {}!"
+
+msgid "Starting measurement ${:x} on {} socket {} ..."
+msgstr "Memulai pengukuran ${:x} pada soket {} {} ..."
+
+msgid "ERROR: Failed to finish vector file <{}>: {}!"
+msgstr "GALAT: Gagal menyelesaikan berkas vektor <{}>: {}!"
+
+msgid "Stopping measurement on {} socket {} ..."
+msgstr "Menghentikan pengukuran pada soket {} {} ..."
+
+msgid "Downloading vector results [{}] from {} socket {}"
+msgstr "Mengunduh hasil vektor [{}] dari soket {} {}"
+
+msgid "Downloading scalar results [{}] from {} socket {}"
+msgstr "Mengunduh hasil skalar [{}] dari soket {} {}"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_ACKNOWLEDGE on {} socket {} from {}!"
+msgstr "Waktu habis ({} ms) saat menunggu NETPERFMETER_ACKNOWLEDGE pada soket {} {} dari {}!"
+
+msgid "Received message type ${:02x} instead of NETPERFMETER_ACKNOWLEDGE on {} socket {}!"
+msgstr "Menerima jenis pesan ${:02x} alih-alih NETPERFMETER_ACKNOWLEDGE pada soket {} {}!"
+
+msgid "Received NETPERFMETER_ACKNOWLEDGE for wrong measurement/flow/stream on {} socket {}!"
+msgstr "Menerima NETPERFMETER_ACKNOWLEDGE untuk pengukuran/aliran/arus yang salah pada soket {} {}!"
+
+msgid "Uploading results on {} socket {} ..."
+msgstr "Mengunggah hasil pada soket {} {} ..."
+
+msgid "Unable to read results from {}: {}!"
+msgstr "Tidak dapat membaca hasil dari {}: {}!"
+
+msgid "Timeout ({} ms) uploading results on {} socket {} to {}!"
+msgstr "Waktu habis ({} ms) saat mengunggah hasil pada soket {} {} ke {}!"
+
+msgid "Unable to upload results on {} socket {}: {}!"
+msgstr "Tidak dapat mengunggah hasil pada soket {} {}: {}!"
+
+msgid "Received malformed NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "Menerima pesan kontrol NETPERFMETER_ADD_FLOW yang rusak pada soket {} {} dari {}!"
+
+msgid "Too few start/stop entries in NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "Terlalu sedikit entri mulai/henti dalam pesan kontrol NETPERFMETER_ADD_FLOW pada soket {} {} dari {}!"
+
+msgid "NETPERFMETER_ADD_FLOW tried to add already-existing flow on {} socket {}!"
+msgstr "NETPERFMETER_ADD_FLOW mencoba menambahkan aliran yang sudah ada pada soket {} {}!"
+
+msgid "Received malformed NETPERFMETER_REMOVE_FLOW control message on {} socket {} from {}!"
+msgstr "Menerima pesan kontrol NETPERFMETER_REMOVE_FLOW yang rusak pada soket {} {} dari {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW tried to remove non-existent flow on {} socket {}!"
+msgstr "NETPERFMETER_REMOVE_FLOW mencoba menghapus aliran yang tidak ada pada soket {} {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW received while measurement is still running on {} socket {} from {}!"
+msgstr "NETPERFMETER_REMOVE_FLOW diterima saat pengukuran masih berjalan pada soket {} {} dari {}!"
+
+msgid "Received malformed NETPERFMETER_START control message on {} socket {} from {}!"
+msgstr "Menerima pesan kontrol NETPERFMETER_START yang rusak pada soket {} {} dari {}!"
+
+msgid "Received malformed NETPERFMETER_STOP control message on {} socket {} from {}!"
+msgstr "Menerima pesan kontrol NETPERFMETER_STOP yang rusak pada soket {} {} dari {}!"
+
+msgid "Stopping measurement ${:x} on {} socket {} ..."
+msgstr "Menghentikan pengukuran ${:x} pada soket {} {} ..."
+
+msgid "ERROR: Failed to finish measurement output files: {}!"
+msgstr "GALAT: Gagal menyelesaikan berkas keluaran pengukuran: {}!"
+
+msgid "Control connection is broken on {} socket {} from {}!"
+msgstr "Koneksi kontrol terputus pada soket {} {} dari {}!"
+
+msgid "Truncated or unrecognised control message on {} socket {} from {}!"
+msgstr "Pesan kontrol terpotong atau tidak dikenali pada soket {} {} dari {}!"
+
+msgid "End of input on {} control socket {} from {}."
+msgstr "Akhir masukan pada soket kontrol {} {} dari {}."
+
+msgid "Received malformed control message on {} socket {} from {}: expected length {}, but received length {}!"
+msgstr "Menerima pesan kontrol yang rusak pada soket {} {} dari {}: panjang yang diharapkan {}, tetapi panjang yang diterima {}!"
+
+msgid "Received invalid control message of type ${:02x} on {} socket {} from {}!"
+msgstr "Menerima pesan kontrol tidak valid berjenis ${:02x} pada soket {} {} dari {}!"
+
+msgid "NETPERFMETER_IDENTIFY_FLOW message for unknown flow on {} socket {} from {}!"
+msgstr "Pesan NETPERFMETER_IDENTIFY_FLOW untuk aliran tak dikenal pada soket {} {} dari {}!"
+
+msgid "Unable to open /proc/stat!"
+msgstr "Tidak dapat membuka /proc/stat!"
+
+msgid "mach_host_self() failed!"
+msgstr "mach_host_self() gagal!"
+
+msgid "host_info() failed with error code {}!"
+msgstr "host_info() gagal dengan kode galat {}!"
+
+msgid "Unable to read from /proc/stat!"
+msgstr "Tidak dapat membaca dari /proc/stat!"
+
+msgid "Bad input format in /proc/stat!"
+msgstr "Format masukan tidak valid dalam /proc/stat!"
+
+msgid "Unable to obtain kern.cp_times!"
+msgstr "Tidak dapat memperoleh kern.cp_times!"
+
+msgid "Unable to obtain per-core KERN_CPTIME2 for core {}!"
+msgstr "Tidak dapat memperoleh KERN_CPTIME2 per-inti untuk inti {}!"
+
+msgid "Unable to open kstat!"
+msgstr "Tidak dapat membuka kstat!"
+
+msgid "host_processor_info() failed with error code {}!"
+msgstr "host_processor_info() gagal dengan kode galat {}!"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Duration"
+msgstr "Durasi"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "Bytes"
+msgstr "Bita"
+
+msgid "{} B"
+msgstr "{} B"
+
+msgid "{} B/s"
+msgstr "{} B/s"
+
+msgid "Bits"
+msgstr "Bit"
+
+msgid "{} bit"
+msgstr "{} bit"
+
+msgid "{} bit/s"
+msgstr "{} bit/s"
+
+msgid "Packets"
+msgstr "Paket"
+
+msgid "{} packets"
+msgstr "{} paket"
+
+msgid "{} packets/s"
+msgstr "{} paket/s"
+
+msgid "Frames"
+msgstr "Bingkai"
+
+msgid "{} frames"
+msgstr "{} bingkai"
+
+msgid "{} frames/s"
+msgstr "{} bingkai/s"
+
+msgid "{} -> {}"
+msgstr "{} -> {}"
+
+msgid "Transmission:"
+msgstr "Pengiriman:"
+
+msgid "Reception:"
+msgstr "Penerimaan:"
+
+msgid "Loss:"
+msgstr "Kehilangan:"
+
+msgid "+ {} Flow (Flow #{} \"{}\" of Measurement ${:x}):"
+msgstr "+ Aliran {} (Aliran #{} \"{}\" dari Pengukuran ${:x}):"
+
+msgid "+ {} Flow (of Measurement ${:x}):"
+msgstr "+ Aliran {} (dari Pengukuran ${:x}):"
+
+msgid "Stream #{} (Flow ID #{} \"{}\" of Measurement ${:x}):"
+msgstr "Arus #{} (ID Aliran #{} \"{}\" dari Pengukuran ${:x}):"
+
+msgid "Unable to configure send timeout (SO_SNDTIMEO option) on SCTP socket {}: {}!"
+msgstr "Tidak dapat mengonfigurasi batas waktu kirim (opsi SO_SNDTIMEO) pada soket SCTP {}: {}!"
+
+msgid "Schedule is more than 10s behind clock time! Check on/off parameters!"
+msgstr "Jadwal tertinggal lebih dari 10 detik dari waktu jam! Periksa parameter aktif/nonaktif (on/off)!"
+
+msgid "Unable to determine address family of {} socket {}: {}!"
+msgstr "Tidak dapat menentukan keluarga alamat dari soket {} {}: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on {} socket {}: {}!"
+msgstr "Tidak dapat mengonfigurasi Kelas Lalu Lintas 0x{:02x} (opsi IPV6_TCLASS) pada soket {} {}: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on {} socket {}: {}!"
+msgstr "Tidak dapat mengonfigurasi Kelas Lalu Lintas 0x{:02x} (opsi IP_TOS) pada soket {} {}: {}!"
+
+msgid "IP_TOS socket option is not supported on this platform!"
+msgstr "Opsi soket IP_TOS tidak didukung pada platform ini!"
+
+msgid "IPV6_TCLASS socket option is not supported on this platform!"
+msgstr "Opsi soket IPV6_TCLASS tidak didukung pada platform ini!"
+
+msgid "Unable to configure IPv4 Traffic Class 0x{:02x} (IP_TOS option) on dual-stack {} socket {}: {}!"
+msgstr "Tidak dapat mengonfigurasi Kelas Lalu Lintas IPv4 0x{:02x} (opsi IP_TOS) pada soket dual-stack {} {}: {}!"
+
+msgid "IPv6 Flow Label ignored on non-IPv6 {} socket {}!"
+msgstr "Label Aliran IPv6 diabaikan pada soket non-IPv6 {} {}!"
+
+msgid "IPv6 Flow Label ignored for IPv4 peer on {} socket {}!"
+msgstr "Label Aliran IPv6 diabaikan untuk rekan IPv4 pada soket {} {}!"
+
+msgid "Unable to enable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "Tidak dapat mengaktifkan IPV6_AUTOFLOWLABEL pada soket {} {}: {}!"
+
+msgid "IPV6_AUTOFLOWLABEL is not supported on this platform!"
+msgstr "IPV6_AUTOFLOWLABEL tidak didukung pada platform ini!"
+
+msgid "Unable to enable IPv6 Flow Label reflection on {} socket {}: {}!"
+msgstr "Tidak dapat mengaktifkan refleksi Label Aliran IPv6 pada soket {} {}: {}!"
+
+msgid "IPv6 Flow Label reflection is not supported on this platform!"
+msgstr "Refleksi Label Aliran IPv6 tidak didukung pada platform ini!"
+
+msgid "Unable to disable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "Tidak dapat menonaktifkan IPV6_AUTOFLOWLABEL pada soket {} {}: {}!"
+
+msgid "Custom IPv6 Flow Label 0x{:05x} cannot be applied to accepted {} socket {} on this OS!"
+msgstr "Label Aliran IPv6 kustom 0x{:05x} tidak dapat diterapkan ke soket {} {} yang diterima pada OS ini!"
+
+msgid "Unable to enable IPV6_FLOWINFO_SEND on {} socket {}: {}!"
+msgstr "Tidak dapat mengaktifkan IPV6_FLOWINFO_SEND pada soket {} {}: {}!"
+
+msgid "Unable to acquire IPv6 Flow Label 0x{:05x} (IPV6_FLOWLABEL_MGR) on {} socket {}: {}!"
+msgstr "Tidak dapat memperoleh Label Aliran IPv6 0x{:05x} (IPV6_FLOWLABEL_MGR) pada soket {} {}: {}!"
+
+msgid "IPv6 Flow Label configuration is not supported on this platform ({} socket {})!"
+msgstr "Konfigurasi Label Aliran IPv6 tidak didukung pada platform ini (soket {} {})!"
+
+msgid "Unable to disable SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "Tidak dapat menonaktifkan SO_KEEPALIVE pada soket {} {}: {}!"
+
+msgid "Unable to set SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "Tidak dapat mengatur SO_KEEPALIVE pada soket {} {}: {}!"
+
+msgid "TCP keep-alive uses whole seconds; rounding {} ms on {} socket {}!"
+msgstr "TCP keep-alive menggunakan satuan detik bulat; membulatkan {} ms pada soket {} {}!"
+
+msgid "Unable to set TCP_KEEPIDLE on {} socket {}: {}!"
+msgstr "Tidak dapat mengatur TCP_KEEPIDLE pada soket {} {}: {}!"
+
+msgid "Unable to set TCP_KEEPALIVE on {} socket {}: {}!"
+msgstr "Tidak dapat mengatur TCP_KEEPALIVE pada soket {} {}: {}!"
+
+msgid "TCP_KEEPIDLE option is not supported on this platform ({} socket {}); using system default."
+msgstr "Opsi TCP_KEEPIDLE tidak didukung pada platform ini (soket {} {}); menggunakan nilai bawaan sistem."
+
+msgid "Unable to set TCP_KEEPINTVL on {} socket {}: {}!"
+msgstr "Tidak dapat mengatur TCP_KEEPINTVL pada soket {} {}: {}!"
+
+msgid "TCP_KEEPINTVL option is not supported on this platform ({} socket {}); using system default."
+msgstr "Opsi TCP_KEEPINTVL tidak didukung pada platform ini (soket {} {}); menggunakan nilai bawaan sistem."
+
+msgid "TCP_KEEPIDLE/TCP_KEEPINTVL options are not supported on this platform ({} socket {}); using system defaults."
+msgstr "Opsi TCP_KEEPIDLE/TCP_KEEPINTVL tidak didukung pada platform ini (soket {} {}); menggunakan nilai bawaan sistem."
+
+msgid "Unable to set TCP_KEEPCNT on {} socket {}: {}!"
+msgstr "Tidak dapat mengatur TCP_KEEPCNT pada soket {} {}: {}!"
+
+msgid "TCP_KEEPCNT option is not supported on this platform ({} socket {}); using system default."
+msgstr "Opsi TCP_KEEPCNT tidak didukung pada platform ini (soket {} {}); menggunakan nilai bawaan sistem."
+
+msgid "Unable to configure heartbeats (SCTP_PEER_ADDR_PARAMS option) on SCTP socket {}: {}!"
+msgstr "Tidak dapat mengonfigurasi detak jantung (opsi SCTP_PEER_ADDR_PARAMS) pada soket SCTP {}: {}!"
+
+msgid "Unable to configure retransmissions (SCTP_ASSOCINFO option) on SCTP socket {}: {}!"
+msgstr "Tidak dapat mengonfigurasi transmisi ulang (opsi SCTP_ASSOCINFO) pada soket SCTP {}: {}!"
+
+msgid "Unable to configure Nagle algorithm (TCP_NODELAY option) on {} socket {}: {}!"
+msgstr "Tidak dapat mengonfigurasi algoritma Nagle (opsi TCP_NODELAY) pada soket {} {}: {}!"
+
+msgid "Unable to configure congestion control {} (TCP_CONGESTION option) on {} socket {}: {}!"
+msgstr "Tidak dapat mengonfigurasi kontrol kemacetan {} (opsi TCP_CONGESTION) pada soket {} {}: {}!"
+
+msgid "Congestion control configuration to {} is not supported by {} socket {}!"
+msgstr "Konfigurasi kontrol kemacetan ke {} tidak didukung oleh soket {} {}!"
+
+msgid "hbassocmaxrtx is not applicable to {} socket {}!"
+msgstr "hbassocmaxrtx tidak berlaku untuk soket {} {}!"
+
+msgid "Unable to configure Nagle algorithm (SCTP_NODELAY option) on SCTP socket {}: {}!"
+msgstr "Tidak dapat mengonfigurasi algoritma Nagle (opsi SCTP_NODELAY) pada soket SCTP {}: {}!"
+
+msgid "Unable to configure CMT usage (SCTP_CMT_ON_OFF option) on SCTP socket {}: {}!"
+msgstr "Tidak dapat mengonfigurasi penggunaan CMT (opsi SCTP_CMT_ON_OFF) pada soket SCTP {}: {}!"
+
+msgid "CMT usage on SCTP socket {} configured, but not supported by this system!"
+msgstr "Penggunaan CMT pada soket SCTP {} telah dikonfigurasi, tetapi tidak didukung oleh sistem ini!"
+
+msgid "Unable to configure CCID {} (DCCP_SOCKOPT_CCID option) on DCCP socket {}: {}!"
+msgstr "Tidak dapat mengonfigurasi CCID {} (opsi DCCP_SOCKOPT_CCID) pada soket DCCP {}: {}!"
+
+msgid "Unable to configure DCCP service code {} (DCCP_SOCKOPT_SERVICE option) on DCCP socket {}: {}!"
+msgstr "Tidak dapat mengonfigurasi kode layanan DCCP {} (opsi DCCP_SOCKOPT_SERVICE) pada soket DCCP {}: {}!"
+
+msgid "Unable to configure DCCP TX queue length {} (DCCP_SOCKOPT_QPOLICY_TXQLEN option) on DCCP socket {}: {}!"
+msgstr "Tidak dapat mengonfigurasi panjang antrean kirim DCCP {} (opsi DCCP_SOCKOPT_QPOLICY_TXQLEN) pada soket DCCP {}: {}!"
+
+msgid "Unable to obtain configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "Tidak dapat memperoleh konfigurasi (opsi QUIC_SOCKOPT_CONFIG) pada soket QUIC {}: {}!"
+
+msgid "Invalid congestion control {} for QUIC requested on QUIC socket {}!"
+msgstr "Kontrol kemacetan {} tidak valid untuk QUIC diminta pada soket QUIC {}!"
+
+msgid "QUIC keep-alive minimum probe interval is 5000 ms; clamping {} ms on QUIC socket {}!"
+msgstr "Interval pemeriksaan minimum QUIC keep-alive adalah 5000 ms; membatasi {} ms pada soket QUIC {}!"
+
+msgid "Unable to set configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "Tidak dapat mengatur konfigurasi (opsi QUIC_SOCKOPT_CONFIG) pada soket QUIC {}: {}!"
+
+msgid "Unable to configure QUIC idle timeout on QUIC socket {}: {}!"
+msgstr "Tidak dapat mengonfigurasi batas waktu menganggur QUIC pada soket QUIC {}: {}!"
+
+msgid "Heartbeat/keep-alive options are not supported for {} socket {}!"
+msgstr "Opsi detak jantung/keep-alive tidak didukung untuk soket {} {}!"
+
+msgid "FlowManager:"
+msgstr "Pengelola Aliran:"
+
+msgid "ERROR: Failed to prepare output files for measurement ${:x}: {}!"
+msgstr "GALAT: Gagal menyiapkan berkas keluaran untuk pengukuran ${:x}: {}!"
+
+msgid "ERROR: Failed to prepare measurement ${:x}: {}!"
+msgstr "GALAT: Gagal menyiapkan pengukuran ${:x}: {}!"
+
+msgid "Prepared measurement ${:x} on {} socket {}:"
+msgstr "Pengukuran ${:x} disiapkan pada soket {} {}:"
+
+msgid "Stopped measurement ${:x} on {} socket {}"
+msgstr "Pengukuran ${:x} dihentikan pada soket {} {}"
+
+msgid "Measurements:"
+msgstr "Pengukuran:"
+
+msgid "Closing disconnected {} socket {} from {}!"
+msgstr "Menutup soket {} {} yang terputus dari {}!"
+
+msgid "Shutdown of still unidentified incoming connection on {} socket {} from {}!"
+msgstr "Penutupan koneksi masuk yang belum teridentifikasi pada soket {} {} dari {}!"
+
+msgid "Unable to configure send buffer size {} (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "Tidak dapat mengonfigurasi ukuran penyangga kirim {} (opsi SO_SNDBUF) pada soket {} {}: {}!"
+
+msgid "Unable to obtain send buffer size (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "Tidak dapat memperoleh ukuran penyangga kirim (opsi SO_SNDBUF) pada soket {} {}: {}!"
+
+msgid "Actual send buffer size {} < configured send buffer size {} on {} socket {}!"
+msgstr "Ukuran penyangga kirim aktual {} < ukuran penyangga kirim terkonfigurasi {} pada soket {} {}!"
+
+msgid "Unable to configure receive buffer size {} (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "Tidak dapat mengonfigurasi ukuran penyangga terima {} (opsi SO_RCVBUF) pada soket {} {}: {}!"
+
+msgid "Unable to obtain receive buffer size (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "Tidak dapat memperoleh ukuran penyangga terima (opsi SO_RCVBUF) pada soket {} {}: {}!"
+
+msgid "Actual receive buffer size {} < configured receive buffer size {} on {} socket {}!"
+msgstr "Ukuran penyangga terima aktual {} < ukuran penyangga terima terkonfigurasi {} pada soket {} {}!"
+
+msgid "Unable to configure socket reuse (SO_REUSEADDR option) on {} socket {}: {}!"
+msgstr "Tidak dapat mengonfigurasi penggunaan ulang soket (opsi SO_REUSEADDR) pada soket {} {}: {}!"
+
+msgid "{:1.6f} (constant)"
+msgstr "{:1.6f} (konstan)"
+
+msgid "mean={:1.6f} (neg. exp.)"
+msgstr "rerata={:1.6f} (eksp. neg.)"
+
+msgid "interval=[{:1.6f}, {:1.6f}) (uniform)"
+msgstr "interval=[{:1.6f}, {:1.6f}) (seragam)"
+
+msgid "location={:1.6f}, shape={:1.6f} (pareto)"
+msgstr "lokasi={:1.6f}, bentuk={:1.6f} (Pareto)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (normal)"
+msgstr "rerata={:1.6f}, simp. baku={:1.6f} (normal)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (truncated normal)"
+msgstr "rerata={:1.6f}, simp. baku={:1.6f} (normal terpotong)"
+
+msgid "unknown?!"
+msgstr "tidak dikenal?!"
+
+msgid "Receive Buffer Size"
+msgstr "Ukuran Penyangga Terima"
+
+msgid "Send Buffer Size"
+msgstr "Ukuran Penyangga Kirim"
+
+msgid "Max. Message Size"
+msgstr "Ukuran Pesan Maks."
+
+msgid "Defragment Timeout"
+msgstr "Batas Waktu Defragmentasi"
+
+msgid "{} ms"
+msgstr "{} ms"
+
+msgid "Outbound Frame Rate"
+msgstr "Laju Bingkai Keluar"
+
+msgid "Outbound Frame Size"
+msgstr "Ukuran Bingkai Keluar"
+
+msgid "Inbound Frame Rate"
+msgstr "Laju Bingkai Masuk"
+
+msgid "Inbound Frame Size"
+msgstr "Ukuran Bingkai Masuk"
+
+msgid "Ordered Mode"
+msgstr "Mode Terurut"
+
+msgid "{:1.3f}%"
+msgstr "{:1.3f}%"
+
+msgid "Reliable Mode"
+msgstr "Mode Andal"
+
+msgid "unlimited"
+msgstr "tak terbatas"
+
+msgid "{} trials"
+msgstr "{} percobaan"
+
+msgid "Retransmissions"
+msgstr "Transmisi Ulang"
+
+msgid "On/Off"
+msgstr "Aktif/Nonaktif"
+
+msgid "🟢on"
+msgstr "🟢aktif"
+
+msgid "🔴off"
+msgstr "🔴nonaktif"
+
+msgid "Repeat On/Off"
+msgstr "Ulangi Aktif/Nonaktif"
+
+msgid "yes"
+msgstr "ya"
+
+msgid "no"
+msgstr "tidak"
+
+msgid "Error on Abort"
+msgstr "Galat saat Dibatalkan"
+
+msgid "No Delay"
+msgstr "Tanpa Penundaan (No Delay)"
+
+msgid "Congestion Control"
+msgstr "Kontrol Kemacetan"
+
+msgid "(off)"
+msgstr "(nonaktif)"
+
+msgid "CMT"
+msgstr "CMT"
+
+msgid "#{}"
+msgstr "#{}"
+
+msgid "#{} {}"
+msgstr "#{} {}"
+
+msgid "CCID"
+msgstr "CCID"
+
+msgid "Traffic Class"
+msgstr "Kelas Lalu Lintas"
+
+msgid "Flow Label"
+msgstr "Label Aliran"
+
+msgid "default"
+msgstr "bawaan"
+
+msgid "disabled"
+msgstr "dinonaktifkan"
+
+msgid "Heartbeats"
+msgstr "Detak Jantung"
+
+msgid "{} per path / {} per association / {}"
+msgstr "{} per jalur / {} per asosiasi / {}"
+
+msgid "Logging started, log level is {}."
+msgstr "Pencatatan log dimulai, tingkat log adalah {}."
+
+msgid "Logging finished."
+msgstr "Pencatatan log selesai."
+
+msgid "FATAL ERROR - ABORTING!"
+msgstr "GALAT FATAL - MEMBATALKAN!"
+
+msgid "Message size < TLV size in message on {} socket {} from {}!"
+msgstr "Ukuran pesan < ukuran TLV dalam pesan pada soket {} {} dari {}!"
+
+msgid "Message too large to fit buffer for message on {} socket {} from {}!"
+msgstr "Pesan terlalu besar untuk dimuat dalam penyangga bagi pesan pada soket {} {} dari {}!"
+
+msgid "Buffer size is too small (buffer {}, message {}) for message on {} socket {} from {}!"
+msgstr "Ukuran penyangga terlalu kecil (penyangga {}, pesan {}) bagi pesan pada soket {} {} dari {}!"
+
+msgid "{} socket {} should be new, but MessageReader already has a state!"
+msgstr "Soket {} {} seharusnya baru, tetapi MessageReader sudah memiliki status!"
+
+msgid "SCTP message end before TLV message end (read {}, expected {}) for message on {} socket {} from {}!"
+msgstr "Akhir pesan SCTP sebelum akhir pesan TLV (dibaca {}, diharapkan {}) bagi pesan pada soket {} {} dari {}!"
+
+msgid "TLV message end does not match SCTP message end in message on {} socket {} from {}!"
+msgstr "Akhir pesan TLV tidak cocok dengan akhir pesan SCTP dalam pesan pada soket {} {} dari {}!"
+
+msgid "Invalid socket {}!"
+msgstr "Soket {} tidak valid!"
+
+msgid "Usage:"
+msgstr "Penggunaan:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "Untuk informasi lebih lanjut, lihat halaman manual untuk {0}, baca dokumentasi di {1}, periksa kode sumber di {2}, atau tanyakan pada LLM favorit Anda."
+
+msgid "ERROR: Unable to read {} file \"{}\": {}!"
+msgstr "GALAT: Tidak dapat membaca berkas {} \"{}\": {}!"
+
+msgid "ERROR: Unable to stat {} file \"{}\": {}!"
+msgstr "GALAT: Tidak dapat memperoleh informasi (stat) berkas {} \"{}\": {}!"
+
+msgid "ERROR: Invalid {} file \"{}\": {}!"
+msgstr "GALAT: Berkas {} \"{}\" tidak valid: {}!"
+
+msgid "ERROR: SCTP support is not compiled in!"
+msgstr "GALAT: Dukungan SCTP tidak dikompilasi ke dalam program!"
+
+msgid "ERROR: MPTCP support is not compiled in!"
+msgstr "GALAT: Dukungan MPTCP tidak dikompilasi ke dalam program!"
+
+msgid "ERROR: QUIC support is not compiled in!"
+msgstr "GALAT: Dukungan QUIC tidak dikompilasi ke dalam program!"
+
+msgid "ERROR: Bad address {} for local data endpoint! Use format <address:port>."
+msgstr "GALAT: Alamat {} tidak valid untuk titik akhir data lokal! Gunakan format <alamat:port>."
+
+msgid "ERROR: Bad address {} for local control endpoint! Use format <address:port>."
+msgstr "GALAT: Alamat {} tidak valid untuk titik akhir kontrol lokal! Gunakan format <alamat:port>."
+
+msgid "ERROR: Invalid flow count {}!"
+msgstr "GALAT: Jumlah aliran {} tidak valid!"
+
+msgid "ERROR: DCCP support is not compiled in!"
+msgstr "GALAT: Dukungan DCCP tidak dikompilasi ke dalam program!"
+
+msgid "ERROR: Unable to initialise log file {}!"
+msgstr "GALAT: Tidak dapat menginisialisasi berkas log {}!"
+
+msgid "ERROR: Invalid Traffic Class \"{}\" for --control-tc!"
+msgstr "GALAT: Kelas Lalu Lintas \"{}\" tidak valid untuk --control-tc!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in --control-tc \"{}\" (using 0x{:02x})!"
+msgstr "PERINGATAN: 2 bit ECN terbawah dikosongkan pada --control-tc \"{}\" (menggunakan 0x{:02x})!"
+
+msgid "ERROR: Invalid IPv6 Flow Label \"{}\" for --control-fl!"
+msgstr "GALAT: Label Aliran IPv6 \"{}\" tidak valid untuk --control-fl!"
+
+msgid "ERROR: At least one control channel protocol must be enabled!"
+msgstr "GALAT: Setidaknya satu protokol saluran kontrol harus diaktifkan!"
+
+msgid "ERROR: Both --tls-cert and --tls-key must be specified together!"
+msgstr "GALAT: --tls-cert dan --tls-key harus ditentukan bersama-sama!"
+
+msgid "(any)"
+msgstr "(apa saja)"
+
+msgid "Global Parameters:"
+msgstr "Parameter Global:"
+
+msgid "until manual stop"
+msgstr "hingga dihentikan secara manual"
+
+msgid "Runtime"
+msgstr "Waktu Jalan"
+
+msgid "Minimum Logging Level"
+msgstr "Tingkat Pencatatan Log Minimum"
+
+msgid "Active Node Name"
+msgstr "Nama Simpul Aktif"
+
+msgid "Passive Node Name"
+msgstr "Nama Simpul Pasif"
+
+msgid "Local Data Address(es)"
+msgstr "Alamat Data Lokal"
+
+msgid "Local Control Address(es)"
+msgstr "Alamat Kontrol Lokal"
+
+msgid "Control Traffic Class"
+msgstr "Kelas Lalu Lintas Kontrol"
+
+msgid "Control Flow Label"
+msgstr "Label Aliran Kontrol"
+
+msgid "Control Heartbeats"
+msgstr "Detak Jantung Kontrol"
+
+msgid "ERROR: Invalid parameters {}!"
+msgstr "GALAT: Parameter {} tidak valid!"
+
+msgid "ERROR: Bad probability for \"ordered\" option in {}!"
+msgstr "GALAT: Probabilitas tidak valid untuk opsi \"ordered\" dalam {}!"
+
+msgid "ERROR: Bad probability for \"unordered\" option in {}!"
+msgstr "GALAT: Probabilitas tidak valid untuk opsi \"unordered\" dalam {}!"
+
+msgid "ERROR: Bad probability for \"reliable\" option in {}!"
+msgstr "GALAT: Probabilitas tidak valid untuk opsi \"reliable\" dalam {}!"
+
+msgid "ERROR: Bad probability for \"unreliable\" option in {}!"
+msgstr "GALAT: Probabilitas tidak valid untuk opsi \"unreliable\" dalam {}!"
+
+msgid "ERROR: Invalid \"cmt\" setting: {}!"
+msgstr "GALAT: Pengaturan \"cmt\" tidak valid: {}!"
+
+msgid "ERROR: Invalid \"ccid\" setting: {}!"
+msgstr "GALAT: Pengaturan \"ccid\" tidak valid: {}!"
+
+msgid "ERROR: Invalid \"error_on_abort\" setting: {}!"
+msgstr "GALAT: Pengaturan \"error_on_abort\" tidak valid: {}!"
+
+msgid "ERROR: Repeated on/off traffic needs even number of events!"
+msgstr "GALAT: Lalu lintas aktif/nonaktif berulang memerlukan jumlah kejadian genap!"
+
+msgid "ERROR: Repeated on/off traffic needs relative times!"
+msgstr "GALAT: Lalu lintas aktif/nonaktif berulang memerlukan waktu relatif!"
+
+msgid "ERROR: Invalid \"nodelay\" setting: {}!"
+msgstr "GALAT: Pengaturan \"nodelay\" tidak valid: {}!"
+
+msgid "ERROR: Invalid \"debug\" setting: {}!"
+msgstr "GALAT: Pengaturan \"debug\" tidak valid: {}!"
+
+msgid "ERROR: Invalid \"cc\" setting: {} - name too long!"
+msgstr "GALAT: Pengaturan \"cc\" tidak valid: {} - nama terlalu panjang!"
+
+msgid "ERROR: Invalid \"tc\" setting: {}!"
+msgstr "GALAT: Pengaturan \"tc\" tidak valid: {}!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in \"tc={}\" (using 0x{:02x})!"
+msgstr "PERINGATAN: 2 bit ECN terbawah dikosongkan pada \"tc={}\" (menggunakan 0x{:02x})!"
+
+msgid "ERROR: Invalid \"fl\" setting: {}!"
+msgstr "GALAT: Pengaturan \"fl\" tidak valid: {}!"
+
+msgid "ERROR: Invalid option \"{}\"!"
+msgstr "GALAT: Opsi \"{}\" tidak valid!"
+
+msgid "Flow {}"
+msgstr "Aliran {}"
+
+msgid "ERROR: Invalid \"cmt\" setting ({}) for MPTCP!"
+msgstr "GALAT: Pengaturan \"cmt\" ({}) tidak valid untuk MPTCP!"
+
+msgid "ERROR: Different Traffic Class settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "GALAT: Pengaturan Kelas Lalu Lintas berbeda ({} vs. {}) pada aliran yang berbagi soket {} yang sama!"
+
+msgid "ERROR: Different Flow Label settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "GALAT: Pengaturan Label Aliran berbeda ({} vs. {}) pada aliran yang berbagi soket {} yang sama!"
+
+msgid "ERROR: Different heartbeat/keep-alive settings on flows sharing the same {} socket!"
+msgstr "GALAT: Pengaturan detak jantung/keep-alive berbeda pada aliran yang berbagi soket {} yang sama!"
+
+msgid "ERROR: Flow ID {} is used twice. Ensure correct id=<ID> parameters!"
+msgstr "GALAT: ID Aliran {} digunakan dua kali. Pastikan parameter id=<ID> sudah benar!"
+
+msgid "Flow #{}: connecting {} socket to "
+msgstr "Aliran #{}: menghubungkan soket {} ke "
+
+msgid " from "
+msgstr " dari "
+
+msgid "Flow #{}: connected {} socket {}"
+msgstr "Aliran #{}: soket {} {} terhubung"
+
+msgid "ERROR: Unable to create {} socket - {}!"
+msgstr "GALAT: Tidak dapat membuat soket {} - {}!"
+
+msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
+msgstr "Tidak dapat mengaktifkan PR-SCTP (opsi SCTP_PRSCTP) pada soket SCTP {}: {}!"
+
+msgid "ERROR: Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "GALAT: Tidak dapat mengonfigurasi parameter INIT (opsi SCTP_INITMSG) pada soket SCTP {}: {}!"
+
+msgid "ERROR: Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "GALAT: Tidak dapat mengonfigurasi kejadian (opsi SCTP_EVENTS) pada soket SCTP {}: {}!"
+
+msgid "ERROR: Unable to connect {} socket {}: {}!"
+msgstr "GALAT: Tidak dapat menghubungkan soket {} {}: {}!"
+
+msgid "Unable to set TCP_NODELAY on {} control socket {}: {}!"
+msgstr "Tidak dapat mengatur TCP_NODELAY pada soket kontrol {} {}: {}!"
+
+msgid "Accept on SCTP control socket {} -> new SCTP control connection {} from {}"
+msgstr "Penerimaan pada soket kontrol SCTP {} -> koneksi kontrol SCTP baru {} dari {}"
+
+msgid "Unable to configure default send parameters (SCTP_DEFAULT_SEND_PARAM option) on SCTP control socket {}: {}!"
+msgstr "Tidak dapat mengonfigurasi parameter kirim bawaan (opsi SCTP_DEFAULT_SEND_PARAM) pada soket kontrol SCTP {}: {}!"
+
+msgid "Accept on SCTP control socket {} failed: {}!"
+msgstr "Penerimaan pada soket kontrol SCTP {} gagal: {}!"
+
+msgid "Accept on {} control socket {} -> new {} control connection {} from {}"
+msgstr "Penerimaan pada soket kontrol {} {} -> koneksi kontrol {} baru {} dari {}"
+
+msgid "Accept on {} control socket {} failed: {}!"
+msgstr "Penerimaan pada soket kontrol {} {} gagal: {}!"
+
+msgid "Accept on TCP6 control socket {} -> new TCP6 control connection {} from {}"
+msgstr "Penerimaan pada soket kontrol TCP6 {} -> koneksi kontrol TCP6 baru {} dari {}"
+
+msgid "Accept on TCP6 control socket {} failed: {}!"
+msgstr "Penerimaan pada soket kontrol TCP6 {} gagal: {}!"
+
+msgid "Accept on QUIC control socket {} -> new QUIC control connection {} from {}"
+msgstr "Penerimaan pada soket kontrol QUIC {} -> koneksi kontrol QUIC baru {} dari {}"
+
+msgid "QUIC handshake failed on incoming QUIC control socket {} from {}!"
+msgstr "Jabat tangan QUIC gagal pada soket kontrol QUIC masuk {} dari {}!"
+
+msgid "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+msgstr "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+
+msgid "Accept on QUIC control socket {} failed: {}!"
+msgstr "Penerimaan pada soket kontrol QUIC {} gagal: {}!"
+
+msgid "Accept on TCP data socket {} -> new TCP data connection {} from {}"
+msgstr "Penerimaan pada soket data TCP {} -> koneksi data TCP baru {} dari {}"
+
+msgid "Accept on TCP6 data socket {} -> new TCP6 data connection {} from {}"
+msgstr "Penerimaan pada soket data TCP6 {} -> koneksi data TCP6 baru {} dari {}"
+
+msgid "Accept on MPTCP data socket {} -> new MPTCP data connection {} from {}"
+msgstr "Penerimaan pada soket data MPTCP {} -> koneksi data MPTCP baru {} dari {}"
+
+msgid "Accept on SCTP data socket {} -> new SCTP data connection {} from {}"
+msgstr "Penerimaan pada soket data SCTP {} -> koneksi data SCTP baru {} dari {}"
+
+msgid "Accept on DCCP data socket {} -> new DCCP data connection {} from {}"
+msgstr "Penerimaan pada soket data DCCP {} -> koneksi data DCCP baru {} dari {}"
+
+msgid "Accept on QUIC data socket {} -> new QUIC data connection {} from {}"
+msgstr "Penerimaan pada soket data QUIC {} -> koneksi data QUIC baru {} dari {}"
+
+msgid "QUIC handshake failed on incoming QUIC data socket {} from {}!"
+msgstr "Jabat tangan QUIC gagal pada soket data QUIC masuk {} dari {}!"
+
+msgid "WARNING: This machine seems to have an interface with address 172.17.0.1! This is typically used by Docker setups. If you connect from another machine having the same configuration, in an environment with only private addresses SCTP may try to use this address -> OOTB ABORT."
+msgstr "PERINGATAN: Mesin ini tampaknya memiliki antarmuka jaringan dengan alamat 172.17.0.1! Alamat ini biasanya digunakan oleh instalasi Docker. Jika Anda terhubung dari mesin lain dengan konfigurasi yang sama di lingkungan yang hanya memiliki alamat privat, SCTP mungkin mencoba menggunakan alamat ini -> OOTB ABORT."
+
+msgid "Unable to set SCTP_NODELAY on SCTP control socket {}: {}!"
+msgstr "Tidak dapat mengatur SCTP_NODELAY pada soket kontrol SCTP {}: {}!"
+
+msgid "Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "Tidak dapat mengonfigurasi kejadian (opsi SCTP_EVENTS) pada soket SCTP {}: {}!"
+
+msgid "Unable to create and bind SCTP control socket on port {}: {}!"
+msgstr "Tidak dapat membuat dan mengikat soket kontrol SCTP pada port {}: {}!"
+
+msgid "SCTP is not available => Try -y|--control-over-tcp for control over TCP!"
+msgstr "SCTP tidak tersedia => Coba -y|--control-over-tcp untuk kontrol melalui TCP!"
+
+msgid "WARNING: SCTP is not available => no control connections via SCTP possible!"
+msgstr "PERINGATAN: SCTP tidak tersedia => koneksi kontrol melalui SCTP tidak dimungkinkan!"
+
+msgid "SCTP can be disabled by -X|--no-control-over-sctp."
+msgstr "SCTP dapat dinonaktifkan dengan -X|--no-control-over-sctp."
+
+msgid "Unable to create and bind {} control socket on port {}: {}!"
+msgstr "Tidak dapat membuat dan mengikat soket kontrol {} pada port {}: {}!"
+
+msgid "Unable to create and bind TCP6 control socket on port {}: {}!"
+msgstr "Tidak dapat membuat dan mengikat soket kontrol TCP6 pada port {}: {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC control socket {}: {}!"
+msgstr "Tidak dapat mengonfigurasi QUIC ALPN (opsi QUIC_SOCKOPT_ALPN) pada soket kontrol QUIC {}: {}!"
+
+msgid "Unable to enable listening on QUIC control socket {}: {}!"
+msgstr "Tidak dapat mengaktifkan pendengaran koneksi pada soket kontrol QUIC {}: {}!"
+
+msgid "Unable to create and bind QUIC control socket on port {}: {}!"
+msgstr "Tidak dapat membuat dan mengikat soket kontrol QUIC pada port {}: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC control socket on port {}!"
+msgstr "QUIC tidak tersedia ({}); menonaktifkan soket kontrol QUIC pada port {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC control socket on port {}!"
+msgstr "QUIC memerlukan --tls-cert dan --tls-key; menonaktifkan soket kontrol QUIC pada port {}!"
+
+msgid "No control channel socket is available!"
+msgstr "Tidak ada soket saluran kontrol yang tersedia!"
+
+msgid "Unable to create and bind TCP socket on port {}: {}!"
+msgstr "Tidak dapat membuat dan mengikat soket TCP pada port {}: {}!"
+
+msgid "Unable to configure buffer sizes on TCP socket {}: {}!"
+msgstr "Tidak dapat mengonfigurasi ukuran penyangga pada soket TCP {}: {}!"
+
+msgid "Unable to create and bind TCP6 socket on port {}: {}!"
+msgstr "Tidak dapat membuat dan mengikat soket TCP6 pada port {}: {}!"
+
+msgid "Unable to configure buffer sizes on TCP6 socket {}: {}!"
+msgstr "Tidak dapat mengonfigurasi ukuran penyangga pada soket TCP6 {}: {}!"
+
+msgid "MPTCP is unavailable ({}); disabling MPTCP socket on port {}!"
+msgstr "MPTCP tidak tersedia ({}); menonaktifkan soket MPTCP pada port {}!"
+
+msgid "Unable to configure buffer sizes on MPTCP socket {}: {}!"
+msgstr "Tidak dapat mengonfigurasi ukuran penyangga pada soket MPTCP {}: {}!"
+
+msgid "Unable to create and bind UDP socket on port {}: {}!"
+msgstr "Tidak dapat membuat dan mengikat soket UDP pada port {}: {}!"
+
+msgid "Unable to create and bind UDP6 socket on port {}: {}!"
+msgstr "Tidak dapat membuat dan mengikat soket UDP6 pada port {}: {}!"
+
+msgid "DCCP is unavailable ({}); disabling DCCP socket on port {}!"
+msgstr "DCCP tidak tersedia ({}); menonaktifkan soket DCCP pada port {}!"
+
+msgid "Unable to configure buffer sizes on DCCP socket {}: {}!"
+msgstr "Tidak dapat mengonfigurasi ukuran penyangga pada soket DCCP {}: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC socket on port {}!"
+msgstr "QUIC tidak tersedia ({}); menonaktifkan soket QUIC pada port {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC socket {}: {}!"
+msgstr "Tidak dapat mengonfigurasi QUIC ALPN (opsi QUIC_SOCKOPT_ALPN) pada soket QUIC {}: {}!"
+
+msgid "Unable to configure buffer sizes on QUIC socket {}: {}!"
+msgstr "Tidak dapat mengonfigurasi ukuran penyangga pada soket QUIC {}: {}!"
+
+msgid "Unable to enable listening on QUIC socket {}: {}!"
+msgstr "Tidak dapat mengaktifkan pendengaran koneksi pada soket QUIC {}: {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC socket on port {}!"
+msgstr "QUIC memerlukan --tls-cert dan --tls-key; menonaktifkan soket QUIC pada port {}!"
+
+msgid "Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "Tidak dapat mengonfigurasi parameter INIT (opsi SCTP_INITMSG) pada soket SCTP {}: {}!"
+
+msgid "Unable to configure buffer sizes on SCTP socket {}: {}!"
+msgstr "Tidak dapat mengonfigurasi ukuran penyangga pada soket SCTP {}: {}!"
+
+msgid "Unable to enable listening on SCTP socket {}: {}!"
+msgstr "Tidak dapat mengaktifkan pendengaran koneksi pada soket SCTP {}: {}!"
+
+msgid "Unable to create and bind SCTP socket on port {}: {}!"
+msgstr "Tidak dapat membuat dan mengikat soket SCTP pada port {}: {}!"
+
+msgid ", and {} on port {}"
+msgstr ", serta {} pada port {}"
+
+msgid "Passive Mode: Waiting for incoming connections:"
+msgstr "Mode Pasif: Menunggu koneksi masuk:"
+
+msgid "Control Channel"
+msgstr "Saluran Kontrol"
+
+msgid "{} on port {}"
+msgstr "{} pada port {}"
+
+msgid "Data Channel"
+msgstr "Saluran Data"
+
+msgid "{} on port {}{}"
+msgstr "{} pada port {}{}"
+
+msgid "ERROR: Invalid remote address {}!"
+msgstr "GALAT: Alamat jarak jauh {} tidak valid!"
+
+msgid "Active Mode:"
+msgstr "Mode Aktif:"
+
+msgid "Measurement ID"
+msgstr "ID Pengukuran"
+
+msgid "${:x}"
+msgstr "${:x}"
+
+msgid "Remote Address"
+msgstr "Alamat Jarak Jauh"
+
+msgid " - connecting via {} ..."
+msgstr " - menghubungkan melalui {} ..."
+
+msgid "Control Address"
+msgstr "Alamat Kontrol"
+
+msgid "Unable to create and bind {} control socket: {}!"
+msgstr "Tidak dapat membuat dan mengikat soket kontrol {}: {}!"
+
+msgid "Unable to establish {} control association: {}!"
+msgstr "Tidak dapat membangun asosiasi kontrol {}: {}!"
+
+msgid "NOTE: Try -y|--control-over-tcp for control over TCP in case of NAT traversal or restrictive firewalls!"
+msgstr "CATATAN: Coba -y|--control-over-tcp untuk kontrol melalui TCP jika terdapat penjelajahan NAT atau firewall yang ketat!"
+
+msgid "Unable to complete QUIC handshake on control connection!"
+msgstr "Tidak dapat menyelesaikan jabat tangan QUIC pada koneksi kontrol!"
+
+msgid "ERROR: Unable to add flow to remote node!"
+msgstr "GALAT: Tidak dapat menambahkan aliran ke simpul jarak jauh!"
+
+msgid "ERROR: Unable to start measurement!"
+msgstr "GALAT: Tidak dapat memulai pengukuran!"
+
+msgid "*** Aborted ***"
+msgstr "*** Dibatalkan ***"
+
+msgid "Shutdown"
+msgstr "Penghentian"
+
+msgid "ERROR: Unable to stop measurement and download the results!"
+msgstr "GALAT: Tidak dapat menghentikan pengukuran dan mengunduh hasil!"
+
+msgid "ERROR: No flows specified!"
+msgstr "GALAT: Tidak ada aliran yang ditentukan!"
+
+msgid "Network Performance Meter {} in {}"
+msgstr "Network Performance Meter {} dalam {}"
+
+msgid "Passive Mode"
+msgstr "Mode Pasif"
+
+msgid "Active Mode"
+msgstr "Mode Aktif"
+
+msgid "ERROR: QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "GALAT: Koneksi QUIC ditutup: kode galat={}, bingkai={}, alasan=\"{}\"!"
+
+msgid "QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "Koneksi QUIC ditutup: kode galat={}, bingkai={}, alasan=\"{}\"!"
+
+msgid "Server certificate and private key are required for QUIC!"
+msgstr "Sertifikat server dan kunci privat diperlukan untuk QUIC!"
+
+msgid "TLS setup failed: {}!"
+msgstr "Penyiapan TLS gagal: {}!"
+
+msgid "Loading CA certificate from {} failed!"
+msgstr "Pemuatan sertifikat CA dari {} gagal!"
+
+msgid "Loading server certificate from {} and key from {} failed: {}!"
+msgstr "Pemuatan sertifikat server dari {} dan kunci dari {} gagal: {}!"
+
+msgid "ERROR: TLS setup failed: {}!"
+msgstr "GALAT: Penyiapan TLS gagal: {}!"
+
+msgid "ERROR: Loading CA certificate from {} failed!"
+msgstr "GALAT: Pemuatan sertifikat CA dari {} gagal!"
+
+msgid "ERROR: Loading system CA certificates failed: {}!"
+msgstr "GALAT: Pemuatan sertifikat CA sistem gagal: {}!"
+
+msgid "ERROR: Loading client certificate from {} and key from {} failed: {}!"
+msgstr "GALAT: Pemuatan sertifikat klien dari {} dan kunci dari {} gagal: {}!"
+
+msgid "Unable to start new thread: {}!"
+msgstr "Tidak dapat memulai utas baru: {}!"
+
+msgid "Thread is already running!"
+msgstr "Utas sudah berjalan!"
+
+msgid "(unspecified)"
+msgstr "(tidak ditentukan)"
+
+msgid "(invalid!)"
+msgstr "(tidak valid!)"
+
+msgid "(unknown)"
+msgstr "(tidak dikenal)"
+
+msgid "WARNING: Currently, MPTCP does not support TCP_MULTIPATH_ADD. Binding to ANY address instead ..."
+msgstr "PERINGATAN: Saat ini, MPTCP tidak mendukung TCP_MULTIPATH_ADD. Mengikat ke alamat apa pun (ANY) sebagai gantinya ..."
+
+msgid "*** Break ***    Signal #{}"
+msgstr "*** Interupsi ***    Sinyal #{}"
+
+msgid "Per-packet UDP Traffic Class via sendmsg() is unsupported on this OS ({}); falling back to plain send!"
+msgstr "Kelas Lalu Lintas UDP per-paket melalui sendmsg() tidak didukung pada OS ini ({}); kembali ke pengiriman biasa!"
+
+msgid "SCTP option SCTP_PR_SCTP_RTX is not supported on this platform; sending reliably!"
+msgstr "Opsi SCTP SCTP_PR_SCTP_RTX tidak didukung pada platform ini; mengirim secara andal!"
+
+msgid "Flow #{} on {} socket {} to {} has been aborted: {}!"
+msgstr "Aliran #{} pada soket {} {} ke {} telah dibatalkan: {}!"
+
+msgid "End of input for flow #{} on {} socket {} from {}!"
+msgstr "Akhir masukan untuk aliran #{} pada soket {} {} dari {}!"
+
+msgid "End of input for unidentified flow on {} socket {} from {}!"
+msgstr "Akhir masukan untuk aliran tak teridentifikasi pada soket {} {} dari {}!"
+
+msgid "Failed handling NETPERFMETER_IDENTIFY_FLOW on {} socket {} from {}!"
+msgstr "Gagal menangani NETPERFMETER_IDENTIFY_FLOW pada soket {} {} dari {}!"
+
+msgid "Received NETPERFMETER_DATA for unknown flow on {} socket {} from {}!"
+msgstr "Menerima NETPERFMETER_DATA untuk aliran tak dikenal pada soket {} {} dari {}!"
+
+msgid "Received garbage on {} socket {} from {}!"
+msgstr "Menerima data tidak valid pada soket {} {} dari {}!"

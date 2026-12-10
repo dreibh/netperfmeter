@@ -1,0 +1,1095 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2027 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 20:54+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Icelandic\n"
+"Language: is\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n % 10 != 1 || n % 100 == 11);\n"
+
+msgid "Unable to create file {}: {}!"
+msgstr "Ekki tókst að búa til skrána {}: {}!"
+
+msgid "Received unexpected message type ${:02x} on {} socket {}!"
+msgstr "Barst óvænt skeytistegund ${:02x} á {}-sökkli {}!"
+
+msgid "Received malformed NETPERFMETER_RESULTS message!"
+msgstr "Barst gallað NETPERFMETER_RESULTS-skeyti!"
+
+msgid "Unable to write results to file {}: {}!"
+msgstr "Ekki tókst að skrifa niðurstöður í skrána {}: {}!"
+
+msgid "No results received for file {} from {} socket {}!"
+msgstr "Engar niðurstöður bárust fyrir skrána {} frá {}-sökkli {}!"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_RESULTS [{}] on {} socket {} from {}!"
+msgstr "Tími rann út ({} ms) við bið eftir NETPERFMETER_RESULTS [{}] á {}-sökkli {} frá {}!"
+
+msgid "Unable to download results from {} socket {}: {}!"
+msgstr "Ekki tókst að sækja niðurstöður frá {}-sökkli {}: {}!"
+
+msgid "ERROR: Failed to transform downloaded BZip2 file <{}> to target format: {}!"
+msgstr "VILLA: Mistókst að umbreyta sóttri BZip2-skrá <{}> í marksnið: {}!"
+
+msgid "Downloading results [{}] from {} socket {}"
+msgstr "Sæki niðurstöður [{}] frá {}-sökkli {}"
+
+msgid "Sending message failed on {} socket {}: {}!"
+msgstr "Sending skeytis mistókst á {}-sökkli {}: {}!"
+
+msgid "Receiving message failed on {} socket {}: {}!"
+msgstr "Móttaka skeytis mistókst á {}-sökkli {}: {}!"
+
+msgid "Unable to create config file {}: {}!"
+msgstr "Ekki tókst að búa til stillingaskrána {}: {}!"
+
+msgid "Starting measurement ${:x} on {} socket {} ..."
+msgstr "Ræsi mælingu ${:x} á {}-sökkli {} ..."
+
+msgid "ERROR: Failed to finish vector file <{}>: {}!"
+msgstr "VILLA: Mistókst að ljúka við vigurskrána <{}>: {}!"
+
+msgid "Stopping measurement on {} socket {} ..."
+msgstr "Stöðva mælingu á {}-sökkli {} ..."
+
+msgid "Downloading vector results [{}] from {} socket {}"
+msgstr "Sæki vigurniðurstöður [{}] frá {}-sökkli {}"
+
+msgid "Downloading scalar results [{}] from {} socket {}"
+msgstr "Sæki stigstærðaniðurstöður [{}] frá {}-sökkli {}"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_ACKNOWLEDGE on {} socket {} from {}!"
+msgstr "Tími rann út ({} ms) við bið eftir NETPERFMETER_ACKNOWLEDGE á {}-sökkli {} frá {}!"
+
+msgid "Received message type ${:02x} instead of NETPERFMETER_ACKNOWLEDGE on {} socket {}!"
+msgstr "Barst skeytistegund ${:02x} í stað NETPERFMETER_ACKNOWLEDGE á {}-sökkli {}!"
+
+msgid "Received NETPERFMETER_ACKNOWLEDGE for wrong measurement/flow/stream on {} socket {}!"
+msgstr "Barst NETPERFMETER_ACKNOWLEDGE fyrir ranga mælingu/flæði/straum á {}-sökkli {}!"
+
+msgid "Uploading results on {} socket {} ..."
+msgstr "Sendi inn niðurstöður á {}-sökkli {} ..."
+
+msgid "Unable to read results from {}: {}!"
+msgstr "Ekki tókst að lesa niðurstöður úr {}: {}!"
+
+msgid "Timeout ({} ms) uploading results on {} socket {} to {}!"
+msgstr "Tími rann út ({} ms) við innsendingu niðurstaðna á {}-sökkli {} til {}!"
+
+msgid "Unable to upload results on {} socket {}: {}!"
+msgstr "Ekki tókst að senda inn niðurstöður á {}-sökkli {}: {}!"
+
+msgid "Received malformed NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "Barst gallað stýriskeyti NETPERFMETER_ADD_FLOW á {}-sökkli {} frá {}!"
+
+msgid "Too few start/stop entries in NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "Of fáar ræsi-/stöðvunarfærslur í stýriskeyti NETPERFMETER_ADD_FLOW á {}-sökkli {} frá {}!"
+
+msgid "NETPERFMETER_ADD_FLOW tried to add already-existing flow on {} socket {}!"
+msgstr "NETPERFMETER_ADD_FLOW reyndi að bæta við flæði sem er þegar til á {}-sökkli {}!"
+
+msgid "Received malformed NETPERFMETER_REMOVE_FLOW control message on {} socket {} from {}!"
+msgstr "Barst gallað stýriskeyti NETPERFMETER_REMOVE_FLOW á {}-sökkli {} frá {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW tried to remove non-existent flow on {} socket {}!"
+msgstr "NETPERFMETER_REMOVE_FLOW reyndi að fjarlægja flæði sem er ekki til á {}-sökkli {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW received while measurement is still running on {} socket {} from {}!"
+msgstr "Barst NETPERFMETER_REMOVE_FLOW á meðan mæling er enn í gangi á {}-sökkli {} frá {}!"
+
+msgid "Received malformed NETPERFMETER_START control message on {} socket {} from {}!"
+msgstr "Barst gallað stýriskeyti NETPERFMETER_START á {}-sökkli {} frá {}!"
+
+msgid "Received malformed NETPERFMETER_STOP control message on {} socket {} from {}!"
+msgstr "Barst gallað stýriskeyti NETPERFMETER_STOP á {}-sökkli {} frá {}!"
+
+msgid "Stopping measurement ${:x} on {} socket {} ..."
+msgstr "Stöðva mælingu ${:x} á {}-sökkli {} ..."
+
+msgid "ERROR: Failed to finish measurement output files: {}!"
+msgstr "VILLA: Mistókst að ljúka við úttaksskrár mælingar: {}!"
+
+msgid "Control connection is broken on {} socket {} from {}!"
+msgstr "Stýritenging hefur rofnað á {}-sökkli {} frá {}!"
+
+msgid "Truncated or unrecognised control message on {} socket {} from {}!"
+msgstr "Stýft eða óþekkt stýriskeyti á {}-sökkli {} frá {}!"
+
+msgid "End of input on {} control socket {} from {}."
+msgstr "Endir inntaks á {}-stýrisökkli {} frá {}."
+
+msgid "Received malformed control message on {} socket {} from {}: expected length {}, but received length {}!"
+msgstr "Barst gallað stýriskeyti á {}-sökkli {} frá {}: vænt lengd {}, en móttekin lengd {}!"
+
+msgid "Received invalid control message of type ${:02x} on {} socket {} from {}!"
+msgstr "Barst ógilt stýriskeyti af tegund ${:02x} á {}-sökkli {} frá {}!"
+
+msgid "NETPERFMETER_IDENTIFY_FLOW message for unknown flow on {} socket {} from {}!"
+msgstr "NETPERFMETER_IDENTIFY_FLOW-skeyti fyrir óþekkt flæði á {}-sökkli {} frá {}!"
+
+msgid "Unable to open /proc/stat!"
+msgstr "Ekki tókst að opna /proc/stat!"
+
+msgid "mach_host_self() failed!"
+msgstr "Kallið mach_host_self() mistókst!"
+
+msgid "host_info() failed with error code {}!"
+msgstr "Kallið host_info() mistókst með villukóða {}!"
+
+msgid "Unable to read from /proc/stat!"
+msgstr "Ekki tókst að lesa úr /proc/stat!"
+
+msgid "Bad input format in /proc/stat!"
+msgstr "Ógilt inntakssnið í /proc/stat!"
+
+msgid "Unable to obtain kern.cp_times!"
+msgstr "Ekki tókst að sækja kern.cp_times!"
+
+msgid "Unable to obtain per-core KERN_CPTIME2 for core {}!"
+msgstr "Ekki tókst að sækja KERN_CPTIME2 á kjarna fyrir kjarna {}!"
+
+msgid "Unable to open kstat!"
+msgstr "Ekki tókst að opna kstat!"
+
+msgid "host_processor_info() failed with error code {}!"
+msgstr "Kallið host_processor_info() mistókst með villukóða {}!"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Duration"
+msgstr "Tímalengd"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "Bytes"
+msgstr "Bæti"
+
+msgid "{} B"
+msgstr "{} B"
+
+msgid "{} B/s"
+msgstr "{} B/s"
+
+msgid "Bits"
+msgstr "Bitar"
+
+msgid "{} bit"
+msgstr "{} bit"
+
+msgid "{} bit/s"
+msgstr "{} bit/s"
+
+msgid "Packets"
+msgstr "Pakkar"
+
+msgid "{} packets"
+msgstr "{} pakkar"
+
+msgid "{} packets/s"
+msgstr "{} pakkar/s"
+
+msgid "Frames"
+msgstr "Rammar"
+
+msgid "{} frames"
+msgstr "{} rammar"
+
+msgid "{} frames/s"
+msgstr "{} rammar/s"
+
+msgid "{} -> {}"
+msgstr "{} -> {}"
+
+msgid "Transmission:"
+msgstr "Sending:"
+
+msgid "Reception:"
+msgstr "Móttaka:"
+
+msgid "Loss:"
+msgstr "Tap:"
+
+msgid "+ {} Flow (Flow #{} \"{}\" of Measurement ${:x}):"
+msgstr "+ {}-flæði (Flæði #{} \"{}\" í mælingu ${:x}):"
+
+msgid "+ {} Flow (of Measurement ${:x}):"
+msgstr "+ {}-flæði (í mælingu ${:x}):"
+
+msgid "Stream #{} (Flow ID #{} \"{}\" of Measurement ${:x}):"
+msgstr "Straumur #{} (Flæðis-ID #{} \"{}\" í mælingu ${:x}):"
+
+msgid "Unable to configure send timeout (SO_SNDTIMEO option) on SCTP socket {}: {}!"
+msgstr "Ekki tókst að stilla tímatakmark sendingar (valkostur SO_SNDTIMEO) á SCTP-sökkli {}: {}!"
+
+msgid "Schedule is more than 10s behind clock time! Check on/off parameters!"
+msgstr "Tímaáætlun er meira en 10 s á eftir klukku! Athugaðu færibreytur fyrir kveikt/slökkt (on/off)!"
+
+msgid "Unable to determine address family of {} socket {}: {}!"
+msgstr "Ekki tókst að ákvarða vistfangafjölskyldu fyrir {}-sökkul {}: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on {} socket {}: {}!"
+msgstr "Ekki tókst að stilla umferðarflokk 0x{:02x} (valkostur IPV6_TCLASS) á {}-sökkli {}: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on {} socket {}: {}!"
+msgstr "Ekki tókst að stilla umferðarflokk 0x{:02x} (valkostur IP_TOS) á {}-sökkli {}: {}!"
+
+msgid "IP_TOS socket option is not supported on this platform!"
+msgstr "Sökkulvalkosturinn IP_TOS er ekki studdur á þessu kerfi!"
+
+msgid "IPV6_TCLASS socket option is not supported on this platform!"
+msgstr "Sökkulvalkosturinn IPV6_TCLASS er ekki studdur á þessu kerfi!"
+
+msgid "Unable to configure IPv4 Traffic Class 0x{:02x} (IP_TOS option) on dual-stack {} socket {}: {}!"
+msgstr "Ekki tókst að stilla IPv4-umferðarflokk 0x{:02x} (valkostur IP_TOS) á tvístakka {}-sökkli {}: {}!"
+
+msgid "IPv6 Flow Label ignored on non-IPv6 {} socket {}!"
+msgstr "IPv6-flæðismerki hunsað á {}-sökkli {} sem er ekki IPv6!"
+
+msgid "IPv6 Flow Label ignored for IPv4 peer on {} socket {}!"
+msgstr "IPv6-flæðismerki hunsað fyrir IPv4-jafningja á {}-sökkli {}!"
+
+msgid "Unable to enable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "Ekki tókst að virkja IPV6_AUTOFLOWLABEL á {}-sökkli {}: {}!"
+
+msgid "IPV6_AUTOFLOWLABEL is not supported on this platform!"
+msgstr "Valkosturinn IPV6_AUTOFLOWLABEL er ekki studdur á þessu kerfi!"
+
+msgid "Unable to enable IPv6 Flow Label reflection on {} socket {}: {}!"
+msgstr "Ekki tókst að virkja endurspeglun IPv6-flæðismerkis á {}-sökkli {}: {}!"
+
+msgid "IPv6 Flow Label reflection is not supported on this platform!"
+msgstr "Endurspeglun IPv6-flæðismerkis er ekki studd á þessu kerfi!"
+
+msgid "Unable to disable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "Ekki tókst að afvirkja IPV6_AUTOFLOWLABEL á {}-sökkli {}: {}!"
+
+msgid "Custom IPv6 Flow Label 0x{:05x} cannot be applied to accepted {} socket {} on this OS!"
+msgstr "Ekki er hægt að nota sérsniðið IPv6-flæðismerki 0x{:05x} á samþykktan {}-sökkul {} á þessu stýrikerfi!"
+
+msgid "Unable to enable IPV6_FLOWINFO_SEND on {} socket {}: {}!"
+msgstr "Ekki tókst að virkja IPV6_FLOWINFO_SEND á {}-sökkli {}: {}!"
+
+msgid "Unable to acquire IPv6 Flow Label 0x{:05x} (IPV6_FLOWLABEL_MGR) on {} socket {}: {}!"
+msgstr "Ekki tókst að fá úthlutað IPv6-flæðismerki 0x{:05x} (IPV6_FLOWLABEL_MGR) á {}-sökkli {}: {}!"
+
+msgid "IPv6 Flow Label configuration is not supported on this platform ({} socket {})!"
+msgstr "Stilling IPv6-flæðismerkis er ekki studd á þessu kerfi ({}-sökkull {})!"
+
+msgid "Unable to disable SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "Ekki tókst að afvirkja SO_KEEPALIVE á {}-sökkli {}: {}!"
+
+msgid "Unable to set SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "Ekki tókst að stilla SO_KEEPALIVE á {}-sökkli {}: {}!"
+
+msgid "TCP keep-alive uses whole seconds; rounding {} ms on {} socket {}!"
+msgstr "TCP keep-alive notar heilar sekúndur; námunda {} ms á {}-sökkli {}!"
+
+msgid "Unable to set TCP_KEEPIDLE on {} socket {}: {}!"
+msgstr "Ekki tókst að stilla TCP_KEEPIDLE á {}-sökkli {}: {}!"
+
+msgid "Unable to set TCP_KEEPALIVE on {} socket {}: {}!"
+msgstr "Ekki tókst að stilla TCP_KEEPALIVE á {}-sökkli {}: {}!"
+
+msgid "TCP_KEEPIDLE option is not supported on this platform ({} socket {}); using system default."
+msgstr "Valkosturinn TCP_KEEPIDLE er ekki studdur á þessu kerfi ({}-sökkull {}); nota sjálfgefið gildi kerfisins."
+
+msgid "Unable to set TCP_KEEPINTVL on {} socket {}: {}!"
+msgstr "Ekki tókst að stilla TCP_KEEPINTVL á {}-sökkli {}: {}!"
+
+msgid "TCP_KEEPINTVL option is not supported on this platform ({} socket {}); using system default."
+msgstr "Valkosturinn TCP_KEEPINTVL er ekki studdur á þessu kerfi ({}-sökkull {}); nota sjálfgefið gildi kerfisins."
+
+msgid "TCP_KEEPIDLE/TCP_KEEPINTVL options are not supported on this platform ({} socket {}); using system defaults."
+msgstr "Valkostirnir TCP_KEEPIDLE/TCP_KEEPINTVL eru ekki studdir á þessu kerfi ({}-sökkull {}); nota sjálfgefin gildi kerfisins."
+
+msgid "Unable to set TCP_KEEPCNT on {} socket {}: {}!"
+msgstr "Ekki tókst að stilla TCP_KEEPCNT á {}-sökkli {}: {}!"
+
+msgid "TCP_KEEPCNT option is not supported on this platform ({} socket {}); using system default."
+msgstr "Valkosturinn TCP_KEEPCNT er ekki studdur á þessu kerfi ({}-sökkull {}); nota sjálfgefið gildi kerfisins."
+
+msgid "Unable to configure heartbeats (SCTP_PEER_ADDR_PARAMS option) on SCTP socket {}: {}!"
+msgstr "Ekki tókst að stilla hjartsláttarmerki (valkostur SCTP_PEER_ADDR_PARAMS) á SCTP-sökkli {}: {}!"
+
+msgid "Unable to configure retransmissions (SCTP_ASSOCINFO option) on SCTP socket {}: {}!"
+msgstr "Ekki tókst að stilla endursendingar (valkostur SCTP_ASSOCINFO) á SCTP-sökkli {}: {}!"
+
+msgid "Unable to configure Nagle algorithm (TCP_NODELAY option) on {} socket {}: {}!"
+msgstr "Ekki tókst að stilla reiknirit Nagle (valkostur TCP_NODELAY) á {}-sökkli {}: {}!"
+
+msgid "Unable to configure congestion control {} (TCP_CONGESTION option) on {} socket {}: {}!"
+msgstr "Ekki tókst að stilla teppustýringu {} (valkostur TCP_CONGESTION) á {}-sökkli {}: {}!"
+
+msgid "Congestion control configuration to {} is not supported by {} socket {}!"
+msgstr "Stilling teppustýringar á {} er ekki studd af {}-sökkli {}!"
+
+msgid "hbassocmaxrtx is not applicable to {} socket {}!"
+msgstr "Færibreytan hbassocmaxrtx á ekki við um {}-sökkul {}!"
+
+msgid "Unable to configure Nagle algorithm (SCTP_NODELAY option) on SCTP socket {}: {}!"
+msgstr "Ekki tókst að stilla reiknirit Nagle (valkostur SCTP_NODELAY) á SCTP-sökkli {}: {}!"
+
+msgid "Unable to configure CMT usage (SCTP_CMT_ON_OFF option) on SCTP socket {}: {}!"
+msgstr "Ekki tókst að stilla notkun CMT (valkostur SCTP_CMT_ON_OFF) á SCTP-sökkli {}: {}!"
+
+msgid "CMT usage on SCTP socket {} configured, but not supported by this system!"
+msgstr "Notkun CMT var stillt á SCTP-sökkli {}, en er ekki studd af þessu kerfi!"
+
+msgid "Unable to configure CCID {} (DCCP_SOCKOPT_CCID option) on DCCP socket {}: {}!"
+msgstr "Ekki tókst að stilla CCID {} (valkostur DCCP_SOCKOPT_CCID) á DCCP-sökkli {}: {}!"
+
+msgid "Unable to configure DCCP service code {} (DCCP_SOCKOPT_SERVICE option) on DCCP socket {}: {}!"
+msgstr "Ekki tókst að stilla þjónustukóða DCCP {} (valkostur DCCP_SOCKOPT_SERVICE) á DCCP-sökkli {}: {}!"
+
+msgid "Unable to configure DCCP TX queue length {} (DCCP_SOCKOPT_QPOLICY_TXQLEN option) on DCCP socket {}: {}!"
+msgstr "Ekki tókst að stilla lengd sendibiðraðar DCCP {} (valkostur DCCP_SOCKOPT_QPOLICY_TXQLEN) á DCCP-sökkli {}: {}!"
+
+msgid "Unable to obtain configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "Ekki tókst að sækja stillingar (valkostur QUIC_SOCKOPT_CONFIG) á QUIC-sökkli {}: {}!"
+
+msgid "Invalid congestion control {} for QUIC requested on QUIC socket {}!"
+msgstr "Óskað var eftir ógildri teppustýringu {} fyrir QUIC á QUIC-sökkli {}!"
+
+msgid "QUIC keep-alive minimum probe interval is 5000 ms; clamping {} ms on QUIC socket {}!"
+msgstr "Lágmarksbil kannana fyrir QUIC keep-alive er 5000 ms; takmarka {} ms á QUIC-sökkli {}!"
+
+msgid "Unable to set configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "Ekki tókst að setja stillingar (valkostur QUIC_SOCKOPT_CONFIG) á QUIC-sökkli {}: {}!"
+
+msgid "Unable to configure QUIC idle timeout on QUIC socket {}: {}!"
+msgstr "Ekki tókst að stilla tímatakmark aðgerðaleysis fyrir QUIC á QUIC-sökkli {}: {}!"
+
+msgid "Heartbeat/keep-alive options are not supported for {} socket {}!"
+msgstr "Valkostir hjartsláttarmerkja / keep-alive eru ekki studdir fyrir {}-sökkul {}!"
+
+msgid "FlowManager:"
+msgstr "Flæðisstjóri:"
+
+msgid "ERROR: Failed to prepare output files for measurement ${:x}: {}!"
+msgstr "VILLA: Mistókst að undirbúa úttaksskrár fyrir mælingu ${:x}: {}!"
+
+msgid "ERROR: Failed to prepare measurement ${:x}: {}!"
+msgstr "VILLA: Mistókst að undirbúa mælingu ${:x}: {}!"
+
+msgid "Prepared measurement ${:x} on {} socket {}:"
+msgstr "Undirbjó mælingu ${:x} á {}-sökkli {}:"
+
+msgid "Stopped measurement ${:x} on {} socket {}"
+msgstr "Stöðvaði mælingu ${:x} á {}-sökkli {}"
+
+msgid "Measurements:"
+msgstr "Mælingar:"
+
+msgid "Closing disconnected {} socket {} from {}!"
+msgstr "Loka aftengdum {}-sökkli {} frá {}!"
+
+msgid "Shutdown of still unidentified incoming connection on {} socket {} from {}!"
+msgstr "Lokun á enn óauðkenndri aðkomandi tengingu á {}-sökkli {} frá {}!"
+
+msgid "Unable to configure send buffer size {} (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "Ekki tókst að stilla stærð sendibiðminnis {} (valkostur SO_SNDBUF) á {}-sökkli {}: {}!"
+
+msgid "Unable to obtain send buffer size (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "Ekki tókst að sækja stærð sendibiðminnis (valkostur SO_SNDBUF) á {}-sökkli {}: {}!"
+
+msgid "Actual send buffer size {} < configured send buffer size {} on {} socket {}!"
+msgstr "Raunveruleg stærð sendibiðminnis {} < stillt stærð sendibiðminnis {} á {}-sökkli {}!"
+
+msgid "Unable to configure receive buffer size {} (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "Ekki tókst að stilla stærð móttökubiðminnis {} (valkostur SO_RCVBUF) á {}-sökkli {}: {}!"
+
+msgid "Unable to obtain receive buffer size (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "Ekki tókst að sækja stærð móttökubiðminnis (valkostur SO_RCVBUF) á {}-sökkli {}: {}!"
+
+msgid "Actual receive buffer size {} < configured receive buffer size {} on {} socket {}!"
+msgstr "Raunveruleg stærð móttökubiðminnis {} < stillt stærð móttökubiðminnis {} á {}-sökkli {}!"
+
+msgid "Unable to configure socket reuse (SO_REUSEADDR option) on {} socket {}: {}!"
+msgstr "Ekki tókst að stilla endurnýtingu sökkuls (valkostur SO_REUSEADDR) á {}-sökkli {}: {}!"
+
+msgid "{:1.6f} (constant)"
+msgstr "{:1.6f} (fasti)"
+
+msgid "mean={:1.6f} (neg. exp.)"
+msgstr "meðaltal={:1.6f} (neikv. veldisdr.)"
+
+msgid "interval=[{:1.6f}, {:1.6f}) (uniform)"
+msgstr "bil=[{:1.6f}, {:1.6f}) (jafndreifing)"
+
+msgid "location={:1.6f}, shape={:1.6f} (pareto)"
+msgstr "staðsetning={:1.6f}, lögun={:1.6f} (Pareto)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (normal)"
+msgstr "meðaltal={:1.6f}, staðalfrávik={:1.6f} (normaldreifing)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (truncated normal)"
+msgstr "meðaltal={:1.6f}, staðalfrávik={:1.6f} (stýfð normaldreifing)"
+
+msgid "unknown?!"
+msgstr "óþekkt?!"
+
+msgid "Receive Buffer Size"
+msgstr "Stærð móttökubiðminnis"
+
+msgid "Send Buffer Size"
+msgstr "Stærð sendibiðminnis"
+
+msgid "Max. Message Size"
+msgstr "Hám. skeytisstærð"
+
+msgid "Defragment Timeout"
+msgstr "Tímatakmark endursamsetningar"
+
+msgid "{} ms"
+msgstr "{} ms"
+
+msgid "Outbound Frame Rate"
+msgstr "Tíðni útleiðarramma"
+
+msgid "Outbound Frame Size"
+msgstr "Stærð útleiðarramma"
+
+msgid "Inbound Frame Rate"
+msgstr "Tíðni innleiðarramma"
+
+msgid "Inbound Frame Size"
+msgstr "Stærð innleiðarramma"
+
+msgid "Ordered Mode"
+msgstr "Raðaður hamur"
+
+msgid "{:1.3f}%"
+msgstr "{:1.3f}%"
+
+msgid "Reliable Mode"
+msgstr "Áreiðanlegur hamur"
+
+msgid "unlimited"
+msgstr "ótakmarkað"
+
+msgid "{} trials"
+msgstr "{} tilraunir"
+
+msgid "Retransmissions"
+msgstr "Endursendingar"
+
+msgid "On/Off"
+msgstr "Kveikt/Slökkt"
+
+msgid "🟢on"
+msgstr "🟢kveikt"
+
+msgid "🔴off"
+msgstr "🔴slökkt"
+
+msgid "Repeat On/Off"
+msgstr "Endurtaka Kveikt/Slökkt"
+
+msgid "yes"
+msgstr "já"
+
+msgid "no"
+msgstr "nei"
+
+msgid "Error on Abort"
+msgstr "Villa við stöðvun"
+
+msgid "No Delay"
+msgstr "Engin töf (No Delay)"
+
+msgid "Congestion Control"
+msgstr "Teppustýring"
+
+msgid "(off)"
+msgstr "(slökkt)"
+
+msgid "CMT"
+msgstr "CMT"
+
+msgid "#{}"
+msgstr "#{}"
+
+msgid "#{} {}"
+msgstr "#{} {}"
+
+msgid "CCID"
+msgstr "CCID"
+
+msgid "Traffic Class"
+msgstr "Umferðarflokkur"
+
+msgid "Flow Label"
+msgstr "Flæðismerki"
+
+msgid "default"
+msgstr "sjálfgefið"
+
+msgid "disabled"
+msgstr "óvirkt"
+
+msgid "Heartbeats"
+msgstr "Hjartsláttarmerki"
+
+msgid "{} per path / {} per association / {}"
+msgstr "{} á slóð / {} á samband / {}"
+
+msgid "Logging started, log level is {}."
+msgstr "Atvikaskráning hófst, skráningarstig er {}."
+
+msgid "Logging finished."
+msgstr "Atvikaskráningu lauk."
+
+msgid "FATAL ERROR - ABORTING!"
+msgstr "BANVÆN VILLA - HÆTTI VIÐ!"
+
+msgid "Message size < TLV size in message on {} socket {} from {}!"
+msgstr "Skeytisstærð < TLV-stærð í skeyti á {}-sökkli {} frá {}!"
+
+msgid "Message too large to fit buffer for message on {} socket {} from {}!"
+msgstr "Skeyti er of stórt fyrir biðminni á {}-sökkli {} frá {}!"
+
+msgid "Buffer size is too small (buffer {}, message {}) for message on {} socket {} from {}!"
+msgstr "Stærð biðminnis er of lítil (biðminni {}, skeyti {}) fyrir skeyti á {}-sökkli {} frá {}!"
+
+msgid "{} socket {} should be new, but MessageReader already has a state!"
+msgstr "{}-sökkull {} ætti að vera nýr, en MessageReader hefur þegar stöðu!"
+
+msgid "SCTP message end before TLV message end (read {}, expected {}) for message on {} socket {} from {}!"
+msgstr "SCTP-skeyti lauk á undan TLV-skeyti (lesið {}, vænt {}) fyrir skeyti á {}-sökkli {} frá {}!"
+
+msgid "TLV message end does not match SCTP message end in message on {} socket {} from {}!"
+msgstr "Endir TLV-skeytis passar ekki við enda SCTP-skeytis í skeyti á {}-sökkli {} frá {}!"
+
+msgid "Invalid socket {}!"
+msgstr "Ógildur sökkull {}!"
+
+msgid "Usage:"
+msgstr "Notkun:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "Nánari upplýsingar má finna á handbókarsíðu (man) fyrir {0}, í skjöluninni á {1}, með því að skoða frumkóðann á {2} eða með því að ráðfæra þig við uppáhalds-LLM-líkanið þitt."
+
+msgid "ERROR: Unable to read {} file \"{}\": {}!"
+msgstr "VILLA: Ekki tókst að lesa skrá ({}) \"{}\": {}!"
+
+msgid "ERROR: Unable to stat {} file \"{}\": {}!"
+msgstr "VILLA: Ekki tókst að lesa stöðu (stat) skráar ({}) \"{}\": {}!"
+
+msgid "ERROR: Invalid {} file \"{}\": {}!"
+msgstr "VILLA: Ógild skrá ({}) \"{}\": {}!"
+
+msgid "ERROR: SCTP support is not compiled in!"
+msgstr "VILLA: SCTP-stuðningur er ekki innbyggður í þýðingu!"
+
+msgid "ERROR: MPTCP support is not compiled in!"
+msgstr "VILLA: MPTCP-stuðningur er ekki innbyggður í þýðingu!"
+
+msgid "ERROR: QUIC support is not compiled in!"
+msgstr "VILLA: QUIC-stuðningur er ekki innbyggður í þýðingu!"
+
+msgid "ERROR: Bad address {} for local data endpoint! Use format <address:port>."
+msgstr "VILLA: Ógilt vistfang {} fyrir staðværan gagnaendapunkt! Notaðu sniðið <vistfang:gátt>."
+
+msgid "ERROR: Bad address {} for local control endpoint! Use format <address:port>."
+msgstr "VILLA: Ógilt vistfang {} fyrir staðværan stýriendapunkt! Notaðu sniðið <vistfang:gátt>."
+
+msgid "ERROR: Invalid flow count {}!"
+msgstr "VILLA: Ógildur fjöldi flæða {}!"
+
+msgid "ERROR: DCCP support is not compiled in!"
+msgstr "VILLA: DCCP-stuðningur er ekki innbyggður í þýðingu!"
+
+msgid "ERROR: Unable to initialise log file {}!"
+msgstr "VILLA: Ekki tókst að frumstilla atvikaskrána {}!"
+
+msgid "ERROR: Invalid Traffic Class \"{}\" for --control-tc!"
+msgstr "VILLA: Ógildur umferðarflokkur \"{}\" fyrir --control-tc!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in --control-tc \"{}\" (using 0x{:02x})!"
+msgstr "VIÐVÖRUN: Neðri 2 ECN-bitarnir voru hreinsaðir í --control-tc \"{}\" (nota 0x{:02x})!"
+
+msgid "ERROR: Invalid IPv6 Flow Label \"{}\" for --control-fl!"
+msgstr "VILLA: Ógilt IPv6-flæðismerki \"{}\" fyrir --control-fl!"
+
+msgid "ERROR: At least one control channel protocol must be enabled!"
+msgstr "VILLA: Að minnsta kosti einn samskiptamáti stýrirásar verður að vera virkur!"
+
+msgid "ERROR: Both --tls-cert and --tls-key must be specified together!"
+msgstr "VILLA: Tilgreina verður bæði --tls-cert og --tls-key saman!"
+
+msgid "(any)"
+msgstr "(hvaða sem er)"
+
+msgid "Global Parameters:"
+msgstr "Víðværar færibreytur:"
+
+msgid "until manual stop"
+msgstr "þar til stöðvað er handvirkt"
+
+msgid "Runtime"
+msgstr "Keyrslutími"
+
+msgid "Minimum Logging Level"
+msgstr "Lágmarksskráningarstig"
+
+msgid "Active Node Name"
+msgstr "Heiti virks hnúts"
+
+msgid "Passive Node Name"
+msgstr "Heiti óvirks hnúts"
+
+msgid "Local Data Address(es)"
+msgstr "Staðvær gagnavistföng"
+
+msgid "Local Control Address(es)"
+msgstr "Staðvær stýrivistföng"
+
+msgid "Control Traffic Class"
+msgstr "Umferðarflokkur stýringar"
+
+msgid "Control Flow Label"
+msgstr "Flæðismerki stýringar"
+
+msgid "Control Heartbeats"
+msgstr "Hjartsláttarmerki stýringar"
+
+msgid "ERROR: Invalid parameters {}!"
+msgstr "VILLA: Ógildar færibreytur {}!"
+
+msgid "ERROR: Bad probability for \"ordered\" option in {}!"
+msgstr "VILLA: Ógild líkindi fyrir valkostinn \"ordered\" í {}!"
+
+msgid "ERROR: Bad probability for \"unordered\" option in {}!"
+msgstr "VILLA: Ógild líkindi fyrir valkostinn \"unordered\" í {}!"
+
+msgid "ERROR: Bad probability for \"reliable\" option in {}!"
+msgstr "VILLA: Ógild líkindi fyrir valkostinn \"reliable\" í {}!"
+
+msgid "ERROR: Bad probability for \"unreliable\" option in {}!"
+msgstr "VILLA: Ógild líkindi fyrir valkostinn \"unreliable\" í {}!"
+
+msgid "ERROR: Invalid \"cmt\" setting: {}!"
+msgstr "VILLA: Ógild stilling fyrir \"cmt\": {}!"
+
+msgid "ERROR: Invalid \"ccid\" setting: {}!"
+msgstr "VILLA: Ógild stilling fyrir \"ccid\": {}!"
+
+msgid "ERROR: Invalid \"error_on_abort\" setting: {}!"
+msgstr "VILLA: Ógild stilling fyrir \"error_on_abort\": {}!"
+
+msgid "ERROR: Repeated on/off traffic needs even number of events!"
+msgstr "VILLA: Endurtekin kveikt/slökkt-umferð krefst slétts fjölda atburða!"
+
+msgid "ERROR: Repeated on/off traffic needs relative times!"
+msgstr "VILLA: Endurtekin kveikt/slökkt-umferð krefst afstæðra tíma!"
+
+msgid "ERROR: Invalid \"nodelay\" setting: {}!"
+msgstr "VILLA: Ógild stilling fyrir \"nodelay\": {}!"
+
+msgid "ERROR: Invalid \"debug\" setting: {}!"
+msgstr "VILLA: Ógild stilling fyrir \"debug\": {}!"
+
+msgid "ERROR: Invalid \"cc\" setting: {} - name too long!"
+msgstr "VILLA: Ógild stilling fyrir \"cc\": {} - heiti er of langt!"
+
+msgid "ERROR: Invalid \"tc\" setting: {}!"
+msgstr "VILLA: Ógild stilling fyrir \"tc\": {}!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in \"tc={}\" (using 0x{:02x})!"
+msgstr "VIÐVÖRUN: Neðri 2 ECN-bitarnir voru hreinsaðir í \"tc={}\" (nota 0x{:02x})!"
+
+msgid "ERROR: Invalid \"fl\" setting: {}!"
+msgstr "VILLA: Ógild stilling fyrir \"fl\": {}!"
+
+msgid "ERROR: Invalid option \"{}\"!"
+msgstr "VILLA: Ógildur valkostur \"{}\"!"
+
+msgid "Flow {}"
+msgstr "Flæði {}"
+
+msgid "ERROR: Invalid \"cmt\" setting ({}) for MPTCP!"
+msgstr "VILLA: Ógild stilling \"cmt\" ({}) fyrir MPTCP!"
+
+msgid "ERROR: Different Traffic Class settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "VILLA: Ólíkar stillingar umferðarflokks ({} á móti {}) á flæðum sem deila sama {}-sökkli!"
+
+msgid "ERROR: Different Flow Label settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "VILLA: Ólíkar stillingar flæðismerkis ({} á móti {}) á flæðum sem deila sama {}-sökkli!"
+
+msgid "ERROR: Different heartbeat/keep-alive settings on flows sharing the same {} socket!"
+msgstr "VILLA: Ólíkar stillingar hjartsláttarmerkja / keep-alive á flæðum sem deila sama {}-sökkli!"
+
+msgid "ERROR: Flow ID {} is used twice. Ensure correct id=<ID> parameters!"
+msgstr "VILLA: Flæðis-ID {} er notað tvisvar. Gakktu úr skugga um að færibreyturnar id=<ID> séu réttar!"
+
+msgid "Flow #{}: connecting {} socket to "
+msgstr "Flæði #{}: tengi {}-sökkul við "
+
+msgid " from "
+msgstr " frá "
+
+msgid "Flow #{}: connected {} socket {}"
+msgstr "Flæði #{}: tengdur {}-sökkull {}"
+
+msgid "ERROR: Unable to create {} socket - {}!"
+msgstr "VILLA: Ekki tókst að búa til {}-sökkul - {}!"
+
+msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
+msgstr "Ekki tókst að virkja PR-SCTP (valkostur SCTP_PRSCTP) á SCTP-sökkli {}: {}!"
+
+msgid "ERROR: Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "VILLA: Ekki tókst að stilla INIT-færibreytur (valkostur SCTP_INITMSG) á SCTP-sökkli {}: {}!"
+
+msgid "ERROR: Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "VILLA: Ekki tókst að stilla atburði (valkostur SCTP_EVENTS) á SCTP-sökkli {}: {}!"
+
+msgid "ERROR: Unable to connect {} socket {}: {}!"
+msgstr "VILLA: Ekki tókst að tengja {}-sökkul {}: {}!"
+
+msgid "Unable to set TCP_NODELAY on {} control socket {}: {}!"
+msgstr "Ekki tókst að stilla TCP_NODELAY á {}-stýrisökkli {}: {}!"
+
+msgid "Accept on SCTP control socket {} -> new SCTP control connection {} from {}"
+msgstr "Samþykkt á SCTP-stýrisökkli {} -> ný SCTP-stýritenging {} frá {}"
+
+msgid "Unable to configure default send parameters (SCTP_DEFAULT_SEND_PARAM option) on SCTP control socket {}: {}!"
+msgstr "Ekki tókst að stilla sjálfgefnar sendifæribreytur (valkostur SCTP_DEFAULT_SEND_PARAM) á SCTP-stýrisökkli {}: {}!"
+
+msgid "Accept on SCTP control socket {} failed: {}!"
+msgstr "Samþykkt á SCTP-stýrisökkli {} mistókst: {}!"
+
+msgid "Accept on {} control socket {} -> new {} control connection {} from {}"
+msgstr "Samþykkt á {}-stýrisökkli {} -> ný {}-stýritenging {} frá {}"
+
+msgid "Accept on {} control socket {} failed: {}!"
+msgstr "Samþykkt á {}-stýrisökkli {} mistókst: {}!"
+
+msgid "Accept on TCP6 control socket {} -> new TCP6 control connection {} from {}"
+msgstr "Samþykkt á TCP6-stýrisökkli {} -> ný TCP6-stýritenging {} frá {}"
+
+msgid "Accept on TCP6 control socket {} failed: {}!"
+msgstr "Samþykkt á TCP6-stýrisökkli {} mistókst: {}!"
+
+msgid "Accept on QUIC control socket {} -> new QUIC control connection {} from {}"
+msgstr "Samþykkt á QUIC-stýrisökkli {} -> ný QUIC-stýritenging {} frá {}"
+
+msgid "QUIC handshake failed on incoming QUIC control socket {} from {}!"
+msgstr "QUIC-handaband mistókst á aðkomandi QUIC-stýrisökkli {} frá {}!"
+
+msgid "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+msgstr "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+
+msgid "Accept on QUIC control socket {} failed: {}!"
+msgstr "Samþykkt á QUIC-stýrisökkli {} mistókst: {}!"
+
+msgid "Accept on TCP data socket {} -> new TCP data connection {} from {}"
+msgstr "Samþykkt á TCP-gagnasökkli {} -> ný TCP-gagnatenging {} frá {}"
+
+msgid "Accept on TCP6 data socket {} -> new TCP6 data connection {} from {}"
+msgstr "Samþykkt á TCP6-gagnasökkli {} -> ný TCP6-gagnatenging {} frá {}"
+
+msgid "Accept on MPTCP data socket {} -> new MPTCP data connection {} from {}"
+msgstr "Samþykkt á MPTCP-gagnasökkli {} -> ný MPTCP-gagnatenging {} frá {}"
+
+msgid "Accept on SCTP data socket {} -> new SCTP data connection {} from {}"
+msgstr "Samþykkt á SCTP-gagnasökkli {} -> ný SCTP-gagnatenging {} frá {}"
+
+msgid "Accept on DCCP data socket {} -> new DCCP data connection {} from {}"
+msgstr "Samþykkt á DCCP-gagnasökkli {} -> ný DCCP-gagnatenging {} frá {}"
+
+msgid "Accept on QUIC data socket {} -> new QUIC data connection {} from {}"
+msgstr "Samþykkt á QUIC-gagnasökkli {} -> ný QUIC-gagnatenging {} frá {}"
+
+msgid "QUIC handshake failed on incoming QUIC data socket {} from {}!"
+msgstr "QUIC-handaband mistókst á aðkomandi QUIC-gagnasökkli {} frá {}!"
+
+msgid "WARNING: This machine seems to have an interface with address 172.17.0.1! This is typically used by Docker setups. If you connect from another machine having the same configuration, in an environment with only private addresses SCTP may try to use this address -> OOTB ABORT."
+msgstr "VIÐVÖRUN: Þessi vél virðist vera með netviðmót með vistfanginu 172.17.0.1! Þetta er yfirleitt notað í Docker-uppsetningum. Ef þú tengist frá annarri vél með sömu stillingar í umhverfi með eingöngu einkavistföng gæti SCTP reynt að nota þetta vistfang -> OOTB ABORT."
+
+msgid "Unable to set SCTP_NODELAY on SCTP control socket {}: {}!"
+msgstr "Ekki tókst að stilla SCTP_NODELAY á SCTP-stýrisökkli {}: {}!"
+
+msgid "Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "Ekki tókst að stilla atburði (valkostur SCTP_EVENTS) á SCTP-sökkli {}: {}!"
+
+msgid "Unable to create and bind SCTP control socket on port {}: {}!"
+msgstr "Ekki tókst að búa til og binda SCTP-stýrisökkul á gátt {}: {}!"
+
+msgid "SCTP is not available => Try -y|--control-over-tcp for control over TCP!"
+msgstr "SCTP er ekki tiltækt => Prófaðu -y|--control-over-tcp fyrir stýringu yfir TCP!"
+
+msgid "WARNING: SCTP is not available => no control connections via SCTP possible!"
+msgstr "VIÐVÖRUN: SCTP er ekki tiltækt => engar stýritengingar um SCTP mögulegar!"
+
+msgid "SCTP can be disabled by -X|--no-control-over-sctp."
+msgstr "Hægt er að afvirkja SCTP með -X|--no-control-over-sctp."
+
+msgid "Unable to create and bind {} control socket on port {}: {}!"
+msgstr "Ekki tókst að búa til og binda {}-stýrisökkul á gátt {}: {}!"
+
+msgid "Unable to create and bind TCP6 control socket on port {}: {}!"
+msgstr "Ekki tókst að búa til og binda TCP6-stýrisökkul á gátt {}: {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC control socket {}: {}!"
+msgstr "Ekki tókst að stilla QUIC ALPN (valkostur QUIC_SOCKOPT_ALPN) á QUIC-stýrisökkli {}: {}!"
+
+msgid "Unable to enable listening on QUIC control socket {}: {}!"
+msgstr "Ekki tókst að virkja hlustun á QUIC-stýrisökkli {}: {}!"
+
+msgid "Unable to create and bind QUIC control socket on port {}: {}!"
+msgstr "Ekki tókst að búa til og binda QUIC-stýrisökkul á gátt {}: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC control socket on port {}!"
+msgstr "QUIC er ekki tiltækt ({}); afvirkja QUIC-stýrisökkul á gátt {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC control socket on port {}!"
+msgstr "QUIC krefst --tls-cert og --tls-key; afvirkja QUIC-stýrisökkul á gátt {}!"
+
+msgid "No control channel socket is available!"
+msgstr "Enginn sökkull stýrirásar er tiltækur!"
+
+msgid "Unable to create and bind TCP socket on port {}: {}!"
+msgstr "Ekki tókst að búa til og binda TCP-sökkul á gátt {}: {}!"
+
+msgid "Unable to configure buffer sizes on TCP socket {}: {}!"
+msgstr "Ekki tókst að stilla biðminnisstærðir á TCP-sökkli {}: {}!"
+
+msgid "Unable to create and bind TCP6 socket on port {}: {}!"
+msgstr "Ekki tókst að búa til og binda TCP6-sökkul á gátt {}: {}!"
+
+msgid "Unable to configure buffer sizes on TCP6 socket {}: {}!"
+msgstr "Ekki tókst að stilla biðminnisstærðir á TCP6-sökkli {}: {}!"
+
+msgid "MPTCP is unavailable ({}); disabling MPTCP socket on port {}!"
+msgstr "MPTCP er ekki tiltækt ({}); afvirkja MPTCP-sökkul á gátt {}!"
+
+msgid "Unable to configure buffer sizes on MPTCP socket {}: {}!"
+msgstr "Ekki tókst að stilla biðminnisstærðir á MPTCP-sökkli {}: {}!"
+
+msgid "Unable to create and bind UDP socket on port {}: {}!"
+msgstr "Ekki tókst að búa til og binda UDP-sökkul á gátt {}: {}!"
+
+msgid "Unable to create and bind UDP6 socket on port {}: {}!"
+msgstr "Ekki tókst að búa til og binda UDP6-sökkul á gátt {}: {}!"
+
+msgid "DCCP is unavailable ({}); disabling DCCP socket on port {}!"
+msgstr "DCCP er ekki tiltækt ({}); afvirkja DCCP-sökkul á gátt {}!"
+
+msgid "Unable to configure buffer sizes on DCCP socket {}: {}!"
+msgstr "Ekki tókst að stilla biðminnisstærðir á DCCP-sökkli {}: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC socket on port {}!"
+msgstr "QUIC er ekki tiltækt ({}); afvirkja QUIC-sökkul á gátt {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC socket {}: {}!"
+msgstr "Ekki tókst að stilla QUIC ALPN (valkostur QUIC_SOCKOPT_ALPN) á QUIC-sökkli {}: {}!"
+
+msgid "Unable to configure buffer sizes on QUIC socket {}: {}!"
+msgstr "Ekki tókst að stilla biðminnisstærðir á QUIC-sökkli {}: {}!"
+
+msgid "Unable to enable listening on QUIC socket {}: {}!"
+msgstr "Ekki tókst að virkja hlustun á QUIC-sökkli {}: {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC socket on port {}!"
+msgstr "QUIC krefst --tls-cert og --tls-key; afvirkja QUIC-sökkul á gátt {}!"
+
+msgid "Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "Ekki tókst að stilla INIT-færibreytur (valkostur SCTP_INITMSG) á SCTP-sökkli {}: {}!"
+
+msgid "Unable to configure buffer sizes on SCTP socket {}: {}!"
+msgstr "Ekki tókst að stilla biðminnisstærðir á SCTP-sökkli {}: {}!"
+
+msgid "Unable to enable listening on SCTP socket {}: {}!"
+msgstr "Ekki tókst að virkja hlustun á SCTP-sökkli {}: {}!"
+
+msgid "Unable to create and bind SCTP socket on port {}: {}!"
+msgstr "Ekki tókst að búa til og binda SCTP-sökkul á gátt {}: {}!"
+
+msgid ", and {} on port {}"
+msgstr " og {} á gátt {}"
+
+msgid "Passive Mode: Waiting for incoming connections:"
+msgstr "Óvirkur hamur: Bíð eftir aðkomandi tengingum:"
+
+msgid "Control Channel"
+msgstr "Stýrirás"
+
+msgid "{} on port {}"
+msgstr "{} á gátt {}"
+
+msgid "Data Channel"
+msgstr "Gagnarás"
+
+msgid "{} on port {}{}"
+msgstr "{} á gátt {}{}"
+
+msgid "ERROR: Invalid remote address {}!"
+msgstr "VILLA: Ógilt fjarlægt vistfang {}!"
+
+msgid "Active Mode:"
+msgstr "Virkur hamur:"
+
+msgid "Measurement ID"
+msgstr "Mælingar-ID"
+
+msgid "${:x}"
+msgstr "${:x}"
+
+msgid "Remote Address"
+msgstr "Fjarlægt vistfang"
+
+msgid " - connecting via {} ..."
+msgstr " - tengist um {} ..."
+
+msgid "Control Address"
+msgstr "Stýrivistfang"
+
+msgid "Unable to create and bind {} control socket: {}!"
+msgstr "Ekki tókst að búa til og binda {}-stýrisökkul: {}!"
+
+msgid "Unable to establish {} control association: {}!"
+msgstr "Ekki tókst að koma á {}-stýrisambandi: {}!"
+
+msgid "NOTE: Try -y|--control-over-tcp for control over TCP in case of NAT traversal or restrictive firewalls!"
+msgstr "ATHUGIÐ: Prófaðu -y|--control-over-tcp fyrir stýringu yfir TCP ef um er að ræða gegnumferð um NAT eða stranga eldveggi!"
+
+msgid "Unable to complete QUIC handshake on control connection!"
+msgstr "Ekki tókst að ljúka QUIC-handabandi á stýritengingu!"
+
+msgid "ERROR: Unable to add flow to remote node!"
+msgstr "VILLA: Ekki tókst að bæta flæði við fjarlægan hnút!"
+
+msgid "ERROR: Unable to start measurement!"
+msgstr "VILLA: Ekki tókst að ræsa mælingu!"
+
+msgid "*** Aborted ***"
+msgstr "*** Hætt við ***"
+
+msgid "Shutdown"
+msgstr "Lokun"
+
+msgid "ERROR: Unable to stop measurement and download the results!"
+msgstr "VILLA: Ekki tókst að stöðva mælingu og sækja niðurstöðurnar!"
+
+msgid "ERROR: No flows specified!"
+msgstr "VILLA: Engin flæði tilgreind!"
+
+msgid "Network Performance Meter {} in {}"
+msgstr "Network Performance Meter {} ({})"
+
+msgid "Passive Mode"
+msgstr "Óvirkur hamur"
+
+msgid "Active Mode"
+msgstr "Virkur hamur"
+
+msgid "ERROR: QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "VILLA: QUIC-tengingu lokað: villukóði={}, rammi={}, ástæða=\"{}\"!"
+
+msgid "QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "QUIC-tengingu lokað: villukóði={}, rammi={}, ástæða=\"{}\"!"
+
+msgid "Server certificate and private key are required for QUIC!"
+msgstr "Skilríki miðlara og einkalykill eru nauðsynleg fyrir QUIC!"
+
+msgid "TLS setup failed: {}!"
+msgstr "Uppsetning TLS mistókst: {}!"
+
+msgid "Loading CA certificate from {} failed!"
+msgstr "Hleðsla á CA-skilríki úr {} mistókst!"
+
+msgid "Loading server certificate from {} and key from {} failed: {}!"
+msgstr "Hleðsla á skilríki miðlara úr {} og lykli úr {} mistókst: {}!"
+
+msgid "ERROR: TLS setup failed: {}!"
+msgstr "VILLA: Uppsetning TLS mistókst: {}!"
+
+msgid "ERROR: Loading CA certificate from {} failed!"
+msgstr "VILLA: Hleðsla á CA-skilríki úr {} mistókst!"
+
+msgid "ERROR: Loading system CA certificates failed: {}!"
+msgstr "VILLA: Hleðsla á CA-skilríkjum kerfis mistókst: {}!"
+
+msgid "ERROR: Loading client certificate from {} and key from {} failed: {}!"
+msgstr "VILLA: Hleðsla á skilríki biðlara úr {} og lykli úr {} mistókst: {}!"
+
+msgid "Unable to start new thread: {}!"
+msgstr "Ekki tókst að ræsa nýjan þráð: {}!"
+
+msgid "Thread is already running!"
+msgstr "Þráður er þegar í keyrslu!"
+
+msgid "(unspecified)"
+msgstr "(ótilgreint)"
+
+msgid "(invalid!)"
+msgstr "(ógilt!)"
+
+msgid "(unknown)"
+msgstr "(óþekkt)"
+
+msgid "WARNING: Currently, MPTCP does not support TCP_MULTIPATH_ADD. Binding to ANY address instead ..."
+msgstr "VIÐVÖRUN: Eins og er styður MPTCP ekki TCP_MULTIPATH_ADD. Bind í staðinn við hvaða vistfang sem er (ANY) ..."
+
+msgid "*** Break ***    Signal #{}"
+msgstr "*** Rof ***    Merki #{}"
+
+msgid "Per-packet UDP Traffic Class via sendmsg() is unsupported on this OS ({}); falling back to plain send!"
+msgstr "UDP-umferðarflokkur á hvern pakka með sendmsg() er ekki studdur á þessu stýrikerfi ({}); fell aftur á venjulega sendingu!"
+
+msgid "SCTP option SCTP_PR_SCTP_RTX is not supported on this platform; sending reliably!"
+msgstr "SCTP-valkosturinn SCTP_PR_SCTP_RTX er ekki studdur á þessu kerfi; sendi áreiðanlega!"
+
+msgid "Flow #{} on {} socket {} to {} has been aborted: {}!"
+msgstr "Hætt hefur verið við flæði #{} á {}-sökkli {} til {}: {}!"
+
+msgid "End of input for flow #{} on {} socket {} from {}!"
+msgstr "Endir inntaks fyrir flæði #{} á {}-sökkli {} frá {}!"
+
+msgid "End of input for unidentified flow on {} socket {} from {}!"
+msgstr "Endir inntaks fyrir óauðkennt flæði á {}-sökkli {} frá {}!"
+
+msgid "Failed handling NETPERFMETER_IDENTIFY_FLOW on {} socket {} from {}!"
+msgstr "Mistókst að meðhöndla NETPERFMETER_IDENTIFY_FLOW á {}-sökkli {} frá {}!"
+
+msgid "Received NETPERFMETER_DATA for unknown flow on {} socket {} from {}!"
+msgstr "Barst NETPERFMETER_DATA fyrir óþekkt flæði á {}-sökkli {} frá {}!"
+
+msgid "Received garbage on {} socket {} from {}!"
+msgstr "Ógild gögn bárust á {}-sökkli {} frá {}!"

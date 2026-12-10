@@ -1,0 +1,1095 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2027 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 18:45+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Vietnamese\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Unable to create file {}: {}!"
+msgstr "Không thể tạo tệp {}: {}!"
+
+msgid "Received unexpected message type ${:02x} on {} socket {}!"
+msgstr "Nhận được loại thông điệp bất ngờ ${:02x} trên socket {} số {}!"
+
+msgid "Received malformed NETPERFMETER_RESULTS message!"
+msgstr "Nhận được thông điệp NETPERFMETER_RESULTS sai định dạng!"
+
+msgid "Unable to write results to file {}: {}!"
+msgstr "Không thể ghi kết quả vào tệp {}: {}!"
+
+msgid "No results received for file {} from {} socket {}!"
+msgstr "Không nhận được kết quả nào cho tệp {} từ socket {} số {}!"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_RESULTS [{}] on {} socket {} from {}!"
+msgstr "Hết thời gian chờ ({} ms) khi đợi NETPERFMETER_RESULTS [{}] trên socket {} số {} từ {}!"
+
+msgid "Unable to download results from {} socket {}: {}!"
+msgstr "Không thể tải kết quả về từ socket {} số {}: {}!"
+
+msgid "ERROR: Failed to transform downloaded BZip2 file <{}> to target format: {}!"
+msgstr "LỖI: Không thể chuyển đổi tệp BZip2 đã tải về <{}> sang định dạng đích: {}!"
+
+msgid "Downloading results [{}] from {} socket {}"
+msgstr "Đang tải kết quả [{}] về từ socket {} số {}"
+
+msgid "Sending message failed on {} socket {}: {}!"
+msgstr "Gửi thông điệp thất bại trên socket {} số {}: {}!"
+
+msgid "Receiving message failed on {} socket {}: {}!"
+msgstr "Nhận thông điệp thất bại trên socket {} số {}: {}!"
+
+msgid "Unable to create config file {}: {}!"
+msgstr "Không thể tạo tệp cấu hình {}: {}!"
+
+msgid "Starting measurement ${:x} on {} socket {} ..."
+msgstr "Đang bắt đầu phép đo ${:x} trên socket {} số {} ..."
+
+msgid "ERROR: Failed to finish vector file <{}>: {}!"
+msgstr "LỖI: Không thể hoàn tất tệp vectơ <{}>: {}!"
+
+msgid "Stopping measurement on {} socket {} ..."
+msgstr "Đang dừng phép đo trên socket {} số {} ..."
+
+msgid "Downloading vector results [{}] from {} socket {}"
+msgstr "Đang tải kết quả vectơ [{}] về từ socket {} số {}"
+
+msgid "Downloading scalar results [{}] from {} socket {}"
+msgstr "Đang tải kết quả vô hướng [{}] về từ socket {} số {}"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_ACKNOWLEDGE on {} socket {} from {}!"
+msgstr "Hết thời gian chờ ({} ms) khi đợi NETPERFMETER_ACKNOWLEDGE trên socket {} số {} từ {}!"
+
+msgid "Received message type ${:02x} instead of NETPERFMETER_ACKNOWLEDGE on {} socket {}!"
+msgstr "Nhận được loại thông điệp ${:02x} thay vì NETPERFMETER_ACKNOWLEDGE trên socket {} số {}!"
+
+msgid "Received NETPERFMETER_ACKNOWLEDGE for wrong measurement/flow/stream on {} socket {}!"
+msgstr "Nhận được NETPERFMETER_ACKNOWLEDGE cho sai phép đo/luồng/dòng trên socket {} số {}!"
+
+msgid "Uploading results on {} socket {} ..."
+msgstr "Đang tải kết quả lên qua socket {} số {} ..."
+
+msgid "Unable to read results from {}: {}!"
+msgstr "Không thể đọc kết quả từ {}: {}!"
+
+msgid "Timeout ({} ms) uploading results on {} socket {} to {}!"
+msgstr "Hết thời gian chờ ({} ms) khi tải kết quả lên qua socket {} số {} tới {}!"
+
+msgid "Unable to upload results on {} socket {}: {}!"
+msgstr "Không thể tải kết quả lên qua socket {} số {}: {}!"
+
+msgid "Received malformed NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "Nhận được thông điệp điều khiển NETPERFMETER_ADD_FLOW sai định dạng trên socket {} số {} từ {}!"
+
+msgid "Too few start/stop entries in NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "Quá ít mục bắt đầu/dừng trong thông điệp điều khiển NETPERFMETER_ADD_FLOW trên socket {} số {} từ {}!"
+
+msgid "NETPERFMETER_ADD_FLOW tried to add already-existing flow on {} socket {}!"
+msgstr "NETPERFMETER_ADD_FLOW đã cố thêm một luồng đã tồn tại trên socket {} số {}!"
+
+msgid "Received malformed NETPERFMETER_REMOVE_FLOW control message on {} socket {} from {}!"
+msgstr "Nhận được thông điệp điều khiển NETPERFMETER_REMOVE_FLOW sai định dạng trên socket {} số {} từ {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW tried to remove non-existent flow on {} socket {}!"
+msgstr "NETPERFMETER_REMOVE_FLOW đã cố xóa một luồng không tồn tại trên socket {} số {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW received while measurement is still running on {} socket {} from {}!"
+msgstr "Nhận được NETPERFMETER_REMOVE_FLOW trong khi phép đo vẫn đang chạy trên socket {} số {} từ {}!"
+
+msgid "Received malformed NETPERFMETER_START control message on {} socket {} from {}!"
+msgstr "Nhận được thông điệp điều khiển NETPERFMETER_START sai định dạng trên socket {} số {} từ {}!"
+
+msgid "Received malformed NETPERFMETER_STOP control message on {} socket {} from {}!"
+msgstr "Nhận được thông điệp điều khiển NETPERFMETER_STOP sai định dạng trên socket {} số {} từ {}!"
+
+msgid "Stopping measurement ${:x} on {} socket {} ..."
+msgstr "Đang dừng phép đo ${:x} trên socket {} số {} ..."
+
+msgid "ERROR: Failed to finish measurement output files: {}!"
+msgstr "LỖI: Không thể hoàn tất các tệp đầu ra của phép đo: {}!"
+
+msgid "Control connection is broken on {} socket {} from {}!"
+msgstr "Kết nối điều khiển bị đứt trên socket {} số {} từ {}!"
+
+msgid "Truncated or unrecognised control message on {} socket {} from {}!"
+msgstr "Thông điệp điều khiển bị cắt cụt hoặc không nhận dạng được trên socket {} số {} từ {}!"
+
+msgid "End of input on {} control socket {} from {}."
+msgstr "Kết thúc dữ liệu đầu vào trên socket điều khiển {} số {} từ {}."
+
+msgid "Received malformed control message on {} socket {} from {}: expected length {}, but received length {}!"
+msgstr "Nhận được thông điệp điều khiển sai định dạng trên socket {} số {} từ {}: độ dài mong đợi {}, nhưng nhận được độ dài {}!"
+
+msgid "Received invalid control message of type ${:02x} on {} socket {} from {}!"
+msgstr "Nhận được thông điệp điều khiển không hợp lệ thuộc loại ${:02x} trên socket {} số {} từ {}!"
+
+msgid "NETPERFMETER_IDENTIFY_FLOW message for unknown flow on {} socket {} from {}!"
+msgstr "Thông điệp NETPERFMETER_IDENTIFY_FLOW cho luồng không xác định trên socket {} số {} từ {}!"
+
+msgid "Unable to open /proc/stat!"
+msgstr "Không thể mở /proc/stat!"
+
+msgid "mach_host_self() failed!"
+msgstr "Lời gọi mach_host_self() thất bại!"
+
+msgid "host_info() failed with error code {}!"
+msgstr "Lời gọi host_info() thất bại với mã lỗi {}!"
+
+msgid "Unable to read from /proc/stat!"
+msgstr "Không thể đọc từ /proc/stat!"
+
+msgid "Bad input format in /proc/stat!"
+msgstr "Định dạng dữ liệu đầu vào không hợp lệ trong /proc/stat!"
+
+msgid "Unable to obtain kern.cp_times!"
+msgstr "Không thể lấy thông tin kern.cp_times!"
+
+msgid "Unable to obtain per-core KERN_CPTIME2 for core {}!"
+msgstr "Không thể lấy thông tin KERN_CPTIME2 theo từng nhân cho nhân {}!"
+
+msgid "Unable to open kstat!"
+msgstr "Không thể mở kstat!"
+
+msgid "host_processor_info() failed with error code {}!"
+msgstr "Lời gọi host_processor_info() thất bại với mã lỗi {}!"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Duration"
+msgstr "Thời lượng"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "Bytes"
+msgstr "Byte"
+
+msgid "{} B"
+msgstr "{} B"
+
+msgid "{} B/s"
+msgstr "{} B/s"
+
+msgid "Bits"
+msgstr "Bit"
+
+msgid "{} bit"
+msgstr "{} bit"
+
+msgid "{} bit/s"
+msgstr "{} bit/s"
+
+msgid "Packets"
+msgstr "Gói tin"
+
+msgid "{} packets"
+msgstr "{} gói"
+
+msgid "{} packets/s"
+msgstr "{} gói/s"
+
+msgid "Frames"
+msgstr "Khung"
+
+msgid "{} frames"
+msgstr "{} khung"
+
+msgid "{} frames/s"
+msgstr "{} khung/s"
+
+msgid "{} -> {}"
+msgstr "{} -> {}"
+
+msgid "Transmission:"
+msgstr "Truyền đi:"
+
+msgid "Reception:"
+msgstr "Nhận về:"
+
+msgid "Loss:"
+msgstr "Mất mát:"
+
+msgid "+ {} Flow (Flow #{} \"{}\" of Measurement ${:x}):"
+msgstr "+ Luồng {} (Luồng #{} \"{}\" của Phép đo ${:x}):"
+
+msgid "+ {} Flow (of Measurement ${:x}):"
+msgstr "+ Luồng {} (của Phép đo ${:x}):"
+
+msgid "Stream #{} (Flow ID #{} \"{}\" of Measurement ${:x}):"
+msgstr "Dòng #{} (ID luồng #{} \"{}\" của Phép đo ${:x}):"
+
+msgid "Unable to configure send timeout (SO_SNDTIMEO option) on SCTP socket {}: {}!"
+msgstr "Không thể cấu hình thời gian chờ gửi (tùy chọn SO_SNDTIMEO) trên socket SCTP số {}: {}!"
+
+msgid "Schedule is more than 10s behind clock time! Check on/off parameters!"
+msgstr "Lịch trình bị trễ hơn 10 giây so với đồng hồ hệ thống! Hãy kiểm tra các tham số bật/tắt (on/off)!"
+
+msgid "Unable to determine address family of {} socket {}: {}!"
+msgstr "Không thể xác định họ địa chỉ của socket {} số {}: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on {} socket {}: {}!"
+msgstr "Không thể cấu hình Lớp lưu lượng 0x{:02x} (tùy chọn IPV6_TCLASS) trên socket {} số {}: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on {} socket {}: {}!"
+msgstr "Không thể cấu hình Lớp lưu lượng 0x{:02x} (tùy chọn IP_TOS) trên socket {} số {}: {}!"
+
+msgid "IP_TOS socket option is not supported on this platform!"
+msgstr "Tùy chọn socket IP_TOS không được hỗ trợ trên nền tảng này!"
+
+msgid "IPV6_TCLASS socket option is not supported on this platform!"
+msgstr "Tùy chọn socket IPV6_TCLASS không được hỗ trợ trên nền tảng này!"
+
+msgid "Unable to configure IPv4 Traffic Class 0x{:02x} (IP_TOS option) on dual-stack {} socket {}: {}!"
+msgstr "Không thể cấu hình Lớp lưu lượng IPv4 0x{:02x} (tùy chọn IP_TOS) trên socket hai ngăn xếp {} số {}: {}!"
+
+msgid "IPv6 Flow Label ignored on non-IPv6 {} socket {}!"
+msgstr "Đã bỏ qua Nhãn luồng IPv6 trên socket không phải IPv6 {} số {}!"
+
+msgid "IPv6 Flow Label ignored for IPv4 peer on {} socket {}!"
+msgstr "Đã bỏ qua Nhãn luồng IPv6 đối với đầu ngang hàng IPv4 trên socket {} số {}!"
+
+msgid "Unable to enable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "Không thể bật IPV6_AUTOFLOWLABEL trên socket {} số {}: {}!"
+
+msgid "IPV6_AUTOFLOWLABEL is not supported on this platform!"
+msgstr "IPV6_AUTOFLOWLABEL không được hỗ trợ trên nền tảng này!"
+
+msgid "Unable to enable IPv6 Flow Label reflection on {} socket {}: {}!"
+msgstr "Không thể bật phản chiếu Nhãn luồng IPv6 trên socket {} số {}: {}!"
+
+msgid "IPv6 Flow Label reflection is not supported on this platform!"
+msgstr "Phản chiếu Nhãn luồng IPv6 không được hỗ trợ trên nền tảng này!"
+
+msgid "Unable to disable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "Không thể tắt IPV6_AUTOFLOWLABEL trên socket {} số {}: {}!"
+
+msgid "Custom IPv6 Flow Label 0x{:05x} cannot be applied to accepted {} socket {} on this OS!"
+msgstr "Không thể áp dụng Nhãn luồng IPv6 tùy chỉnh 0x{:05x} cho socket đã chấp nhận {} số {} trên hệ điều hành này!"
+
+msgid "Unable to enable IPV6_FLOWINFO_SEND on {} socket {}: {}!"
+msgstr "Không thể bật IPV6_FLOWINFO_SEND trên socket {} số {}: {}!"
+
+msgid "Unable to acquire IPv6 Flow Label 0x{:05x} (IPV6_FLOWLABEL_MGR) on {} socket {}: {}!"
+msgstr "Không thể cấp phát Nhãn luồng IPv6 0x{:05x} (IPV6_FLOWLABEL_MGR) trên socket {} số {}: {}!"
+
+msgid "IPv6 Flow Label configuration is not supported on this platform ({} socket {})!"
+msgstr "Cấu hình Nhãn luồng IPv6 không được hỗ trợ trên nền tảng này (socket {} số {})!"
+
+msgid "Unable to disable SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "Không thể tắt SO_KEEPALIVE trên socket {} số {}: {}!"
+
+msgid "Unable to set SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "Không thể đặt SO_KEEPALIVE trên socket {} số {}: {}!"
+
+msgid "TCP keep-alive uses whole seconds; rounding {} ms on {} socket {}!"
+msgstr "TCP keep-alive sử dụng số giây nguyên; đang làm tròn {} ms trên socket {} số {}!"
+
+msgid "Unable to set TCP_KEEPIDLE on {} socket {}: {}!"
+msgstr "Không thể đặt TCP_KEEPIDLE trên socket {} số {}: {}!"
+
+msgid "Unable to set TCP_KEEPALIVE on {} socket {}: {}!"
+msgstr "Không thể đặt TCP_KEEPALIVE trên socket {} số {}: {}!"
+
+msgid "TCP_KEEPIDLE option is not supported on this platform ({} socket {}); using system default."
+msgstr "Tùy chọn TCP_KEEPIDLE không được hỗ trợ trên nền tảng này (socket {} số {}); đang dùng giá trị mặc định của hệ thống."
+
+msgid "Unable to set TCP_KEEPINTVL on {} socket {}: {}!"
+msgstr "Không thể đặt TCP_KEEPINTVL trên socket {} số {}: {}!"
+
+msgid "TCP_KEEPINTVL option is not supported on this platform ({} socket {}); using system default."
+msgstr "Tùy chọn TCP_KEEPINTVL không được hỗ trợ trên nền tảng này (socket {} số {}); đang dùng giá trị mặc định của hệ thống."
+
+msgid "TCP_KEEPIDLE/TCP_KEEPINTVL options are not supported on this platform ({} socket {}); using system defaults."
+msgstr "Các tùy chọn TCP_KEEPIDLE/TCP_KEEPINTVL không được hỗ trợ trên nền tảng này (socket {} số {}); đang dùng các giá trị mặc định của hệ thống."
+
+msgid "Unable to set TCP_KEEPCNT on {} socket {}: {}!"
+msgstr "Không thể đặt TCP_KEEPCNT trên socket {} số {}: {}!"
+
+msgid "TCP_KEEPCNT option is not supported on this platform ({} socket {}); using system default."
+msgstr "Tùy chọn TCP_KEEPCNT không được hỗ trợ trên nền tảng này (socket {} số {}); đang dùng giá trị mặc định của hệ thống."
+
+msgid "Unable to configure heartbeats (SCTP_PEER_ADDR_PARAMS option) on SCTP socket {}: {}!"
+msgstr "Không thể cấu hình xung nhịp (tùy chọn SCTP_PEER_ADDR_PARAMS) trên socket SCTP số {}: {}!"
+
+msgid "Unable to configure retransmissions (SCTP_ASSOCINFO option) on SCTP socket {}: {}!"
+msgstr "Không thể cấu hình truyền lại (tùy chọn SCTP_ASSOCINFO) trên socket SCTP số {}: {}!"
+
+msgid "Unable to configure Nagle algorithm (TCP_NODELAY option) on {} socket {}: {}!"
+msgstr "Không thể cấu hình thuật toán Nagle (tùy chọn TCP_NODELAY) trên socket {} số {}: {}!"
+
+msgid "Unable to configure congestion control {} (TCP_CONGESTION option) on {} socket {}: {}!"
+msgstr "Không thể cấu hình điều khiển tắc nghẽn {} (tùy chọn TCP_CONGESTION) trên socket {} số {}: {}!"
+
+msgid "Congestion control configuration to {} is not supported by {} socket {}!"
+msgstr "Cấu hình điều khiển tắc nghẽn thành {} không được hỗ trợ bởi socket {} số {}!"
+
+msgid "hbassocmaxrtx is not applicable to {} socket {}!"
+msgstr "Tham số hbassocmaxrtx không áp dụng được cho socket {} số {}!"
+
+msgid "Unable to configure Nagle algorithm (SCTP_NODELAY option) on SCTP socket {}: {}!"
+msgstr "Không thể cấu hình thuật toán Nagle (tùy chọn SCTP_NODELAY) trên socket SCTP số {}: {}!"
+
+msgid "Unable to configure CMT usage (SCTP_CMT_ON_OFF option) on SCTP socket {}: {}!"
+msgstr "Không thể cấu hình việc sử dụng CMT (tùy chọn SCTP_CMT_ON_OFF) trên socket SCTP số {}: {}!"
+
+msgid "CMT usage on SCTP socket {} configured, but not supported by this system!"
+msgstr "Đã cấu hình sử dụng CMT trên socket SCTP số {}, nhưng hệ thống này không hỗ trợ!"
+
+msgid "Unable to configure CCID {} (DCCP_SOCKOPT_CCID option) on DCCP socket {}: {}!"
+msgstr "Không thể cấu hình CCID {} (tùy chọn DCCP_SOCKOPT_CCID) trên socket DCCP số {}: {}!"
+
+msgid "Unable to configure DCCP service code {} (DCCP_SOCKOPT_SERVICE option) on DCCP socket {}: {}!"
+msgstr "Không thể cấu hình mã dịch vụ DCCP {} (tùy chọn DCCP_SOCKOPT_SERVICE) trên socket DCCP số {}: {}!"
+
+msgid "Unable to configure DCCP TX queue length {} (DCCP_SOCKOPT_QPOLICY_TXQLEN option) on DCCP socket {}: {}!"
+msgstr "Không thể cấu hình độ dài hàng đợi gửi DCCP {} (tùy chọn DCCP_SOCKOPT_QPOLICY_TXQLEN) trên socket DCCP số {}: {}!"
+
+msgid "Unable to obtain configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "Không thể lấy cấu hình (tùy chọn QUIC_SOCKOPT_CONFIG) trên socket QUIC số {}: {}!"
+
+msgid "Invalid congestion control {} for QUIC requested on QUIC socket {}!"
+msgstr "Đã yêu cầu điều khiển tắc nghẽn {} không hợp lệ cho QUIC trên socket QUIC số {}!"
+
+msgid "QUIC keep-alive minimum probe interval is 5000 ms; clamping {} ms on QUIC socket {}!"
+msgstr "Khoảng thời gian thăm dò tối thiểu của QUIC keep-alive là 5000 ms; đang giới hạn {} ms trên socket QUIC số {}!"
+
+msgid "Unable to set configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "Không thể đặt cấu hình (tùy chọn QUIC_SOCKOPT_CONFIG) trên socket QUIC số {}: {}!"
+
+msgid "Unable to configure QUIC idle timeout on QUIC socket {}: {}!"
+msgstr "Không thể cấu hình thời gian chờ nhàn rỗi QUIC trên socket QUIC số {}: {}!"
+
+msgid "Heartbeat/keep-alive options are not supported for {} socket {}!"
+msgstr "Các tùy chọn xung nhịp/keep-alive không được hỗ trợ cho socket {} số {}!"
+
+msgid "FlowManager:"
+msgstr "Bộ quản lý luồng:"
+
+msgid "ERROR: Failed to prepare output files for measurement ${:x}: {}!"
+msgstr "LỖI: Không thể chuẩn bị các tệp đầu ra cho phép đo ${:x}: {}!"
+
+msgid "ERROR: Failed to prepare measurement ${:x}: {}!"
+msgstr "LỖI: Không thể chuẩn bị phép đo ${:x}: {}!"
+
+msgid "Prepared measurement ${:x} on {} socket {}:"
+msgstr "Đã chuẩn bị phép đo ${:x} trên socket {} số {}:"
+
+msgid "Stopped measurement ${:x} on {} socket {}"
+msgstr "Đã dừng phép đo ${:x} trên socket {} số {}"
+
+msgid "Measurements:"
+msgstr "Các phép đo:"
+
+msgid "Closing disconnected {} socket {} from {}!"
+msgstr "Đang đóng socket đã ngắt kết nối {} số {} từ {}!"
+
+msgid "Shutdown of still unidentified incoming connection on {} socket {} from {}!"
+msgstr "Đóng kết nối đến chưa được định danh trên socket {} số {} từ {}!"
+
+msgid "Unable to configure send buffer size {} (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "Không thể cấu hình kích thước bộ đệm gửi {} (tùy chọn SO_SNDBUF) trên socket {} số {}: {}!"
+
+msgid "Unable to obtain send buffer size (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "Không thể lấy kích thước bộ đệm gửi (tùy chọn SO_SNDBUF) trên socket {} số {}: {}!"
+
+msgid "Actual send buffer size {} < configured send buffer size {} on {} socket {}!"
+msgstr "Kích thước bộ đệm gửi thực tế {} < kích thước bộ đệm gửi đã cấu hình {} trên socket {} số {}!"
+
+msgid "Unable to configure receive buffer size {} (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "Không thể cấu hình kích thước bộ đệm nhận {} (tùy chọn SO_RCVBUF) trên socket {} số {}: {}!"
+
+msgid "Unable to obtain receive buffer size (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "Không thể lấy kích thước bộ đệm nhận (tùy chọn SO_RCVBUF) trên socket {} số {}: {}!"
+
+msgid "Actual receive buffer size {} < configured receive buffer size {} on {} socket {}!"
+msgstr "Kích thước bộ đệm nhận thực tế {} < kích thước bộ đệm nhận đã cấu hình {} trên socket {} số {}!"
+
+msgid "Unable to configure socket reuse (SO_REUSEADDR option) on {} socket {}: {}!"
+msgstr "Không thể cấu hình tái sử dụng socket (tùy chọn SO_REUSEADDR) trên socket {} số {}: {}!"
+
+msgid "{:1.6f} (constant)"
+msgstr "{:1.6f} (hằng số)"
+
+msgid "mean={:1.6f} (neg. exp.)"
+msgstr "trung bình={:1.6f} (mũ âm)"
+
+msgid "interval=[{:1.6f}, {:1.6f}) (uniform)"
+msgstr "khoảng=[{:1.6f}, {:1.6f}) (đều)"
+
+msgid "location={:1.6f}, shape={:1.6f} (pareto)"
+msgstr "vị trí={:1.6f}, hình dạng={:1.6f} (Pareto)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (normal)"
+msgstr "trung bình={:1.6f}, độ lệch chuẩn={:1.6f} (chuẩn)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (truncated normal)"
+msgstr "trung bình={:1.6f}, độ lệch chuẩn={:1.6f} (chuẩn cụt)"
+
+msgid "unknown?!"
+msgstr "không rõ?!"
+
+msgid "Receive Buffer Size"
+msgstr "Kích thước bộ đệm nhận"
+
+msgid "Send Buffer Size"
+msgstr "Kích thước bộ đệm gửi"
+
+msgid "Max. Message Size"
+msgstr "Kích thước thông điệp tối đa"
+
+msgid "Defragment Timeout"
+msgstr "Thời gian chờ ghép mảnh"
+
+msgid "{} ms"
+msgstr "{} ms"
+
+msgid "Outbound Frame Rate"
+msgstr "Tốc độ khung gửi đi"
+
+msgid "Outbound Frame Size"
+msgstr "Kích thước khung gửi đi"
+
+msgid "Inbound Frame Rate"
+msgstr "Tốc độ khung nhận vào"
+
+msgid "Inbound Frame Size"
+msgstr "Kích thước khung nhận vào"
+
+msgid "Ordered Mode"
+msgstr "Chế độ theo thứ tự"
+
+msgid "{:1.3f}%"
+msgstr "{:1.3f}%"
+
+msgid "Reliable Mode"
+msgstr "Chế độ tin cậy"
+
+msgid "unlimited"
+msgstr "không giới hạn"
+
+msgid "{} trials"
+msgstr "{} lần thử"
+
+msgid "Retransmissions"
+msgstr "Truyền lại"
+
+msgid "On/Off"
+msgstr "Bật/Tắt"
+
+msgid "🟢on"
+msgstr "🟢bật"
+
+msgid "🔴off"
+msgstr "🔴tắt"
+
+msgid "Repeat On/Off"
+msgstr "Lặp lại Bật/Tắt"
+
+msgid "yes"
+msgstr "có"
+
+msgid "no"
+msgstr "không"
+
+msgid "Error on Abort"
+msgstr "Báo lỗi khi hủy bỏ"
+
+msgid "No Delay"
+msgstr "Không trễ (No Delay)"
+
+msgid "Congestion Control"
+msgstr "Điều khiển tắc nghẽn"
+
+msgid "(off)"
+msgstr "(tắt)"
+
+msgid "CMT"
+msgstr "CMT"
+
+msgid "#{}"
+msgstr "#{}"
+
+msgid "#{} {}"
+msgstr "#{} {}"
+
+msgid "CCID"
+msgstr "CCID"
+
+msgid "Traffic Class"
+msgstr "Lớp lưu lượng"
+
+msgid "Flow Label"
+msgstr "Nhãn luồng"
+
+msgid "default"
+msgstr "mặc định"
+
+msgid "disabled"
+msgstr "đã tắt"
+
+msgid "Heartbeats"
+msgstr "Xung nhịp"
+
+msgid "{} per path / {} per association / {}"
+msgstr "{} mỗi đường dẫn / {} mỗi liên kết / {}"
+
+msgid "Logging started, log level is {}."
+msgstr "Đã bắt đầu ghi nhật ký, mức nhật ký là {}."
+
+msgid "Logging finished."
+msgstr "Đã kết thúc ghi nhật ký."
+
+msgid "FATAL ERROR - ABORTING!"
+msgstr "LỖI NGHIÊM TRỌNG - ĐANG HỦY BỎ!"
+
+msgid "Message size < TLV size in message on {} socket {} from {}!"
+msgstr "Kích thước thông điệp < kích thước TLV trong thông điệp trên socket {} số {} từ {}!"
+
+msgid "Message too large to fit buffer for message on {} socket {} from {}!"
+msgstr "Thông điệp quá lớn không vừa bộ đệm cho thông điệp trên socket {} số {} từ {}!"
+
+msgid "Buffer size is too small (buffer {}, message {}) for message on {} socket {} from {}!"
+msgstr "Kích thước bộ đệm quá nhỏ (bộ đệm {}, thông điệp {}) cho thông điệp trên socket {} số {} từ {}!"
+
+msgid "{} socket {} should be new, but MessageReader already has a state!"
+msgstr "Socket {} số {} lẽ ra phải mới, nhưng MessageReader đã có sẵn trạng thái!"
+
+msgid "SCTP message end before TLV message end (read {}, expected {}) for message on {} socket {} from {}!"
+msgstr "Thông điệp SCTP kết thúc trước khi kết thúc thông điệp TLV (đã đọc {}, mong đợi {}) cho thông điệp trên socket {} số {} từ {}!"
+
+msgid "TLV message end does not match SCTP message end in message on {} socket {} from {}!"
+msgstr "Điểm kết thúc thông điệp TLV không khớp với điểm kết thúc thông điệp SCTP trong thông điệp trên socket {} số {} từ {}!"
+
+msgid "Invalid socket {}!"
+msgstr "Socket {} không hợp lệ!"
+
+msgid "Usage:"
+msgstr "Cách dùng:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "Để biết thêm thông tin, hãy xem trang hướng dẫn (man) của {0}, đọc tài liệu tại {1}, xem mã nguồn tại {2}, hoặc tham khảo LLM yêu thích của bạn."
+
+msgid "ERROR: Unable to read {} file \"{}\": {}!"
+msgstr "LỖI: Không thể đọc tệp {} \"{}\": {}!"
+
+msgid "ERROR: Unable to stat {} file \"{}\": {}!"
+msgstr "LỖI: Không thể lấy thông tin (stat) tệp {} \"{}\": {}!"
+
+msgid "ERROR: Invalid {} file \"{}\": {}!"
+msgstr "LỖI: Tệp {} \"{}\" không hợp lệ: {}!"
+
+msgid "ERROR: SCTP support is not compiled in!"
+msgstr "LỖI: Hỗ trợ SCTP chưa được biên dịch vào chương trình!"
+
+msgid "ERROR: MPTCP support is not compiled in!"
+msgstr "LỖI: Hỗ trợ MPTCP chưa được biên dịch vào chương trình!"
+
+msgid "ERROR: QUIC support is not compiled in!"
+msgstr "LỖI: Hỗ trợ QUIC chưa được biên dịch vào chương trình!"
+
+msgid "ERROR: Bad address {} for local data endpoint! Use format <address:port>."
+msgstr "LỖI: Địa chỉ {} không hợp lệ cho điểm cuối dữ liệu cục bộ! Hãy dùng định dạng <địa_chỉ:cổng>."
+
+msgid "ERROR: Bad address {} for local control endpoint! Use format <address:port>."
+msgstr "LỖI: Địa chỉ {} không hợp lệ cho điểm cuối điều khiển cục bộ! Hãy dùng định dạng <địa_chỉ:cổng>."
+
+msgid "ERROR: Invalid flow count {}!"
+msgstr "LỖI: Số lượng luồng {} không hợp lệ!"
+
+msgid "ERROR: DCCP support is not compiled in!"
+msgstr "LỖI: Hỗ trợ DCCP chưa được biên dịch vào chương trình!"
+
+msgid "ERROR: Unable to initialise log file {}!"
+msgstr "LỖI: Không thể khởi tạo tệp nhật ký {}!"
+
+msgid "ERROR: Invalid Traffic Class \"{}\" for --control-tc!"
+msgstr "LỖI: Lớp lưu lượng \"{}\" không hợp lệ cho --control-tc!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in --control-tc \"{}\" (using 0x{:02x})!"
+msgstr "CẢNH BÁO: Đã xóa 2 bit ECN thấp trong --control-tc \"{}\" (đang dùng 0x{:02x})!"
+
+msgid "ERROR: Invalid IPv6 Flow Label \"{}\" for --control-fl!"
+msgstr "LỖI: Nhãn luồng IPv6 \"{}\" không hợp lệ cho --control-fl!"
+
+msgid "ERROR: At least one control channel protocol must be enabled!"
+msgstr "LỖI: Phải bật ít nhất một giao thức kênh điều khiển!"
+
+msgid "ERROR: Both --tls-cert and --tls-key must be specified together!"
+msgstr "LỖI: Phải chỉ định đồng thời cả --tls-cert và --tls-key!"
+
+msgid "(any)"
+msgstr "(bất kỳ)"
+
+msgid "Global Parameters:"
+msgstr "Tham số toàn cục:"
+
+msgid "until manual stop"
+msgstr "cho đến khi dừng thủ công"
+
+msgid "Runtime"
+msgstr "Thời gian chạy"
+
+msgid "Minimum Logging Level"
+msgstr "Mức ghi nhật ký tối thiểu"
+
+msgid "Active Node Name"
+msgstr "Tên nút chủ động"
+
+msgid "Passive Node Name"
+msgstr "Tên nút thụ động"
+
+msgid "Local Data Address(es)"
+msgstr "Địa chỉ dữ liệu cục bộ"
+
+msgid "Local Control Address(es)"
+msgstr "Địa chỉ điều khiển cục bộ"
+
+msgid "Control Traffic Class"
+msgstr "Lớp lưu lượng điều khiển"
+
+msgid "Control Flow Label"
+msgstr "Nhãn luồng điều khiển"
+
+msgid "Control Heartbeats"
+msgstr "Xung nhịp điều khiển"
+
+msgid "ERROR: Invalid parameters {}!"
+msgstr "LỖI: Tham số {} không hợp lệ!"
+
+msgid "ERROR: Bad probability for \"ordered\" option in {}!"
+msgstr "LỖI: Xác suất không hợp lệ cho tùy chọn \"ordered\" trong {}!"
+
+msgid "ERROR: Bad probability for \"unordered\" option in {}!"
+msgstr "LỖI: Xác suất không hợp lệ cho tùy chọn \"unordered\" trong {}!"
+
+msgid "ERROR: Bad probability for \"reliable\" option in {}!"
+msgstr "LỖI: Xác suất không hợp lệ cho tùy chọn \"reliable\" trong {}!"
+
+msgid "ERROR: Bad probability for \"unreliable\" option in {}!"
+msgstr "LỖI: Xác suất không hợp lệ cho tùy chọn \"unreliable\" trong {}!"
+
+msgid "ERROR: Invalid \"cmt\" setting: {}!"
+msgstr "LỖI: Thiết lập \"cmt\" không hợp lệ: {}!"
+
+msgid "ERROR: Invalid \"ccid\" setting: {}!"
+msgstr "LỖI: Thiết lập \"ccid\" không hợp lệ: {}!"
+
+msgid "ERROR: Invalid \"error_on_abort\" setting: {}!"
+msgstr "LỖI: Thiết lập \"error_on_abort\" không hợp lệ: {}!"
+
+msgid "ERROR: Repeated on/off traffic needs even number of events!"
+msgstr "LỖI: Lưu lượng bật/tắt lặp lại cần số lượng sự kiện chẵn!"
+
+msgid "ERROR: Repeated on/off traffic needs relative times!"
+msgstr "LỖI: Lưu lượng bật/tắt lặp lại cần các mốc thời gian tương đối!"
+
+msgid "ERROR: Invalid \"nodelay\" setting: {}!"
+msgstr "LỖI: Thiết lập \"nodelay\" không hợp lệ: {}!"
+
+msgid "ERROR: Invalid \"debug\" setting: {}!"
+msgstr "LỖI: Thiết lập \"debug\" không hợp lệ: {}!"
+
+msgid "ERROR: Invalid \"cc\" setting: {} - name too long!"
+msgstr "LỖI: Thiết lập \"cc\" không hợp lệ: {} - tên quá dài!"
+
+msgid "ERROR: Invalid \"tc\" setting: {}!"
+msgstr "LỖI: Thiết lập \"tc\" không hợp lệ: {}!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in \"tc={}\" (using 0x{:02x})!"
+msgstr "CẢNH BÁO: Đã xóa 2 bit ECN thấp trong \"tc={}\" (đang dùng 0x{:02x})!"
+
+msgid "ERROR: Invalid \"fl\" setting: {}!"
+msgstr "LỖI: Thiết lập \"fl\" không hợp lệ: {}!"
+
+msgid "ERROR: Invalid option \"{}\"!"
+msgstr "LỖI: Tùy chọn \"{}\" không hợp lệ!"
+
+msgid "Flow {}"
+msgstr "Luồng {}"
+
+msgid "ERROR: Invalid \"cmt\" setting ({}) for MPTCP!"
+msgstr "LỖI: Thiết lập \"cmt\" ({}) không hợp lệ cho MPTCP!"
+
+msgid "ERROR: Different Traffic Class settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "LỖI: Thiết lập Lớp lưu lượng khác nhau ({} so với {}) trên các luồng dùng chung một socket {}!"
+
+msgid "ERROR: Different Flow Label settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "LỖI: Thiết lập Nhãn luồng khác nhau ({} so với {}) trên các luồng dùng chung một socket {}!"
+
+msgid "ERROR: Different heartbeat/keep-alive settings on flows sharing the same {} socket!"
+msgstr "LỖI: Thiết lập xung nhịp/keep-alive khác nhau trên các luồng dùng chung một socket {}!"
+
+msgid "ERROR: Flow ID {} is used twice. Ensure correct id=<ID> parameters!"
+msgstr "LỖI: ID luồng {} được sử dụng hai lần. Hãy đảm bảo tham số id=<ID> chính xác!"
+
+msgid "Flow #{}: connecting {} socket to "
+msgstr "Luồng #{}: đang kết nối socket {} tới "
+
+msgid " from "
+msgstr " từ "
+
+msgid "Flow #{}: connected {} socket {}"
+msgstr "Luồng #{}: đã kết nối socket {} số {}"
+
+msgid "ERROR: Unable to create {} socket - {}!"
+msgstr "LỖI: Không thể tạo socket {} - {}!"
+
+msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
+msgstr "Không thể bật PR-SCTP (tùy chọn SCTP_PRSCTP) trên socket SCTP số {}: {}!"
+
+msgid "ERROR: Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "LỖI: Không thể cấu hình các tham số INIT (tùy chọn SCTP_INITMSG) trên socket SCTP số {}: {}!"
+
+msgid "ERROR: Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "LỖI: Không thể cấu hình các sự kiện (tùy chọn SCTP_EVENTS) trên socket SCTP số {}: {}!"
+
+msgid "ERROR: Unable to connect {} socket {}: {}!"
+msgstr "LỖI: Không thể kết nối socket {} số {}: {}!"
+
+msgid "Unable to set TCP_NODELAY on {} control socket {}: {}!"
+msgstr "Không thể đặt TCP_NODELAY trên socket điều khiển {} số {}: {}!"
+
+msgid "Accept on SCTP control socket {} -> new SCTP control connection {} from {}"
+msgstr "Chấp nhận kết nối trên socket điều khiển SCTP số {} -> kết nối điều khiển SCTP mới số {} từ {}"
+
+msgid "Unable to configure default send parameters (SCTP_DEFAULT_SEND_PARAM option) on SCTP control socket {}: {}!"
+msgstr "Không thể cấu hình các tham số gửi mặc định (tùy chọn SCTP_DEFAULT_SEND_PARAM) trên socket điều khiển SCTP số {}: {}!"
+
+msgid "Accept on SCTP control socket {} failed: {}!"
+msgstr "Chấp nhận kết nối trên socket điều khiển SCTP số {} thất bại: {}!"
+
+msgid "Accept on {} control socket {} -> new {} control connection {} from {}"
+msgstr "Chấp nhận kết nối trên socket điều khiển {} số {} -> kết nối điều khiển {} mới số {} từ {}"
+
+msgid "Accept on {} control socket {} failed: {}!"
+msgstr "Chấp nhận kết nối trên socket điều khiển {} số {} thất bại: {}!"
+
+msgid "Accept on TCP6 control socket {} -> new TCP6 control connection {} from {}"
+msgstr "Chấp nhận kết nối trên socket điều khiển TCP6 số {} -> kết nối điều khiển TCP6 mới số {} từ {}"
+
+msgid "Accept on TCP6 control socket {} failed: {}!"
+msgstr "Chấp nhận kết nối trên socket điều khiển TCP6 số {} thất bại: {}!"
+
+msgid "Accept on QUIC control socket {} -> new QUIC control connection {} from {}"
+msgstr "Chấp nhận kết nối trên socket điều khiển QUIC số {} -> kết nối điều khiển QUIC mới số {} từ {}"
+
+msgid "QUIC handshake failed on incoming QUIC control socket {} from {}!"
+msgstr "Bắt tay QUIC thất bại trên socket điều khiển QUIC đến số {} từ {}!"
+
+msgid "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+msgstr "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+
+msgid "Accept on QUIC control socket {} failed: {}!"
+msgstr "Chấp nhận kết nối trên socket điều khiển QUIC số {} thất bại: {}!"
+
+msgid "Accept on TCP data socket {} -> new TCP data connection {} from {}"
+msgstr "Chấp nhận kết nối trên socket dữ liệu TCP số {} -> kết nối dữ liệu TCP mới số {} từ {}"
+
+msgid "Accept on TCP6 data socket {} -> new TCP6 data connection {} from {}"
+msgstr "Chấp nhận kết nối trên socket dữ liệu TCP6 số {} -> kết nối dữ liệu TCP6 mới số {} từ {}"
+
+msgid "Accept on MPTCP data socket {} -> new MPTCP data connection {} from {}"
+msgstr "Chấp nhận kết nối trên socket dữ liệu MPTCP số {} -> kết nối dữ liệu MPTCP mới số {} từ {}"
+
+msgid "Accept on SCTP data socket {} -> new SCTP data connection {} from {}"
+msgstr "Chấp nhận kết nối trên socket dữ liệu SCTP số {} -> kết nối dữ liệu SCTP mới số {} từ {}"
+
+msgid "Accept on DCCP data socket {} -> new DCCP data connection {} from {}"
+msgstr "Chấp nhận kết nối trên socket dữ liệu DCCP số {} -> kết nối dữ liệu DCCP mới số {} từ {}"
+
+msgid "Accept on QUIC data socket {} -> new QUIC data connection {} from {}"
+msgstr "Chấp nhận kết nối trên socket dữ liệu QUIC số {} -> kết nối dữ liệu QUIC mới số {} từ {}"
+
+msgid "QUIC handshake failed on incoming QUIC data socket {} from {}!"
+msgstr "Bắt tay QUIC thất bại trên socket dữ liệu QUIC đến số {} từ {}!"
+
+msgid "WARNING: This machine seems to have an interface with address 172.17.0.1! This is typically used by Docker setups. If you connect from another machine having the same configuration, in an environment with only private addresses SCTP may try to use this address -> OOTB ABORT."
+msgstr "CẢNH BÁO: Máy này dường như có một giao diện mạng mang địa chỉ 172.17.0.1! Địa chỉ này thường được dùng bởi các thiết lập Docker. Nếu bạn kết nối từ một máy khác có cùng cấu hình trong môi trường chỉ có địa chỉ riêng, SCTP có thể cố sử dụng địa chỉ này -> OOTB ABORT."
+
+msgid "Unable to set SCTP_NODELAY on SCTP control socket {}: {}!"
+msgstr "Không thể đặt SCTP_NODELAY trên socket điều khiển SCTP số {}: {}!"
+
+msgid "Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "Không thể cấu hình các sự kiện (tùy chọn SCTP_EVENTS) trên socket SCTP số {}: {}!"
+
+msgid "Unable to create and bind SCTP control socket on port {}: {}!"
+msgstr "Không thể tạo và gắn kết socket điều khiển SCTP trên cổng {}: {}!"
+
+msgid "SCTP is not available => Try -y|--control-over-tcp for control over TCP!"
+msgstr "SCTP không khả dụng => Hãy thử -y|--control-over-tcp để điều khiển qua TCP!"
+
+msgid "WARNING: SCTP is not available => no control connections via SCTP possible!"
+msgstr "CẢNH BÁO: SCTP không khả dụng => không thể thực hiện kết nối điều khiển qua SCTP!"
+
+msgid "SCTP can be disabled by -X|--no-control-over-sctp."
+msgstr "Có thể tắt SCTP bằng tùy chọn -X|--no-control-over-sctp."
+
+msgid "Unable to create and bind {} control socket on port {}: {}!"
+msgstr "Không thể tạo và gắn kết socket điều khiển {} trên cổng {}: {}!"
+
+msgid "Unable to create and bind TCP6 control socket on port {}: {}!"
+msgstr "Không thể tạo và gắn kết socket điều khiển TCP6 trên cổng {}: {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC control socket {}: {}!"
+msgstr "Không thể cấu hình QUIC ALPN (tùy chọn QUIC_SOCKOPT_ALPN) trên socket điều khiển QUIC số {}: {}!"
+
+msgid "Unable to enable listening on QUIC control socket {}: {}!"
+msgstr "Không thể bật lắng nghe kết nối trên socket điều khiển QUIC số {}: {}!"
+
+msgid "Unable to create and bind QUIC control socket on port {}: {}!"
+msgstr "Không thể tạo và gắn kết socket điều khiển QUIC trên cổng {}: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC control socket on port {}!"
+msgstr "QUIC không khả dụng ({}); đang tắt socket điều khiển QUIC trên cổng {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC control socket on port {}!"
+msgstr "QUIC yêu cầu --tls-cert và --tls-key; đang tắt socket điều khiển QUIC trên cổng {}!"
+
+msgid "No control channel socket is available!"
+msgstr "Không có socket kênh điều khiển nào khả dụng!"
+
+msgid "Unable to create and bind TCP socket on port {}: {}!"
+msgstr "Không thể tạo và gắn kết socket TCP trên cổng {}: {}!"
+
+msgid "Unable to configure buffer sizes on TCP socket {}: {}!"
+msgstr "Không thể cấu hình kích thước bộ đệm trên socket TCP số {}: {}!"
+
+msgid "Unable to create and bind TCP6 socket on port {}: {}!"
+msgstr "Không thể tạo và gắn kết socket TCP6 trên cổng {}: {}!"
+
+msgid "Unable to configure buffer sizes on TCP6 socket {}: {}!"
+msgstr "Không thể cấu hình kích thước bộ đệm trên socket TCP6 số {}: {}!"
+
+msgid "MPTCP is unavailable ({}); disabling MPTCP socket on port {}!"
+msgstr "MPTCP không khả dụng ({}); đang tắt socket MPTCP trên cổng {}!"
+
+msgid "Unable to configure buffer sizes on MPTCP socket {}: {}!"
+msgstr "Không thể cấu hình kích thước bộ đệm trên socket MPTCP số {}: {}!"
+
+msgid "Unable to create and bind UDP socket on port {}: {}!"
+msgstr "Không thể tạo và gắn kết socket UDP trên cổng {}: {}!"
+
+msgid "Unable to create and bind UDP6 socket on port {}: {}!"
+msgstr "Không thể tạo và gắn kết socket UDP6 trên cổng {}: {}!"
+
+msgid "DCCP is unavailable ({}); disabling DCCP socket on port {}!"
+msgstr "DCCP không khả dụng ({}); đang tắt socket DCCP trên cổng {}!"
+
+msgid "Unable to configure buffer sizes on DCCP socket {}: {}!"
+msgstr "Không thể cấu hình kích thước bộ đệm trên socket DCCP số {}: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC socket on port {}!"
+msgstr "QUIC không khả dụng ({}); đang tắt socket QUIC trên cổng {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC socket {}: {}!"
+msgstr "Không thể cấu hình QUIC ALPN (tùy chọn QUIC_SOCKOPT_ALPN) trên socket QUIC số {}: {}!"
+
+msgid "Unable to configure buffer sizes on QUIC socket {}: {}!"
+msgstr "Không thể cấu hình kích thước bộ đệm trên socket QUIC số {}: {}!"
+
+msgid "Unable to enable listening on QUIC socket {}: {}!"
+msgstr "Không thể bật lắng nghe kết nối trên socket QUIC số {}: {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC socket on port {}!"
+msgstr "QUIC yêu cầu --tls-cert và --tls-key; đang tắt socket QUIC trên cổng {}!"
+
+msgid "Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "Không thể cấu hình các tham số INIT (tùy chọn SCTP_INITMSG) trên socket SCTP số {}: {}!"
+
+msgid "Unable to configure buffer sizes on SCTP socket {}: {}!"
+msgstr "Không thể cấu hình kích thước bộ đệm trên socket SCTP số {}: {}!"
+
+msgid "Unable to enable listening on SCTP socket {}: {}!"
+msgstr "Không thể bật lắng nghe kết nối trên socket SCTP số {}: {}!"
+
+msgid "Unable to create and bind SCTP socket on port {}: {}!"
+msgstr "Không thể tạo và gắn kết socket SCTP trên cổng {}: {}!"
+
+msgid ", and {} on port {}"
+msgstr ", và {} trên cổng {}"
+
+msgid "Passive Mode: Waiting for incoming connections:"
+msgstr "Chế độ thụ động: Đang chờ các kết nối đến:"
+
+msgid "Control Channel"
+msgstr "Kênh điều khiển"
+
+msgid "{} on port {}"
+msgstr "{} trên cổng {}"
+
+msgid "Data Channel"
+msgstr "Kênh dữ liệu"
+
+msgid "{} on port {}{}"
+msgstr "{} trên cổng {}{}"
+
+msgid "ERROR: Invalid remote address {}!"
+msgstr "LỖI: Địa chỉ từ xa {} không hợp lệ!"
+
+msgid "Active Mode:"
+msgstr "Chế độ chủ động:"
+
+msgid "Measurement ID"
+msgstr "ID phép đo"
+
+msgid "${:x}"
+msgstr "${:x}"
+
+msgid "Remote Address"
+msgstr "Địa chỉ từ xa"
+
+msgid " - connecting via {} ..."
+msgstr " - đang kết nối qua {} ..."
+
+msgid "Control Address"
+msgstr "Địa chỉ điều khiển"
+
+msgid "Unable to create and bind {} control socket: {}!"
+msgstr "Không thể tạo và gắn kết socket điều khiển {}: {}!"
+
+msgid "Unable to establish {} control association: {}!"
+msgstr "Không thể thiết lập liên kết điều khiển {}: {}!"
+
+msgid "NOTE: Try -y|--control-over-tcp for control over TCP in case of NAT traversal or restrictive firewalls!"
+msgstr "LƯU Ý: Hãy thử -y|--control-over-tcp để điều khiển qua TCP trong trường hợp đi xuyên qua NAT hoặc tường lửa hạn chế!"
+
+msgid "Unable to complete QUIC handshake on control connection!"
+msgstr "Không thể hoàn tất bắt tay QUIC trên kết nối điều khiển!"
+
+msgid "ERROR: Unable to add flow to remote node!"
+msgstr "LỖI: Không thể thêm luồng vào nút từ xa!"
+
+msgid "ERROR: Unable to start measurement!"
+msgstr "LỖI: Không thể bắt đầu phép đo!"
+
+msgid "*** Aborted ***"
+msgstr "*** Đã hủy bỏ ***"
+
+msgid "Shutdown"
+msgstr "Đóng kết nối"
+
+msgid "ERROR: Unable to stop measurement and download the results!"
+msgstr "LỖI: Không thể dừng phép đo và tải kết quả về!"
+
+msgid "ERROR: No flows specified!"
+msgstr "LỖI: Chưa chỉ định luồng nào!"
+
+msgid "Network Performance Meter {} in {}"
+msgstr "Network Performance Meter {} ở {}"
+
+msgid "Passive Mode"
+msgstr "Chế độ thụ động"
+
+msgid "Active Mode"
+msgstr "Chế độ chủ động"
+
+msgid "ERROR: QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "LỖI: Kết nối QUIC đã đóng: mã lỗi={}, khung={}, lý do=\"{}\"!"
+
+msgid "QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "Kết nối QUIC đã đóng: mã lỗi={}, khung={}, lý do=\"{}\"!"
+
+msgid "Server certificate and private key are required for QUIC!"
+msgstr "Cần có chứng chỉ máy chủ và khóa riêng tư cho QUIC!"
+
+msgid "TLS setup failed: {}!"
+msgstr "Thiết lập TLS thất bại: {}!"
+
+msgid "Loading CA certificate from {} failed!"
+msgstr "Tải chứng chỉ CA từ {} thất bại!"
+
+msgid "Loading server certificate from {} and key from {} failed: {}!"
+msgstr "Tải chứng chỉ máy chủ từ {} và khóa từ {} thất bại: {}!"
+
+msgid "ERROR: TLS setup failed: {}!"
+msgstr "LỖI: Thiết lập TLS thất bại: {}!"
+
+msgid "ERROR: Loading CA certificate from {} failed!"
+msgstr "LỖI: Tải chứng chỉ CA từ {} thất bại!"
+
+msgid "ERROR: Loading system CA certificates failed: {}!"
+msgstr "LỖI: Tải các chứng chỉ CA hệ thống thất bại: {}!"
+
+msgid "ERROR: Loading client certificate from {} and key from {} failed: {}!"
+msgstr "LỖI: Tải chứng chỉ máy khách từ {} và khóa từ {} thất bại: {}!"
+
+msgid "Unable to start new thread: {}!"
+msgstr "Không thể khởi chạy tiểu trình mới: {}!"
+
+msgid "Thread is already running!"
+msgstr "Tiểu trình đang chạy rồi!"
+
+msgid "(unspecified)"
+msgstr "(chưa chỉ định)"
+
+msgid "(invalid!)"
+msgstr "(không hợp lệ!)"
+
+msgid "(unknown)"
+msgstr "(không rõ)"
+
+msgid "WARNING: Currently, MPTCP does not support TCP_MULTIPATH_ADD. Binding to ANY address instead ..."
+msgstr "CẢNH BÁO: Hiện tại, MPTCP không hỗ trợ TCP_MULTIPATH_ADD. Đang gắn kết vào địa chỉ bất kỳ (ANY) để thay thế ..."
+
+msgid "*** Break ***    Signal #{}"
+msgstr "*** Ngắt ***    Tín hiệu #{}"
+
+msgid "Per-packet UDP Traffic Class via sendmsg() is unsupported on this OS ({}); falling back to plain send!"
+msgstr "Lớp lưu lượng UDP theo từng gói qua sendmsg() không được hỗ trợ trên hệ điều hành này ({}); đang chuyển về gửi thông thường!"
+
+msgid "SCTP option SCTP_PR_SCTP_RTX is not supported on this platform; sending reliably!"
+msgstr "Tùy chọn SCTP SCTP_PR_SCTP_RTX không được hỗ trợ trên nền tảng này; đang gửi ở chế độ tin cậy!"
+
+msgid "Flow #{} on {} socket {} to {} has been aborted: {}!"
+msgstr "Luồng #{} trên socket {} số {} tới {} đã bị hủy bỏ: {}!"
+
+msgid "End of input for flow #{} on {} socket {} from {}!"
+msgstr "Kết thúc dữ liệu đầu vào cho luồng #{} trên socket {} số {} từ {}!"
+
+msgid "End of input for unidentified flow on {} socket {} from {}!"
+msgstr "Kết thúc dữ liệu đầu vào cho luồng chưa định danh trên socket {} số {} từ {}!"
+
+msgid "Failed handling NETPERFMETER_IDENTIFY_FLOW on {} socket {} from {}!"
+msgstr "Xử lý NETPERFMETER_IDENTIFY_FLOW thất bại trên socket {} số {} từ {}!"
+
+msgid "Received NETPERFMETER_DATA for unknown flow on {} socket {} from {}!"
+msgstr "Nhận được NETPERFMETER_DATA cho luồng không xác định trên socket {} số {} từ {}!"
+
+msgid "Received garbage on {} socket {} from {}!"
+msgstr "Nhận được dữ liệu rác trên socket {} số {} từ {}!"

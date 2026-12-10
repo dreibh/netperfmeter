@@ -1,0 +1,159 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2027 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 21:57+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Polish\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Skipping entry {}"
+msgstr "Pomijanie wpisu {}"
+
+msgid "ERROR: File \"{}\", line {} - Object name expected for \"scalar\"!"
+msgstr "BŁĄD: Plik \"{}\", wiersz {} - oczekiwano nazwy obiektu dla \"scalar\"!"
+
+msgid "ERROR: File \"{}\", line {} - Statistics name expected for \"scalar\"!"
+msgstr "BŁĄD: Plik \"{}\", wiersz {} - oczekiwano nazwy statystyki dla \"scalar\"!"
+
+msgid "ERROR: File \"{}\", line {} - Value expected!"
+msgstr "BŁĄD: Plik \"{}\", wiersz {} - oczekiwano wartości!"
+
+msgid "ERROR: File \"{}\", line {} - \"field\" without \"statistic\"!"
+msgstr "BŁĄD: Plik \"{}\", wiersz {} - \"field\" bez \"statistic\"!"
+
+msgid "ERROR: File \"{}\", line {} - Statistics name expected for \"statistic\"!"
+msgstr "BŁĄD: Plik \"{}\", wiersz {} - oczekiwano nazwy statystyki dla \"statistic\"!"
+
+msgid "ERROR: File \"{}\", line {} - Object name expected for \"statistic\"!"
+msgstr "BŁĄD: Plik \"{}\", wiersz {} - oczekiwano nazwy obiektu dla \"statistic\"!"
+
+msgid "NOTE: {}:{} - Ignoring line \"{}\""
+msgstr "UWAGA: {}:{} - ignorowanie wiersza \"{}\""
+
+msgid "{} lines"
+msgstr "{} wierszy"
+
+msgid "Statistics \"{}\" ..."
+msgstr "Statystyka \"{}\" ..."
+
+msgid "Wrote {} lines into {} files"
+msgstr "Zapisano {} wierszy w {} plikach"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Usage:"
+msgstr "Użycie:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "Więcej informacji można znaleźć na stronie podręcznika systemowego (man) polecenia {0}, w dokumentacji pod adresem {1}, w kodzie źródłowym pod adresem {2} lub pytając ulubiony model LLM."
+
+msgid "ERROR: Invalid output format \"{}\"!"
+msgstr "BŁĄD: Nieprawidłowy format wyjściowy \"{}\"!"
+
+msgid "Allowed formats: plain, bz2, gzip, xz, lzma, zstd"
+msgstr "Dozwolone formaty: plain, bz2, gzip, xz, lzma, zstd"
+
+msgid "ERROR: Compression level {} is invalid for format {}!"
+msgstr "BŁĄD: Poziom kompresji {} jest nieprawidłowy dla formatu {}!"
+
+msgid "Compression level for Plain format must be 0."
+msgstr "Poziom kompresji dla formatu Plain musi wynosić 0."
+
+msgid "Allowed range: {} to {}"
+msgstr "Dozwolony zakres: od {} do {}"
+
+msgid "ERROR: Invalid quotation in variable names string!"
+msgstr "BŁĄD: Nieprawidłowe cudzysłowy w ciągu nazw zmiennych!"
+
+msgid "ERROR: Invalid option {}!"
+msgstr "BŁĄD: Nieprawidłowa opcja {}!"
+
+msgid "Interactive Mode"
+msgstr "Tryb interaktywny"
+
+msgid "on"
+msgstr "wł."
+
+msgid "off"
+msgstr "wył."
+
+msgid "Output Format"
+msgstr "Format wyjściowy"
+
+msgid "Compression Level"
+msgstr "Poziom kompresji"
+
+msgid "Separator"
+msgstr "Separator"
+
+msgid "Line Numbers"
+msgstr "Numery wierszy"
+
+msgid "Scalar Splitting"
+msgstr "Podział skalarów"
+
+msgid "Processing input ..."
+msgstr "Przetwarzanie danych wejściowych ..."
+
+msgid "ERROR: Invalid quotation in variable values string!"
+msgstr "BŁĄD: Nieprawidłowe cudzysłowy w ciągu wartości zmiennych!"
+
+msgid "ERROR: No values given (parameter --values=...)!"
+msgstr "BŁĄD: Nie podano wartości (parametr --values=...)!"
+
+msgid " => see logfile {}"
+msgstr " => zobacz plik dziennika {}"
+
+msgid "Removing status file; restart simulation to re-create this run!"
+msgstr "Usuwanie pliku stanu; uruchom symulację ponownie, aby odtworzyć ten przebieg!"
+
+msgid "ERROR: Invalid command \"{}\"!"
+msgstr "BŁĄD: Nieprawidłowe polecenie \"{}\"!"
+
+msgid "Examples:"
+msgstr "Przykłady:"
+
+msgid "ERROR: Not all scalar files have been read -> aborting!"
+msgstr "BŁĄD: Nie odczytano wszystkich plików skalarnych -> przerywanie!"
+
+msgid "WARNING: Not all scalar files have been read -> continuing!"
+msgstr "OSTRZEŻENIE: Nie odczytano wszystkich plików skalarnych -> kontynuowanie!"
+
+msgid "Writing scalar files ..."
+msgstr "Zapisywanie plików skalarnych ..."

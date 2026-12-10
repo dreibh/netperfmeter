@@ -1,0 +1,1095 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2027 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 19:45+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Montenegrin\n"
+"Language: cnr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Unable to create file {}: {}!"
+msgstr "Nije moguće kreirati datoteku {}: {}!"
+
+msgid "Received unexpected message type ${:02x} on {} socket {}!"
+msgstr "Primljena je neočekivana vrsta poruke ${:02x} na {} soketu {}!"
+
+msgid "Received malformed NETPERFMETER_RESULTS message!"
+msgstr "Primljena je neispravno oblikovana poruka NETPERFMETER_RESULTS!"
+
+msgid "Unable to write results to file {}: {}!"
+msgstr "Nije moguće zapisati rezultate u datoteku {}: {}!"
+
+msgid "No results received for file {} from {} socket {}!"
+msgstr "Nijesu primljeni rezultati za datoteku {} sa {} soketa {}!"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_RESULTS [{}] on {} socket {} from {}!"
+msgstr "Isteklo je vrijeme čekanja ({} ms) za NETPERFMETER_RESULTS [{}] na {} soketu {} od {}!"
+
+msgid "Unable to download results from {} socket {}: {}!"
+msgstr "Nije moguće preuzeti rezultate sa {} soketa {}: {}!"
+
+msgid "ERROR: Failed to transform downloaded BZip2 file <{}> to target format: {}!"
+msgstr "GREŠKA: Pretvaranje preuzete BZip2 datoteke <{}> u ciljni format nije uspjelo: {}!"
+
+msgid "Downloading results [{}] from {} socket {}"
+msgstr "Preuzimanje rezultata [{}] sa {} soketa {}"
+
+msgid "Sending message failed on {} socket {}: {}!"
+msgstr "Slanje poruke nije uspjelo na {} soketu {}: {}!"
+
+msgid "Receiving message failed on {} socket {}: {}!"
+msgstr "Primanje poruke nije uspjelo na {} soketu {}: {}!"
+
+msgid "Unable to create config file {}: {}!"
+msgstr "Nije moguće kreirati konfiguracionu datoteku {}: {}!"
+
+msgid "Starting measurement ${:x} on {} socket {} ..."
+msgstr "Pokretanje mjerenja ${:x} na {} soketu {} ..."
+
+msgid "ERROR: Failed to finish vector file <{}>: {}!"
+msgstr "GREŠKA: Završavanje vektorske datoteke <{}> nije uspjelo: {}!"
+
+msgid "Stopping measurement on {} socket {} ..."
+msgstr "Zaustavljanje mjerenja na {} soketu {} ..."
+
+msgid "Downloading vector results [{}] from {} socket {}"
+msgstr "Preuzimanje vektorskih rezultata [{}] sa {} soketa {}"
+
+msgid "Downloading scalar results [{}] from {} socket {}"
+msgstr "Preuzimanje skalarnih rezultata [{}] sa {} soketa {}"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_ACKNOWLEDGE on {} socket {} from {}!"
+msgstr "Isteklo je vrijeme čekanja ({} ms) za NETPERFMETER_ACKNOWLEDGE na {} soketu {} od {}!"
+
+msgid "Received message type ${:02x} instead of NETPERFMETER_ACKNOWLEDGE on {} socket {}!"
+msgstr "Primljena je vrsta poruke ${:02x} umjesto NETPERFMETER_ACKNOWLEDGE na {} soketu {}!"
+
+msgid "Received NETPERFMETER_ACKNOWLEDGE for wrong measurement/flow/stream on {} socket {}!"
+msgstr "Primljen je NETPERFMETER_ACKNOWLEDGE za pogrešno mjerenje/tok/podtok na {} soketu {}!"
+
+msgid "Uploading results on {} socket {} ..."
+msgstr "Otpremanje rezultata na {} soketu {} ..."
+
+msgid "Unable to read results from {}: {}!"
+msgstr "Nije moguće pročitati rezultate iz {}: {}!"
+
+msgid "Timeout ({} ms) uploading results on {} socket {} to {}!"
+msgstr "Isteklo je vrijeme čekanja ({} ms) pri otpremanju rezultata na {} soketu {} ka {}!"
+
+msgid "Unable to upload results on {} socket {}: {}!"
+msgstr "Nije moguće otpremiti rezultate na {} soketu {}: {}!"
+
+msgid "Received malformed NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "Primljena je neispravno oblikovana upravljačka poruka NETPERFMETER_ADD_FLOW na {} soketu {} od {}!"
+
+msgid "Too few start/stop entries in NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "Premalo unosa za pokretanje/zaustavljanje u upravljačkoj poruci NETPERFMETER_ADD_FLOW na {} soketu {} od {}!"
+
+msgid "NETPERFMETER_ADD_FLOW tried to add already-existing flow on {} socket {}!"
+msgstr "NETPERFMETER_ADD_FLOW je pokušao da doda već postojeći tok na {} soketu {}!"
+
+msgid "Received malformed NETPERFMETER_REMOVE_FLOW control message on {} socket {} from {}!"
+msgstr "Primljena je neispravno oblikovana upravljačka poruka NETPERFMETER_REMOVE_FLOW na {} soketu {} od {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW tried to remove non-existent flow on {} socket {}!"
+msgstr "NETPERFMETER_REMOVE_FLOW je pokušao da ukloni nepostojeći tok na {} soketu {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW received while measurement is still running on {} socket {} from {}!"
+msgstr "Primljen je NETPERFMETER_REMOVE_FLOW dok mjerenje još uvijek traje na {} soketu {} od {}!"
+
+msgid "Received malformed NETPERFMETER_START control message on {} socket {} from {}!"
+msgstr "Primljena je neispravno oblikovana upravljačka poruka NETPERFMETER_START na {} soketu {} od {}!"
+
+msgid "Received malformed NETPERFMETER_STOP control message on {} socket {} from {}!"
+msgstr "Primljena je neispravno oblikovana upravljačka poruka NETPERFMETER_STOP na {} soketu {} od {}!"
+
+msgid "Stopping measurement ${:x} on {} socket {} ..."
+msgstr "Zaustavljanje mjerenja ${:x} na {} soketu {} ..."
+
+msgid "ERROR: Failed to finish measurement output files: {}!"
+msgstr "GREŠKA: Završavanje izlaznih datoteka mjerenja nije uspjelo: {}!"
+
+msgid "Control connection is broken on {} socket {} from {}!"
+msgstr "Upravljačka veza je prekinuta na {} soketu {} od {}!"
+
+msgid "Truncated or unrecognised control message on {} socket {} from {}!"
+msgstr "Skraćena ili neprepoznata upravljačka poruka na {} soketu {} od {}!"
+
+msgid "End of input on {} control socket {} from {}."
+msgstr "Kraj ulaznih podataka na upravljačkom {} soketu {} od {}."
+
+msgid "Received malformed control message on {} socket {} from {}: expected length {}, but received length {}!"
+msgstr "Primljena je neispravno oblikovana upravljačka poruka na {} soketu {} od {}: očekivana dužina {}, ali je primljena dužina {}!"
+
+msgid "Received invalid control message of type ${:02x} on {} socket {} from {}!"
+msgstr "Primljena je nevažeća upravljačka poruka vrste ${:02x} na {} soketu {} od {}!"
+
+msgid "NETPERFMETER_IDENTIFY_FLOW message for unknown flow on {} socket {} from {}!"
+msgstr "Poruka NETPERFMETER_IDENTIFY_FLOW za nepoznat tok na {} soketu {} od {}!"
+
+msgid "Unable to open /proc/stat!"
+msgstr "Nije moguće otvoriti /proc/stat!"
+
+msgid "mach_host_self() failed!"
+msgstr "Poziv mach_host_self() nije uspio!"
+
+msgid "host_info() failed with error code {}!"
+msgstr "Poziv host_info() nije uspio sa kodom greške {}!"
+
+msgid "Unable to read from /proc/stat!"
+msgstr "Nije moguće čitati iz /proc/stat!"
+
+msgid "Bad input format in /proc/stat!"
+msgstr "Neispravan ulazni format u /proc/stat!"
+
+msgid "Unable to obtain kern.cp_times!"
+msgstr "Nije moguće dobiti kern.cp_times!"
+
+msgid "Unable to obtain per-core KERN_CPTIME2 for core {}!"
+msgstr "Nije moguće dobiti KERN_CPTIME2 po jezgru za jezgro {}!"
+
+msgid "Unable to open kstat!"
+msgstr "Nije moguće otvoriti kstat!"
+
+msgid "host_processor_info() failed with error code {}!"
+msgstr "Poziv host_processor_info() nije uspio sa kodom greške {}!"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Duration"
+msgstr "Trajanje"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "Bytes"
+msgstr "Bajtovi"
+
+msgid "{} B"
+msgstr "{} B"
+
+msgid "{} B/s"
+msgstr "{} B/s"
+
+msgid "Bits"
+msgstr "Bitovi"
+
+msgid "{} bit"
+msgstr "{} bit"
+
+msgid "{} bit/s"
+msgstr "{} bit/s"
+
+msgid "Packets"
+msgstr "Paketi"
+
+msgid "{} packets"
+msgstr "{} paketa"
+
+msgid "{} packets/s"
+msgstr "{} paketa/s"
+
+msgid "Frames"
+msgstr "Okviri"
+
+msgid "{} frames"
+msgstr "{} okvira"
+
+msgid "{} frames/s"
+msgstr "{} okvira/s"
+
+msgid "{} -> {}"
+msgstr "{} -> {}"
+
+msgid "Transmission:"
+msgstr "Slanje:"
+
+msgid "Reception:"
+msgstr "Prijem:"
+
+msgid "Loss:"
+msgstr "Gubici:"
+
+msgid "+ {} Flow (Flow #{} \"{}\" of Measurement ${:x}):"
+msgstr "+ {} tok (Tok #{} \"{}\" mjerenja ${:x}):"
+
+msgid "+ {} Flow (of Measurement ${:x}):"
+msgstr "+ {} tok (mjerenja ${:x}):"
+
+msgid "Stream #{} (Flow ID #{} \"{}\" of Measurement ${:x}):"
+msgstr "Podtok #{} (ID toka #{} \"{}\" mjerenja ${:x}):"
+
+msgid "Unable to configure send timeout (SO_SNDTIMEO option) on SCTP socket {}: {}!"
+msgstr "Nije moguće konfigurisati vremensko ograničenje slanja (opcija SO_SNDTIMEO) na SCTP soketu {}: {}!"
+
+msgid "Schedule is more than 10s behind clock time! Check on/off parameters!"
+msgstr "Raspored kasni više od 10 s za sistemskim vremenom! Provjerite parametre uklj./isklj. (on/off)!"
+
+msgid "Unable to determine address family of {} socket {}: {}!"
+msgstr "Nije moguće odrediti porodicu adresa za {} soket {}: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on {} socket {}: {}!"
+msgstr "Nije moguće konfigurisati klasu saobraćaja 0x{:02x} (opcija IPV6_TCLASS) na {} soketu {}: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on {} socket {}: {}!"
+msgstr "Nije moguće konfigurisati klasu saobraćaja 0x{:02x} (opcija IP_TOS) na {} soketu {}: {}!"
+
+msgid "IP_TOS socket option is not supported on this platform!"
+msgstr "Opcija soketa IP_TOS nije podržana na ovoj platformi!"
+
+msgid "IPV6_TCLASS socket option is not supported on this platform!"
+msgstr "Opcija soketa IPV6_TCLASS nije podržana na ovoj platformi!"
+
+msgid "Unable to configure IPv4 Traffic Class 0x{:02x} (IP_TOS option) on dual-stack {} socket {}: {}!"
+msgstr "Nije moguće konfigurisati IPv4 klasu saobraćaja 0x{:02x} (opcija IP_TOS) na dvostekovskom {} soketu {}: {}!"
+
+msgid "IPv6 Flow Label ignored on non-IPv6 {} socket {}!"
+msgstr "Oznaka IPv6 toka je zanemarena na ne-IPv6 {} soketu {}!"
+
+msgid "IPv6 Flow Label ignored for IPv4 peer on {} socket {}!"
+msgstr "Oznaka IPv6 toka je zanemarena za IPv4 čvor na {} soketu {}!"
+
+msgid "Unable to enable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "Nije moguće omogućiti IPV6_AUTOFLOWLABEL na {} soketu {}: {}!"
+
+msgid "IPV6_AUTOFLOWLABEL is not supported on this platform!"
+msgstr "Opcija IPV6_AUTOFLOWLABEL nije podržana na ovoj platformi!"
+
+msgid "Unable to enable IPv6 Flow Label reflection on {} socket {}: {}!"
+msgstr "Nije moguće omogućiti preslikavanje oznake IPv6 toka na {} soketu {}: {}!"
+
+msgid "IPv6 Flow Label reflection is not supported on this platform!"
+msgstr "Preslikavanje oznake IPv6 toka nije podržano na ovoj platformi!"
+
+msgid "Unable to disable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "Nije moguće onemogućiti IPV6_AUTOFLOWLABEL na {} soketu {}: {}!"
+
+msgid "Custom IPv6 Flow Label 0x{:05x} cannot be applied to accepted {} socket {} on this OS!"
+msgstr "Prilagođena oznaka IPv6 toka 0x{:05x} ne može se primijeniti na prihvaćeni {} soket {} na ovom OS-u!"
+
+msgid "Unable to enable IPV6_FLOWINFO_SEND on {} socket {}: {}!"
+msgstr "Nije moguće omogućiti IPV6_FLOWINFO_SEND na {} soketu {}: {}!"
+
+msgid "Unable to acquire IPv6 Flow Label 0x{:05x} (IPV6_FLOWLABEL_MGR) on {} socket {}: {}!"
+msgstr "Nije moguće preuzeti oznaku IPv6 toka 0x{:05x} (IPV6_FLOWLABEL_MGR) na {} soketu {}: {}!"
+
+msgid "IPv6 Flow Label configuration is not supported on this platform ({} socket {})!"
+msgstr "Konfiguracija oznake IPv6 toka nije podržana na ovoj platformi ({} soket {})!"
+
+msgid "Unable to disable SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "Nije moguće onemogućiti SO_KEEPALIVE na {} soketu {}: {}!"
+
+msgid "Unable to set SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "Nije moguće postaviti SO_KEEPALIVE na {} soketu {}: {}!"
+
+msgid "TCP keep-alive uses whole seconds; rounding {} ms on {} socket {}!"
+msgstr "TCP keep-alive koristi cijele sekunde; zaokruživanje {} ms na {} soketu {}!"
+
+msgid "Unable to set TCP_KEEPIDLE on {} socket {}: {}!"
+msgstr "Nije moguće postaviti TCP_KEEPIDLE na {} soketu {}: {}!"
+
+msgid "Unable to set TCP_KEEPALIVE on {} socket {}: {}!"
+msgstr "Nije moguće postaviti TCP_KEEPALIVE na {} soketu {}: {}!"
+
+msgid "TCP_KEEPIDLE option is not supported on this platform ({} socket {}); using system default."
+msgstr "Opcija TCP_KEEPIDLE nije podržana na ovoj platformi ({} soket {}); koristi se podrazumijevana sistemska vrijednost."
+
+msgid "Unable to set TCP_KEEPINTVL on {} socket {}: {}!"
+msgstr "Nije moguće postaviti TCP_KEEPINTVL na {} soketu {}: {}!"
+
+msgid "TCP_KEEPINTVL option is not supported on this platform ({} socket {}); using system default."
+msgstr "Opcija TCP_KEEPINTVL nije podržana na ovoj platformi ({} soket {}); koristi se podrazumijevana sistemska vrijednost."
+
+msgid "TCP_KEEPIDLE/TCP_KEEPINTVL options are not supported on this platform ({} socket {}); using system defaults."
+msgstr "Opcije TCP_KEEPIDLE/TCP_KEEPINTVL nijesu podržane na ovoj platformi ({} soket {}); koriste se podrazumijevane sistemske vrijednosti."
+
+msgid "Unable to set TCP_KEEPCNT on {} socket {}: {}!"
+msgstr "Nije moguće postaviti TCP_KEEPCNT na {} soketu {}: {}!"
+
+msgid "TCP_KEEPCNT option is not supported on this platform ({} socket {}); using system default."
+msgstr "Opcija TCP_KEEPCNT nije podržana na ovoj platformi ({} soket {}); koristi se podrazumijevana sistemska vrijednost."
+
+msgid "Unable to configure heartbeats (SCTP_PEER_ADDR_PARAMS option) on SCTP socket {}: {}!"
+msgstr "Nije moguće konfigurisati signale aktivnosti (opcija SCTP_PEER_ADDR_PARAMS) na SCTP soketu {}: {}!"
+
+msgid "Unable to configure retransmissions (SCTP_ASSOCINFO option) on SCTP socket {}: {}!"
+msgstr "Nije moguće konfigurisati ponovne prenose (opcija SCTP_ASSOCINFO) na SCTP soketu {}: {}!"
+
+msgid "Unable to configure Nagle algorithm (TCP_NODELAY option) on {} socket {}: {}!"
+msgstr "Nije moguće konfigurisati Nagle-ov algoritam (opcija TCP_NODELAY) na {} soketu {}: {}!"
+
+msgid "Unable to configure congestion control {} (TCP_CONGESTION option) on {} socket {}: {}!"
+msgstr "Nije moguće konfigurisati kontrolu zagušenja {} (opcija TCP_CONGESTION) na {} soketu {}: {}!"
+
+msgid "Congestion control configuration to {} is not supported by {} socket {}!"
+msgstr "Konfiguracija kontrole zagušenja na {} nije podržana na {} soketu {}!"
+
+msgid "hbassocmaxrtx is not applicable to {} socket {}!"
+msgstr "Parametar hbassocmaxrtx nije primjenljiv na {} soket {}!"
+
+msgid "Unable to configure Nagle algorithm (SCTP_NODELAY option) on SCTP socket {}: {}!"
+msgstr "Nije moguće konfigurisati Nagle-ov algoritam (opcija SCTP_NODELAY) na SCTP soketu {}: {}!"
+
+msgid "Unable to configure CMT usage (SCTP_CMT_ON_OFF option) on SCTP socket {}: {}!"
+msgstr "Nije moguće konfigurisati upotrebu CMT-a (opcija SCTP_CMT_ON_OFF) na SCTP soketu {}: {}!"
+
+msgid "CMT usage on SCTP socket {} configured, but not supported by this system!"
+msgstr "Upotreba CMT-a na SCTP soketu {} je konfigurisana, ali je ovaj sistem ne podržava!"
+
+msgid "Unable to configure CCID {} (DCCP_SOCKOPT_CCID option) on DCCP socket {}: {}!"
+msgstr "Nije moguće konfigurisati CCID {} (opcija DCCP_SOCKOPT_CCID) na DCCP soketu {}: {}!"
+
+msgid "Unable to configure DCCP service code {} (DCCP_SOCKOPT_SERVICE option) on DCCP socket {}: {}!"
+msgstr "Nije moguće konfigurisati kod DCCP servisa {} (opcija DCCP_SOCKOPT_SERVICE) na DCCP soketu {}: {}!"
+
+msgid "Unable to configure DCCP TX queue length {} (DCCP_SOCKOPT_QPOLICY_TXQLEN option) on DCCP socket {}: {}!"
+msgstr "Nije moguće konfigurisati dužinu odlaznog reda čekanja za DCCP {} (opcija DCCP_SOCKOPT_QPOLICY_TXQLEN) na DCCP soketu {}: {}!"
+
+msgid "Unable to obtain configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "Nije moguće dobiti konfiguraciju (opcija QUIC_SOCKOPT_CONFIG) na QUIC soketu {}: {}!"
+
+msgid "Invalid congestion control {} for QUIC requested on QUIC socket {}!"
+msgstr "Zatražena je nevažeća kontrola zagušenja {} za QUIC na QUIC soketu {}!"
+
+msgid "QUIC keep-alive minimum probe interval is 5000 ms; clamping {} ms on QUIC socket {}!"
+msgstr "Minimalni interval provjere za QUIC keep-alive iznosi 5000 ms; ograničavanje {} ms na QUIC soketu {}!"
+
+msgid "Unable to set configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "Nije moguće postaviti konfiguraciju (opcija QUIC_SOCKOPT_CONFIG) na QUIC soketu {}: {}!"
+
+msgid "Unable to configure QUIC idle timeout on QUIC socket {}: {}!"
+msgstr "Nije moguće konfigurisati vremensko ograničenje neaktivnosti za QUIC na QUIC soketu {}: {}!"
+
+msgid "Heartbeat/keep-alive options are not supported for {} socket {}!"
+msgstr "Opcije signala aktivnosti/keep-alive nijesu podržane za {} soket {}!"
+
+msgid "FlowManager:"
+msgstr "Upravljač tokovima:"
+
+msgid "ERROR: Failed to prepare output files for measurement ${:x}: {}!"
+msgstr "GREŠKA: Priprema izlaznih datoteka za mjerenje ${:x} nije uspjela: {}!"
+
+msgid "ERROR: Failed to prepare measurement ${:x}: {}!"
+msgstr "GREŠKA: Priprema mjerenja ${:x} nije uspjela: {}!"
+
+msgid "Prepared measurement ${:x} on {} socket {}:"
+msgstr "Pripremljeno mjerenje ${:x} na {} soketu {}:"
+
+msgid "Stopped measurement ${:x} on {} socket {}"
+msgstr "Zaustavljeno mjerenje ${:x} na {} soketu {}"
+
+msgid "Measurements:"
+msgstr "Mjerenja:"
+
+msgid "Closing disconnected {} socket {} from {}!"
+msgstr "Zatvaranje prekinutog {} soketa {} od {}!"
+
+msgid "Shutdown of still unidentified incoming connection on {} socket {} from {}!"
+msgstr "Gašenje još uvijek neidentifikovane dolazne veze na {} soketu {} od {}!"
+
+msgid "Unable to configure send buffer size {} (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "Nije moguće konfigurisati veličinu bafera slanja {} (opcija SO_SNDBUF) na {} soketu {}: {}!"
+
+msgid "Unable to obtain send buffer size (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "Nije moguće dobiti veličinu bafera slanja (opcija SO_SNDBUF) na {} soketu {}: {}!"
+
+msgid "Actual send buffer size {} < configured send buffer size {} on {} socket {}!"
+msgstr "Stvarna veličina bafera slanja {} < konfigurisana veličina {} na {} soketu {}!"
+
+msgid "Unable to configure receive buffer size {} (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "Nije moguće konfigurisati veličinu bafera prijema {} (opcija SO_RCVBUF) na {} soketu {}: {}!"
+
+msgid "Unable to obtain receive buffer size (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "Nije moguće dobiti veličinu bafera prijema (opcija SO_RCVBUF) na {} soketu {}: {}!"
+
+msgid "Actual receive buffer size {} < configured receive buffer size {} on {} socket {}!"
+msgstr "Stvarna veličina bafera prijema {} < konfigurisana veličina {} na {} soketu {}!"
+
+msgid "Unable to configure socket reuse (SO_REUSEADDR option) on {} socket {}: {}!"
+msgstr "Nije moguće konfigurisati ponovnu upotrebu soketa (opcija SO_REUSEADDR) na {} soketu {}: {}!"
+
+msgid "{:1.6f} (constant)"
+msgstr "{:1.6f} (konstantno)"
+
+msgid "mean={:1.6f} (neg. exp.)"
+msgstr "prosjek={:1.6f} (neg. eksp.)"
+
+msgid "interval=[{:1.6f}, {:1.6f}) (uniform)"
+msgstr "interval=[{:1.6f}, {:1.6f}) (ravnomjerna)"
+
+msgid "location={:1.6f}, shape={:1.6f} (pareto)"
+msgstr "lokacija={:1.6f}, oblik={:1.6f} (Pareto)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (normal)"
+msgstr "prosjek={:1.6f}, st. dev.={:1.6f} (normalna)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (truncated normal)"
+msgstr "prosjek={:1.6f}, st. dev.={:1.6f} (odsječena normalna)"
+
+msgid "unknown?!"
+msgstr "nepoznato?!"
+
+msgid "Receive Buffer Size"
+msgstr "Veličina bafera prijema"
+
+msgid "Send Buffer Size"
+msgstr "Veličina bafera slanja"
+
+msgid "Max. Message Size"
+msgstr "Maks. veličina poruke"
+
+msgid "Defragment Timeout"
+msgstr "Vremensko ograničenje defragmentacije"
+
+msgid "{} ms"
+msgstr "{} ms"
+
+msgid "Outbound Frame Rate"
+msgstr "Brzina odlaznih okvira"
+
+msgid "Outbound Frame Size"
+msgstr "Veličina odlaznog okvira"
+
+msgid "Inbound Frame Rate"
+msgstr "Brzina dolaznih okvira"
+
+msgid "Inbound Frame Size"
+msgstr "Veličina dolaznog okvira"
+
+msgid "Ordered Mode"
+msgstr "Uređeni režim"
+
+msgid "{:1.3f}%"
+msgstr "{:1.3f}%"
+
+msgid "Reliable Mode"
+msgstr "Pouzdani režim"
+
+msgid "unlimited"
+msgstr "neograničeno"
+
+msgid "{} trials"
+msgstr "{} pokušaja"
+
+msgid "Retransmissions"
+msgstr "Ponovni prenosi"
+
+msgid "On/Off"
+msgstr "Uklj./Isklj."
+
+msgid "🟢on"
+msgstr "🟢uklj."
+
+msgid "🔴off"
+msgstr "🔴isklj."
+
+msgid "Repeat On/Off"
+msgstr "Ponavljaj Uklj./Isklj."
+
+msgid "yes"
+msgstr "da"
+
+msgid "no"
+msgstr "ne"
+
+msgid "Error on Abort"
+msgstr "Greška pri prekidu"
+
+msgid "No Delay"
+msgstr "Bez kašnjenja (No Delay)"
+
+msgid "Congestion Control"
+msgstr "Kontrola zagušenja"
+
+msgid "(off)"
+msgstr "(isklj.)"
+
+msgid "CMT"
+msgstr "CMT"
+
+msgid "#{}"
+msgstr "#{}"
+
+msgid "#{} {}"
+msgstr "#{} {}"
+
+msgid "CCID"
+msgstr "CCID"
+
+msgid "Traffic Class"
+msgstr "Klasa saobraćaja"
+
+msgid "Flow Label"
+msgstr "Oznaka toka"
+
+msgid "default"
+msgstr "podrazumijevano"
+
+msgid "disabled"
+msgstr "onemogućeno"
+
+msgid "Heartbeats"
+msgstr "Signali aktivnosti"
+
+msgid "{} per path / {} per association / {}"
+msgstr "{} po putanji / {} po asocijaciji / {}"
+
+msgid "Logging started, log level is {}."
+msgstr "Bilježenje dnevnika je pokrenuto, nivo dnevnika je {}."
+
+msgid "Logging finished."
+msgstr "Bilježenje dnevnika je završeno."
+
+msgid "FATAL ERROR - ABORTING!"
+msgstr "FATALNA GREŠKA - PREKIDANJE!"
+
+msgid "Message size < TLV size in message on {} socket {} from {}!"
+msgstr "Veličina poruke < veličina TLV-a u poruci na {} soketu {} od {}!"
+
+msgid "Message too large to fit buffer for message on {} socket {} from {}!"
+msgstr "Poruka je prevelika za bafer na {} soketu {} od {}!"
+
+msgid "Buffer size is too small (buffer {}, message {}) for message on {} socket {} from {}!"
+msgstr "Veličina bafera je premala (bafer {}, poruka {}) za poruku na {} soketu {} od {}!"
+
+msgid "{} socket {} should be new, but MessageReader already has a state!"
+msgstr "{} soket {} bi trebalo da bude nov, ali MessageReader već ima stanje!"
+
+msgid "SCTP message end before TLV message end (read {}, expected {}) for message on {} socket {} from {}!"
+msgstr "Kraj SCTP poruke prije kraja TLV poruke (pročitano {}, očekivano {}) za poruku na {} soketu {} od {}!"
+
+msgid "TLV message end does not match SCTP message end in message on {} socket {} from {}!"
+msgstr "Kraj TLV poruke ne odgovara kraju SCTP poruke u poruci na {} soketu {} od {}!"
+
+msgid "Invalid socket {}!"
+msgstr "Nevažeći soket {}!"
+
+msgid "Usage:"
+msgstr "Upotreba:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "Za više informacija pogledajte stranicu priručnika (man) za {0}, pročitajte dokumentaciju na {1}, pregledajte izvorni kod na {2} ili konsultujte svoj omiljeni LLM."
+
+msgid "ERROR: Unable to read {} file \"{}\": {}!"
+msgstr "GREŠKA: Nije moguće pročitati {} datoteku \"{}\": {}!"
+
+msgid "ERROR: Unable to stat {} file \"{}\": {}!"
+msgstr "GREŠKA: Nije moguće provjeriti stanje (stat) {} datoteke \"{}\": {}!"
+
+msgid "ERROR: Invalid {} file \"{}\": {}!"
+msgstr "GREŠKA: Nevažeća {} datoteka \"{}\": {}!"
+
+msgid "ERROR: SCTP support is not compiled in!"
+msgstr "GREŠKA: Podrška za SCTP nije uključena pri kompilaciji!"
+
+msgid "ERROR: MPTCP support is not compiled in!"
+msgstr "GREŠKA: Podrška za MPTCP nije uključena pri kompilaciji!"
+
+msgid "ERROR: QUIC support is not compiled in!"
+msgstr "GREŠKA: Podrška za QUIC nije uključena pri kompilaciji!"
+
+msgid "ERROR: Bad address {} for local data endpoint! Use format <address:port>."
+msgstr "GREŠKA: Neispravna adresa {} za lokalnu krajnju tačku za podatke! Koristite format <adresa:port>."
+
+msgid "ERROR: Bad address {} for local control endpoint! Use format <address:port>."
+msgstr "GREŠKA: Neispravna adresa {} za lokalnu upravljačku krajnju tačku! Koristite format <adresa:port>."
+
+msgid "ERROR: Invalid flow count {}!"
+msgstr "GREŠKA: Nevažeći broj tokova {}!"
+
+msgid "ERROR: DCCP support is not compiled in!"
+msgstr "GREŠKA: Podrška za DCCP nije uključena pri kompilaciji!"
+
+msgid "ERROR: Unable to initialise log file {}!"
+msgstr "GREŠKA: Nije moguće inicijalizovati datoteku dnevnika {}!"
+
+msgid "ERROR: Invalid Traffic Class \"{}\" for --control-tc!"
+msgstr "GREŠKA: Nevažeća klasa saobraćaja \"{}\" za --control-tc!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in --control-tc \"{}\" (using 0x{:02x})!"
+msgstr "UPOZORENJE: Donja 2 ECN bita su poništena u --control-tc \"{}\" (koristi se 0x{:02x})!"
+
+msgid "ERROR: Invalid IPv6 Flow Label \"{}\" for --control-fl!"
+msgstr "GREŠKA: Nevažeća oznaka IPv6 toka \"{}\" za --control-fl!"
+
+msgid "ERROR: At least one control channel protocol must be enabled!"
+msgstr "GREŠKA: Najmanje jedan protokol upravljačkog kanala mora biti omogućen!"
+
+msgid "ERROR: Both --tls-cert and --tls-key must be specified together!"
+msgstr "GREŠKA: Opcije --tls-cert i --tls-key moraju biti navedene zajedno!"
+
+msgid "(any)"
+msgstr "(bilo koja)"
+
+msgid "Global Parameters:"
+msgstr "Globalni parametri:"
+
+msgid "until manual stop"
+msgstr "do ručnog zaustavljanja"
+
+msgid "Runtime"
+msgstr "Vrijeme izvršavanja"
+
+msgid "Minimum Logging Level"
+msgstr "Minimalni nivo dnevnika"
+
+msgid "Active Node Name"
+msgstr "Naziv aktivnog čvora"
+
+msgid "Passive Node Name"
+msgstr "Naziv pasivnog čvora"
+
+msgid "Local Data Address(es)"
+msgstr "Lokalne adrese za podatke"
+
+msgid "Local Control Address(es)"
+msgstr "Lokalne upravljačke adrese"
+
+msgid "Control Traffic Class"
+msgstr "Upravljačka klasa saobraćaja"
+
+msgid "Control Flow Label"
+msgstr "Upravljačka oznaka toka"
+
+msgid "Control Heartbeats"
+msgstr "Upravljački signali aktivnosti"
+
+msgid "ERROR: Invalid parameters {}!"
+msgstr "GREŠKA: Nevažeći parametri {}!"
+
+msgid "ERROR: Bad probability for \"ordered\" option in {}!"
+msgstr "GREŠKA: Neispravna vjerovatnoća za opciju \"ordered\" u {}!"
+
+msgid "ERROR: Bad probability for \"unordered\" option in {}!"
+msgstr "GREŠKA: Neispravna vjerovatnoća za opciju \"unordered\" u {}!"
+
+msgid "ERROR: Bad probability for \"reliable\" option in {}!"
+msgstr "GREŠKA: Neispravna vjerovatnoća za opciju \"reliable\" u {}!"
+
+msgid "ERROR: Bad probability for \"unreliable\" option in {}!"
+msgstr "GREŠKA: Neispravna vjerovatnoća za opciju \"unreliable\" u {}!"
+
+msgid "ERROR: Invalid \"cmt\" setting: {}!"
+msgstr "GREŠKA: Nevažeće podešavanje \"cmt\": {}!"
+
+msgid "ERROR: Invalid \"ccid\" setting: {}!"
+msgstr "GREŠKA: Nevažeće podešavanje \"ccid\": {}!"
+
+msgid "ERROR: Invalid \"error_on_abort\" setting: {}!"
+msgstr "GREŠKA: Nevažeće podešavanje \"error_on_abort\": {}!"
+
+msgid "ERROR: Repeated on/off traffic needs even number of events!"
+msgstr "GREŠKA: Ponavljajući saobraćaj uklj./isklj. zahtijeva paran broj događaja!"
+
+msgid "ERROR: Repeated on/off traffic needs relative times!"
+msgstr "GREŠKA: Ponavljajući saobraćaj uklj./isklj. zahtijeva relativna vremena!"
+
+msgid "ERROR: Invalid \"nodelay\" setting: {}!"
+msgstr "GREŠKA: Nevažeće podešavanje \"nodelay\": {}!"
+
+msgid "ERROR: Invalid \"debug\" setting: {}!"
+msgstr "GREŠKA: Nevažeće podešavanje \"debug\": {}!"
+
+msgid "ERROR: Invalid \"cc\" setting: {} - name too long!"
+msgstr "GREŠKA: Nevažeće podešavanje \"cc\": {} - naziv je predugačak!"
+
+msgid "ERROR: Invalid \"tc\" setting: {}!"
+msgstr "GREŠKA: Nevažeće podešavanje \"tc\": {}!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in \"tc={}\" (using 0x{:02x})!"
+msgstr "UPOZORENJE: Donja 2 ECN bita su poništena u \"tc={}\" (koristi se 0x{:02x})!"
+
+msgid "ERROR: Invalid \"fl\" setting: {}!"
+msgstr "GREŠKA: Nevažeće podešavanje \"fl\": {}!"
+
+msgid "ERROR: Invalid option \"{}\"!"
+msgstr "GREŠKA: Nevažeća opcija \"{}\"!"
+
+msgid "Flow {}"
+msgstr "Tok {}"
+
+msgid "ERROR: Invalid \"cmt\" setting ({}) for MPTCP!"
+msgstr "GREŠKA: Nevažeće podešavanje \"cmt\" ({}) za MPTCP!"
+
+msgid "ERROR: Different Traffic Class settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "GREŠKA: Različita podešavanja klase saobraćaja ({} naspram {}) na tokovima koji dijele isti {} soket!"
+
+msgid "ERROR: Different Flow Label settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "GREŠKA: Različita podešavanja oznake toka ({} naspram {}) na tokovima koji dijele isti {} soket!"
+
+msgid "ERROR: Different heartbeat/keep-alive settings on flows sharing the same {} socket!"
+msgstr "GREŠKA: Različita podešavanja signala aktivnosti/keep-alive na tokovima koji dijele isti {} soket!"
+
+msgid "ERROR: Flow ID {} is used twice. Ensure correct id=<ID> parameters!"
+msgstr "GREŠKA: ID toka {} je upotrijebljen dvaput. Provjerite ispravnost parametara id=<ID>!"
+
+msgid "Flow #{}: connecting {} socket to "
+msgstr "Tok #{}: povezivanje {} soketa na "
+
+msgid " from "
+msgstr " sa adrese "
+
+msgid "Flow #{}: connected {} socket {}"
+msgstr "Tok #{}: povezan {} soket {}"
+
+msgid "ERROR: Unable to create {} socket - {}!"
+msgstr "GREŠKA: Nije moguće kreirati {} soket - {}!"
+
+msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
+msgstr "Nije moguće omogućiti PR-SCTP (opcija SCTP_PRSCTP) na SCTP soketu {}: {}!"
+
+msgid "ERROR: Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "GREŠKA: Nije moguće konfigurisati INIT parametre (opcija SCTP_INITMSG) na SCTP soketu {}: {}!"
+
+msgid "ERROR: Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "GREŠKA: Nije moguće konfigurisati događaje (opcija SCTP_EVENTS) na SCTP soketu {}: {}!"
+
+msgid "ERROR: Unable to connect {} socket {}: {}!"
+msgstr "GREŠKA: Nije moguće povezati {} soket {}: {}!"
+
+msgid "Unable to set TCP_NODELAY on {} control socket {}: {}!"
+msgstr "Nije moguće postaviti TCP_NODELAY na upravljačkom {} soketu {}: {}!"
+
+msgid "Accept on SCTP control socket {} -> new SCTP control connection {} from {}"
+msgstr "Prihvatanje na upravljačkom SCTP soketu {} -> nova upravljačka SCTP veza {} od {}"
+
+msgid "Unable to configure default send parameters (SCTP_DEFAULT_SEND_PARAM option) on SCTP control socket {}: {}!"
+msgstr "Nije moguće konfigurisati podrazumijevane parametre slanja (opcija SCTP_DEFAULT_SEND_PARAM) na upravljačkom SCTP soketu {}: {}!"
+
+msgid "Accept on SCTP control socket {} failed: {}!"
+msgstr "Prihvatanje na upravljačkom SCTP soketu {} nije uspjelo: {}!"
+
+msgid "Accept on {} control socket {} -> new {} control connection {} from {}"
+msgstr "Prihvatanje na upravljačkom {} soketu {} -> nova upravljačka {} veza {} od {}"
+
+msgid "Accept on {} control socket {} failed: {}!"
+msgstr "Prihvatanje na upravljačkom {} soketu {} nije uspjelo: {}!"
+
+msgid "Accept on TCP6 control socket {} -> new TCP6 control connection {} from {}"
+msgstr "Prihvatanje na upravljačkom TCP6 soketu {} -> nova upravljačka TCP6 veza {} od {}"
+
+msgid "Accept on TCP6 control socket {} failed: {}!"
+msgstr "Prihvatanje na upravljačkom TCP6 soketu {} nije uspjelo: {}!"
+
+msgid "Accept on QUIC control socket {} -> new QUIC control connection {} from {}"
+msgstr "Prihvatanje na upravljačkom QUIC soketu {} -> nova upravljačka QUIC veza {} od {}"
+
+msgid "QUIC handshake failed on incoming QUIC control socket {} from {}!"
+msgstr "QUIC rukovanje nije uspjelo na dolaznom upravljačkom QUIC soketu {} od {}!"
+
+msgid "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+msgstr "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+
+msgid "Accept on QUIC control socket {} failed: {}!"
+msgstr "Prihvatanje na upravljačkom QUIC soketu {} nije uspjelo: {}!"
+
+msgid "Accept on TCP data socket {} -> new TCP data connection {} from {}"
+msgstr "Prihvatanje na TCP soketu za podatke {} -> nova TCP veza za podatke {} od {}"
+
+msgid "Accept on TCP6 data socket {} -> new TCP6 data connection {} from {}"
+msgstr "Prihvatanje na TCP6 soketu za podatke {} -> nova TCP6 veza za podatke {} od {}"
+
+msgid "Accept on MPTCP data socket {} -> new MPTCP data connection {} from {}"
+msgstr "Prihvatanje na MPTCP soketu za podatke {} -> nova MPTCP veza za podatke {} od {}"
+
+msgid "Accept on SCTP data socket {} -> new SCTP data connection {} from {}"
+msgstr "Prihvatanje na SCTP soketu za podatke {} -> nova SCTP veza za podatke {} od {}"
+
+msgid "Accept on DCCP data socket {} -> new DCCP data connection {} from {}"
+msgstr "Prihvatanje na DCCP soketu za podatke {} -> nova DCCP veza za podatke {} od {}"
+
+msgid "Accept on QUIC data socket {} -> new QUIC data connection {} from {}"
+msgstr "Prihvatanje na QUIC soketu za podatke {} -> nova QUIC veza za podatke {} od {}"
+
+msgid "QUIC handshake failed on incoming QUIC data socket {} from {}!"
+msgstr "QUIC rukovanje nije uspjelo na dolaznom QUIC soketu za podatke {} od {}!"
+
+msgid "WARNING: This machine seems to have an interface with address 172.17.0.1! This is typically used by Docker setups. If you connect from another machine having the same configuration, in an environment with only private addresses SCTP may try to use this address -> OOTB ABORT."
+msgstr "UPOZORENJE: Čini se da ovaj računar ima mrežni interfejs sa adresom 172.17.0.1! Ovu adresu obično koriste Docker okruženja. Ako se povežete sa drugog računara koji ima istu konfiguraciju u okruženju sa isključivo privatnim adresama, SCTP može pokušati da iskoristi ovu adresu -> OOTB ABORT."
+
+msgid "Unable to set SCTP_NODELAY on SCTP control socket {}: {}!"
+msgstr "Nije moguće postaviti SCTP_NODELAY na upravljačkom SCTP soketu {}: {}!"
+
+msgid "Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "Nije moguće konfigurisati događaje (opcija SCTP_EVENTS) na SCTP soketu {}: {}!"
+
+msgid "Unable to create and bind SCTP control socket on port {}: {}!"
+msgstr "Nije moguće kreirati i povezati upravljački SCTP soket na portu {}: {}!"
+
+msgid "SCTP is not available => Try -y|--control-over-tcp for control over TCP!"
+msgstr "SCTP nije dostupan => Pokušajte -y|--control-over-tcp za upravljanje preko TCP-a!"
+
+msgid "WARNING: SCTP is not available => no control connections via SCTP possible!"
+msgstr "UPOZORENJE: SCTP nije dostupan => upravljačke veze preko SCTP-a nijesu moguće!"
+
+msgid "SCTP can be disabled by -X|--no-control-over-sctp."
+msgstr "SCTP se može onemogućiti pomoću -X|--no-control-over-sctp."
+
+msgid "Unable to create and bind {} control socket on port {}: {}!"
+msgstr "Nije moguće kreirati i povezati upravljački {} soket na portu {}: {}!"
+
+msgid "Unable to create and bind TCP6 control socket on port {}: {}!"
+msgstr "Nije moguće kreirati i povezati upravljački TCP6 soket na portu {}: {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC control socket {}: {}!"
+msgstr "Nije moguće konfigurisati QUIC ALPN (opcija QUIC_SOCKOPT_ALPN) na upravljačkom QUIC soketu {}: {}!"
+
+msgid "Unable to enable listening on QUIC control socket {}: {}!"
+msgstr "Nije moguće omogućiti osluškivanje na upravljačkom QUIC soketu {}: {}!"
+
+msgid "Unable to create and bind QUIC control socket on port {}: {}!"
+msgstr "Nije moguće kreirati i povezati upravljački QUIC soket na portu {}: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC control socket on port {}!"
+msgstr "QUIC nije dostupan ({}); onemogućavanje upravljačkog QUIC soketa na portu {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC control socket on port {}!"
+msgstr "QUIC zahtijeva --tls-cert i --tls-key; onemogućavanje upravljačkog QUIC soketa na portu {}!"
+
+msgid "No control channel socket is available!"
+msgstr "Nijedan soket upravljačkog kanala nije dostupan!"
+
+msgid "Unable to create and bind TCP socket on port {}: {}!"
+msgstr "Nije moguće kreirati i povezati TCP soket na portu {}: {}!"
+
+msgid "Unable to configure buffer sizes on TCP socket {}: {}!"
+msgstr "Nije moguće konfigurisati veličine bafera na TCP soketu {}: {}!"
+
+msgid "Unable to create and bind TCP6 socket on port {}: {}!"
+msgstr "Nije moguće kreirati i povezati TCP6 soket na portu {}: {}!"
+
+msgid "Unable to configure buffer sizes on TCP6 socket {}: {}!"
+msgstr "Nije moguće konfigurisati veličine bafera na TCP6 soketu {}: {}!"
+
+msgid "MPTCP is unavailable ({}); disabling MPTCP socket on port {}!"
+msgstr "MPTCP nije dostupan ({}); onemogućavanje MPTCP soketa na portu {}!"
+
+msgid "Unable to configure buffer sizes on MPTCP socket {}: {}!"
+msgstr "Nije moguće konfigurisati veličine bafera na MPTCP soketu {}: {}!"
+
+msgid "Unable to create and bind UDP socket on port {}: {}!"
+msgstr "Nije moguće kreirati i povezati UDP soket na portu {}: {}!"
+
+msgid "Unable to create and bind UDP6 socket on port {}: {}!"
+msgstr "Nije moguće kreirati i povezati UDP6 soket na portu {}: {}!"
+
+msgid "DCCP is unavailable ({}); disabling DCCP socket on port {}!"
+msgstr "DCCP nije dostupan ({}); onemogućavanje DCCP soketa na portu {}!"
+
+msgid "Unable to configure buffer sizes on DCCP socket {}: {}!"
+msgstr "Nije moguće konfigurisati veličine bafera na DCCP soketu {}: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC socket on port {}!"
+msgstr "QUIC nije dostupan ({}); onemogućavanje QUIC soketa na portu {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC socket {}: {}!"
+msgstr "Nije moguće konfigurisati QUIC ALPN (opcija QUIC_SOCKOPT_ALPN) na QUIC soketu {}: {}!"
+
+msgid "Unable to configure buffer sizes on QUIC socket {}: {}!"
+msgstr "Nije moguće konfigurisati veličine bafera na QUIC soketu {}: {}!"
+
+msgid "Unable to enable listening on QUIC socket {}: {}!"
+msgstr "Nije moguće omogućiti osluškivanje na QUIC soketu {}: {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC socket on port {}!"
+msgstr "QUIC zahtijeva --tls-cert i --tls-key; onemogućavanje QUIC soketa na portu {}!"
+
+msgid "Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "Nije moguće konfigurisati INIT parametre (opcija SCTP_INITMSG) na SCTP soketu {}: {}!"
+
+msgid "Unable to configure buffer sizes on SCTP socket {}: {}!"
+msgstr "Nije moguće konfigurisati veličine bafera na SCTP soketu {}: {}!"
+
+msgid "Unable to enable listening on SCTP socket {}: {}!"
+msgstr "Nije moguće omogućiti osluškivanje na SCTP soketu {}: {}!"
+
+msgid "Unable to create and bind SCTP socket on port {}: {}!"
+msgstr "Nije moguće kreirati i povezati SCTP soket na portu {}: {}!"
+
+msgid ", and {} on port {}"
+msgstr ", kao i {} na portu {}"
+
+msgid "Passive Mode: Waiting for incoming connections:"
+msgstr "Pasivni režim: čekanje dolaznih veza:"
+
+msgid "Control Channel"
+msgstr "Upravljački kanal"
+
+msgid "{} on port {}"
+msgstr "{} na portu {}"
+
+msgid "Data Channel"
+msgstr "Kanal za podatke"
+
+msgid "{} on port {}{}"
+msgstr "{} na portu {}{}"
+
+msgid "ERROR: Invalid remote address {}!"
+msgstr "GREŠKA: Nevažeća udaljena adresa {}!"
+
+msgid "Active Mode:"
+msgstr "Aktivni režim:"
+
+msgid "Measurement ID"
+msgstr "ID mjerenja"
+
+msgid "${:x}"
+msgstr "${:x}"
+
+msgid "Remote Address"
+msgstr "Udaljena adresa"
+
+msgid " - connecting via {} ..."
+msgstr " - povezivanje preko {} ..."
+
+msgid "Control Address"
+msgstr "Upravljačka adresa"
+
+msgid "Unable to create and bind {} control socket: {}!"
+msgstr "Nije moguće kreirati i povezati upravljački {} soket: {}!"
+
+msgid "Unable to establish {} control association: {}!"
+msgstr "Nije moguće uspostaviti upravljačku {} asocijaciju: {}!"
+
+msgid "NOTE: Try -y|--control-over-tcp for control over TCP in case of NAT traversal or restrictive firewalls!"
+msgstr "NAPOMENA: Pokušajte -y|--control-over-tcp za upravljanje preko TCP-a u slučaju prolaska kroz NAT ili restriktivnih zaštitnih zidova!"
+
+msgid "Unable to complete QUIC handshake on control connection!"
+msgstr "Nije moguće završiti QUIC rukovanje na upravljačkoj vezi!"
+
+msgid "ERROR: Unable to add flow to remote node!"
+msgstr "GREŠKA: Nije moguće dodati tok na udaljeni čvor!"
+
+msgid "ERROR: Unable to start measurement!"
+msgstr "GREŠKA: Nije moguće pokrenuti mjerenje!"
+
+msgid "*** Aborted ***"
+msgstr "*** Prekinuto ***"
+
+msgid "Shutdown"
+msgstr "Gašenje"
+
+msgid "ERROR: Unable to stop measurement and download the results!"
+msgstr "GREŠKA: Nije moguće zaustaviti mjerenje i preuzeti rezultate!"
+
+msgid "ERROR: No flows specified!"
+msgstr "GREŠKA: Nije naveden nijedan tok!"
+
+msgid "Network Performance Meter {} in {}"
+msgstr "Network Performance Meter {} ({})"
+
+msgid "Passive Mode"
+msgstr "Pasivni režim"
+
+msgid "Active Mode"
+msgstr "Aktivni režim"
+
+msgid "ERROR: QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "GREŠKA: QUIC veza je zatvorena: kod={}, okvir={}, razlog=\"{}\"!"
+
+msgid "QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "QUIC veza je zatvorena: kod={}, okvir={}, razlog=\"{}\"!"
+
+msgid "Server certificate and private key are required for QUIC!"
+msgstr "Za QUIC su obavezni sertifikat servera i privatni ključ!"
+
+msgid "TLS setup failed: {}!"
+msgstr "Podešavanje TLS-a nije uspjelo: {}!"
+
+msgid "Loading CA certificate from {} failed!"
+msgstr "Učitavanje CA sertifikata iz {} nije uspjelo!"
+
+msgid "Loading server certificate from {} and key from {} failed: {}!"
+msgstr "Učitavanje sertifikata servera iz {} i ključa iz {} nije uspjelo: {}!"
+
+msgid "ERROR: TLS setup failed: {}!"
+msgstr "GREŠKA: Podešavanje TLS-a nije uspjelo: {}!"
+
+msgid "ERROR: Loading CA certificate from {} failed!"
+msgstr "GREŠKA: Učitavanje CA sertifikata iz {} nije uspjelo!"
+
+msgid "ERROR: Loading system CA certificates failed: {}!"
+msgstr "GREŠKA: Učitavanje sistemskih CA sertifikata nije uspjelo: {}!"
+
+msgid "ERROR: Loading client certificate from {} and key from {} failed: {}!"
+msgstr "GREŠKA: Učitavanje klijentskog sertifikata iz {} i ključa iz {} nije uspjelo: {}!"
+
+msgid "Unable to start new thread: {}!"
+msgstr "Nije moguće pokrenuti novu nit: {}!"
+
+msgid "Thread is already running!"
+msgstr "Nit je već pokrenuta!"
+
+msgid "(unspecified)"
+msgstr "(nenavedeno)"
+
+msgid "(invalid!)"
+msgstr "(nevažeće!)"
+
+msgid "(unknown)"
+msgstr "(nepoznato)"
+
+msgid "WARNING: Currently, MPTCP does not support TCP_MULTIPATH_ADD. Binding to ANY address instead ..."
+msgstr "UPOZORENJE: MPTCP trenutno ne podržava TCP_MULTIPATH_ADD. Umjesto toga vrši se vezivanje na bilo koju adresu (ANY) ..."
+
+msgid "*** Break ***    Signal #{}"
+msgstr "*** Prekid ***    Signal #{}"
+
+msgid "Per-packet UDP Traffic Class via sendmsg() is unsupported on this OS ({}); falling back to plain send!"
+msgstr "Klasa UDP saobraćaja po paketu preko sendmsg() nije podržana na ovom OS-u ({}); prelazak na obično slanje!"
+
+msgid "SCTP option SCTP_PR_SCTP_RTX is not supported on this platform; sending reliably!"
+msgstr "SCTP opcija SCTP_PR_SCTP_RTX nije podržana na ovoj platformi; slanje u pouzdanom režimu!"
+
+msgid "Flow #{} on {} socket {} to {} has been aborted: {}!"
+msgstr "Tok #{} na {} soketu {} ka {} je prekinut: {}!"
+
+msgid "End of input for flow #{} on {} socket {} from {}!"
+msgstr "Kraj ulaznih podataka za tok #{} na {} soketu {} od {}!"
+
+msgid "End of input for unidentified flow on {} socket {} from {}!"
+msgstr "Kraj ulaznih podataka za neidentifikovani tok na {} soketu {} od {}!"
+
+msgid "Failed handling NETPERFMETER_IDENTIFY_FLOW on {} socket {} from {}!"
+msgstr "Obrada poruke NETPERFMETER_IDENTIFY_FLOW nije uspjela na {} soketu {} od {}!"
+
+msgid "Received NETPERFMETER_DATA for unknown flow on {} socket {} from {}!"
+msgstr "Primljen je NETPERFMETER_DATA za nepoznat tok na {} soketu {} od {}!"
+
+msgid "Received garbage on {} socket {} from {}!"
+msgstr "Primljeni su neispravni podaci na {} soketu {} od {}!"

@@ -1,0 +1,1095 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2027 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 18:18+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Bengali\n"
+"Language: bn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Unable to create file {}: {}!"
+msgstr "{} ফাইলটি তৈরি করা যায়নি: {}!"
+
+msgid "Received unexpected message type ${:02x} on {} socket {}!"
+msgstr "অপ্রত্যাশিত বার্তা ধরন ${:02x} পাওয়া গেছে ({} সকেট {}-এ)!"
+
+msgid "Received malformed NETPERFMETER_RESULTS message!"
+msgstr "ত্রুটিপূর্ণ NETPERFMETER_RESULTS বার্তা পাওয়া গেছে!"
+
+msgid "Unable to write results to file {}: {}!"
+msgstr "{} ফাইলে ফলাফল লেখা যায়নি: {}!"
+
+msgid "No results received for file {} from {} socket {}!"
+msgstr "{} ফাইলের জন্য {} সকেট {} থেকে কোনো ফলাফল পাওয়া যায়নি!"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_RESULTS [{}] on {} socket {} from {}!"
+msgstr "সময়সীমা অতিক্রান্ত ({} ms): NETPERFMETER_RESULTS [{}]-এর অপেক্ষায় ({} সকেট {}-এ, উৎস: {})!"
+
+msgid "Unable to download results from {} socket {}: {}!"
+msgstr "{} সকেট {} থেকে ফলাফল ডাউনলোড করা যায়নি: {}!"
+
+msgid "ERROR: Failed to transform downloaded BZip2 file <{}> to target format: {}!"
+msgstr "ত্রুটি: ডাউনলোড করা BZip2 ফাইল <{}> লক্ষ্য বিন্যাসে রূপান্তর করতে ব্যর্থ: {}!"
+
+msgid "Downloading results [{}] from {} socket {}"
+msgstr "ফলাফল [{}] ডাউনলোড করা হচ্ছে ({} সকেট {} থেকে)"
+
+msgid "Sending message failed on {} socket {}: {}!"
+msgstr "{} সকেট {}-এ বার্তা পাঠানো ব্যর্থ হয়েছে: {}!"
+
+msgid "Receiving message failed on {} socket {}: {}!"
+msgstr "{} সকেট {}-এ বার্তা গ্রহণ ব্যর্থ হয়েছে: {}!"
+
+msgid "Unable to create config file {}: {}!"
+msgstr "{} কনফিগ ফাইলটি তৈরি করা যায়নি: {}!"
+
+msgid "Starting measurement ${:x} on {} socket {} ..."
+msgstr "পরিমাপ ${:x} শুরু করা হচ্ছে ({} সকেট {}-এ) ..."
+
+msgid "ERROR: Failed to finish vector file <{}>: {}!"
+msgstr "ত্রুটি: ভেক্টর ফাইল <{}> সম্পূর্ণ করতে ব্যর্থ: {}!"
+
+msgid "Stopping measurement on {} socket {} ..."
+msgstr "{} সকেট {}-এ পরিমাপ থামানো হচ্ছে ..."
+
+msgid "Downloading vector results [{}] from {} socket {}"
+msgstr "ভেক্টর ফলাফল [{}] ডাউনলোড করা হচ্ছে ({} সকেট {} থেকে)"
+
+msgid "Downloading scalar results [{}] from {} socket {}"
+msgstr "স্কেলার ফলাফল [{}] ডাউনলোড করা হচ্ছে ({} সকেট {} থেকে)"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_ACKNOWLEDGE on {} socket {} from {}!"
+msgstr "সময়সীমা অতিক্রান্ত ({} ms): NETPERFMETER_ACKNOWLEDGE-এর অপেক্ষায় ({} সকেট {}-এ, উৎস: {})!"
+
+msgid "Received message type ${:02x} instead of NETPERFMETER_ACKNOWLEDGE on {} socket {}!"
+msgstr "NETPERFMETER_ACKNOWLEDGE-এর পরিবর্তে বার্তা ধরন ${:02x} পাওয়া গেছে ({} সকেট {}-এ)!"
+
+msgid "Received NETPERFMETER_ACKNOWLEDGE for wrong measurement/flow/stream on {} socket {}!"
+msgstr "ভুল পরিমাপ/প্রবাহ/স্ট্রিমের জন্য NETPERFMETER_ACKNOWLEDGE পাওয়া গেছে ({} সকেট {}-এ)!"
+
+msgid "Uploading results on {} socket {} ..."
+msgstr "{} সকেট {}-এ ফলাফল আপলোড করা হচ্ছে ..."
+
+msgid "Unable to read results from {}: {}!"
+msgstr "{} থেকে ফলাফল পড়া যায়নি: {}!"
+
+msgid "Timeout ({} ms) uploading results on {} socket {} to {}!"
+msgstr "সময়সীমা অতিক্রান্ত ({} ms): {} সকেট {}-এ {} ঠিকানায় ফলাফল আপলোড করার সময়!"
+
+msgid "Unable to upload results on {} socket {}: {}!"
+msgstr "{} সকেট {}-এ ফলাফল আপলোড করা যায়নি: {}!"
+
+msgid "Received malformed NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "{} সকেট {}-এ {} থেকে ত্রুটিপূর্ণ NETPERFMETER_ADD_FLOW নিয়ন্ত্রণ বার্তা পাওয়া গেছে!"
+
+msgid "Too few start/stop entries in NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "{} সকেট {}-এ {} থেকে প্রাপ্ত NETPERFMETER_ADD_FLOW নিয়ন্ত্রণ বার্তায় শুরু/থামার এন্ট্রি অত্যন্ত কম!"
+
+msgid "NETPERFMETER_ADD_FLOW tried to add already-existing flow on {} socket {}!"
+msgstr "NETPERFMETER_ADD_FLOW আগে থেকেই বিদ্যমান একটি প্রবাহ {} সকেট {}-এ যোগ করার চেষ্টা করেছে!"
+
+msgid "Received malformed NETPERFMETER_REMOVE_FLOW control message on {} socket {} from {}!"
+msgstr "{} সকেট {}-এ {} থেকে ত্রুটিপূর্ণ NETPERFMETER_REMOVE_FLOW নিয়ন্ত্রণ বার্তা পাওয়া গেছে!"
+
+msgid "NETPERFMETER_REMOVE_FLOW tried to remove non-existent flow on {} socket {}!"
+msgstr "NETPERFMETER_REMOVE_FLOW অস্তিত্বহীন একটি প্রবাহ {} সকেট {} থেকে মুছে ফেলার চেষ্টা করেছে!"
+
+msgid "NETPERFMETER_REMOVE_FLOW received while measurement is still running on {} socket {} from {}!"
+msgstr "পরিমাপ চলাকালীন {} সকেট {}-এ {} থেকে NETPERFMETER_REMOVE_FLOW পাওয়া গেছে!"
+
+msgid "Received malformed NETPERFMETER_START control message on {} socket {} from {}!"
+msgstr "{} সকেট {}-এ {} থেকে ত্রুটিপূর্ণ NETPERFMETER_START নিয়ন্ত্রণ বার্তা পাওয়া গেছে!"
+
+msgid "Received malformed NETPERFMETER_STOP control message on {} socket {} from {}!"
+msgstr "{} সকেট {}-এ {} থেকে ত্রুটিপূর্ণ NETPERFMETER_STOP নিয়ন্ত্রণ বার্তা পাওয়া গেছে!"
+
+msgid "Stopping measurement ${:x} on {} socket {} ..."
+msgstr "পরিমাপ ${:x} থামানো হচ্ছে ({} সকেট {}-এ) ..."
+
+msgid "ERROR: Failed to finish measurement output files: {}!"
+msgstr "ত্রুটি: পরিমাপের আউটপুট ফাইল সম্পূর্ণ করতে ব্যর্থ: {}!"
+
+msgid "Control connection is broken on {} socket {} from {}!"
+msgstr "{} সকেট {}-এ {} থেকে নিয়ন্ত্রণ সংযোগ বিচ্ছিন্ন হয়েছে!"
+
+msgid "Truncated or unrecognised control message on {} socket {} from {}!"
+msgstr "{} সকেট {}-এ {} থেকে খণ্ডিত বা অপরিচিত নিয়ন্ত্রণ বার্তা পাওয়া গেছে!"
+
+msgid "End of input on {} control socket {} from {}."
+msgstr "{} নিয়ন্ত্রণ সকেট {}-এ {} থেকে ইনপুট সমাপ্ত হয়েছে।"
+
+msgid "Received malformed control message on {} socket {} from {}: expected length {}, but received length {}!"
+msgstr "{} সকেট {}-এ {} থেকে ত্রুটিপূর্ণ নিয়ন্ত্রণ বার্তা পাওয়া গেছে: প্রত্যাশিত দৈর্ঘ্য {}, কিন্তু প্রাপ্ত দৈর্ঘ্য {}!"
+
+msgid "Received invalid control message of type ${:02x} on {} socket {} from {}!"
+msgstr "ধরন ${:02x}-এর অবৈধ নিয়ন্ত্রণ বার্তা {} সকেট {}-এ {} থেকে পাওয়া গেছে!"
+
+msgid "NETPERFMETER_IDENTIFY_FLOW message for unknown flow on {} socket {} from {}!"
+msgstr "অজানা প্রবাহের জন্য NETPERFMETER_IDENTIFY_FLOW বার্তা {} সকেট {}-এ {} থেকে পাওয়া গেছে!"
+
+msgid "Unable to open /proc/stat!"
+msgstr "/proc/stat খোলা যায়নি!"
+
+msgid "mach_host_self() failed!"
+msgstr "mach_host_self() ব্যর্থ হয়েছে!"
+
+msgid "host_info() failed with error code {}!"
+msgstr "host_info() ত্রুটি কোড {} সহ ব্যর্থ হয়েছে!"
+
+msgid "Unable to read from /proc/stat!"
+msgstr "/proc/stat থেকে পড়া যায়নি!"
+
+msgid "Bad input format in /proc/stat!"
+msgstr "/proc/stat-এ ত্রুটিপূর্ণ ইনপুট বিন্যাস!"
+
+msgid "Unable to obtain kern.cp_times!"
+msgstr "kern.cp_times পাওয়া যায়নি!"
+
+msgid "Unable to obtain per-core KERN_CPTIME2 for core {}!"
+msgstr "কোর {}-এর জন্য কোর-প্রতি KERN_CPTIME2 পাওয়া যায়নি!"
+
+msgid "Unable to open kstat!"
+msgstr "kstat খোলা যায়নি!"
+
+msgid "host_processor_info() failed with error code {}!"
+msgstr "host_processor_info() ত্রুটি কোড {} সহ ব্যর্থ হয়েছে!"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Duration"
+msgstr "স্থায়িত্বকাল"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "Bytes"
+msgstr "বাইট"
+
+msgid "{} B"
+msgstr "{} বাইট"
+
+msgid "{} B/s"
+msgstr "{} বাইট/s"
+
+msgid "Bits"
+msgstr "বিট"
+
+msgid "{} bit"
+msgstr "{} বিট"
+
+msgid "{} bit/s"
+msgstr "{} বিট/s"
+
+msgid "Packets"
+msgstr "প্যাকেট"
+
+msgid "{} packets"
+msgstr "{} প্যাকেট"
+
+msgid "{} packets/s"
+msgstr "{} প্যাকেট/s"
+
+msgid "Frames"
+msgstr "ফ্রেম"
+
+msgid "{} frames"
+msgstr "{} ফ্রেম"
+
+msgid "{} frames/s"
+msgstr "{} ফ্রেম/s"
+
+msgid "{} -> {}"
+msgstr "{} -> {}"
+
+msgid "Transmission:"
+msgstr "প্রেরণ:"
+
+msgid "Reception:"
+msgstr "গ্রহণ:"
+
+msgid "Loss:"
+msgstr "হানি:"
+
+msgid "+ {} Flow (Flow #{} \"{}\" of Measurement ${:x}):"
+msgstr "+ {} প্রবাহ (প্রবাহ #{} \"{}\", পরিমাপ ${:x}):"
+
+msgid "+ {} Flow (of Measurement ${:x}):"
+msgstr "+ {} প্রবাহ (পরিমাপ ${:x}):"
+
+msgid "Stream #{} (Flow ID #{} \"{}\" of Measurement ${:x}):"
+msgstr "স্ট্রিম #{} (প্রবাহ ID #{} \"{}\", পরিমাপ ${:x}):"
+
+msgid "Unable to configure send timeout (SO_SNDTIMEO option) on SCTP socket {}: {}!"
+msgstr "SCTP সকেট {}-এ প্রেরণ সময়সীমা (SO_SNDTIMEO বিকল্প) কনফিগার করা যায়নি: {}!"
+
+msgid "Schedule is more than 10s behind clock time! Check on/off parameters!"
+msgstr "সময়সূচি ঘড়ির সময়ের চেয়ে 10s-এর বেশি পিছিয়ে আছে! চালু/বন্ধ (on/off) প্যারামিটার পরীক্ষা করুন!"
+
+msgid "Unable to determine address family of {} socket {}: {}!"
+msgstr "{} সকেট {}-এর ঠিকানা পরিবার নির্ধারণ করা যায়নি: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on {} socket {}: {}!"
+msgstr "ট্র্যাফিক ক্লাস 0x{:02x} (IPV6_TCLASS বিকল্প) {} সকেট {}-এ কনফিগার করা যায়নি: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on {} socket {}: {}!"
+msgstr "ট্র্যাফিক ক্লাস 0x{:02x} (IP_TOS বিকল্প) {} সকেট {}-এ কনফিগার করা যায়নি: {}!"
+
+msgid "IP_TOS socket option is not supported on this platform!"
+msgstr "এই প্ল্যাটফর্মে IP_TOS সকেট বিকল্পটি সমর্থিত নয়!"
+
+msgid "IPV6_TCLASS socket option is not supported on this platform!"
+msgstr "এই প্ল্যাটফর্মে IPV6_TCLASS সকেট বিকল্পটি সমর্থিত নয়!"
+
+msgid "Unable to configure IPv4 Traffic Class 0x{:02x} (IP_TOS option) on dual-stack {} socket {}: {}!"
+msgstr "IPv4 ট্র্যাফিক ক্লাস 0x{:02x} (IP_TOS বিকল্প) ডুয়াল-স্ট্যাক {} সকেট {}-এ কনফিগার করা যায়নি: {}!"
+
+msgid "IPv6 Flow Label ignored on non-IPv6 {} socket {}!"
+msgstr "নন-IPv6 {} সকেট {}-এ IPv6 প্রবাহ লেবেল উপেক্ষা করা হয়েছে!"
+
+msgid "IPv6 Flow Label ignored for IPv4 peer on {} socket {}!"
+msgstr "{} সকেট {}-এ IPv4 পিয়ারের জন্য IPv6 প্রবাহ লেবেল উপেক্ষা করা হয়েছে!"
+
+msgid "Unable to enable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "{} সকেট {}-এ IPV6_AUTOFLOWLABEL সক্ষম করা যায়নি: {}!"
+
+msgid "IPV6_AUTOFLOWLABEL is not supported on this platform!"
+msgstr "এই প্ল্যাটফর্মে IPV6_AUTOFLOWLABEL সমর্থিত নয়!"
+
+msgid "Unable to enable IPv6 Flow Label reflection on {} socket {}: {}!"
+msgstr "{} সকেট {}-এ IPv6 প্রবাহ লেবেল প্রতিফলন সক্ষম করা যায়নি: {}!"
+
+msgid "IPv6 Flow Label reflection is not supported on this platform!"
+msgstr "এই প্ল্যাটফর্মে IPv6 প্রবাহ লেবেল প্রতিফলন সমর্থিত নয়!"
+
+msgid "Unable to disable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "{} সকেট {}-এ IPV6_AUTOFLOWLABEL অক্ষম করা যায়নি: {}!"
+
+msgid "Custom IPv6 Flow Label 0x{:05x} cannot be applied to accepted {} socket {} on this OS!"
+msgstr "কাস্টম IPv6 প্রবাহ লেবেল 0x{:05x} এই OS-এ গৃহীত {} সকেট {}-এ প্রয়োগ করা যাবে না!"
+
+msgid "Unable to enable IPV6_FLOWINFO_SEND on {} socket {}: {}!"
+msgstr "{} সকেট {}-এ IPV6_FLOWINFO_SEND সক্ষম করা যায়নি: {}!"
+
+msgid "Unable to acquire IPv6 Flow Label 0x{:05x} (IPV6_FLOWLABEL_MGR) on {} socket {}: {}!"
+msgstr "IPv6 প্রবাহ লেবেল 0x{:05x} (IPV6_FLOWLABEL_MGR) {} সকেট {}-এ অর্জন করা যায়নি: {}!"
+
+msgid "IPv6 Flow Label configuration is not supported on this platform ({} socket {})!"
+msgstr "এই প্ল্যাটফর্মে IPv6 প্রবাহ লেবেল কনফিগারেশন সমর্থিত নয় ({} সকেট {})!"
+
+msgid "Unable to disable SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "{} সকেট {}-এ SO_KEEPALIVE অক্ষম করা যায়নি: {}!"
+
+msgid "Unable to set SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "{} সকেট {}-এ SO_KEEPALIVE সেট করা যায়নি: {}!"
+
+msgid "TCP keep-alive uses whole seconds; rounding {} ms on {} socket {}!"
+msgstr "TCP keep-alive পূর্ণ সেকেন্ড ব্যবহার করে; {} ms মানটিকে {} সকেট {}-এ পূর্ণসংখ্যায় রাউন্ড করা হচ্ছে!"
+
+msgid "Unable to set TCP_KEEPIDLE on {} socket {}: {}!"
+msgstr "{} সকেট {}-এ TCP_KEEPIDLE সেট করা যায়নি: {}!"
+
+msgid "Unable to set TCP_KEEPALIVE on {} socket {}: {}!"
+msgstr "{} সকেট {}-এ TCP_KEEPALIVE সেট করা যায়নি: {}!"
+
+msgid "TCP_KEEPIDLE option is not supported on this platform ({} socket {}); using system default."
+msgstr "এই প্ল্যাটফর্মে TCP_KEEPIDLE বিকল্পটি সমর্থিত নয় ({} সকেট {}); সিস্টেম ডিফল্ট ব্যবহৃত হচ্ছে।"
+
+msgid "Unable to set TCP_KEEPINTVL on {} socket {}: {}!"
+msgstr "{} সকেট {}-এ TCP_KEEPINTVL সেট করা যায়নি: {}!"
+
+msgid "TCP_KEEPINTVL option is not supported on this platform ({} socket {}); using system default."
+msgstr "এই প্ল্যাটফর্মে TCP_KEEPINTVL বিকল্পটি সমর্থিত নয় ({} সকেট {}); সিস্টেম ডিফল্ট ব্যবহৃত হচ্ছে।"
+
+msgid "TCP_KEEPIDLE/TCP_KEEPINTVL options are not supported on this platform ({} socket {}); using system defaults."
+msgstr "এই প্ল্যাটফর্মে TCP_KEEPIDLE/TCP_KEEPINTVL বিকল্পসমূহ সমর্থিত নয় ({} সকেট {}); সিস্টেম ডিফল্ট মান ব্যবহৃত হচ্ছে।"
+
+msgid "Unable to set TCP_KEEPCNT on {} socket {}: {}!"
+msgstr "{} সকেট {}-এ TCP_KEEPCNT সেট করা যায়নি: {}!"
+
+msgid "TCP_KEEPCNT option is not supported on this platform ({} socket {}); using system default."
+msgstr "এই প্ল্যাটফর্মে TCP_KEEPCNT বিকল্পটি সমর্থিত নয় ({} সকেট {}); সিস্টেম ডিফল্ট ব্যবহৃত হচ্ছে।"
+
+msgid "Unable to configure heartbeats (SCTP_PEER_ADDR_PARAMS option) on SCTP socket {}: {}!"
+msgstr "SCTP সকেট {}-এ হার্টবিট (SCTP_PEER_ADDR_PARAMS বিকল্প) কনফিগার করা যায়নি: {}!"
+
+msgid "Unable to configure retransmissions (SCTP_ASSOCINFO option) on SCTP socket {}: {}!"
+msgstr "SCTP সকেট {}-এ পুনঃপ্রেরণ (SCTP_ASSOCINFO বিকল্প) কনফিগার করা যায়নি: {}!"
+
+msgid "Unable to configure Nagle algorithm (TCP_NODELAY option) on {} socket {}: {}!"
+msgstr "{} সকেট {}-এ Nagle অ্যালগরিদম (TCP_NODELAY বিকল্প) কনফিগার করা যায়নি: {}!"
+
+msgid "Unable to configure congestion control {} (TCP_CONGESTION option) on {} socket {}: {}!"
+msgstr "জট নিয়ন্ত্রণ {} (TCP_CONGESTION বিকল্প) {} সকেট {}-এ কনফিগার করা যায়নি: {}!"
+
+msgid "Congestion control configuration to {} is not supported by {} socket {}!"
+msgstr "জট নিয়ন্ত্রণ {} হিসেবে কনফিগার করা {} সকেট {} দ্বারা সমর্থিত নয়!"
+
+msgid "hbassocmaxrtx is not applicable to {} socket {}!"
+msgstr "hbassocmaxrtx প্যারামিটারটি {} সকেট {}-এর ক্ষেত্রে প্রযোজ্য নয়!"
+
+msgid "Unable to configure Nagle algorithm (SCTP_NODELAY option) on SCTP socket {}: {}!"
+msgstr "SCTP সকেট {}-এ Nagle অ্যালগরিদম (SCTP_NODELAY বিকল্প) কনফিগার করা যায়নি: {}!"
+
+msgid "Unable to configure CMT usage (SCTP_CMT_ON_OFF option) on SCTP socket {}: {}!"
+msgstr "SCTP সকেট {}-এ CMT ব্যবহার (SCTP_CMT_ON_OFF বিকল্প) কনফিগার করা যায়নি: {}!"
+
+msgid "CMT usage on SCTP socket {} configured, but not supported by this system!"
+msgstr "SCTP সকেট {}-এ CMT ব্যবহার কনফিগার করা হয়েছে, কিন্তু এই সিস্টেমে তা সমর্থিত নয়!"
+
+msgid "Unable to configure CCID {} (DCCP_SOCKOPT_CCID option) on DCCP socket {}: {}!"
+msgstr "CCID {} (DCCP_SOCKOPT_CCID বিকল্প) DCCP সকেট {}-এ কনফিগার করা যায়নি: {}!"
+
+msgid "Unable to configure DCCP service code {} (DCCP_SOCKOPT_SERVICE option) on DCCP socket {}: {}!"
+msgstr "DCCP সার্ভিস কোড {} (DCCP_SOCKOPT_SERVICE বিকল্প) DCCP সকেট {}-এ কনফিগার করা যায়নি: {}!"
+
+msgid "Unable to configure DCCP TX queue length {} (DCCP_SOCKOPT_QPOLICY_TXQLEN option) on DCCP socket {}: {}!"
+msgstr "DCCP TX সারির দৈর্ঘ্য {} (DCCP_SOCKOPT_QPOLICY_TXQLEN বিকল্প) DCCP সকেট {}-এ কনফিগার করা যায়নি: {}!"
+
+msgid "Unable to obtain configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "QUIC সকেট {}-এ কনফিগারেশন (QUIC_SOCKOPT_CONFIG বিকল্প) পাওয়া যায়নি: {}!"
+
+msgid "Invalid congestion control {} for QUIC requested on QUIC socket {}!"
+msgstr "QUIC-এর জন্য অবৈধ জট নিয়ন্ত্রণ {} QUIC সকেট {}-এ অনুরোধ করা হয়েছে!"
+
+msgid "QUIC keep-alive minimum probe interval is 5000 ms; clamping {} ms on QUIC socket {}!"
+msgstr "QUIC keep-alive-এর সর্বনিম্ন প্রোব ব্যবধান 5000 ms; {} ms মানটিকে QUIC সকেট {}-এ সীমাবদ্ধ করা হচ্ছে!"
+
+msgid "Unable to set configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "QUIC সকেট {}-এ কনফিগারেশন (QUIC_SOCKOPT_CONFIG বিকল্প) সেট করা যায়নি: {}!"
+
+msgid "Unable to configure QUIC idle timeout on QUIC socket {}: {}!"
+msgstr "QUIC সকেট {}-এ QUIC নিষ্ক্রিয়তার সময়সীমা কনফিগার করা যায়নি: {}!"
+
+msgid "Heartbeat/keep-alive options are not supported for {} socket {}!"
+msgstr "হার্টবিট/keep-alive বিকল্পসমূহ {} সকেট {}-এর জন্য সমর্থিত নয়!"
+
+msgid "FlowManager:"
+msgstr "প্রবাহ ব্যবস্থাপক:"
+
+msgid "ERROR: Failed to prepare output files for measurement ${:x}: {}!"
+msgstr "ত্রুটি: পরিমাপ ${:x}-এর জন্য আউটপুট ফাইল প্রস্তুত করতে ব্যর্থ: {}!"
+
+msgid "ERROR: Failed to prepare measurement ${:x}: {}!"
+msgstr "ত্রুটি: পরিমাপ ${:x} প্রস্তুত করতে ব্যর্থ: {}!"
+
+msgid "Prepared measurement ${:x} on {} socket {}:"
+msgstr "পরিমাপ ${:x} প্রস্তুত করা হয়েছে ({} সকেট {}-এ):"
+
+msgid "Stopped measurement ${:x} on {} socket {}"
+msgstr "পরিমাপ ${:x} থামানো হয়েছে ({} সকেট {}-এ)"
+
+msgid "Measurements:"
+msgstr "পরিমাপসমূহ:"
+
+msgid "Closing disconnected {} socket {} from {}!"
+msgstr "সংযোগবিচ্ছিন্ন {} সকেট {} (উৎস: {}) বন্ধ করা হচ্ছে!"
+
+msgid "Shutdown of still unidentified incoming connection on {} socket {} from {}!"
+msgstr "এখনও অশনাক্ত আগত সংযোগ {} সকেট {}-এ (উৎস: {}) বন্ধ করা হচ্ছে!"
+
+msgid "Unable to configure send buffer size {} (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "প্রেরণ বাফার আকার {} (SO_SNDBUF বিকল্প) {} সকেট {}-এ কনফিগার করা যায়নি: {}!"
+
+msgid "Unable to obtain send buffer size (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "{} সকেট {}-এ প্রেরণ বাফার আকার (SO_SNDBUF বিকল্প) পাওয়া যায়নি: {}!"
+
+msgid "Actual send buffer size {} < configured send buffer size {} on {} socket {}!"
+msgstr "প্রকৃত প্রেরণ বাফার আকার {} < কনফিগার করা প্রেরণ বাফার আকার {} ({} সকেট {}-এ)!"
+
+msgid "Unable to configure receive buffer size {} (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "গ্রহণ বাফার আকার {} (SO_RCVBUF বিকল্প) {} সকেট {}-এ কনফিগার করা যায়নি: {}!"
+
+msgid "Unable to obtain receive buffer size (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "{} সকেট {}-এ গ্রহণ বাফার আকার (SO_RCVBUF বিকল্প) পাওয়া যায়নি: {}!"
+
+msgid "Actual receive buffer size {} < configured receive buffer size {} on {} socket {}!"
+msgstr "প্রকৃত গ্রহণ বাফার আকার {} < কনফিগার করা গ্রহণ বাফার আকার {} ({} সকেট {}-এ)!"
+
+msgid "Unable to configure socket reuse (SO_REUSEADDR option) on {} socket {}: {}!"
+msgstr "{} সকেট {}-এ সকেট পুনর্ব্যবহার (SO_REUSEADDR বিকল্প) কনফিগার করা যায়নি: {}!"
+
+msgid "{:1.6f} (constant)"
+msgstr "{:1.6f} (ধ্রুবক)"
+
+msgid "mean={:1.6f} (neg. exp.)"
+msgstr "গড়={:1.6f} (ঋণাত্মক সূচকীয়)"
+
+msgid "interval=[{:1.6f}, {:1.6f}) (uniform)"
+msgstr "ব্যবধান=[{:1.6f}, {:1.6f}) (সুষম)"
+
+msgid "location={:1.6f}, shape={:1.6f} (pareto)"
+msgstr "অবস্থান={:1.6f}, আকৃতি={:1.6f} (Pareto)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (normal)"
+msgstr "গড়={:1.6f}, পরিমিত ব্যবধান={:1.6f} (নরমাল)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (truncated normal)"
+msgstr "গড়={:1.6f}, পরিমিত ব্যবধান={:1.6f} (খণ্ডিত নরমাল)"
+
+msgid "unknown?!"
+msgstr "অজানা?!"
+
+msgid "Receive Buffer Size"
+msgstr "গ্রহণ বাফার আকার"
+
+msgid "Send Buffer Size"
+msgstr "প্রেরণ বাফার আকার"
+
+msgid "Max. Message Size"
+msgstr "সর্বোচ্চ বার্তা আকার"
+
+msgid "Defragment Timeout"
+msgstr "ডিফ্র্যাগমেন্ট সময়সীমা"
+
+msgid "{} ms"
+msgstr "{} ms"
+
+msgid "Outbound Frame Rate"
+msgstr "বহির্মুখী ফ্রেম হার"
+
+msgid "Outbound Frame Size"
+msgstr "বহির্মুখী ফ্রেম আকার"
+
+msgid "Inbound Frame Rate"
+msgstr "অন্তর্মুখী ফ্রেম হার"
+
+msgid "Inbound Frame Size"
+msgstr "অন্তর্মুখী ফ্রেম আকার"
+
+msgid "Ordered Mode"
+msgstr "ক্রমবদ্ধ মোড"
+
+msgid "{:1.3f}%"
+msgstr "{:1.3f}%"
+
+msgid "Reliable Mode"
+msgstr "নির্ভরযোগ্য মোড"
+
+msgid "unlimited"
+msgstr "সীমাহীন"
+
+msgid "{} trials"
+msgstr "{} প্রচেষ্টা"
+
+msgid "Retransmissions"
+msgstr "পুনঃপ্রেরণ"
+
+msgid "On/Off"
+msgstr "চালু/বন্ধ"
+
+msgid "🟢on"
+msgstr "🟢চালু"
+
+msgid "🔴off"
+msgstr "🔴বন্ধ"
+
+msgid "Repeat On/Off"
+msgstr "চালু/বন্ধ পুনরাবৃত্তি"
+
+msgid "yes"
+msgstr "হ্যাঁ"
+
+msgid "no"
+msgstr "না"
+
+msgid "Error on Abort"
+msgstr "বাতিলে ত্রুটি"
+
+msgid "No Delay"
+msgstr "বিলম্বহীন (No Delay)"
+
+msgid "Congestion Control"
+msgstr "জট নিয়ন্ত্রণ"
+
+msgid "(off)"
+msgstr "(বন্ধ)"
+
+msgid "CMT"
+msgstr "CMT"
+
+msgid "#{}"
+msgstr "#{}"
+
+msgid "#{} {}"
+msgstr "#{} {}"
+
+msgid "CCID"
+msgstr "CCID"
+
+msgid "Traffic Class"
+msgstr "ট্র্যাফিক ক্লাস"
+
+msgid "Flow Label"
+msgstr "প্রবাহ লেবেল"
+
+msgid "default"
+msgstr "ডিফল্ট"
+
+msgid "disabled"
+msgstr "অক্ষম"
+
+msgid "Heartbeats"
+msgstr "হার্টবিট"
+
+msgid "{} per path / {} per association / {}"
+msgstr "{} প্রতি পাথ / {} প্রতি অ্যাসোসিয়েশন / {}"
+
+msgid "Logging started, log level is {}."
+msgstr "লগিং শুরু হয়েছে, লগ স্তর {}।"
+
+msgid "Logging finished."
+msgstr "লগিং সমাপ্ত হয়েছে।"
+
+msgid "FATAL ERROR - ABORTING!"
+msgstr "মারাত্মক ত্রুটি - বাতিল করা হচ্ছে!"
+
+msgid "Message size < TLV size in message on {} socket {} from {}!"
+msgstr "বার্তার আকার < TLV আকার ({} সকেট {}-এ {} থেকে প্রাপ্ত বার্তায়)!"
+
+msgid "Message too large to fit buffer for message on {} socket {} from {}!"
+msgstr "বার্তাটি বাফারে ধরার তুলনায় অনেক বড় ({} সকেট {}-এ, উৎস: {})!"
+
+msgid "Buffer size is too small (buffer {}, message {}) for message on {} socket {} from {}!"
+msgstr "বাফার আকার অত্যন্ত ছোট (বাফার {}, বার্তা {}) ({} সকেট {}-এ {} থেকে প্রাপ্ত বার্তার জন্য)!"
+
+msgid "{} socket {} should be new, but MessageReader already has a state!"
+msgstr "{} সকেট {} নতুন হওয়ার কথা, কিন্তু MessageReader-এ আগে থেকেই একটি অবস্থা রয়েছে!"
+
+msgid "SCTP message end before TLV message end (read {}, expected {}) for message on {} socket {} from {}!"
+msgstr "TLV বার্তার শেষের আগেই SCTP বার্তা শেষ হয়েছে (পঠিত {}, প্রত্যাশিত {}) ({} সকেট {}-এ, উৎস: {})!"
+
+msgid "TLV message end does not match SCTP message end in message on {} socket {} from {}!"
+msgstr "TLV বার্তার শেষ SCTP বার্তার শেষের সাথে মেলেনি ({} সকেট {}-এ, উৎস: {})!"
+
+msgid "Invalid socket {}!"
+msgstr "অবৈধ সকেট {}!"
+
+msgid "Usage:"
+msgstr "ব্যবহারবিধি:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "আরও তথ্যের জন্য, {0} কমান্ডের ম্যান পেজ দেখুন, {1} ঠিকানায় নথিপত্র পড়ুন, {2} ঠিকানায় সোর্স কোড পরীক্ষা করুন, অথবা আপনার পছন্দের LLM-এর সহায়তা নিন।"
+
+msgid "ERROR: Unable to read {} file \"{}\": {}!"
+msgstr "ত্রুটি: {} ফাইল \"{}\" পড়া যায়নি: {}!"
+
+msgid "ERROR: Unable to stat {} file \"{}\": {}!"
+msgstr "ত্রুটি: {} ফাইল \"{}\"-এর তথ্য (stat) পাওয়া যায়নি: {}!"
+
+msgid "ERROR: Invalid {} file \"{}\": {}!"
+msgstr "ত্রুটি: অবৈধ {} ফাইল \"{}\": {}!"
+
+msgid "ERROR: SCTP support is not compiled in!"
+msgstr "ত্রুটি: SCTP সমর্থন কম্পাইল করা হয়নি!"
+
+msgid "ERROR: MPTCP support is not compiled in!"
+msgstr "ত্রুটি: MPTCP সমর্থন কম্পাইল করা হয়নি!"
+
+msgid "ERROR: QUIC support is not compiled in!"
+msgstr "ত্রুটি: QUIC সমর্থন কম্পাইল করা হয়নি!"
+
+msgid "ERROR: Bad address {} for local data endpoint! Use format <address:port>."
+msgstr "ত্রুটি: স্থানীয় ডেটা এন্ডপয়েন্টের জন্য ত্রুটিপূর্ণ ঠিকানা {}! <address:port> বিন্যাস ব্যবহার করুন।"
+
+msgid "ERROR: Bad address {} for local control endpoint! Use format <address:port>."
+msgstr "ত্রুটি: স্থানীয় নিয়ন্ত্রণ এন্ডপয়েন্টের জন্য ত্রুটিপূর্ণ ঠিকানা {}! <address:port> বিন্যাস ব্যবহার করুন।"
+
+msgid "ERROR: Invalid flow count {}!"
+msgstr "ত্রুটি: অবৈধ প্রবাহ সংখ্যা {}!"
+
+msgid "ERROR: DCCP support is not compiled in!"
+msgstr "ত্রুটি: DCCP সমর্থন কম্পাইল করা হয়নি!"
+
+msgid "ERROR: Unable to initialise log file {}!"
+msgstr "ত্রুটি: লগ ফাইল {} প্রারম্ভ করা যায়নি!"
+
+msgid "ERROR: Invalid Traffic Class \"{}\" for --control-tc!"
+msgstr "ত্রুটি: --control-tc-এর জন্য অবৈধ ট্র্যাফিক ক্লাস \"{}\"!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in --control-tc \"{}\" (using 0x{:02x})!"
+msgstr "সতর্কবার্তা: --control-tc \"{}\"-এ নিচের 2টি ECN বিট মুছে ফেলা হয়েছে (0x{:02x} ব্যবহৃত হচ্ছে)!"
+
+msgid "ERROR: Invalid IPv6 Flow Label \"{}\" for --control-fl!"
+msgstr "ত্রুটি: --control-fl-এর জন্য অবৈধ IPv6 প্রবাহ লেবেল \"{}\"!"
+
+msgid "ERROR: At least one control channel protocol must be enabled!"
+msgstr "ত্রুটি: অন্তত একটি নিয়ন্ত্রণ চ্যানেল প্রোটোকল সক্ষম থাকতে হবে!"
+
+msgid "ERROR: Both --tls-cert and --tls-key must be specified together!"
+msgstr "ত্রুটি: --tls-cert এবং --tls-key উভয়ই একসাথে উল্লেখ করতে হবে!"
+
+msgid "(any)"
+msgstr "(যেকোনো)"
+
+msgid "Global Parameters:"
+msgstr "সার্বিক প্যারামিটার:"
+
+msgid "until manual stop"
+msgstr "ম্যানুয়ালভাবে থামানো পর্যন্ত"
+
+msgid "Runtime"
+msgstr "চালনাকাল"
+
+msgid "Minimum Logging Level"
+msgstr "সর্বনিম্ন লগিং স্তর"
+
+msgid "Active Node Name"
+msgstr "সক্রিয় নোডের নাম"
+
+msgid "Passive Node Name"
+msgstr "নিষ্ক্রিয় নোডের নাম"
+
+msgid "Local Data Address(es)"
+msgstr "স্থানীয় ডেটা ঠিকানা(সমূহ)"
+
+msgid "Local Control Address(es)"
+msgstr "স্থানীয় নিয়ন্ত্রণ ঠিকানা(সমূহ)"
+
+msgid "Control Traffic Class"
+msgstr "নিয়ন্ত্রণ ট্র্যাফিক ক্লাস"
+
+msgid "Control Flow Label"
+msgstr "নিয়ন্ত্রণ প্রবাহ লেবেল"
+
+msgid "Control Heartbeats"
+msgstr "নিয়ন্ত্রণ হার্টবিট"
+
+msgid "ERROR: Invalid parameters {}!"
+msgstr "ত্রুটি: অবৈধ প্যারামিটার {}!"
+
+msgid "ERROR: Bad probability for \"ordered\" option in {}!"
+msgstr "ত্রুটি: \"ordered\" বিকল্পের জন্য ত্রুটিপূর্ণ সম্ভাবনা ({})!"
+
+msgid "ERROR: Bad probability for \"unordered\" option in {}!"
+msgstr "ত্রুটি: \"unordered\" বিকল্পের জন্য ত্রুটিপূর্ণ সম্ভাবনা ({})!"
+
+msgid "ERROR: Bad probability for \"reliable\" option in {}!"
+msgstr "ত্রুটি: \"reliable\" বিকল্পের জন্য ত্রুটিপূর্ণ সম্ভাবনা ({})!"
+
+msgid "ERROR: Bad probability for \"unreliable\" option in {}!"
+msgstr "ত্রুটি: \"unreliable\" বিকল্পের জন্য ত্রুটিপূর্ণ সম্ভাবনা ({})!"
+
+msgid "ERROR: Invalid \"cmt\" setting: {}!"
+msgstr "ত্রুটি: অবৈধ \"cmt\" সেটিং: {}!"
+
+msgid "ERROR: Invalid \"ccid\" setting: {}!"
+msgstr "ত্রুটি: অবৈধ \"ccid\" সেটিং: {}!"
+
+msgid "ERROR: Invalid \"error_on_abort\" setting: {}!"
+msgstr "ত্রুটি: অবৈধ \"error_on_abort\" সেটিং: {}!"
+
+msgid "ERROR: Repeated on/off traffic needs even number of events!"
+msgstr "ত্রুটি: পুনরাবৃত্ত চালু/বন্ধ ট্র্যাফিকের জন্য জোড় সংখ্যক ইভেন্ট প্রয়োজন!"
+
+msgid "ERROR: Repeated on/off traffic needs relative times!"
+msgstr "ত্রুটি: পুনরাবৃত্ত চালু/বন্ধ ট্র্যাফিকের জন্য আপেক্ষিক সময় প্রয়োজন!"
+
+msgid "ERROR: Invalid \"nodelay\" setting: {}!"
+msgstr "ত্রুটি: অবৈধ \"nodelay\" সেটিং: {}!"
+
+msgid "ERROR: Invalid \"debug\" setting: {}!"
+msgstr "ত্রুটি: অবৈধ \"debug\" সেটিং: {}!"
+
+msgid "ERROR: Invalid \"cc\" setting: {} - name too long!"
+msgstr "ত্রুটি: অবৈধ \"cc\" সেটিং: {} - নাম অতিরিক্ত দীর্ঘ!"
+
+msgid "ERROR: Invalid \"tc\" setting: {}!"
+msgstr "ত্রুটি: অবৈধ \"tc\" সেটিং: {}!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in \"tc={}\" (using 0x{:02x})!"
+msgstr "সতর্কবার্তা: \"tc={}\"-এ নিচের 2টি ECN বিট মুছে ফেলা হয়েছে (0x{:02x} ব্যবহৃত হচ্ছে)!"
+
+msgid "ERROR: Invalid \"fl\" setting: {}!"
+msgstr "ত্রুটি: অবৈধ \"fl\" সেটিং: {}!"
+
+msgid "ERROR: Invalid option \"{}\"!"
+msgstr "ত্রুটি: অবৈধ বিকল্প \"{}\"!"
+
+msgid "Flow {}"
+msgstr "প্রবাহ {}"
+
+msgid "ERROR: Invalid \"cmt\" setting ({}) for MPTCP!"
+msgstr "ত্রুটি: MPTCP-এর জন্য অবৈধ \"cmt\" সেটিং ({})!"
+
+msgid "ERROR: Different Traffic Class settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "ত্রুটি: ভিন্ন ট্র্যাফিক ক্লাস সেটিংস ({} বনাম {}) একই {} সকেট ভাগাভাগি করা প্রবাহগুলোতে!"
+
+msgid "ERROR: Different Flow Label settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "ত্রুটি: ভিন্ন প্রবাহ লেবেল সেটিংস ({} বনাম {}) একই {} সকেট ভাগাভাগি করা প্রবাহগুলোতে!"
+
+msgid "ERROR: Different heartbeat/keep-alive settings on flows sharing the same {} socket!"
+msgstr "ত্রুটি: একই {} সকেট ভাগাভাগি করা প্রবাহগুলোতে ভিন্ন হার্টবিট/keep-alive সেটিংস!"
+
+msgid "ERROR: Flow ID {} is used twice. Ensure correct id=<ID> parameters!"
+msgstr "ত্রুটি: প্রবাহ ID {} দুইবার ব্যবহৃত হয়েছে। সঠিক id=<ID> প্যারামিটার নিশ্চিত করুন!"
+
+msgid "Flow #{}: connecting {} socket to "
+msgstr "প্রবাহ #{}: {} সকেট সংযুক্ত করা হচ্ছে -> গন্তব্য: "
+
+msgid " from "
+msgstr " / উৎস: "
+
+msgid "Flow #{}: connected {} socket {}"
+msgstr "প্রবাহ #{}: {} সকেট {} সংযুক্ত হয়েছে"
+
+msgid "ERROR: Unable to create {} socket - {}!"
+msgstr "ত্রুটি: {} সকেট তৈরি করা যায়নি - {}!"
+
+msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
+msgstr "SCTP সকেট {}-এ PR-SCTP (SCTP_PRSCTP বিকল্প) সক্ষম করা যায়নি: {}!"
+
+msgid "ERROR: Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "ত্রুটি: SCTP সকেট {}-এ INIT প্যারামিটার (SCTP_INITMSG বিকল্প) কনফিগার করা যায়নি: {}!"
+
+msgid "ERROR: Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "ত্রুটি: SCTP সকেট {}-এ ইভেন্ট (SCTP_EVENTS বিকল্প) কনফিগার করা যায়নি: {}!"
+
+msgid "ERROR: Unable to connect {} socket {}: {}!"
+msgstr "ত্রুটি: {} সকেট {} সংযুক্ত করা যায়নি: {}!"
+
+msgid "Unable to set TCP_NODELAY on {} control socket {}: {}!"
+msgstr "{} নিয়ন্ত্রণ সকেট {}-এ TCP_NODELAY সেট করা যায়নি: {}!"
+
+msgid "Accept on SCTP control socket {} -> new SCTP control connection {} from {}"
+msgstr "SCTP নিয়ন্ত্রণ সকেট {}-এ সংযোগ গৃহীত হয়েছে -> নতুন SCTP নিয়ন্ত্রণ সংযোগ {} (উৎস: {})"
+
+msgid "Unable to configure default send parameters (SCTP_DEFAULT_SEND_PARAM option) on SCTP control socket {}: {}!"
+msgstr "SCTP নিয়ন্ত্রণ সকেট {}-এ ডিফল্ট প্রেরণ প্যারামিটার (SCTP_DEFAULT_SEND_PARAM বিকল্প) কনফিগার করা যায়নি: {}!"
+
+msgid "Accept on SCTP control socket {} failed: {}!"
+msgstr "SCTP নিয়ন্ত্রণ সকেট {}-এ সংযোগ গ্রহণ ব্যর্থ হয়েছে: {}!"
+
+msgid "Accept on {} control socket {} -> new {} control connection {} from {}"
+msgstr "{} নিয়ন্ত্রণ সকেট {}-এ সংযোগ গৃহীত হয়েছে -> নতুন {} নিয়ন্ত্রণ সংযোগ {} (উৎস: {})"
+
+msgid "Accept on {} control socket {} failed: {}!"
+msgstr "{} নিয়ন্ত্রণ সকেট {}-এ সংযোগ গ্রহণ ব্যর্থ হয়েছে: {}!"
+
+msgid "Accept on TCP6 control socket {} -> new TCP6 control connection {} from {}"
+msgstr "TCP6 নিয়ন্ত্রণ সকেট {}-এ সংযোগ গৃহীত হয়েছে -> নতুন TCP6 নিয়ন্ত্রণ সংযোগ {} (উৎস: {})"
+
+msgid "Accept on TCP6 control socket {} failed: {}!"
+msgstr "TCP6 নিয়ন্ত্রণ সকেট {}-এ সংযোগ গ্রহণ ব্যর্থ হয়েছে: {}!"
+
+msgid "Accept on QUIC control socket {} -> new QUIC control connection {} from {}"
+msgstr "QUIC নিয়ন্ত্রণ সকেট {}-এ সংযোগ গৃহীত হয়েছে -> নতুন QUIC নিয়ন্ত্রণ সংযোগ {} (উৎস: {})"
+
+msgid "QUIC handshake failed on incoming QUIC control socket {} from {}!"
+msgstr "আগত QUIC নিয়ন্ত্রণ সকেট {}-এ (উৎস: {}) QUIC হ্যান্ডশেক ব্যর্থ হয়েছে!"
+
+msgid "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+msgstr "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+
+msgid "Accept on QUIC control socket {} failed: {}!"
+msgstr "QUIC নিয়ন্ত্রণ সকেট {}-এ সংযোগ গ্রহণ ব্যর্থ হয়েছে: {}!"
+
+msgid "Accept on TCP data socket {} -> new TCP data connection {} from {}"
+msgstr "TCP ডেটা সকেট {}-এ সংযোগ গৃহীত হয়েছে -> নতুন TCP ডেটা সংযোগ {} (উৎস: {})"
+
+msgid "Accept on TCP6 data socket {} -> new TCP6 data connection {} from {}"
+msgstr "TCP6 ডেটা সকেট {}-এ সংযোগ গৃহীত হয়েছে -> নতুন TCP6 ডেটা সংযোগ {} (উৎস: {})"
+
+msgid "Accept on MPTCP data socket {} -> new MPTCP data connection {} from {}"
+msgstr "MPTCP ডেটা সকেট {}-এ সংযোগ গৃহীত হয়েছে -> নতুন MPTCP ডেটা সংযোগ {} (উৎস: {})"
+
+msgid "Accept on SCTP data socket {} -> new SCTP data connection {} from {}"
+msgstr "SCTP ডেটা সকেট {}-এ সংযোগ গৃহীত হয়েছে -> নতুন SCTP ডেটা সংযোগ {} (উৎস: {})"
+
+msgid "Accept on DCCP data socket {} -> new DCCP data connection {} from {}"
+msgstr "DCCP ডেটা সকেট {}-এ সংযোগ গৃহীত হয়েছে -> নতুন DCCP ডেটা সংযোগ {} (উৎস: {})"
+
+msgid "Accept on QUIC data socket {} -> new QUIC data connection {} from {}"
+msgstr "QUIC ডেটা সকেট {}-এ সংযোগ গৃহীত হয়েছে -> নতুন QUIC ডেটা সংযোগ {} (উৎস: {})"
+
+msgid "QUIC handshake failed on incoming QUIC data socket {} from {}!"
+msgstr "আগত QUIC ডেটা সকেট {}-এ (উৎস: {}) QUIC হ্যান্ডশেক ব্যর্থ হয়েছে!"
+
+msgid "WARNING: This machine seems to have an interface with address 172.17.0.1! This is typically used by Docker setups. If you connect from another machine having the same configuration, in an environment with only private addresses SCTP may try to use this address -> OOTB ABORT."
+msgstr "সতর্কবার্তা: মনে হচ্ছে এই মেশিনে 172.17.0.1 ঠিকানার একটি নেটওয়ার্ক ইন্টারফেস রয়েছে! এটি সাধারণত Docker সেটআপে ব্যবহৃত হয়। কেবল প্রাইভেট ঠিকানাযুক্ত পরিবেশে একই কনফিগারেশনবিশিষ্ট অন্য মেশিন থেকে সংযুক্ত হলে SCTP এই ঠিকানাটি ব্যবহারের চেষ্টা করতে পারে -> OOTB ABORT."
+
+msgid "Unable to set SCTP_NODELAY on SCTP control socket {}: {}!"
+msgstr "SCTP নিয়ন্ত্রণ সকেট {}-এ SCTP_NODELAY সেট করা যায়নি: {}!"
+
+msgid "Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "SCTP সকেট {}-এ ইভেন্ট (SCTP_EVENTS বিকল্প) কনফিগার করা যায়নি: {}!"
+
+msgid "Unable to create and bind SCTP control socket on port {}: {}!"
+msgstr "পোর্ট {}-এ SCTP নিয়ন্ত্রণ সকেট তৈরি ও বাইন্ড করা যায়নি: {}!"
+
+msgid "SCTP is not available => Try -y|--control-over-tcp for control over TCP!"
+msgstr "SCTP উপলব্ধ নয় => TCP-এর মাধ্যমে নিয়ন্ত্রণের জন্য -y|--control-over-tcp চেষ্টা করুন!"
+
+msgid "WARNING: SCTP is not available => no control connections via SCTP possible!"
+msgstr "সতর্কবার্তা: SCTP উপলব্ধ নয় => SCTP-এর মাধ্যমে কোনো নিয়ন্ত্রণ সংযোগ সম্ভব নয়!"
+
+msgid "SCTP can be disabled by -X|--no-control-over-sctp."
+msgstr "-X|--no-control-over-sctp ব্যবহার করে SCTP অক্ষম করা যায়।"
+
+msgid "Unable to create and bind {} control socket on port {}: {}!"
+msgstr "{} নিয়ন্ত্রণ সকেট পোর্ট {}-এ তৈরি ও বাইন্ড করা যায়নি: {}!"
+
+msgid "Unable to create and bind TCP6 control socket on port {}: {}!"
+msgstr "পোর্ট {}-এ TCP6 নিয়ন্ত্রণ সকেট তৈরি ও বাইন্ড করা যায়নি: {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC control socket {}: {}!"
+msgstr "QUIC নিয়ন্ত্রণ সকেট {}-এ QUIC ALPN (QUIC_SOCKOPT_ALPN বিকল্প) কনফিগার করা যায়নি: {}!"
+
+msgid "Unable to enable listening on QUIC control socket {}: {}!"
+msgstr "QUIC নিয়ন্ত্রণ সকেট {}-এ লিসেনিং সক্ষম করা যায়নি: {}!"
+
+msgid "Unable to create and bind QUIC control socket on port {}: {}!"
+msgstr "পোর্ট {}-এ QUIC নিয়ন্ত্রণ সকেট তৈরি ও বাইন্ড করা যায়নি: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC control socket on port {}!"
+msgstr "QUIC অনুপলব্ধ ({}); পোর্ট {}-এ QUIC নিয়ন্ত্রণ সকেট অক্ষম করা হচ্ছে!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC control socket on port {}!"
+msgstr "QUIC-এর জন্য --tls-cert এবং --tls-key প্রয়োজন; পোর্ট {}-এ QUIC নিয়ন্ত্রণ সকেট অক্ষম করা হচ্ছে!"
+
+msgid "No control channel socket is available!"
+msgstr "কোনো নিয়ন্ত্রণ চ্যানেল সকেট উপলব্ধ নেই!"
+
+msgid "Unable to create and bind TCP socket on port {}: {}!"
+msgstr "পোর্ট {}-এ TCP সকেট তৈরি ও বাইন্ড করা যায়নি: {}!"
+
+msgid "Unable to configure buffer sizes on TCP socket {}: {}!"
+msgstr "TCP সকেট {}-এ বাফার আকার কনফিগার করা যায়নি: {}!"
+
+msgid "Unable to create and bind TCP6 socket on port {}: {}!"
+msgstr "পোর্ট {}-এ TCP6 সকেট তৈরি ও বাইন্ড করা যায়নি: {}!"
+
+msgid "Unable to configure buffer sizes on TCP6 socket {}: {}!"
+msgstr "TCP6 সকেট {}-এ বাফার আকার কনফিগার করা যায়নি: {}!"
+
+msgid "MPTCP is unavailable ({}); disabling MPTCP socket on port {}!"
+msgstr "MPTCP অনুপলব্ধ ({}); পোর্ট {}-এ MPTCP সকেট অক্ষম করা হচ্ছে!"
+
+msgid "Unable to configure buffer sizes on MPTCP socket {}: {}!"
+msgstr "MPTCP সকেট {}-এ বাফার আকার কনফিগার করা যায়নি: {}!"
+
+msgid "Unable to create and bind UDP socket on port {}: {}!"
+msgstr "পোর্ট {}-এ UDP সকেট তৈরি ও বাইন্ড করা যায়নি: {}!"
+
+msgid "Unable to create and bind UDP6 socket on port {}: {}!"
+msgstr "পোর্ট {}-এ UDP6 সকেট তৈরি ও বাইন্ড করা যায়নি: {}!"
+
+msgid "DCCP is unavailable ({}); disabling DCCP socket on port {}!"
+msgstr "DCCP অনুপলব্ধ ({}); পোর্ট {}-এ DCCP সকেট অক্ষম করা হচ্ছে!"
+
+msgid "Unable to configure buffer sizes on DCCP socket {}: {}!"
+msgstr "DCCP সকেট {}-এ বাফার আকার কনফিগার করা যায়নি: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC socket on port {}!"
+msgstr "QUIC অনুপলব্ধ ({}); পোর্ট {}-এ QUIC সকেট অক্ষম করা হচ্ছে!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC socket {}: {}!"
+msgstr "QUIC সকেট {}-এ QUIC ALPN (QUIC_SOCKOPT_ALPN বিকল্প) কনফিগার করা যায়নি: {}!"
+
+msgid "Unable to configure buffer sizes on QUIC socket {}: {}!"
+msgstr "QUIC সকেট {}-এ বাফার আকার কনফিগার করা যায়নি: {}!"
+
+msgid "Unable to enable listening on QUIC socket {}: {}!"
+msgstr "QUIC সকেট {}-এ লিসেনিং সক্ষম করা যায়নি: {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC socket on port {}!"
+msgstr "QUIC-এর জন্য --tls-cert এবং --tls-key প্রয়োজন; পোর্ট {}-এ QUIC সকেট অক্ষম করা হচ্ছে!"
+
+msgid "Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "SCTP সকেট {}-এ INIT প্যারামিটার (SCTP_INITMSG বিকল্প) কনফিগার করা যায়নি: {}!"
+
+msgid "Unable to configure buffer sizes on SCTP socket {}: {}!"
+msgstr "SCTP সকেট {}-এ বাফার আকার কনফিগার করা যায়নি: {}!"
+
+msgid "Unable to enable listening on SCTP socket {}: {}!"
+msgstr "SCTP সকেট {}-এ লিসেনিং সক্ষম করা যায়নি: {}!"
+
+msgid "Unable to create and bind SCTP socket on port {}: {}!"
+msgstr "পোর্ট {}-এ SCTP সকেট তৈরি ও বাইন্ড করা যায়নি: {}!"
+
+msgid ", and {} on port {}"
+msgstr ", এবং {} (পোর্ট {}-এ)"
+
+msgid "Passive Mode: Waiting for incoming connections:"
+msgstr "নিষ্ক্রিয় মোড: আগত সংযোগের অপেক্ষায়:"
+
+msgid "Control Channel"
+msgstr "নিয়ন্ত্রণ চ্যানেল"
+
+msgid "{} on port {}"
+msgstr "{} (পোর্ট {}-এ)"
+
+msgid "Data Channel"
+msgstr "ডেটা চ্যানেল"
+
+msgid "{} on port {}{}"
+msgstr "{} (পোর্ট {}-এ){}"
+
+msgid "ERROR: Invalid remote address {}!"
+msgstr "ত্রুটি: অবৈধ দূরবর্তী ঠিকানা {}!"
+
+msgid "Active Mode:"
+msgstr "সক্রিয় মোড:"
+
+msgid "Measurement ID"
+msgstr "পরিমাপ ID"
+
+msgid "${:x}"
+msgstr "${:x}"
+
+msgid "Remote Address"
+msgstr "দূরবর্তী ঠিকানা"
+
+msgid " - connecting via {} ..."
+msgstr " - {}-এর মাধ্যমে সংযুক্ত হচ্ছে ..."
+
+msgid "Control Address"
+msgstr "নিয়ন্ত্রণ ঠিকানা"
+
+msgid "Unable to create and bind {} control socket: {}!"
+msgstr "{} নিয়ন্ত্রণ সকেট তৈরি ও বাইন্ড করা যায়নি: {}!"
+
+msgid "Unable to establish {} control association: {}!"
+msgstr "{} নিয়ন্ত্রণ অ্যাসোসিয়েশন স্থাপন করা যায়নি: {}!"
+
+msgid "NOTE: Try -y|--control-over-tcp for control over TCP in case of NAT traversal or restrictive firewalls!"
+msgstr "দ্রষ্টব্য: NAT ট্র্যাভার্সাল বা সীমাবদ্ধকারী ফায়ারওয়ালের ক্ষেত্রে TCP-এর মাধ্যমে নিয়ন্ত্রণের জন্য -y|--control-over-tcp চেষ্টা করুন!"
+
+msgid "Unable to complete QUIC handshake on control connection!"
+msgstr "নিয়ন্ত্রণ সংযোগে QUIC হ্যান্ডশেক সম্পন্ন করা যায়নি!"
+
+msgid "ERROR: Unable to add flow to remote node!"
+msgstr "ত্রুটি: দূরবর্তী নোডে প্রবাহ যোগ করা যায়নি!"
+
+msgid "ERROR: Unable to start measurement!"
+msgstr "ত্রুটি: পরিমাপ শুরু করা যায়নি!"
+
+msgid "*** Aborted ***"
+msgstr "*** বাতিল করা হয়েছে ***"
+
+msgid "Shutdown"
+msgstr "বন্ধ করা হচ্ছে"
+
+msgid "ERROR: Unable to stop measurement and download the results!"
+msgstr "ত্রুটি: পরিমাপ থামানো এবং ফলাফল ডাউনলোড করা যায়নি!"
+
+msgid "ERROR: No flows specified!"
+msgstr "ত্রুটি: কোনো প্রবাহ উল্লেখ করা হয়নি!"
+
+msgid "Network Performance Meter {} in {}"
+msgstr "Network Performance Meter {} ({})"
+
+msgid "Passive Mode"
+msgstr "নিষ্ক্রিয় মোড"
+
+msgid "Active Mode"
+msgstr "সক্রিয় মোড"
+
+msgid "ERROR: QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "ত্রুটি: QUIC সংযোগ বন্ধ হয়েছে: ত্রুটি কোড={}, ফ্রেম={}, কারণ=\"{}\"!"
+
+msgid "QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "QUIC সংযোগ বন্ধ হয়েছে: ত্রুটি কোড={}, ফ্রেম={}, কারণ=\"{}\"!"
+
+msgid "Server certificate and private key are required for QUIC!"
+msgstr "QUIC-এর জন্য সার্ভার সার্টিফিকেট এবং প্রাইভেট কী প্রয়োজন!"
+
+msgid "TLS setup failed: {}!"
+msgstr "TLS সেটআপ ব্যর্থ হয়েছে: {}!"
+
+msgid "Loading CA certificate from {} failed!"
+msgstr "{} থেকে CA সার্টিফিকেট লোড করা ব্যর্থ হয়েছে!"
+
+msgid "Loading server certificate from {} and key from {} failed: {}!"
+msgstr "{} থেকে সার্ভার সার্টিফিকেট এবং {} থেকে কী লোড করা ব্যর্থ হয়েছে: {}!"
+
+msgid "ERROR: TLS setup failed: {}!"
+msgstr "ত্রুটি: TLS সেটআপ ব্যর্থ হয়েছে: {}!"
+
+msgid "ERROR: Loading CA certificate from {} failed!"
+msgstr "ত্রুটি: {} থেকে CA সার্টিফিকেট লোড করা ব্যর্থ হয়েছে!"
+
+msgid "ERROR: Loading system CA certificates failed: {}!"
+msgstr "ত্রুটি: সিস্টেম CA সার্টিফিকেট লোড করা ব্যর্থ হয়েছে: {}!"
+
+msgid "ERROR: Loading client certificate from {} and key from {} failed: {}!"
+msgstr "ত্রুটি: {} থেকে ক্লায়েন্ট সার্টিফিকেট এবং {} থেকে কী লোড করা ব্যর্থ হয়েছে: {}!"
+
+msgid "Unable to start new thread: {}!"
+msgstr "নতুন থ্রেড শুরু করা যায়নি: {}!"
+
+msgid "Thread is already running!"
+msgstr "থ্রেড আগে থেকেই চলছে!"
+
+msgid "(unspecified)"
+msgstr "(অনির্ধারিত)"
+
+msgid "(invalid!)"
+msgstr "(অবৈধ!)"
+
+msgid "(unknown)"
+msgstr "(অজানা)"
+
+msgid "WARNING: Currently, MPTCP does not support TCP_MULTIPATH_ADD. Binding to ANY address instead ..."
+msgstr "সতর্কবার্তা: বর্তমানে MPTCP, TCP_MULTIPATH_ADD সমর্থন করে না। এর পরিবর্তে যেকোনো ঠিকানায় (ANY) বাইন্ড করা হচ্ছে ..."
+
+msgid "*** Break ***    Signal #{}"
+msgstr "*** বিরতি ***    সিগন্যাল #{}"
+
+msgid "Per-packet UDP Traffic Class via sendmsg() is unsupported on this OS ({}); falling back to plain send!"
+msgstr "এই OS-এ sendmsg()-এর মাধ্যমে প্যাকেট-প্রতি UDP ট্র্যাফিক ক্লাস সমর্থিত নয় ({}); সাধারণ প্রেরণে ফিরে যাওয়া হচ্ছে!"
+
+msgid "SCTP option SCTP_PR_SCTP_RTX is not supported on this platform; sending reliably!"
+msgstr "এই প্ল্যাটফর্মে SCTP বিকল্প SCTP_PR_SCTP_RTX সমর্থিত নয়; নির্ভরযোগ্য মোডে পাঠানো হচ্ছে!"
+
+msgid "Flow #{} on {} socket {} to {} has been aborted: {}!"
+msgstr "প্রবাহ #{} ({} সকেট {}-এ, গন্তব্য: {}) বাতিল করা হয়েছে: {}!"
+
+msgid "End of input for flow #{} on {} socket {} from {}!"
+msgstr "প্রবাহ #{}-এর জন্য ইনপুট সমাপ্ত হয়েছে ({} সকেট {}-এ, উৎস: {})!"
+
+msgid "End of input for unidentified flow on {} socket {} from {}!"
+msgstr "অশনাক্ত প্রবাহের জন্য ইনপুট সমাপ্ত হয়েছে ({} সকেট {}-এ, উৎস: {})!"
+
+msgid "Failed handling NETPERFMETER_IDENTIFY_FLOW on {} socket {} from {}!"
+msgstr "{} সকেট {}-এ {} থেকে NETPERFMETER_IDENTIFY_FLOW প্রক্রিয়াকরণ ব্যর্থ হয়েছে!"
+
+msgid "Received NETPERFMETER_DATA for unknown flow on {} socket {} from {}!"
+msgstr "অজানা প্রবাহের জন্য NETPERFMETER_DATA পাওয়া গেছে ({} সকেট {}-এ, উৎস: {})!"
+
+msgid "Received garbage on {} socket {} from {}!"
+msgstr "{} সকেট {}-এ {} থেকে অবৈধ ডেটা পাওয়া গেছে!"

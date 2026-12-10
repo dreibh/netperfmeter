@@ -1,0 +1,99 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2027 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 18:18+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Bengali\n"
+"Language: bn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Usage:"
+msgstr "ব্যবহারবিধি:"
+
+msgid "For further information, see the man page for %s, read the documentation at %s, examine the source code at %s, or consult your favourite LLM."
+msgstr "আরও তথ্যের জন্য, %s কমান্ডের ম্যান পেজ দেখুন, %s ঠিকানায় নথিপত্র পড়ুন, %s ঠিকানায় সোর্স কোড পরীক্ষা করুন, অথবা আপনার পছন্দের LLM-এর সহায়তা নিন।"
+
+msgid "ERROR: Enhanced/GNU getopt is required!"
+msgstr "ত্রুটি: বর্ধিত/GNU getopt প্রয়োজন!"
+
+msgid "ERROR: Config file ${CONFIG_FILE} not found!"
+msgstr "ত্রুটি: কনফিগ ফাইল ${CONFIG_FILE} পাওয়া যায়নি!"
+
+msgid "Checking vector files ..."
+msgstr "ভেক্টর ফাইল পরীক্ষা করা হচ্ছে ..."
+
+msgid "ERROR: Bad vector file configuration!"
+msgstr "ত্রুটি: ভেক্টর ফাইলের কনফিগারেশন ত্রুটিপূর্ণ!"
+
+msgid "ERROR: Vector file ${VECTOR_ACTIVE_NODE} of active node not found!"
+msgstr "ত্রুটি: সক্রিয় নোডের ভেক্টর ফাইল ${VECTOR_ACTIVE_NODE} পাওয়া যায়নি!"
+
+msgid "ERROR: Vector file ${VECTOR_PASSIVE_NODE} of passive node not found!"
+msgstr "ত্রুটি: নিষ্ক্রিয় নোডের ভেক্টর ফাইল ${VECTOR_PASSIVE_NODE} পাওয়া যায়নি!"
+
+msgid "Configuration:"
+msgstr "কনফিগারেশন:"
+
+msgid " * Input of Active Node \"${NAME_ACTIVE_NODE}\": ${VECTOR_ACTIVE_NODE}"
+msgstr " * সক্রিয় নোড \"${NAME_ACTIVE_NODE}\"-এর ইনপুট: ${VECTOR_ACTIVE_NODE}"
+
+msgid " * Input of Passive Node \"${NAME_PASSIVE_NODE}\": ${VECTOR_PASSIVE_NODE}"
+msgstr " * নিষ্ক্রিয় নোড \"${NAME_PASSIVE_NODE}\"-এর ইনপুট: ${VECTOR_PASSIVE_NODE}"
+
+msgid " * Output Prefix: ${OUTPUT_PREFIX}"
+msgstr " * আউটপুট উপসর্গ: ${OUTPUT_PREFIX}"
+
+msgid "Combining vector files for plotting input ..."
+msgstr "প্লটিং ইনপুটের জন্য ভেক্টর ফাইলগুলো একত্রিত করা হচ্ছে ..."
+
+msgid "ERROR: Cannot find combinesummaries!"
+msgstr "ত্রুটি: combinesummaries খুঁজে পাওয়া যায়নি!"
+
+msgid "Plotting the vectors ..."
+msgstr "ভেক্টর প্লট করা হচ্ছে ..."
+
+msgid "ERROR: Cannot find ${PLOT_PROGRAM_SCRIPT}!"
+msgstr "ত্রুটি: ${PLOT_PROGRAM_SCRIPT} খুঁজে পাওয়া যায়নি!"
+
+msgid "Using ${PLOT_PROGRAM_SCRIPT} from ${PLOT_PROGRAM_DIR}"
+msgstr "${PLOT_PROGRAM_SCRIPT} ব্যবহৃত হচ্ছে (ডিরেক্টরি: ${PLOT_PROGRAM_DIR})"
+
+msgid "Cleaning up ..."
+msgstr "অস্থায়ী ফাইল পরিষ্কার করা হচ্ছে ..."

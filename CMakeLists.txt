@@ -6,7 +6,7 @@
 #        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
 #
 #                  NetPerfMeter -- Network Performance Meter
-#                 Copyright (C) 2009-2026 by Thomas Dreibholz
+#                 Copyright (C) 2009-2027 by Thomas Dreibholz
 # ==========================================================================
 #
 # This program is free software: you can redistribute it and/or modify
@@ -36,7 +36,7 @@ PROJECT(netperfmeter
         HOMEPAGE_URL "https://www.nntb.no/~dreibh/netperfmeter")
 SET(PROJECT_SOURCE_URL     "https://github.com/dreibh/netperfmeter")
 SET(PROJECT_BUGTRACKER_URL "https://github.com/dreibh/netperfmeter/issues")
-SET(PROJECT_COPYRIGHT      "Copyright (C) 2013-2026 by Thomas Dreibholz")
+SET(PROJECT_COPYRIGHT      "Copyright (C) 2013-2027 by Thomas Dreibholz")
 
 SET(CMAKE_CXX_STANDARD          20)
 SET(CMAKE_CXX_STANDARD_REQUIRED ON)

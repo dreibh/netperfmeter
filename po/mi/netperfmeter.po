@@ -1,0 +1,1095 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2027 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 19:13+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Maori\n"
+"Language: mi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Unable to create file {}: {}!"
+msgstr "Kāore e taea te waihanga i te kōnae {}: {}!"
+
+msgid "Received unexpected message type ${:02x} on {} socket {}!"
+msgstr "Kua whiwhi momo karere ohorere ${:02x} i te kōhao {} nama {}!"
+
+msgid "Received malformed NETPERFMETER_RESULTS message!"
+msgstr "Kua whiwhi karere NETPERFMETER_RESULTS hē te hanga!"
+
+msgid "Unable to write results to file {}: {}!"
+msgstr "Kāore e taea te tuhi i ngā hua ki te kōnae {}: {}!"
+
+msgid "No results received for file {} from {} socket {}!"
+msgstr "Kāore he hua i whiwhi mō te kōnae {} mai i te kōhao {} nama {}!"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_RESULTS [{}] on {} socket {} from {}!"
+msgstr "Kua pau te wā ({} ms) e tatari ana ki NETPERFMETER_RESULTS [{}] i te kōhao {} nama {} mai i {}!"
+
+msgid "Unable to download results from {} socket {}: {}!"
+msgstr "Kāore e taea te tiki ake i ngā hua mai i te kōhao {} nama {}: {}!"
+
+msgid "ERROR: Failed to transform downloaded BZip2 file <{}> to target format: {}!"
+msgstr "HAPA: I rahua te whakahuri i te kōnae BZip2 i tikina ake <{}> ki te hōputu ūnga: {}!"
+
+msgid "Downloading results [{}] from {} socket {}"
+msgstr "E tiki ake ana i ngā hua [{}] mai i te kōhao {} nama {}"
+
+msgid "Sending message failed on {} socket {}: {}!"
+msgstr "I rahua te tuku karere i te kōhao {} nama {}: {}!"
+
+msgid "Receiving message failed on {} socket {}: {}!"
+msgstr "I rahua te whiwhi karere i te kōhao {} nama {}: {}!"
+
+msgid "Unable to create config file {}: {}!"
+msgstr "Kāore e taea te waihanga i te kōnae whirihoranga {}: {}!"
+
+msgid "Starting measurement ${:x} on {} socket {} ..."
+msgstr "E tīmata ana i te inenga ${:x} i te kōhao {} nama {} ..."
+
+msgid "ERROR: Failed to finish vector file <{}>: {}!"
+msgstr "HAPA: I rahua te whakaoti i te kōnae pere <{}>: {}!"
+
+msgid "Stopping measurement on {} socket {} ..."
+msgstr "E whakamutu ana i te inenga i te kōhao {} nama {} ..."
+
+msgid "Downloading vector results [{}] from {} socket {}"
+msgstr "E tiki ake ana i ngā hua pere [{}] mai i te kōhao {} nama {}"
+
+msgid "Downloading scalar results [{}] from {} socket {}"
+msgstr "E tiki ake ana i ngā hua tauine [{}] mai i te kōhao {} nama {}"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_ACKNOWLEDGE on {} socket {} from {}!"
+msgstr "Kua pau te wā ({} ms) e tatari ana ki NETPERFMETER_ACKNOWLEDGE i te kōhao {} nama {} mai i {}!"
+
+msgid "Received message type ${:02x} instead of NETPERFMETER_ACKNOWLEDGE on {} socket {}!"
+msgstr "Kua whiwhi momo karere ${:02x} hei whakakapi mō NETPERFMETER_ACKNOWLEDGE i te kōhao {} nama {}!"
+
+msgid "Received NETPERFMETER_ACKNOWLEDGE for wrong measurement/flow/stream on {} socket {}!"
+msgstr "Kua whiwhi NETPERFMETER_ACKNOWLEDGE mō te inenga/rerenga/kōawa hē i te kōhao {} nama {}!"
+
+msgid "Uploading results on {} socket {} ..."
+msgstr "E tuku atu ana i ngā hua i te kōhao {} nama {} ..."
+
+msgid "Unable to read results from {}: {}!"
+msgstr "Kāore e taea te pānui i ngā hua mai i {}: {}!"
+
+msgid "Timeout ({} ms) uploading results on {} socket {} to {}!"
+msgstr "Kua pau te wā ({} ms) i te tukunga atu o ngā hua i te kōhao {} nama {} ki {}!"
+
+msgid "Unable to upload results on {} socket {}: {}!"
+msgstr "Kāore e taea te tuku atu i ngā hua i te kōhao {} nama {}: {}!"
+
+msgid "Received malformed NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "Kua whiwhi karere whakahaere NETPERFMETER_ADD_FLOW hē te hanga i te kōhao {} nama {} mai i {}!"
+
+msgid "Too few start/stop entries in NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "He ruarua rawa ngā tāurunga tīmata/mutu i roto i te karere whakahaere NETPERFMETER_ADD_FLOW i te kōhao {} nama {} mai i {}!"
+
+msgid "NETPERFMETER_ADD_FLOW tried to add already-existing flow on {} socket {}!"
+msgstr "I ngana a NETPERFMETER_ADD_FLOW ki te tāpiri i tētahi rerenga kua tīariari kē i te kōhao {} nama {}!"
+
+msgid "Received malformed NETPERFMETER_REMOVE_FLOW control message on {} socket {} from {}!"
+msgstr "Kua whiwhi karere whakahaere NETPERFMETER_REMOVE_FLOW hē te hanga i te kōhao {} nama {} mai i {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW tried to remove non-existent flow on {} socket {}!"
+msgstr "I ngana a NETPERFMETER_REMOVE_FLOW ki te tango i tētahi rerenga kāore i te tīariari i te kōhao {} nama {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW received while measurement is still running on {} socket {} from {}!"
+msgstr "Kua whiwhi NETPERFMETER_REMOVE_FLOW i te wā e rere tonu ana te inenga i te kōhao {} nama {} mai i {}!"
+
+msgid "Received malformed NETPERFMETER_START control message on {} socket {} from {}!"
+msgstr "Kua whiwhi karere whakahaere NETPERFMETER_START hē te hanga i te kōhao {} nama {} mai i {}!"
+
+msgid "Received malformed NETPERFMETER_STOP control message on {} socket {} from {}!"
+msgstr "Kua whiwhi karere whakahaere NETPERFMETER_STOP hē te hanga i te kōhao {} nama {} mai i {}!"
+
+msgid "Stopping measurement ${:x} on {} socket {} ..."
+msgstr "E whakamutu ana i te inenga ${:x} i te kōhao {} nama {} ..."
+
+msgid "ERROR: Failed to finish measurement output files: {}!"
+msgstr "HAPA: I rahua te whakaoti i ngā kōnae tāputa o te inenga: {}!"
+
+msgid "Control connection is broken on {} socket {} from {}!"
+msgstr "Kua motu te tūhononga whakahaere i te kōhao {} nama {} mai i {}!"
+
+msgid "Truncated or unrecognised control message on {} socket {} from {}!"
+msgstr "He karere whakahaere kua tapahia, kāore rānei i te mōhiotia i te kōhao {} nama {} mai i {}!"
+
+msgid "End of input on {} control socket {} from {}."
+msgstr "Mutunga o te tāuru i te kōhao whakahaere {} nama {} mai i {}."
+
+msgid "Received malformed control message on {} socket {} from {}: expected length {}, but received length {}!"
+msgstr "Kua whiwhi karere whakahaere hē te hanga i te kōhao {} nama {} mai i {}: te roanga i tūmanakohia ko {}, engari ko {} te roanga i whiwhi!"
+
+msgid "Received invalid control message of type ${:02x} on {} socket {} from {}!"
+msgstr "Kua whiwhi karere whakahaere muhu o te momo ${:02x} i te kōhao {} nama {} mai i {}!"
+
+msgid "NETPERFMETER_IDENTIFY_FLOW message for unknown flow on {} socket {} from {}!"
+msgstr "Karere NETPERFMETER_IDENTIFY_FLOW mō tētahi rerenga kāore i te mōhiotia i te kōhao {} nama {} mai i {}!"
+
+msgid "Unable to open /proc/stat!"
+msgstr "Kāore e taea te whakatuwhera i a /proc/stat!"
+
+msgid "mach_host_self() failed!"
+msgstr "I rahua a mach_host_self()!"
+
+msgid "host_info() failed with error code {}!"
+msgstr "I rahua a host_info() me te waehere hapa {}!"
+
+msgid "Unable to read from /proc/stat!"
+msgstr "Kāore e taea te pānui mai i /proc/stat!"
+
+msgid "Bad input format in /proc/stat!"
+msgstr "He hē te hōputu tāuru i roto i /proc/stat!"
+
+msgid "Unable to obtain kern.cp_times!"
+msgstr "Kāore e taea te tiki i a kern.cp_times!"
+
+msgid "Unable to obtain per-core KERN_CPTIME2 for core {}!"
+msgstr "Kāore e taea te tiki KERN_CPTIME2 ā-iho mō te iho {}!"
+
+msgid "Unable to open kstat!"
+msgstr "Kāore e taea te whakatuwhera i a kstat!"
+
+msgid "host_processor_info() failed with error code {}!"
+msgstr "I rahua a host_processor_info() me te waehere hapa {}!"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Duration"
+msgstr "Roanga"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "Bytes"
+msgstr "Paita"
+
+msgid "{} B"
+msgstr "{} B"
+
+msgid "{} B/s"
+msgstr "{} B/s"
+
+msgid "Bits"
+msgstr "Moka"
+
+msgid "{} bit"
+msgstr "{} bit"
+
+msgid "{} bit/s"
+msgstr "{} bit/s"
+
+msgid "Packets"
+msgstr "Pākete"
+
+msgid "{} packets"
+msgstr "{} pākete"
+
+msgid "{} packets/s"
+msgstr "{} pākete/s"
+
+msgid "Frames"
+msgstr "Tāpare"
+
+msgid "{} frames"
+msgstr "{} tāpare"
+
+msgid "{} frames/s"
+msgstr "{} tāpare/s"
+
+msgid "{} -> {}"
+msgstr "{} -> {}"
+
+msgid "Transmission:"
+msgstr "Tukunga:"
+
+msgid "Reception:"
+msgstr "Whiwhinga:"
+
+msgid "Loss:"
+msgstr "Ngaronga:"
+
+msgid "+ {} Flow (Flow #{} \"{}\" of Measurement ${:x}):"
+msgstr "+ Rerenga {} (Rerenga #{} \"{}\" o te Inenga ${:x}):"
+
+msgid "+ {} Flow (of Measurement ${:x}):"
+msgstr "+ Rerenga {} (o te Inenga ${:x}):"
+
+msgid "Stream #{} (Flow ID #{} \"{}\" of Measurement ${:x}):"
+msgstr "Kōawa #{} (ID Rerenga #{} \"{}\" o te Inenga ${:x}):"
+
+msgid "Unable to configure send timeout (SO_SNDTIMEO option) on SCTP socket {}: {}!"
+msgstr "Kāore e taea te whirihora i te wā pau tuku (kōwhiringa SO_SNDTIMEO) i te kōhao SCTP nama {}: {}!"
+
+msgid "Schedule is more than 10s behind clock time! Check on/off parameters!"
+msgstr "Kei muri atu i te 10 hēkona te hōtaka i te wā karaka! Takina ngā tawhā kā/weto (on/off)!"
+
+msgid "Unable to determine address family of {} socket {}: {}!"
+msgstr "Kāore e taea te whakatau i te whānau wāhitau o te kōhao {} nama {}: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on {} socket {}: {}!"
+msgstr "Kāore e taea te whirihora i te Akomanga Ikiiki 0x{:02x} (kōwhiringa IPV6_TCLASS) i te kōhao {} nama {}: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on {} socket {}: {}!"
+msgstr "Kāore e taea te whirihora i te Akomanga Ikiiki 0x{:02x} (kōwhiringa IP_TOS) i te kōhao {} nama {}: {}!"
+
+msgid "IP_TOS socket option is not supported on this platform!"
+msgstr "Kāore te kōwhiringa kōhao IP_TOS e tautokona ana i tēnei papa!"
+
+msgid "IPV6_TCLASS socket option is not supported on this platform!"
+msgstr "Kāore te kōwhiringa kōhao IPV6_TCLASS e tautokona ana i tēnei papa!"
+
+msgid "Unable to configure IPv4 Traffic Class 0x{:02x} (IP_TOS option) on dual-stack {} socket {}: {}!"
+msgstr "Kāore e taea te whirihora i te Akomanga Ikiiki IPv4 0x{:02x} (kōwhiringa IP_TOS) i te kōhao tāpae-rua {} nama {}: {}!"
+
+msgid "IPv6 Flow Label ignored on non-IPv6 {} socket {}!"
+msgstr "Kua waiho te Tapanga Rerenga IPv6 i te kōhao ehara i te IPv6 {} nama {}!"
+
+msgid "IPv6 Flow Label ignored for IPv4 peer on {} socket {}!"
+msgstr "Kua waiho te Tapanga Rerenga IPv6 mō te hoa IPv4 i te kōhao {} nama {}!"
+
+msgid "Unable to enable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "Kāore e taea te whakahohe i a IPV6_AUTOFLOWLABEL i te kōhao {} nama {}: {}!"
+
+msgid "IPV6_AUTOFLOWLABEL is not supported on this platform!"
+msgstr "Kāore a IPV6_AUTOFLOWLABEL e tautokona ana i tēnei papa!"
+
+msgid "Unable to enable IPv6 Flow Label reflection on {} socket {}: {}!"
+msgstr "Kāore e taea te whakahohe i te whakaata Tapanga Rerenga IPv6 i te kōhao {} nama {}: {}!"
+
+msgid "IPv6 Flow Label reflection is not supported on this platform!"
+msgstr "Kāore te whakaata Tapanga Rerenga IPv6 e tautokona ana i tēnei papa!"
+
+msgid "Unable to disable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "Kāore e taea te mono i a IPV6_AUTOFLOWLABEL i te kōhao {} nama {}: {}!"
+
+msgid "Custom IPv6 Flow Label 0x{:05x} cannot be applied to accepted {} socket {} on this OS!"
+msgstr "Kāore e taea te whakamahi i te Tapanga Rerenga IPv6 ritenga 0x{:05x} ki te kōhao kua whakaaetia {} nama {} i tēnei OS!"
+
+msgid "Unable to enable IPV6_FLOWINFO_SEND on {} socket {}: {}!"
+msgstr "Kāore e taea te whakahohe i a IPV6_FLOWINFO_SEND i te kōhao {} nama {}: {}!"
+
+msgid "Unable to acquire IPv6 Flow Label 0x{:05x} (IPV6_FLOWLABEL_MGR) on {} socket {}: {}!"
+msgstr "Kāore e taea te tiki i te Tapanga Rerenga IPv6 0x{:05x} (IPV6_FLOWLABEL_MGR) i te kōhao {} nama {}: {}!"
+
+msgid "IPv6 Flow Label configuration is not supported on this platform ({} socket {})!"
+msgstr "Kāore te whirihoranga Tapanga Rerenga IPv6 e tautokona ana i tēnei papa (kōhao {} nama {})!"
+
+msgid "Unable to disable SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "Kāore e taea te mono i a SO_KEEPALIVE i te kōhao {} nama {}: {}!"
+
+msgid "Unable to set SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "Kāore e taea te tautuhi i a SO_KEEPALIVE i te kōhao {} nama {}: {}!"
+
+msgid "TCP keep-alive uses whole seconds; rounding {} ms on {} socket {}!"
+msgstr "Ka whakamahi a TCP keep-alive i ngā hēkona tōtika; e whakaawhiwhi ana i te {} ms i te kōhao {} nama {}!"
+
+msgid "Unable to set TCP_KEEPIDLE on {} socket {}: {}!"
+msgstr "Kāore e taea te tautuhi i a TCP_KEEPIDLE i te kōhao {} nama {}: {}!"
+
+msgid "Unable to set TCP_KEEPALIVE on {} socket {}: {}!"
+msgstr "Kāore e taea te tautuhi i a TCP_KEEPALIVE i te kōhao {} nama {}: {}!"
+
+msgid "TCP_KEEPIDLE option is not supported on this platform ({} socket {}); using system default."
+msgstr "Kāore te kōwhiringa TCP_KEEPIDLE e tautokona ana i tēnei papa (kōhao {} nama {}); e whakamahi ana i te taunoa pūnaha."
+
+msgid "Unable to set TCP_KEEPINTVL on {} socket {}: {}!"
+msgstr "Kāore e taea te tautuhi i a TCP_KEEPINTVL i te kōhao {} nama {}: {}!"
+
+msgid "TCP_KEEPINTVL option is not supported on this platform ({} socket {}); using system default."
+msgstr "Kāore te kōwhiringa TCP_KEEPINTVL e tautokona ana i tēnei papa (kōhao {} nama {}); e whakamahi ana i te taunoa pūnaha."
+
+msgid "TCP_KEEPIDLE/TCP_KEEPINTVL options are not supported on this platform ({} socket {}); using system defaults."
+msgstr "Kāore ngā kōwhiringa TCP_KEEPIDLE/TCP_KEEPINTVL e tautokona ana i tēnei papa (kōhao {} nama {}); e whakamahi ana i ngā taunoa pūnaha."
+
+msgid "Unable to set TCP_KEEPCNT on {} socket {}: {}!"
+msgstr "Kāore e taea te tautuhi i a TCP_KEEPCNT i te kōhao {} nama {}: {}!"
+
+msgid "TCP_KEEPCNT option is not supported on this platform ({} socket {}); using system default."
+msgstr "Kāore te kōwhiringa TCP_KEEPCNT e tautokona ana i tēnei papa (kōhao {} nama {}); e whakamahi ana i te taunoa pūnaha."
+
+msgid "Unable to configure heartbeats (SCTP_PEER_ADDR_PARAMS option) on SCTP socket {}: {}!"
+msgstr "Kāore e taea te whirihora i ngā patupatu manawa (kōwhiringa SCTP_PEER_ADDR_PARAMS) i te kōhao SCTP nama {}: {}!"
+
+msgid "Unable to configure retransmissions (SCTP_ASSOCINFO option) on SCTP socket {}: {}!"
+msgstr "Kāore e taea te whirihora i ngā tukunga anō (kōwhiringa SCTP_ASSOCINFO) i te kōhao SCTP nama {}: {}!"
+
+msgid "Unable to configure Nagle algorithm (TCP_NODELAY option) on {} socket {}: {}!"
+msgstr "Kāore e taea te whirihora i te hātepe Nagle (kōwhiringa TCP_NODELAY) i te kōhao {} nama {}: {}!"
+
+msgid "Unable to configure congestion control {} (TCP_CONGESTION option) on {} socket {}: {}!"
+msgstr "Kāore e taea te whirihora i te whakahaere apiapi {} (kōwhiringa TCP_CONGESTION) i te kōhao {} nama {}: {}!"
+
+msgid "Congestion control configuration to {} is not supported by {} socket {}!"
+msgstr "Kāore te whirihoranga whakahaere apiapi ki {} e tautokona ana e te kōhao {} nama {}!"
+
+msgid "hbassocmaxrtx is not applicable to {} socket {}!"
+msgstr "Kāore e hāngai ana a hbassocmaxrtx ki te kōhao {} nama {}!"
+
+msgid "Unable to configure Nagle algorithm (SCTP_NODELAY option) on SCTP socket {}: {}!"
+msgstr "Kāore e taea te whirihora i te hātepe Nagle (kōwhiringa SCTP_NODELAY) i te kōhao SCTP nama {}: {}!"
+
+msgid "Unable to configure CMT usage (SCTP_CMT_ON_OFF option) on SCTP socket {}: {}!"
+msgstr "Kāore e taea te whirihora i te whakamahinga CMT (kōwhiringa SCTP_CMT_ON_OFF) i te kōhao SCTP nama {}: {}!"
+
+msgid "CMT usage on SCTP socket {} configured, but not supported by this system!"
+msgstr "Kua whirihorahia te whakamahinga CMT i te kōhao SCTP nama {}, engari kāore e tautokona ana e tēnei pūnaha!"
+
+msgid "Unable to configure CCID {} (DCCP_SOCKOPT_CCID option) on DCCP socket {}: {}!"
+msgstr "Kāore e taea te whirihora i te CCID {} (kōwhiringa DCCP_SOCKOPT_CCID) i te kōhao DCCP nama {}: {}!"
+
+msgid "Unable to configure DCCP service code {} (DCCP_SOCKOPT_SERVICE option) on DCCP socket {}: {}!"
+msgstr "Kāore e taea te whirihora i te waehere ratonga DCCP {} (kōwhiringa DCCP_SOCKOPT_SERVICE) i te kōhao DCCP nama {}: {}!"
+
+msgid "Unable to configure DCCP TX queue length {} (DCCP_SOCKOPT_QPOLICY_TXQLEN option) on DCCP socket {}: {}!"
+msgstr "Kāore e taea te whirihora i te roanga tūtira tuku DCCP {} (kōwhiringa DCCP_SOCKOPT_QPOLICY_TXQLEN) i te kōhao DCCP nama {}: {}!"
+
+msgid "Unable to obtain configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "Kāore e taea te tiki i te whirihoranga (kōwhiringa QUIC_SOCKOPT_CONFIG) i te kōhao QUIC nama {}: {}!"
+
+msgid "Invalid congestion control {} for QUIC requested on QUIC socket {}!"
+msgstr "Kua tonoa he whakahaere apiapi muhu {} mō QUIC i te kōhao QUIC nama {}!"
+
+msgid "QUIC keep-alive minimum probe interval is 5000 ms; clamping {} ms on QUIC socket {}!"
+msgstr "Ko te 5000 ms te takiwā tirotiro mōkito o QUIC keep-alive; e whakawhāiti ana i te {} ms i te kōhao QUIC nama {}!"
+
+msgid "Unable to set configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "Kāore e taea te tautuhi i te whirihoranga (kōwhiringa QUIC_SOCKOPT_CONFIG) i te kōhao QUIC nama {}: {}!"
+
+msgid "Unable to configure QUIC idle timeout on QUIC socket {}: {}!"
+msgstr "Kāore e taea te whirihora i te wā pau māngere QUIC i te kōhao QUIC nama {}: {}!"
+
+msgid "Heartbeat/keep-alive options are not supported for {} socket {}!"
+msgstr "Kāore ngā kōwhiringa patupatu manawa/keep-alive e tautokona ana mō te kōhao {} nama {}!"
+
+msgid "FlowManager:"
+msgstr "Kaiwhakahaere Rerenga:"
+
+msgid "ERROR: Failed to prepare output files for measurement ${:x}: {}!"
+msgstr "HAPA: I rahua te whakarite i ngā kōnae tāputa mō te inenga ${:x}: {}!"
+
+msgid "ERROR: Failed to prepare measurement ${:x}: {}!"
+msgstr "HAPA: I rahua te whakarite i te inenga ${:x}: {}!"
+
+msgid "Prepared measurement ${:x} on {} socket {}:"
+msgstr "Kua whakaritea te inenga ${:x} i te kōhao {} nama {}:"
+
+msgid "Stopped measurement ${:x} on {} socket {}"
+msgstr "Kua whakamutua te inenga ${:x} i te kōhao {} nama {}"
+
+msgid "Measurements:"
+msgstr "Ngā Inenga:"
+
+msgid "Closing disconnected {} socket {} from {}!"
+msgstr "E kati ana i te kōhao kua momotu {} nama {} mai i {}!"
+
+msgid "Shutdown of still unidentified incoming connection on {} socket {} from {}!"
+msgstr "E kati ana i te tūhononga taumai kāore anō kia tautohua i te kōhao {} nama {} mai i {}!"
+
+msgid "Unable to configure send buffer size {} (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "Kāore e taea te whirihora i te rahi pūrua tuku {} (kōwhiringa SO_SNDBUF) i te kōhao {} nama {}: {}!"
+
+msgid "Unable to obtain send buffer size (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "Kāore e taea te tiki i te rahi pūrua tuku (kōwhiringa SO_SNDBUF) i te kōhao {} nama {}: {}!"
+
+msgid "Actual send buffer size {} < configured send buffer size {} on {} socket {}!"
+msgstr "Rahi pūrua tuku tūturu {} < rahi pūrua tuku i whirihorahia {} i te kōhao {} nama {}!"
+
+msgid "Unable to configure receive buffer size {} (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "Kāore e taea te whirihora i te rahi pūrua whiwhi {} (kōwhiringa SO_RCVBUF) i te kōhao {} nama {}: {}!"
+
+msgid "Unable to obtain receive buffer size (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "Kāore e taea te tiki i te rahi pūrua whiwhi (kōwhiringa SO_RCVBUF) i te kōhao {} nama {}: {}!"
+
+msgid "Actual receive buffer size {} < configured receive buffer size {} on {} socket {}!"
+msgstr "Rahi pūrua whiwhi tūturu {} < rahi pūrua whiwhi i whirihorahia {} i te kōhao {} nama {}!"
+
+msgid "Unable to configure socket reuse (SO_REUSEADDR option) on {} socket {}: {}!"
+msgstr "Kāore e taea te whirihora i te whakamahi anō i te kōhao (kōwhiringa SO_REUSEADDR) i te kōhao {} nama {}: {}!"
+
+msgid "{:1.6f} (constant)"
+msgstr "{:1.6f} (pūmau)"
+
+msgid "mean={:1.6f} (neg. exp.)"
+msgstr "toharite={:1.6f} (taupū tōraro)"
+
+msgid "interval=[{:1.6f}, {:1.6f}) (uniform)"
+msgstr "takiwā=[{:1.6f}, {:1.6f}) (rite tonu)"
+
+msgid "location={:1.6f}, shape={:1.6f} (pareto)"
+msgstr "tauwāhi={:1.6f}, āhua={:1.6f} (Pareto)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (normal)"
+msgstr "toharite={:1.6f}, kōtiti paerewa={:1.6f} (pūnoa)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (truncated normal)"
+msgstr "toharite={:1.6f}, kōtiti paerewa={:1.6f} (pūnoa kua tapahia)"
+
+msgid "unknown?!"
+msgstr "kāore i te mōhiotia?!"
+
+msgid "Receive Buffer Size"
+msgstr "Rahi Pūrua Whiwhi"
+
+msgid "Send Buffer Size"
+msgstr "Rahi Pūrua Tuku"
+
+msgid "Max. Message Size"
+msgstr "Rahi Karere Mōrahi"
+
+msgid "Defragment Timeout"
+msgstr "Wā Pau Tūhono Motunga"
+
+msgid "{} ms"
+msgstr "{} ms"
+
+msgid "Outbound Frame Rate"
+msgstr "Auau Tāpare Puta"
+
+msgid "Outbound Frame Size"
+msgstr "Rahi Tāpare Puta"
+
+msgid "Inbound Frame Rate"
+msgstr "Auau Tāpare Tomo"
+
+msgid "Inbound Frame Size"
+msgstr "Rahi Tāpare Tomo"
+
+msgid "Ordered Mode"
+msgstr "Aratau Raupapa"
+
+msgid "{:1.3f}%"
+msgstr "{:1.3f}%"
+
+msgid "Reliable Mode"
+msgstr "Aratau Pono"
+
+msgid "unlimited"
+msgstr "mutunga kore"
+
+msgid "{} trials"
+msgstr "{} ngā whakamātautau"
+
+msgid "Retransmissions"
+msgstr "Ngā Tukunga Anō"
+
+msgid "On/Off"
+msgstr "Kā/Weto"
+
+msgid "🟢on"
+msgstr "🟢kā"
+
+msgid "🔴off"
+msgstr "🔴weto"
+
+msgid "Repeat On/Off"
+msgstr "Tukurua Kā/Weto"
+
+msgid "yes"
+msgstr "āe"
+
+msgid "no"
+msgstr "kāo"
+
+msgid "Error on Abort"
+msgstr "Hapa ina Whakakorea"
+
+msgid "No Delay"
+msgstr "Kore Whakaroa (No Delay)"
+
+msgid "Congestion Control"
+msgstr "Whakahaere Apiapi"
+
+msgid "(off)"
+msgstr "(weto)"
+
+msgid "CMT"
+msgstr "CMT"
+
+msgid "#{}"
+msgstr "#{}"
+
+msgid "#{} {}"
+msgstr "#{} {}"
+
+msgid "CCID"
+msgstr "CCID"
+
+msgid "Traffic Class"
+msgstr "Akomanga Ikiiki"
+
+msgid "Flow Label"
+msgstr "Tapanga Rerenga"
+
+msgid "default"
+msgstr "taunoa"
+
+msgid "disabled"
+msgstr "kua monokia"
+
+msgid "Heartbeats"
+msgstr "Ngā Patupatu Manawa"
+
+msgid "{} per path / {} per association / {}"
+msgstr "{} ia ara / {} ia hononga / {}"
+
+msgid "Logging started, log level is {}."
+msgstr "Kua tīmata te rangitaki, ko te {} te taumata rangitaki."
+
+msgid "Logging finished."
+msgstr "Kua mutu te rangitaki."
+
+msgid "FATAL ERROR - ABORTING!"
+msgstr "HAPA KINO - E WHAKAKORE ANA!"
+
+msgid "Message size < TLV size in message on {} socket {} from {}!"
+msgstr "Rahi karere < rahi TLV i roto i te karere i te kōhao {} nama {} mai i {}!"
+
+msgid "Message too large to fit buffer for message on {} socket {} from {}!"
+msgstr "He nui rawa te karere kia uru ki te pūrua mō te karere i te kōhao {} nama {} mai i {}!"
+
+msgid "Buffer size is too small (buffer {}, message {}) for message on {} socket {} from {}!"
+msgstr "He iti rawa te rahi pūrua (pūrua {}, karere {}) mō te karere i te kōhao {} nama {} mai i {}!"
+
+msgid "{} socket {} should be new, but MessageReader already has a state!"
+msgstr "Me hou te kōhao {} nama {}, engari he tūnga kē tō MessageReader!"
+
+msgid "SCTP message end before TLV message end (read {}, expected {}) for message on {} socket {} from {}!"
+msgstr "Kua mutu te karere SCTP i mua i te mutunga o te karere TLV (i pānuitia {}, i tūmanakohia {}) mō te karere i te kōhao {} nama {} mai i {}!"
+
+msgid "TLV message end does not match SCTP message end in message on {} socket {} from {}!"
+msgstr "Kāore te mutunga karere TLV e ōrite ana ki te mutunga karere SCTP i roto i te karere i te kōhao {} nama {} mai i {}!"
+
+msgid "Invalid socket {}!"
+msgstr "Kōhao muhu {}!"
+
+msgid "Usage:"
+msgstr "Whakamahinga:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "Mō ētahi atu pārongo, tirohia te whārangi ā-ringa (man) mō {0}, pānuitia ngā tuhinga i {1}, tirohia te waehere pūtake i {2}, ui atu rānei ki tō LLM tino pai."
+
+msgid "ERROR: Unable to read {} file \"{}\": {}!"
+msgstr "HAPA: Kāore e taea te pānui i te kōnae {} \"{}\": {}!"
+
+msgid "ERROR: Unable to stat {} file \"{}\": {}!"
+msgstr "HAPA: Kāore e taea te tiki tūnga (stat) o te kōnae {} \"{}\": {}!"
+
+msgid "ERROR: Invalid {} file \"{}\": {}!"
+msgstr "HAPA: Kōnae {} muhu \"{}\": {}!"
+
+msgid "ERROR: SCTP support is not compiled in!"
+msgstr "HAPA: Kāore te tautoko SCTP i whakaurua ki te tātaitanga!"
+
+msgid "ERROR: MPTCP support is not compiled in!"
+msgstr "HAPA: Kāore te tautoko MPTCP i whakaurua ki te tātaitanga!"
+
+msgid "ERROR: QUIC support is not compiled in!"
+msgstr "HAPA: Kāore te tautoko QUIC i whakaurua ki te tātaitanga!"
+
+msgid "ERROR: Bad address {} for local data endpoint! Use format <address:port>."
+msgstr "HAPA: He hē te wāhitau {} mō te pito raraunga paetata! Whakamahia te hōputu <wāhitau:tauranga>."
+
+msgid "ERROR: Bad address {} for local control endpoint! Use format <address:port>."
+msgstr "HAPA: He hē te wāhitau {} mō te pito whakahaere paetata! Whakamahia te hōputu <wāhitau:tauranga>."
+
+msgid "ERROR: Invalid flow count {}!"
+msgstr "HAPA: Tau rerenga muhu {}!"
+
+msgid "ERROR: DCCP support is not compiled in!"
+msgstr "HAPA: Kāore te tautoko DCCP i whakaurua ki te tātaitanga!"
+
+msgid "ERROR: Unable to initialise log file {}!"
+msgstr "HAPA: Kāore e taea te tīmata i te kōnae rangitaki {}!"
+
+msgid "ERROR: Invalid Traffic Class \"{}\" for --control-tc!"
+msgstr "HAPA: Akomanga Ikiiki muhu \"{}\" mō --control-tc!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in --control-tc \"{}\" (using 0x{:02x})!"
+msgstr "WHAKATŪPATO: Kua mukua ngā moka ECN e 2 o raro i roto i --control-tc \"{}\" (e whakamahi ana i te 0x{:02x})!"
+
+msgid "ERROR: Invalid IPv6 Flow Label \"{}\" for --control-fl!"
+msgstr "HAPA: Tapanga Rerenga IPv6 muhu \"{}\" mō --control-fl!"
+
+msgid "ERROR: At least one control channel protocol must be enabled!"
+msgstr "HAPA: Me whakahohe i tētahi kawa hongere whakahaere kotahi neke atu rānei!"
+
+msgid "ERROR: Both --tls-cert and --tls-key must be specified together!"
+msgstr "HAPA: Me tautuhi tahi a --tls-cert me --tls-key!"
+
+msgid "(any)"
+msgstr "(ahakoa he aha)"
+
+msgid "Global Parameters:"
+msgstr "Ngā Tawhā Whānui:"
+
+msgid "until manual stop"
+msgstr "tae noa ki te whakamutunga ā-ringa"
+
+msgid "Runtime"
+msgstr "Wā Rere"
+
+msgid "Minimum Logging Level"
+msgstr "Taumata Rangitaki Mōkito"
+
+msgid "Active Node Name"
+msgstr "Ingoa Kōpuku Hohe"
+
+msgid "Passive Node Name"
+msgstr "Ingoa Kōpuku Hāngū"
+
+msgid "Local Data Address(es)"
+msgstr "Wāhitau Raraunga Paetata"
+
+msgid "Local Control Address(es)"
+msgstr "Wāhitau Whakahaere Paetata"
+
+msgid "Control Traffic Class"
+msgstr "Akomanga Ikiiki Whakahaere"
+
+msgid "Control Flow Label"
+msgstr "Tapanga Rerenga Whakahaere"
+
+msgid "Control Heartbeats"
+msgstr "Patupatu Manawa Whakahaere"
+
+msgid "ERROR: Invalid parameters {}!"
+msgstr "HAPA: Ngā tawhā muhu {}!"
+
+msgid "ERROR: Bad probability for \"ordered\" option in {}!"
+msgstr "HAPA: He hē te tūponotanga mō te kōwhiringa \"ordered\" i roto i {}!"
+
+msgid "ERROR: Bad probability for \"unordered\" option in {}!"
+msgstr "HAPA: He hē te tūponotanga mō te kōwhiringa \"unordered\" i roto i {}!"
+
+msgid "ERROR: Bad probability for \"reliable\" option in {}!"
+msgstr "HAPA: He hē te tūponotanga mō te kōwhiringa \"reliable\" i roto i {}!"
+
+msgid "ERROR: Bad probability for \"unreliable\" option in {}!"
+msgstr "HAPA: He hē te tūponotanga mō te kōwhiringa \"unreliable\" i roto i {}!"
+
+msgid "ERROR: Invalid \"cmt\" setting: {}!"
+msgstr "HAPA: Tautuhinga \"cmt\" muhu: {}!"
+
+msgid "ERROR: Invalid \"ccid\" setting: {}!"
+msgstr "HAPA: Tautuhinga \"ccid\" muhu: {}!"
+
+msgid "ERROR: Invalid \"error_on_abort\" setting: {}!"
+msgstr "HAPA: Tautuhinga \"error_on_abort\" muhu: {}!"
+
+msgid "ERROR: Repeated on/off traffic needs even number of events!"
+msgstr "HAPA: Me taurua te maha o ngā takunetanga mō te ikiiki kā/weto tukurua!"
+
+msgid "ERROR: Repeated on/off traffic needs relative times!"
+msgstr "HAPA: Me whai wā pānga te ikiiki kā/weto tukurua!"
+
+msgid "ERROR: Invalid \"nodelay\" setting: {}!"
+msgstr "HAPA: Tautuhinga \"nodelay\" muhu: {}!"
+
+msgid "ERROR: Invalid \"debug\" setting: {}!"
+msgstr "HAPA: Tautuhinga \"debug\" muhu: {}!"
+
+msgid "ERROR: Invalid \"cc\" setting: {} - name too long!"
+msgstr "HAPA: Tautuhinga \"cc\" muhu: {} - he roa rawa te ingoa!"
+
+msgid "ERROR: Invalid \"tc\" setting: {}!"
+msgstr "HAPA: Tautuhinga \"tc\" muhu: {}!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in \"tc={}\" (using 0x{:02x})!"
+msgstr "WHAKATŪPATO: Kua mukua ngā moka ECN e 2 o raro i roto i \"tc={}\" (e whakamahi ana i te 0x{:02x})!"
+
+msgid "ERROR: Invalid \"fl\" setting: {}!"
+msgstr "HAPA: Tautuhinga \"fl\" muhu: {}!"
+
+msgid "ERROR: Invalid option \"{}\"!"
+msgstr "HAPA: Kōwhiringa muhu \"{}\"!"
+
+msgid "Flow {}"
+msgstr "Rerenga {}"
+
+msgid "ERROR: Invalid \"cmt\" setting ({}) for MPTCP!"
+msgstr "HAPA: Tautuhinga \"cmt\" muhu ({}) mō MPTCP!"
+
+msgid "ERROR: Different Traffic Class settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "HAPA: He rerekē ngā tautuhinga Akomanga Ikiiki ({} ki te {}) i ngā rerenga e tiri ana i te kōhao {} kotahi!"
+
+msgid "ERROR: Different Flow Label settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "HAPA: He rerekē ngā tautuhinga Tapanga Rerenga ({} ki te {}) i ngā rerenga e tiri ana i te kōhao {} kotahi!"
+
+msgid "ERROR: Different heartbeat/keep-alive settings on flows sharing the same {} socket!"
+msgstr "HAPA: He rerekē ngā tautuhinga patupatu manawa/keep-alive i ngā rerenga e tiri ana i te kōhao {} kotahi!"
+
+msgid "ERROR: Flow ID {} is used twice. Ensure correct id=<ID> parameters!"
+msgstr "HAPA: Kua whakamahia tuaruatia te ID Rerenga {}. Whakatikahia ngā tawhā id=<ID>!"
+
+msgid "Flow #{}: connecting {} socket to "
+msgstr "Rerenga #{}: e tūhono ana i te kōhao {} ki "
+
+msgid " from "
+msgstr " mai i "
+
+msgid "Flow #{}: connected {} socket {}"
+msgstr "Rerenga #{}: kua tūhono te kōhao {} nama {}"
+
+msgid "ERROR: Unable to create {} socket - {}!"
+msgstr "HAPA: Kāore e taea te waihanga i te kōhao {} - {}!"
+
+msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
+msgstr "Kāore e taea te whakahohe i a PR-SCTP (kōwhiringa SCTP_PRSCTP) i te kōhao SCTP nama {}: {}!"
+
+msgid "ERROR: Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "HAPA: Kāore e taea te whirihora i ngā tawhā INIT (kōwhiringa SCTP_INITMSG) i te kōhao SCTP nama {}: {}!"
+
+msgid "ERROR: Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "HAPA: Kāore e taea te whirihora i ngā takunetanga (kōwhiringa SCTP_EVENTS) i te kōhao SCTP nama {}: {}!"
+
+msgid "ERROR: Unable to connect {} socket {}: {}!"
+msgstr "HAPA: Kāore e taea te tūhono i te kōhao {} nama {}: {}!"
+
+msgid "Unable to set TCP_NODELAY on {} control socket {}: {}!"
+msgstr "Kāore e taea te tautuhi i a TCP_NODELAY i te kōhao whakahaere {} nama {}: {}!"
+
+msgid "Accept on SCTP control socket {} -> new SCTP control connection {} from {}"
+msgstr "Whakaaetanga i te kōhao whakahaere SCTP nama {} -> tūhononga whakahaere SCTP hou nama {} mai i {}"
+
+msgid "Unable to configure default send parameters (SCTP_DEFAULT_SEND_PARAM option) on SCTP control socket {}: {}!"
+msgstr "Kāore e taea te whirihora i ngā tawhā tuku taunoa (kōwhiringa SCTP_DEFAULT_SEND_PARAM) i te kōhao whakahaere SCTP nama {}: {}!"
+
+msgid "Accept on SCTP control socket {} failed: {}!"
+msgstr "I rahua te whakaaetanga i te kōhao whakahaere SCTP nama {}: {}!"
+
+msgid "Accept on {} control socket {} -> new {} control connection {} from {}"
+msgstr "Whakaaetanga i te kōhao whakahaere {} nama {} -> tūhononga whakahaere {} hou nama {} mai i {}"
+
+msgid "Accept on {} control socket {} failed: {}!"
+msgstr "I rahua te whakaaetanga i te kōhao whakahaere {} nama {}: {}!"
+
+msgid "Accept on TCP6 control socket {} -> new TCP6 control connection {} from {}"
+msgstr "Whakaaetanga i te kōhao whakahaere TCP6 nama {} -> tūhononga whakahaere TCP6 hou nama {} mai i {}"
+
+msgid "Accept on TCP6 control socket {} failed: {}!"
+msgstr "I rahua te whakaaetanga i te kōhao whakahaere TCP6 nama {}: {}!"
+
+msgid "Accept on QUIC control socket {} -> new QUIC control connection {} from {}"
+msgstr "Whakaaetanga i te kōhao whakahaere QUIC nama {} -> tūhononga whakahaere QUIC hou nama {} mai i {}"
+
+msgid "QUIC handshake failed on incoming QUIC control socket {} from {}!"
+msgstr "I rahua te harirū QUIC i te kōhao whakahaere QUIC taumai nama {} mai i {}!"
+
+msgid "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+msgstr "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+
+msgid "Accept on QUIC control socket {} failed: {}!"
+msgstr "I rahua te whakaaetanga i te kōhao whakahaere QUIC nama {}: {}!"
+
+msgid "Accept on TCP data socket {} -> new TCP data connection {} from {}"
+msgstr "Whakaaetanga i te kōhao raraunga TCP nama {} -> tūhononga raraunga TCP hou nama {} mai i {}"
+
+msgid "Accept on TCP6 data socket {} -> new TCP6 data connection {} from {}"
+msgstr "Whakaaetanga i te kōhao raraunga TCP6 nama {} -> tūhononga raraunga TCP6 hou nama {} mai i {}"
+
+msgid "Accept on MPTCP data socket {} -> new MPTCP data connection {} from {}"
+msgstr "Whakaaetanga i te kōhao raraunga MPTCP nama {} -> tūhononga raraunga MPTCP hou nama {} mai i {}"
+
+msgid "Accept on SCTP data socket {} -> new SCTP data connection {} from {}"
+msgstr "Whakaaetanga i te kōhao raraunga SCTP nama {} -> tūhononga raraunga SCTP hou nama {} mai i {}"
+
+msgid "Accept on DCCP data socket {} -> new DCCP data connection {} from {}"
+msgstr "Whakaaetanga i te kōhao raraunga DCCP nama {} -> tūhononga raraunga DCCP hou nama {} mai i {}"
+
+msgid "Accept on QUIC data socket {} -> new QUIC data connection {} from {}"
+msgstr "Whakaaetanga i te kōhao raraunga QUIC nama {} -> tūhononga raraunga QUIC hou nama {} mai i {}"
+
+msgid "QUIC handshake failed on incoming QUIC data socket {} from {}!"
+msgstr "I rahua te harirū QUIC i te kōhao raraunga QUIC taumai nama {} mai i {}!"
+
+msgid "WARNING: This machine seems to have an interface with address 172.17.0.1! This is typically used by Docker setups. If you connect from another machine having the same configuration, in an environment with only private addresses SCTP may try to use this address -> OOTB ABORT."
+msgstr "WHAKATŪPATO: Te āhua nei he atanga tō tēnei mīhini me te wāhitau 172.17.0.1! Ka whakamahia tēnei e ngā whirihoranga Docker i te nuinga o te wā. Ki te tūhono koe mai i tētahi atu mīhini e ōrite ana tōna whirihoranga, i roto i tētahi taiao wāhitau tūmataiti anake, tērā pea ka ngana a SCTP ki te whakamahi i tēnei wāhitau -> OOTB ABORT."
+
+msgid "Unable to set SCTP_NODELAY on SCTP control socket {}: {}!"
+msgstr "Kāore e taea te tautuhi i a SCTP_NODELAY i te kōhao whakahaere SCTP nama {}: {}!"
+
+msgid "Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "Kāore e taea te whirihora i ngā takunetanga (kōwhiringa SCTP_EVENTS) i te kōhao SCTP nama {}: {}!"
+
+msgid "Unable to create and bind SCTP control socket on port {}: {}!"
+msgstr "Kāore e taea te waihanga me te here i te kōhao whakahaere SCTP i te tauranga {}: {}!"
+
+msgid "SCTP is not available => Try -y|--control-over-tcp for control over TCP!"
+msgstr "Kāore a SCTP i te wātea => Whakamātauria -y|--control-over-tcp mō te whakahaere mā runga TCP!"
+
+msgid "WARNING: SCTP is not available => no control connections via SCTP possible!"
+msgstr "WHAKATŪPATO: Kāore a SCTP i te wātea => kāore e taea ngā tūhononga whakahaere mā SCTP!"
+
+msgid "SCTP can be disabled by -X|--no-control-over-sctp."
+msgstr "Ka taea te mono i a SCTP mā -X|--no-control-over-sctp."
+
+msgid "Unable to create and bind {} control socket on port {}: {}!"
+msgstr "Kāore e taea te waihanga me te here i te kōhao whakahaere {} i te tauranga {}: {}!"
+
+msgid "Unable to create and bind TCP6 control socket on port {}: {}!"
+msgstr "Kāore e taea te waihanga me te here i te kōhao whakahaere TCP6 i te tauranga {}: {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC control socket {}: {}!"
+msgstr "Kāore e taea te whirihora i a QUIC ALPN (kōwhiringa QUIC_SOCKOPT_ALPN) i te kōhao whakahaere QUIC nama {}: {}!"
+
+msgid "Unable to enable listening on QUIC control socket {}: {}!"
+msgstr "Kāore e taea te whakahohe i te whakarongo i te kōhao whakahaere QUIC nama {}: {}!"
+
+msgid "Unable to create and bind QUIC control socket on port {}: {}!"
+msgstr "Kāore e taea te waihanga me te here i te kōhao whakahaere QUIC i te tauranga {}: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC control socket on port {}!"
+msgstr "Kāore e wātea ana a QUIC ({}); e mono ana i te kōhao whakahaere QUIC i te tauranga {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC control socket on port {}!"
+msgstr "E hiahia ana a QUIC ki a --tls-cert me --tls-key; e mono ana i te kōhao whakahaere QUIC i te tauranga {}!"
+
+msgid "No control channel socket is available!"
+msgstr "Kāore he kōhao hongere whakahaere e wātea ana!"
+
+msgid "Unable to create and bind TCP socket on port {}: {}!"
+msgstr "Kāore e taea te waihanga me te here i te kōhao TCP i te tauranga {}: {}!"
+
+msgid "Unable to configure buffer sizes on TCP socket {}: {}!"
+msgstr "Kāore e taea te whirihora i ngā rahi pūrua i te kōhao TCP nama {}: {}!"
+
+msgid "Unable to create and bind TCP6 socket on port {}: {}!"
+msgstr "Kāore e taea te waihanga me te here i te kōhao TCP6 i te tauranga {}: {}!"
+
+msgid "Unable to configure buffer sizes on TCP6 socket {}: {}!"
+msgstr "Kāore e taea te whirihora i ngā rahi pūrua i te kōhao TCP6 nama {}: {}!"
+
+msgid "MPTCP is unavailable ({}); disabling MPTCP socket on port {}!"
+msgstr "Kāore e wātea ana a MPTCP ({}); e mono ana i te kōhao MPTCP i te tauranga {}!"
+
+msgid "Unable to configure buffer sizes on MPTCP socket {}: {}!"
+msgstr "Kāore e taea te whirihora i ngā rahi pūrua i te kōhao MPTCP nama {}: {}!"
+
+msgid "Unable to create and bind UDP socket on port {}: {}!"
+msgstr "Kāore e taea te waihanga me te here i te kōhao UDP i te tauranga {}: {}!"
+
+msgid "Unable to create and bind UDP6 socket on port {}: {}!"
+msgstr "Kāore e taea te waihanga me te here i te kōhao UDP6 i te tauranga {}: {}!"
+
+msgid "DCCP is unavailable ({}); disabling DCCP socket on port {}!"
+msgstr "Kāore e wātea ana a DCCP ({}); e mono ana i te kōhao DCCP i te tauranga {}!"
+
+msgid "Unable to configure buffer sizes on DCCP socket {}: {}!"
+msgstr "Kāore e taea te whirihora i ngā rahi pūrua i te kōhao DCCP nama {}: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC socket on port {}!"
+msgstr "Kāore e wātea ana a QUIC ({}); e mono ana i te kōhao QUIC i te tauranga {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC socket {}: {}!"
+msgstr "Kāore e taea te whirihora i a QUIC ALPN (kōwhiringa QUIC_SOCKOPT_ALPN) i te kōhao QUIC nama {}: {}!"
+
+msgid "Unable to configure buffer sizes on QUIC socket {}: {}!"
+msgstr "Kāore e taea te whirihora i ngā rahi pūrua i te kōhao QUIC nama {}: {}!"
+
+msgid "Unable to enable listening on QUIC socket {}: {}!"
+msgstr "Kāore e taea te whakahohe i te whakarongo i te kōhao QUIC nama {}: {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC socket on port {}!"
+msgstr "E hiahia ana a QUIC ki a --tls-cert me --tls-key; e mono ana i te kōhao QUIC i te tauranga {}!"
+
+msgid "Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "Kāore e taea te whirihora i ngā tawhā INIT (kōwhiringa SCTP_INITMSG) i te kōhao SCTP nama {}: {}!"
+
+msgid "Unable to configure buffer sizes on SCTP socket {}: {}!"
+msgstr "Kāore e taea te whirihora i ngā rahi pūrua i te kōhao SCTP nama {}: {}!"
+
+msgid "Unable to enable listening on SCTP socket {}: {}!"
+msgstr "Kāore e taea te whakahohe i te whakarongo i te kōhao SCTP nama {}: {}!"
+
+msgid "Unable to create and bind SCTP socket on port {}: {}!"
+msgstr "Kāore e taea te waihanga me te here i te kōhao SCTP i te tauranga {}: {}!"
+
+msgid ", and {} on port {}"
+msgstr ", me {} i te tauranga {}"
+
+msgid "Passive Mode: Waiting for incoming connections:"
+msgstr "Aratau Hāngū: E tatari ana ki ngā tūhononga taumai:"
+
+msgid "Control Channel"
+msgstr "Hongere Whakahaere"
+
+msgid "{} on port {}"
+msgstr "{} i te tauranga {}"
+
+msgid "Data Channel"
+msgstr "Hongere Raraunga"
+
+msgid "{} on port {}{}"
+msgstr "{} i te tauranga {}{}"
+
+msgid "ERROR: Invalid remote address {}!"
+msgstr "HAPA: Wāhitau mamao muhu {}!"
+
+msgid "Active Mode:"
+msgstr "Aratau Hohe:"
+
+msgid "Measurement ID"
+msgstr "ID Inenga"
+
+msgid "${:x}"
+msgstr "${:x}"
+
+msgid "Remote Address"
+msgstr "Wāhitau Mamao"
+
+msgid " - connecting via {} ..."
+msgstr " - e tūhono ana mā {} ..."
+
+msgid "Control Address"
+msgstr "Wāhitau Whakahaere"
+
+msgid "Unable to create and bind {} control socket: {}!"
+msgstr "Kāore e taea te waihanga me te here i te kōhao whakahaere {}: {}!"
+
+msgid "Unable to establish {} control association: {}!"
+msgstr "Kāore e taea te whakatū i te hononga whakahaere {}: {}!"
+
+msgid "NOTE: Try -y|--control-over-tcp for control over TCP in case of NAT traversal or restrictive firewalls!"
+msgstr "TUHIPOKA: Whakamātauria -y|--control-over-tcp mō te whakahaere mā runga TCP mēnā he whakawhitinga NAT, he pātūahi aukati rānei!"
+
+msgid "Unable to complete QUIC handshake on control connection!"
+msgstr "Kāore e taea te whakaoti i te harirū QUIC i te tūhononga whakahaere!"
+
+msgid "ERROR: Unable to add flow to remote node!"
+msgstr "HAPA: Kāore e taea te tāpiri rerenga ki te kōpuku mamao!"
+
+msgid "ERROR: Unable to start measurement!"
+msgstr "HAPA: Kāore e taea te tīmata i te inenga!"
+
+msgid "*** Aborted ***"
+msgstr "*** Kua Whakakorea ***"
+
+msgid "Shutdown"
+msgstr "Whakaweto"
+
+msgid "ERROR: Unable to stop measurement and download the results!"
+msgstr "HAPA: Kāore e taea te whakamutu i te inenga me te tiki ake i ngā hua!"
+
+msgid "ERROR: No flows specified!"
+msgstr "HAPA: Kāore he rerenga i tautuhia!"
+
+msgid "Network Performance Meter {} in {}"
+msgstr "Network Performance Meter {} i te {}"
+
+msgid "Passive Mode"
+msgstr "Aratau Hāngū"
+
+msgid "Active Mode"
+msgstr "Aratau Hohe"
+
+msgid "ERROR: QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "HAPA: Kua katia te tūhononga QUIC: waehere hapa={}, tāpare={}, take=\"{}\"!"
+
+msgid "QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "Kua katia te tūhononga QUIC: waehere hapa={}, tāpare={}, take=\"{}\"!"
+
+msgid "Server certificate and private key are required for QUIC!"
+msgstr "E hiahiatia ana te tiwhikete tūmau me te kī tūmataiti mō QUIC!"
+
+msgid "TLS setup failed: {}!"
+msgstr "I rahua te whakaritenga TLS: {}!"
+
+msgid "Loading CA certificate from {} failed!"
+msgstr "I rahua te uta i te tiwhikete CA mai i {}!"
+
+msgid "Loading server certificate from {} and key from {} failed: {}!"
+msgstr "I rahua te uta i te tiwhikete tūmau mai i {} me te kī mai i {}: {}!"
+
+msgid "ERROR: TLS setup failed: {}!"
+msgstr "HAPA: I rahua te whakaritenga TLS: {}!"
+
+msgid "ERROR: Loading CA certificate from {} failed!"
+msgstr "HAPA: I rahua te uta i te tiwhikete CA mai i {}!"
+
+msgid "ERROR: Loading system CA certificates failed: {}!"
+msgstr "HAPA: I rahua te uta i ngā tiwhikete CA o te pūnaha: {}!"
+
+msgid "ERROR: Loading client certificate from {} and key from {} failed: {}!"
+msgstr "HAPA: I rahua te uta i te tiwhikete kiritaki mai i {} me te kī mai i {}: {}!"
+
+msgid "Unable to start new thread: {}!"
+msgstr "Kāore e taea te tīmata miro hou: {}!"
+
+msgid "Thread is already running!"
+msgstr "Kei te rere kē te miro!"
+
+msgid "(unspecified)"
+msgstr "(kāore i tautuhia)"
+
+msgid "(invalid!)"
+msgstr "(muhu!)"
+
+msgid "(unknown)"
+msgstr "(kāore i te mōhiotia)"
+
+msgid "WARNING: Currently, MPTCP does not support TCP_MULTIPATH_ADD. Binding to ANY address instead ..."
+msgstr "WHAKATŪPATO: I tēnei wā, kāore a MPTCP e tautoko ana i a TCP_MULTIPATH_ADD. E here ana ki tētahi wāhitau noa (ANY) hei whakakapi ..."
+
+msgid "*** Break ***    Signal #{}"
+msgstr "*** Haukoti ***    Tohu #{}"
+
+msgid "Per-packet UDP Traffic Class via sendmsg() is unsupported on this OS ({}); falling back to plain send!"
+msgstr "Kāore te Akomanga Ikiiki UDP ā-pākete mā sendmsg() e tautokona ana i tēnei OS ({}); e hoki ana ki te tuku noa!"
+
+msgid "SCTP option SCTP_PR_SCTP_RTX is not supported on this platform; sending reliably!"
+msgstr "Kāore te kōwhiringa SCTP SCTP_PR_SCTP_RTX e tautokona ana i tēnei papa; e tuku pono ana!"
+
+msgid "Flow #{} on {} socket {} to {} has been aborted: {}!"
+msgstr "Kua whakakorea te rerenga #{} i te kōhao {} nama {} ki {}: {}!"
+
+msgid "End of input for flow #{} on {} socket {} from {}!"
+msgstr "Mutunga o te tāuru mō te rerenga #{} i te kōhao {} nama {} mai i {}!"
+
+msgid "End of input for unidentified flow on {} socket {} from {}!"
+msgstr "Mutunga o te tāuru mō te rerenga kāore i tautohua i te kōhao {} nama {} mai i {}!"
+
+msgid "Failed handling NETPERFMETER_IDENTIFY_FLOW on {} socket {} from {}!"
+msgstr "I rahua te whakahaere i a NETPERFMETER_IDENTIFY_FLOW i te kōhao {} nama {} mai i {}!"
+
+msgid "Received NETPERFMETER_DATA for unknown flow on {} socket {} from {}!"
+msgstr "Kua whiwhi NETPERFMETER_DATA mō tētahi rerenga kāore i te mōhiotia i te kōhao {} nama {} mai i {}!"
+
+msgid "Received garbage on {} socket {} from {}!"
+msgstr "Kua whiwhi raraunga koretake i te kōhao {} nama {} mai i {}!"

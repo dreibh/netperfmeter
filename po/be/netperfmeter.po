@@ -1,0 +1,1095 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2027 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 19:33+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Belarusian\n"
+"Language: be\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Unable to create file {}: {}!"
+msgstr "Не ўдалося стварыць файл {}: {}!"
+
+msgid "Received unexpected message type ${:02x} on {} socket {}!"
+msgstr "Атрыманы нечаканы тып паведамлення ${:02x} на {}-сокеце {}!"
+
+msgid "Received malformed NETPERFMETER_RESULTS message!"
+msgstr "Атрымана пашкоджанае паведамленне NETPERFMETER_RESULTS!"
+
+msgid "Unable to write results to file {}: {}!"
+msgstr "Не ўдалося запісаць вынікі ў файл {}: {}!"
+
+msgid "No results received for file {} from {} socket {}!"
+msgstr "Не атрыманы вынікі для файла {} з {}-сокета {}!"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_RESULTS [{}] on {} socket {} from {}!"
+msgstr "Выйшаў час чакання ({} мс) для NETPERFMETER_RESULTS [{}] на {}-сокеце {} ад {}!"
+
+msgid "Unable to download results from {} socket {}: {}!"
+msgstr "Не ўдалося спампаваць вынікі з {}-сокета {}: {}!"
+
+msgid "ERROR: Failed to transform downloaded BZip2 file <{}> to target format: {}!"
+msgstr "ПАМЫЛКА: Не ўдалося пераўтварыць спампаваны файл BZip2 <{}> у мэтавы фармат: {}!"
+
+msgid "Downloading results [{}] from {} socket {}"
+msgstr "Спампоўванне вынікаў [{}] з {}-сокета {}"
+
+msgid "Sending message failed on {} socket {}: {}!"
+msgstr "Памылка адпраўлення паведамлення на {}-сокеце {}: {}!"
+
+msgid "Receiving message failed on {} socket {}: {}!"
+msgstr "Памылка прыёму паведамлення на {}-сокеце {}: {}!"
+
+msgid "Unable to create config file {}: {}!"
+msgstr "Не ўдалося стварыць файл канфігурацыі {}: {}!"
+
+msgid "Starting measurement ${:x} on {} socket {} ..."
+msgstr "Запуск вымярэння ${:x} на {}-сокеце {} ..."
+
+msgid "ERROR: Failed to finish vector file <{}>: {}!"
+msgstr "ПАМЫЛКА: Не ўдалося завяршыць вектарны файл <{}>: {}!"
+
+msgid "Stopping measurement on {} socket {} ..."
+msgstr "Спыненне вымярэння на {}-сокеце {} ..."
+
+msgid "Downloading vector results [{}] from {} socket {}"
+msgstr "Спампоўванне вектарных вынікаў [{}] з {}-сокета {}"
+
+msgid "Downloading scalar results [{}] from {} socket {}"
+msgstr "Спампоўванне скалярных вынікаў [{}] з {}-сокета {}"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_ACKNOWLEDGE on {} socket {} from {}!"
+msgstr "Выйшаў час чакання ({} мс) для NETPERFMETER_ACKNOWLEDGE на {}-сокеце {} ад {}!"
+
+msgid "Received message type ${:02x} instead of NETPERFMETER_ACKNOWLEDGE on {} socket {}!"
+msgstr "Атрыманы тып паведамлення ${:02x} замест NETPERFMETER_ACKNOWLEDGE на {}-сокеце {}!"
+
+msgid "Received NETPERFMETER_ACKNOWLEDGE for wrong measurement/flow/stream on {} socket {}!"
+msgstr "Атрымана NETPERFMETER_ACKNOWLEDGE для няправільнага вымярэння/патоку/струменя на {}-сокеце {}!"
+
+msgid "Uploading results on {} socket {} ..."
+msgstr "Запампоўванне вынікаў на {}-сокеце {} ..."
+
+msgid "Unable to read results from {}: {}!"
+msgstr "Не ўдалося прачытаць вынікі з {}: {}!"
+
+msgid "Timeout ({} ms) uploading results on {} socket {} to {}!"
+msgstr "Выйшаў час чакання ({} мс) пры запампоўванні вынікаў на {}-сокеце {} да {}!"
+
+msgid "Unable to upload results on {} socket {}: {}!"
+msgstr "Не ўдалося запампаваць вынікі на {}-сокеце {}: {}!"
+
+msgid "Received malformed NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "Атрымана пашкоджанае кіравальнае паведамленне NETPERFMETER_ADD_FLOW на {}-сокеце {} ад {}!"
+
+msgid "Too few start/stop entries in NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "Занадта мала запісаў запуску/спынення ў кіравальным паведамленні NETPERFMETER_ADD_FLOW на {}-сокеце {} ад {}!"
+
+msgid "NETPERFMETER_ADD_FLOW tried to add already-existing flow on {} socket {}!"
+msgstr "NETPERFMETER_ADD_FLOW паспрабаваў дадаць ужо наяўны паток на {}-сокеце {}!"
+
+msgid "Received malformed NETPERFMETER_REMOVE_FLOW control message on {} socket {} from {}!"
+msgstr "Атрымана пашкоджанае кіравальнае паведамленне NETPERFMETER_REMOVE_FLOW на {}-сокеце {} ад {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW tried to remove non-existent flow on {} socket {}!"
+msgstr "NETPERFMETER_REMOVE_FLOW паспрабаваў выдаліць неісны паток на {}-сокеце {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW received while measurement is still running on {} socket {} from {}!"
+msgstr "Атрымана NETPERFMETER_REMOVE_FLOW падчас выканання вымярэння на {}-сокеце {} ад {}!"
+
+msgid "Received malformed NETPERFMETER_START control message on {} socket {} from {}!"
+msgstr "Атрымана пашкоджанае кіравальнае паведамленне NETPERFMETER_START на {}-сокеце {} ад {}!"
+
+msgid "Received malformed NETPERFMETER_STOP control message on {} socket {} from {}!"
+msgstr "Атрымана пашкоджанае кіравальнае паведамленне NETPERFMETER_STOP на {}-сокеце {} ад {}!"
+
+msgid "Stopping measurement ${:x} on {} socket {} ..."
+msgstr "Спыненне вымярэння ${:x} на {}-сокеце {} ..."
+
+msgid "ERROR: Failed to finish measurement output files: {}!"
+msgstr "ПАМЫЛКА: Не ўдалося завяршыць выхадныя файлы вымярэння: {}!"
+
+msgid "Control connection is broken on {} socket {} from {}!"
+msgstr "Кіравальнае злучэнне разарвана на {}-сокеце {} ад {}!"
+
+msgid "Truncated or unrecognised control message on {} socket {} from {}!"
+msgstr "Абрэзанае або нераспазнанае кіравальнае паведамленне на {}-сокеце {} ад {}!"
+
+msgid "End of input on {} control socket {} from {}."
+msgstr "Канец уваходных даных на кіравальным {}-сокеце {} ад {}."
+
+msgid "Received malformed control message on {} socket {} from {}: expected length {}, but received length {}!"
+msgstr "Атрымана пашкоджанае кіравальнае паведамленне на {}-сокеце {} ад {}: чакалася даўжыня {}, але атрымана даўжыня {}!"
+
+msgid "Received invalid control message of type ${:02x} on {} socket {} from {}!"
+msgstr "Атрымана недапушчальнае кіравальнае паведамленне тыпу ${:02x} на {}-сокеце {} ад {}!"
+
+msgid "NETPERFMETER_IDENTIFY_FLOW message for unknown flow on {} socket {} from {}!"
+msgstr "Паведамленне NETPERFMETER_IDENTIFY_FLOW для невядомага патоку на {}-сокеце {} ад {}!"
+
+msgid "Unable to open /proc/stat!"
+msgstr "Не ўдалося адкрыць /proc/stat!"
+
+msgid "mach_host_self() failed!"
+msgstr "Збой выкліку mach_host_self()!"
+
+msgid "host_info() failed with error code {}!"
+msgstr "Збой выкліку host_info() з кодам памылкі {}!"
+
+msgid "Unable to read from /proc/stat!"
+msgstr "Не ўдалося прачытаць даныя з /proc/stat!"
+
+msgid "Bad input format in /proc/stat!"
+msgstr "Няправільны ўваходны фармат у /proc/stat!"
+
+msgid "Unable to obtain kern.cp_times!"
+msgstr "Не ўдалося атрымаць kern.cp_times!"
+
+msgid "Unable to obtain per-core KERN_CPTIME2 for core {}!"
+msgstr "Не ўдалося атрымаць KERN_CPTIME2 для ядра {}!"
+
+msgid "Unable to open kstat!"
+msgstr "Не ўдалося адкрыць kstat!"
+
+msgid "host_processor_info() failed with error code {}!"
+msgstr "Збой выкліку host_processor_info() з кодам памылкі {}!"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Duration"
+msgstr "Працягласць"
+
+msgid "{} s"
+msgstr "{} с"
+
+msgid "Bytes"
+msgstr "Байты"
+
+msgid "{} B"
+msgstr "{} байт"
+
+msgid "{} B/s"
+msgstr "{} байт/с"
+
+msgid "Bits"
+msgstr "Біты"
+
+msgid "{} bit"
+msgstr "{} біт"
+
+msgid "{} bit/s"
+msgstr "{} біт/с"
+
+msgid "Packets"
+msgstr "Пакеты"
+
+msgid "{} packets"
+msgstr "{} пак."
+
+msgid "{} packets/s"
+msgstr "{} пак./с"
+
+msgid "Frames"
+msgstr "Кадры"
+
+msgid "{} frames"
+msgstr "{} кадр."
+
+msgid "{} frames/s"
+msgstr "{} кадр./с"
+
+msgid "{} -> {}"
+msgstr "{} -> {}"
+
+msgid "Transmission:"
+msgstr "Перадача:"
+
+msgid "Reception:"
+msgstr "Прыём:"
+
+msgid "Loss:"
+msgstr "Страты:"
+
+msgid "+ {} Flow (Flow #{} \"{}\" of Measurement ${:x}):"
+msgstr "+ Паток {} (Паток #{} \"{}\" вымярэння ${:x}):"
+
+msgid "+ {} Flow (of Measurement ${:x}):"
+msgstr "+ Паток {} (вымярэння ${:x}):"
+
+msgid "Stream #{} (Flow ID #{} \"{}\" of Measurement ${:x}):"
+msgstr "Струмень #{} (ID патоку #{} \"{}\" вымярэння ${:x}):"
+
+msgid "Unable to configure send timeout (SO_SNDTIMEO option) on SCTP socket {}: {}!"
+msgstr "Не ўдалося наладзіць тайм-аўт адпраўлення (опцыя SO_SNDTIMEO) на SCTP-сокеце {}: {}!"
+
+msgid "Schedule is more than 10s behind clock time! Check on/off parameters!"
+msgstr "Расклад адстае ад сістэмнага гадзінніка больш чым на 10 с! Праверце параметры ўкл./выкл. (on/off)!"
+
+msgid "Unable to determine address family of {} socket {}: {}!"
+msgstr "Не ўдалося вызначыць сямейства адрасоў {}-сокета {}: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on {} socket {}: {}!"
+msgstr "Не ўдалося наладзіць клас трафіку 0x{:02x} (опцыя IPV6_TCLASS) на {}-сокеце {}: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on {} socket {}: {}!"
+msgstr "Не ўдалося наладзіць клас трафіку 0x{:02x} (опцыя IP_TOS) на {}-сокеце {}: {}!"
+
+msgid "IP_TOS socket option is not supported on this platform!"
+msgstr "Опцыя сокета IP_TOS не падтрымліваецца на гэтай платформе!"
+
+msgid "IPV6_TCLASS socket option is not supported on this platform!"
+msgstr "Опцыя сокета IPV6_TCLASS не падтрымліваецца на гэтай платформе!"
+
+msgid "Unable to configure IPv4 Traffic Class 0x{:02x} (IP_TOS option) on dual-stack {} socket {}: {}!"
+msgstr "Не ўдалося наладзіць клас трафіку IPv4 0x{:02x} (опцыя IP_TOS) на двухстэкавым {}-сокеце {}: {}!"
+
+msgid "IPv6 Flow Label ignored on non-IPv6 {} socket {}!"
+msgstr "Метка патоку IPv6 праігнаравана на не-IPv6 {}-сокеце {}!"
+
+msgid "IPv6 Flow Label ignored for IPv4 peer on {} socket {}!"
+msgstr "Метка патоку IPv6 праігнаравана для вузла IPv4 на {}-сокеце {}!"
+
+msgid "Unable to enable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "Не ўдалося ўключыць IPV6_AUTOFLOWLABEL на {}-сокеце {}: {}!"
+
+msgid "IPV6_AUTOFLOWLABEL is not supported on this platform!"
+msgstr "IPV6_AUTOFLOWLABEL не падтрымліваецца на гэтай платформе!"
+
+msgid "Unable to enable IPv6 Flow Label reflection on {} socket {}: {}!"
+msgstr "Не ўдалося ўключыць адлюстраванне меткі патоку IPv6 на {}-сокеце {}: {}!"
+
+msgid "IPv6 Flow Label reflection is not supported on this platform!"
+msgstr "Адлюстраванне меткі патоку IPv6 не падтрымліваецца на гэтай платформе!"
+
+msgid "Unable to disable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "Не ўдалося адключыць IPV6_AUTOFLOWLABEL на {}-сокеце {}: {}!"
+
+msgid "Custom IPv6 Flow Label 0x{:05x} cannot be applied to accepted {} socket {} on this OS!"
+msgstr "Карыстальніцкая метка патоку IPv6 0x{:05x} не можа быць ужыта да прынятага {}-сокета {} у гэтай АС!"
+
+msgid "Unable to enable IPV6_FLOWINFO_SEND on {} socket {}: {}!"
+msgstr "Не ўдалося ўключыць IPV6_FLOWINFO_SEND на {}-сокеце {}: {}!"
+
+msgid "Unable to acquire IPv6 Flow Label 0x{:05x} (IPV6_FLOWLABEL_MGR) on {} socket {}: {}!"
+msgstr "Не ўдалося атрымаць метку патоку IPv6 0x{:05x} (IPV6_FLOWLABEL_MGR) на {}-сокеце {}: {}!"
+
+msgid "IPv6 Flow Label configuration is not supported on this platform ({} socket {})!"
+msgstr "Наладжванне меткі патоку IPv6 не падтрымліваецца на гэтай платформе ({}-сокет {})!"
+
+msgid "Unable to disable SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "Не ўдалося адключыць SO_KEEPALIVE на {}-сокеце {}: {}!"
+
+msgid "Unable to set SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "Не ўдалося задаць SO_KEEPALIVE на {}-сокеце {}: {}!"
+
+msgid "TCP keep-alive uses whole seconds; rounding {} ms on {} socket {}!"
+msgstr "TCP keep-alive выкарыстоўвае цэлыя секунды; акругленне {} мс на {}-сокеце {}!"
+
+msgid "Unable to set TCP_KEEPIDLE on {} socket {}: {}!"
+msgstr "Не ўдалося задаць TCP_KEEPIDLE на {}-сокеце {}: {}!"
+
+msgid "Unable to set TCP_KEEPALIVE on {} socket {}: {}!"
+msgstr "Не ўдалося задаць TCP_KEEPALIVE на {}-сокеце {}: {}!"
+
+msgid "TCP_KEEPIDLE option is not supported on this platform ({} socket {}); using system default."
+msgstr "Опцыя TCP_KEEPIDLE не падтрымліваецца на гэтай платформе ({}-сокет {}); выкарыстоўваецца прадвызначанае сістэмнае значэнне."
+
+msgid "Unable to set TCP_KEEPINTVL on {} socket {}: {}!"
+msgstr "Не ўдалося задаць TCP_KEEPINTVL на {}-сокеце {}: {}!"
+
+msgid "TCP_KEEPINTVL option is not supported on this platform ({} socket {}); using system default."
+msgstr "Опцыя TCP_KEEPINTVL не падтрымліваецца на гэтай платформе ({}-сокет {}); выкарыстоўваецца прадвызначанае сістэмнае значэнне."
+
+msgid "TCP_KEEPIDLE/TCP_KEEPINTVL options are not supported on this platform ({} socket {}); using system defaults."
+msgstr "Опцыі TCP_KEEPIDLE/TCP_KEEPINTVL не падтрымліваюцца на гэтай платформе ({}-сокет {}); выкарыстоўваюцца прадвызначаныя сістэмныя значэнні."
+
+msgid "Unable to set TCP_KEEPCNT on {} socket {}: {}!"
+msgstr "Не ўдалося задаць TCP_KEEPCNT на {}-сокеце {}: {}!"
+
+msgid "TCP_KEEPCNT option is not supported on this platform ({} socket {}); using system default."
+msgstr "Опцыя TCP_KEEPCNT не падтрымліваецца на гэтай платформе ({}-сокет {}); выкарыстоўваецца прадвызначанае сістэмнае значэнне."
+
+msgid "Unable to configure heartbeats (SCTP_PEER_ADDR_PARAMS option) on SCTP socket {}: {}!"
+msgstr "Не ўдалося наладзіць сігналы актыўнасці (опцыя SCTP_PEER_ADDR_PARAMS) на SCTP-сокеце {}: {}!"
+
+msgid "Unable to configure retransmissions (SCTP_ASSOCINFO option) on SCTP socket {}: {}!"
+msgstr "Не ўдалося наладзіць паўторныя перадачы (опцыя SCTP_ASSOCINFO) на SCTP-сокеце {}: {}!"
+
+msgid "Unable to configure Nagle algorithm (TCP_NODELAY option) on {} socket {}: {}!"
+msgstr "Не ўдалося наладзіць алгарытм Nagle (опцыя TCP_NODELAY) на {}-сокеце {}: {}!"
+
+msgid "Unable to configure congestion control {} (TCP_CONGESTION option) on {} socket {}: {}!"
+msgstr "Не ўдалося наладзіць кіраванне перагрузкай {} (опцыя TCP_CONGESTION) на {}-сокеце {}: {}!"
+
+msgid "Congestion control configuration to {} is not supported by {} socket {}!"
+msgstr "Наладжванне кіравання перагрузкай {} не падтрымліваецца {}-сокетам {}!"
+
+msgid "hbassocmaxrtx is not applicable to {} socket {}!"
+msgstr "Параметр hbassocmaxrtx не прымяняецца да {}-сокета {}!"
+
+msgid "Unable to configure Nagle algorithm (SCTP_NODELAY option) on SCTP socket {}: {}!"
+msgstr "Не ўдалося наладзіць алгарытм Nagle (опцыя SCTP_NODELAY) на SCTP-сокеце {}: {}!"
+
+msgid "Unable to configure CMT usage (SCTP_CMT_ON_OFF option) on SCTP socket {}: {}!"
+msgstr "Не ўдалося наладзіць выкарыстанне CMT (опцыя SCTP_CMT_ON_OFF) на SCTP-сокеце {}: {}!"
+
+msgid "CMT usage on SCTP socket {} configured, but not supported by this system!"
+msgstr "Выкарыстанне CMT наладжана на SCTP-сокеце {}, але не падтрымліваецца гэтай сістэмай!"
+
+msgid "Unable to configure CCID {} (DCCP_SOCKOPT_CCID option) on DCCP socket {}: {}!"
+msgstr "Не ўдалося наладзіць CCID {} (опцыя DCCP_SOCKOPT_CCID) на DCCP-сокеце {}: {}!"
+
+msgid "Unable to configure DCCP service code {} (DCCP_SOCKOPT_SERVICE option) on DCCP socket {}: {}!"
+msgstr "Не ўдалося наладзіць код службы DCCP {} (опцыя DCCP_SOCKOPT_SERVICE) на DCCP-сокеце {}: {}!"
+
+msgid "Unable to configure DCCP TX queue length {} (DCCP_SOCKOPT_QPOLICY_TXQLEN option) on DCCP socket {}: {}!"
+msgstr "Не ўдалося наладзіць даўжыню чаргі адпраўлення DCCP {} (опцыя DCCP_SOCKOPT_QPOLICY_TXQLEN) на DCCP-сокеце {}: {}!"
+
+msgid "Unable to obtain configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "Не ўдалося атрымаць канфігурацыю (опцыя QUIC_SOCKOPT_CONFIG) на QUIC-сокеце {}: {}!"
+
+msgid "Invalid congestion control {} for QUIC requested on QUIC socket {}!"
+msgstr "Запытаны недапушчальны алгарытм кіравання перагрузкай {} для QUIC на QUIC-сокеце {}!"
+
+msgid "QUIC keep-alive minimum probe interval is 5000 ms; clamping {} ms on QUIC socket {}!"
+msgstr "Мінімальны інтэрвал праверкі QUIC keep-alive складае 5000 мс; абмежаванне {} мс на QUIC-сокеце {}!"
+
+msgid "Unable to set configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "Не ўдалося задаць канфігурацыю (опцыя QUIC_SOCKOPT_CONFIG) на QUIC-сокеце {}: {}!"
+
+msgid "Unable to configure QUIC idle timeout on QUIC socket {}: {}!"
+msgstr "Не ўдалося наладзіць тайм-аўт прастою QUIC на QUIC-сокеце {}: {}!"
+
+msgid "Heartbeat/keep-alive options are not supported for {} socket {}!"
+msgstr "Опцыі сігналаў актыўнасці/keep-alive не падтрымліваюцца для {}-сокета {}!"
+
+msgid "FlowManager:"
+msgstr "Дыспетчар патокаў:"
+
+msgid "ERROR: Failed to prepare output files for measurement ${:x}: {}!"
+msgstr "ПАМЫЛКА: Не ўдалося падрыхтаваць выхадныя файлы для вымярэння ${:x}: {}!"
+
+msgid "ERROR: Failed to prepare measurement ${:x}: {}!"
+msgstr "ПАМЫЛКА: Не ўдалося падрыхтаваць вымярэнне ${:x}: {}!"
+
+msgid "Prepared measurement ${:x} on {} socket {}:"
+msgstr "Падрыхтавана вымярэнне ${:x} на {}-сокеце {}:"
+
+msgid "Stopped measurement ${:x} on {} socket {}"
+msgstr "Спынена вымярэнне ${:x} на {}-сокеце {}"
+
+msgid "Measurements:"
+msgstr "Вымярэнні:"
+
+msgid "Closing disconnected {} socket {} from {}!"
+msgstr "Закрыццё адключанага {}-сокета {} ад {}!"
+
+msgid "Shutdown of still unidentified incoming connection on {} socket {} from {}!"
+msgstr "Закрыццё яшчэ не ідэнтыфікаванага ўваходнага злучэння на {}-сокеце {} ад {}!"
+
+msgid "Unable to configure send buffer size {} (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "Не ўдалося наладзіць памер буфера адпраўлення {} (опцыя SO_SNDBUF) на {}-сокеце {}: {}!"
+
+msgid "Unable to obtain send buffer size (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "Не ўдалося атрымаць памер буфера адпраўлення (опцыя SO_SNDBUF) на {}-сокеце {}: {}!"
+
+msgid "Actual send buffer size {} < configured send buffer size {} on {} socket {}!"
+msgstr "Фактычны памер буфера адпраўлення {} < наладжанага памеру {} на {}-сокеце {}!"
+
+msgid "Unable to configure receive buffer size {} (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "Не ўдалося наладзіць памер буфера прыёму {} (опцыя SO_RCVBUF) на {}-сокеце {}: {}!"
+
+msgid "Unable to obtain receive buffer size (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "Не ўдалося атрымаць памер буфера прыёму (опцыя SO_RCVBUF) на {}-сокеце {}: {}!"
+
+msgid "Actual receive buffer size {} < configured receive buffer size {} on {} socket {}!"
+msgstr "Фактычны памер буфера прыёму {} < наладжанага памеру {} на {}-сокеце {}!"
+
+msgid "Unable to configure socket reuse (SO_REUSEADDR option) on {} socket {}: {}!"
+msgstr "Не ўдалося наладзіць паўторнае выкарыстанне сокета (опцыя SO_REUSEADDR) на {}-сокеце {}: {}!"
+
+msgid "{:1.6f} (constant)"
+msgstr "{:1.6f} (канстанта)"
+
+msgid "mean={:1.6f} (neg. exp.)"
+msgstr "сярэдняе={:1.6f} (адм. эксп.)"
+
+msgid "interval=[{:1.6f}, {:1.6f}) (uniform)"
+msgstr "інтэрвал=[{:1.6f}, {:1.6f}) (раўнамернае)"
+
+msgid "location={:1.6f}, shape={:1.6f} (pareto)"
+msgstr "размяшчэнне={:1.6f}, форма={:1.6f} (Парэта)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (normal)"
+msgstr "сярэдняе={:1.6f}, станд. адхіл.={:1.6f} (нармальнае)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (truncated normal)"
+msgstr "сярэдняе={:1.6f}, станд. адхіл.={:1.6f} (абрэзанае нармальнае)"
+
+msgid "unknown?!"
+msgstr "невядома?!"
+
+msgid "Receive Buffer Size"
+msgstr "Памер буфера прыёму"
+
+msgid "Send Buffer Size"
+msgstr "Памер буфера адпраўлення"
+
+msgid "Max. Message Size"
+msgstr "Макс. памер паведамлення"
+
+msgid "Defragment Timeout"
+msgstr "Тайм-аўт дэфрагментацыі"
+
+msgid "{} ms"
+msgstr "{} мс"
+
+msgid "Outbound Frame Rate"
+msgstr "Частата выходных кадраў"
+
+msgid "Outbound Frame Size"
+msgstr "Памер выходных кадраў"
+
+msgid "Inbound Frame Rate"
+msgstr "Частата ўваходных кадраў"
+
+msgid "Inbound Frame Size"
+msgstr "Памер уваходных кадраў"
+
+msgid "Ordered Mode"
+msgstr "Упарадкаваны рэжым"
+
+msgid "{:1.3f}%"
+msgstr "{:1.3f}%"
+
+msgid "Reliable Mode"
+msgstr "Надзейны рэжым"
+
+msgid "unlimited"
+msgstr "неабмежавана"
+
+msgid "{} trials"
+msgstr "{} спроб"
+
+msgid "Retransmissions"
+msgstr "Паўторныя перадачы"
+
+msgid "On/Off"
+msgstr "Укл./Выкл."
+
+msgid "🟢on"
+msgstr "🟢укл."
+
+msgid "🔴off"
+msgstr "🔴выкл."
+
+msgid "Repeat On/Off"
+msgstr "Паўтор Укл./Выкл."
+
+msgid "yes"
+msgstr "так"
+
+msgid "no"
+msgstr "не"
+
+msgid "Error on Abort"
+msgstr "Памылка пры перапыненні"
+
+msgid "No Delay"
+msgstr "Без затрымкі (No Delay)"
+
+msgid "Congestion Control"
+msgstr "Кіраванне перагрузкай"
+
+msgid "(off)"
+msgstr "(выкл.)"
+
+msgid "CMT"
+msgstr "CMT"
+
+msgid "#{}"
+msgstr "#{}"
+
+msgid "#{} {}"
+msgstr "#{} {}"
+
+msgid "CCID"
+msgstr "CCID"
+
+msgid "Traffic Class"
+msgstr "Клас трафіку"
+
+msgid "Flow Label"
+msgstr "Метка патоку"
+
+msgid "default"
+msgstr "прадвызначана"
+
+msgid "disabled"
+msgstr "адключана"
+
+msgid "Heartbeats"
+msgstr "Сігналы актыўнасці"
+
+msgid "{} per path / {} per association / {}"
+msgstr "{} на шлях / {} на асацыяцыю / {}"
+
+msgid "Logging started, log level is {}."
+msgstr "Журналяванне пачалося, узровень журнала: {}."
+
+msgid "Logging finished."
+msgstr "Журналяванне завершана."
+
+msgid "FATAL ERROR - ABORTING!"
+msgstr "КРЫТЫЧНАЯ ПАМЫЛКА - ПЕРАПЫНЕННЕ!"
+
+msgid "Message size < TLV size in message on {} socket {} from {}!"
+msgstr "Памер паведамлення < памеру TLV у паведамленні на {}-сокеце {} ад {}!"
+
+msgid "Message too large to fit buffer for message on {} socket {} from {}!"
+msgstr "Паведамленне занадта вялікае для буфера на {}-сокеце {} ад {}!"
+
+msgid "Buffer size is too small (buffer {}, message {}) for message on {} socket {} from {}!"
+msgstr "Памер буфера занадта малы (буфер {}, паведамленне {}) для паведамлення на {}-сокеце {} ад {}!"
+
+msgid "{} socket {} should be new, but MessageReader already has a state!"
+msgstr "{}-сокет {} павінен быць новым, але MessageReader ужо мае стан!"
+
+msgid "SCTP message end before TLV message end (read {}, expected {}) for message on {} socket {} from {}!"
+msgstr "Канец паведамлення SCTP раней за канец паведамлення TLV (прачытана {}, чакалася {}) для паведамлення на {}-сокеце {} ад {}!"
+
+msgid "TLV message end does not match SCTP message end in message on {} socket {} from {}!"
+msgstr "Канец паведамлення TLV не супадае з канцом паведамлення SCTP у паведамленні на {}-сокеце {} ад {}!"
+
+msgid "Invalid socket {}!"
+msgstr "Недапушчальны сокет {}!"
+
+msgid "Usage:"
+msgstr "Выкарыстанне:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "Для атрымання дадатковай інфармацыі глядзіце даведачную старонку (man) для {0}, прачытайце дакументацыю на {1}, вывучыце зыходны код на {2} або звярніцеся да вашай улюбёнай LLM."
+
+msgid "ERROR: Unable to read {} file \"{}\": {}!"
+msgstr "ПАМЫЛКА: Не ўдалося прачытаць файл {} \"{}\": {}!"
+
+msgid "ERROR: Unable to stat {} file \"{}\": {}!"
+msgstr "ПАМЫЛКА: Не ўдалося атрымаць стан (stat) файла {} \"{}\": {}!"
+
+msgid "ERROR: Invalid {} file \"{}\": {}!"
+msgstr "ПАМЫЛКА: Недапушчальны файл {} \"{}\": {}!"
+
+msgid "ERROR: SCTP support is not compiled in!"
+msgstr "ПАМЫЛКА: Падтрымка SCTP не ўключана пры кампіляцыі!"
+
+msgid "ERROR: MPTCP support is not compiled in!"
+msgstr "ПАМЫЛКА: Падтрымка MPTCP не ўключана пры кампіляцыі!"
+
+msgid "ERROR: QUIC support is not compiled in!"
+msgstr "ПАМЫЛКА: Падтрымка QUIC не ўключана пры кампіляцыі!"
+
+msgid "ERROR: Bad address {} for local data endpoint! Use format <address:port>."
+msgstr "ПАМЫЛКА: Няправільны адрас {} для лакальнага канчатковага пункта даных! Выкарыстоўвайце фармат <адрас:порт>."
+
+msgid "ERROR: Bad address {} for local control endpoint! Use format <address:port>."
+msgstr "ПАМЫЛКА: Няправільны адрас {} для лакальнага канчатковага пункта кіравання! Выкарыстоўвайце фармат <адрас:порт>."
+
+msgid "ERROR: Invalid flow count {}!"
+msgstr "ПАМЫЛКА: Недапушчальная колькасць патокаў {}!"
+
+msgid "ERROR: DCCP support is not compiled in!"
+msgstr "ПАМЫЛКА: Падтрымка DCCP не ўключана пры кампіляцыі!"
+
+msgid "ERROR: Unable to initialise log file {}!"
+msgstr "ПАМЫЛКА: Не ўдалося ініцыялізаваць файл журнала {}!"
+
+msgid "ERROR: Invalid Traffic Class \"{}\" for --control-tc!"
+msgstr "ПАМЫЛКА: Недапушчальны клас трафіку \"{}\" для --control-tc!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in --control-tc \"{}\" (using 0x{:02x})!"
+msgstr "ПАПЯРЭДЖАННЕ: Малодшыя 2 біты ECN ачышчаны ў --control-tc \"{}\" (выкарыстоўваецца 0x{:02x})!"
+
+msgid "ERROR: Invalid IPv6 Flow Label \"{}\" for --control-fl!"
+msgstr "ПАМЫЛКА: Недапушчальная метка патоку IPv6 \"{}\" для --control-fl!"
+
+msgid "ERROR: At least one control channel protocol must be enabled!"
+msgstr "ПАМЫЛКА: Павінен быць уключаны прынамсі адзін пратакол канала кіравання!"
+
+msgid "ERROR: Both --tls-cert and --tls-key must be specified together!"
+msgstr "ПАМЫЛКА: Параметры --tls-cert і --tls-key павінны задавацца разам!"
+
+msgid "(any)"
+msgstr "(любы)"
+
+msgid "Global Parameters:"
+msgstr "Глабальныя параметры:"
+
+msgid "until manual stop"
+msgstr "да ручнога спынення"
+
+msgid "Runtime"
+msgstr "Час выканання"
+
+msgid "Minimum Logging Level"
+msgstr "Мінімальны ўзровень журналявання"
+
+msgid "Active Node Name"
+msgstr "Імя актыўнага вузла"
+
+msgid "Passive Node Name"
+msgstr "Імя пасіўнага вузла"
+
+msgid "Local Data Address(es)"
+msgstr "Лакальныя адрасы даных"
+
+msgid "Local Control Address(es)"
+msgstr "Лакальныя адрасы кіравання"
+
+msgid "Control Traffic Class"
+msgstr "Клас трафіку кіравання"
+
+msgid "Control Flow Label"
+msgstr "Метка патоку кіравання"
+
+msgid "Control Heartbeats"
+msgstr "Сігналы актыўнасці кіравання"
+
+msgid "ERROR: Invalid parameters {}!"
+msgstr "ПАМЫЛКА: Недапушчальныя параметры {}!"
+
+msgid "ERROR: Bad probability for \"ordered\" option in {}!"
+msgstr "ПАМЫЛКА: Няправільная імавернасць для опцыі \"ordered\" у {}!"
+
+msgid "ERROR: Bad probability for \"unordered\" option in {}!"
+msgstr "ПАМЫЛКА: Няправільная імавернасць для опцыі \"unordered\" у {}!"
+
+msgid "ERROR: Bad probability for \"reliable\" option in {}!"
+msgstr "ПАМЫЛКА: Няправільная імавернасць для опцыі \"reliable\" у {}!"
+
+msgid "ERROR: Bad probability for \"unreliable\" option in {}!"
+msgstr "ПАМЫЛКА: Няправільная імавернасць для опцыі \"unreliable\" у {}!"
+
+msgid "ERROR: Invalid \"cmt\" setting: {}!"
+msgstr "ПАМЫЛКА: Недапушчальная налада \"cmt\": {}!"
+
+msgid "ERROR: Invalid \"ccid\" setting: {}!"
+msgstr "ПАМЫЛКА: Недапушчальная налада \"ccid\": {}!"
+
+msgid "ERROR: Invalid \"error_on_abort\" setting: {}!"
+msgstr "ПАМЫЛКА: Недапушчальная налада \"error_on_abort\": {}!"
+
+msgid "ERROR: Repeated on/off traffic needs even number of events!"
+msgstr "ПАМЫЛКА: Паўторны трафік укл./выкл. патрабуе цотнай колькасці падзей!"
+
+msgid "ERROR: Repeated on/off traffic needs relative times!"
+msgstr "ПАМЫЛКА: Паўторны трафік укл./выкл. патрабуе адносных значэнняў часу!"
+
+msgid "ERROR: Invalid \"nodelay\" setting: {}!"
+msgstr "ПАМЫЛКА: Недапушчальная налада \"nodelay\": {}!"
+
+msgid "ERROR: Invalid \"debug\" setting: {}!"
+msgstr "ПАМЫЛКА: Недапушчальная налада \"debug\": {}!"
+
+msgid "ERROR: Invalid \"cc\" setting: {} - name too long!"
+msgstr "ПАМЫЛКА: Недапушчальная налада \"cc\": {} - занадта доўгае імя!"
+
+msgid "ERROR: Invalid \"tc\" setting: {}!"
+msgstr "ПАМЫЛКА: Недапушчальная налада \"tc\": {}!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in \"tc={}\" (using 0x{:02x})!"
+msgstr "ПАПЯРЭДЖАННЕ: Малодшыя 2 біты ECN ачышчаны ў \"tc={}\" (выкарыстоўваецца 0x{:02x})!"
+
+msgid "ERROR: Invalid \"fl\" setting: {}!"
+msgstr "ПАМЫЛКА: Недапушчальная налада \"fl\": {}!"
+
+msgid "ERROR: Invalid option \"{}\"!"
+msgstr "ПАМЫЛКА: Недапушчальная опцыя \"{}\"!"
+
+msgid "Flow {}"
+msgstr "Паток {}"
+
+msgid "ERROR: Invalid \"cmt\" setting ({}) for MPTCP!"
+msgstr "ПАМЫЛКА: Недапушчальная налада \"cmt\" ({}) для MPTCP!"
+
+msgid "ERROR: Different Traffic Class settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "ПАМЫЛКА: Розныя налады класа трафіку ({} і {}) для патокаў, якія выкарыстоўваюць адзін і той жа {}-сокет!"
+
+msgid "ERROR: Different Flow Label settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "ПАМЫЛКА: Розныя налады меткі патоку ({} і {}) для патокаў, якія выкарыстоўваюць адзін і той жа {}-сокет!"
+
+msgid "ERROR: Different heartbeat/keep-alive settings on flows sharing the same {} socket!"
+msgstr "ПАМЫЛКА: Розныя налады сігналаў актыўнасці/keep-alive для патокаў, якія выкарыстоўваюць адзін і той жа {}-сокет!"
+
+msgid "ERROR: Flow ID {} is used twice. Ensure correct id=<ID> parameters!"
+msgstr "ПАМЫЛКА: ID патоку {} выкарыстоўваецца двойчы. Пераканайцеся ў правільнасці параметраў id=<ID>!"
+
+msgid "Flow #{}: connecting {} socket to "
+msgstr "Паток #{}: падключэнне {}-сокета да "
+
+msgid " from "
+msgstr " з "
+
+msgid "Flow #{}: connected {} socket {}"
+msgstr "Паток #{}: падключаны {}-сокет {}"
+
+msgid "ERROR: Unable to create {} socket - {}!"
+msgstr "ПАМЫЛКА: Не ўдалося стварыць {}-сокет - {}!"
+
+msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
+msgstr "Не ўдалося ўключыць PR-SCTP (опцыя SCTP_PRSCTP) на SCTP-сокеце {}: {}!"
+
+msgid "ERROR: Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "ПАМЫЛКА: Не ўдалося наладзіць параметры INIT (опцыя SCTP_INITMSG) на SCTP-сокеце {}: {}!"
+
+msgid "ERROR: Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "ПАМЫЛКА: Не ўдалося наладзіць падзеі (опцыя SCTP_EVENTS) на SCTP-сокеце {}: {}!"
+
+msgid "ERROR: Unable to connect {} socket {}: {}!"
+msgstr "ПАМЫЛКА: Не ўдалося падключыць {}-сокет {}: {}!"
+
+msgid "Unable to set TCP_NODELAY on {} control socket {}: {}!"
+msgstr "Не ўдалося задаць TCP_NODELAY на кіравальным {}-сокеце {}: {}!"
+
+msgid "Accept on SCTP control socket {} -> new SCTP control connection {} from {}"
+msgstr "Прыняцце злучэння на кіравальным SCTP-сокеце {} -> новае кіравальнае SCTP-злучэнне {} ад {}"
+
+msgid "Unable to configure default send parameters (SCTP_DEFAULT_SEND_PARAM option) on SCTP control socket {}: {}!"
+msgstr "Не ўдалося наладзіць прадвызначаныя параметры адпраўлення (опцыя SCTP_DEFAULT_SEND_PARAM) на кіравальным SCTP-сокеце {}: {}!"
+
+msgid "Accept on SCTP control socket {} failed: {}!"
+msgstr "Памылка прыняцця злучэння на кіравальным SCTP-сокеце {}: {}!"
+
+msgid "Accept on {} control socket {} -> new {} control connection {} from {}"
+msgstr "Прыняцце злучэння на кіравальным {}-сокеце {} -> новае кіравальнае {}-злучэнне {} ад {}"
+
+msgid "Accept on {} control socket {} failed: {}!"
+msgstr "Памылка прыняцця злучэння на кіравальным {}-сокеце {}: {}!"
+
+msgid "Accept on TCP6 control socket {} -> new TCP6 control connection {} from {}"
+msgstr "Прыняцце злучэння на кіравальным TCP6-сокеце {} -> новае кіравальнае TCP6-злучэнне {} ад {}"
+
+msgid "Accept on TCP6 control socket {} failed: {}!"
+msgstr "Памылка прыняцця злучэння на кіравальным TCP6-сокеце {}: {}!"
+
+msgid "Accept on QUIC control socket {} -> new QUIC control connection {} from {}"
+msgstr "Прыняцце злучэння на кіравальным QUIC-сокеце {} -> новае кіравальнае QUIC-злучэнне {} ад {}"
+
+msgid "QUIC handshake failed on incoming QUIC control socket {} from {}!"
+msgstr "Збой рукапаціскання QUIC на ўваходным кіравальным QUIC-сокеце {} ад {}!"
+
+msgid "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+msgstr "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+
+msgid "Accept on QUIC control socket {} failed: {}!"
+msgstr "Памылка прыняцця злучэння на кіравальным QUIC-сокеце {}: {}!"
+
+msgid "Accept on TCP data socket {} -> new TCP data connection {} from {}"
+msgstr "Прыняцце злучэння на TCP-сокеце даных {} -> новае TCP-злучэнне даных {} ад {}"
+
+msgid "Accept on TCP6 data socket {} -> new TCP6 data connection {} from {}"
+msgstr "Прыняцце злучэння на TCP6-сокеце даных {} -> новае TCP6-злучэнне даных {} ад {}"
+
+msgid "Accept on MPTCP data socket {} -> new MPTCP data connection {} from {}"
+msgstr "Прыняцце злучэння на MPTCP-сокеце даных {} -> новае MPTCP-злучэнне даных {} ад {}"
+
+msgid "Accept on SCTP data socket {} -> new SCTP data connection {} from {}"
+msgstr "Прыняцце злучэння на SCTP-сокеце даных {} -> новае SCTP-злучэнне даных {} ад {}"
+
+msgid "Accept on DCCP data socket {} -> new DCCP data connection {} from {}"
+msgstr "Прыняцце злучэння на DCCP-сокеце даных {} -> новае DCCP-злучэнне даных {} ад {}"
+
+msgid "Accept on QUIC data socket {} -> new QUIC data connection {} from {}"
+msgstr "Прыняцце злучэння на QUIC-сокеце даных {} -> новае QUIC-злучэнне даных {} ад {}"
+
+msgid "QUIC handshake failed on incoming QUIC data socket {} from {}!"
+msgstr "Збой рукапаціскання QUIC на ўваходным QUIC-сокеце даных {} ад {}!"
+
+msgid "WARNING: This machine seems to have an interface with address 172.17.0.1! This is typically used by Docker setups. If you connect from another machine having the same configuration, in an environment with only private addresses SCTP may try to use this address -> OOTB ABORT."
+msgstr "ПАПЯРЭДЖАННЕ: Здаецца, на гэтай машыне ёсць інтэрфейс з адрасам 172.17.0.1! Звычайна ён выкарыстоўваецца канфігурацыямі Docker. Калі вы падключаецеся з іншай машыны з такой жа канфігурацыяй у асяроддзі толькі з прыватнымі адрасамі, SCTP можа паспрабаваць выкарыстаць гэты адрас -> OOTB ABORT."
+
+msgid "Unable to set SCTP_NODELAY on SCTP control socket {}: {}!"
+msgstr "Не ўдалося задаць SCTP_NODELAY на кіравальным SCTP-сокеце {}: {}!"
+
+msgid "Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "Не ўдалося наладзіць падзеі (опцыя SCTP_EVENTS) на SCTP-сокеце {}: {}!"
+
+msgid "Unable to create and bind SCTP control socket on port {}: {}!"
+msgstr "Не ўдалося стварыць і прывязаць кіравальны SCTP-сокет на порце {}: {}!"
+
+msgid "SCTP is not available => Try -y|--control-over-tcp for control over TCP!"
+msgstr "SCTP недаступны => Паспрабуйце -y|--control-over-tcp для кіравання праз TCP!"
+
+msgid "WARNING: SCTP is not available => no control connections via SCTP possible!"
+msgstr "ПАПЯРЭДЖАННЕ: SCTP недаступны => кіравальныя злучэнні праз SCTP немагчымыя!"
+
+msgid "SCTP can be disabled by -X|--no-control-over-sctp."
+msgstr "SCTP можна адключыць з дапамогай -X|--no-control-over-sctp."
+
+msgid "Unable to create and bind {} control socket on port {}: {}!"
+msgstr "Не ўдалося стварыць і прывязаць кіравальны {}-сокет на порце {}: {}!"
+
+msgid "Unable to create and bind TCP6 control socket on port {}: {}!"
+msgstr "Не ўдалося стварыць і прывязаць кіравальны TCP6-сокет на порце {}: {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC control socket {}: {}!"
+msgstr "Не ўдалося наладзіць QUIC ALPN (опцыя QUIC_SOCKOPT_ALPN) на кіравальным QUIC-сокеце {}: {}!"
+
+msgid "Unable to enable listening on QUIC control socket {}: {}!"
+msgstr "Не ўдалося ўключыць праслухоўванне на кіравальным QUIC-сокеце {}: {}!"
+
+msgid "Unable to create and bind QUIC control socket on port {}: {}!"
+msgstr "Не ўдалося стварыць і прывязаць кіравальны QUIC-сокет на порце {}: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC control socket on port {}!"
+msgstr "QUIC недаступны ({}); адключэнне кіравальнага QUIC-сокета на порце {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC control socket on port {}!"
+msgstr "Для QUIC патрабуюцца --tls-cert і --tls-key; адключэнне кіравальнага QUIC-сокета на порце {}!"
+
+msgid "No control channel socket is available!"
+msgstr "Няма даступнага сокета канала кіравання!"
+
+msgid "Unable to create and bind TCP socket on port {}: {}!"
+msgstr "Не ўдалося стварыць і прывязаць TCP-сокет на порце {}: {}!"
+
+msgid "Unable to configure buffer sizes on TCP socket {}: {}!"
+msgstr "Не ўдалося наладзіць памеры буфераў на TCP-сокеце {}: {}!"
+
+msgid "Unable to create and bind TCP6 socket on port {}: {}!"
+msgstr "Не ўдалося стварыць і прывязаць TCP6-сокет на порце {}: {}!"
+
+msgid "Unable to configure buffer sizes on TCP6 socket {}: {}!"
+msgstr "Не ўдалося наладзіць памеры буфераў на TCP6-сокеце {}: {}!"
+
+msgid "MPTCP is unavailable ({}); disabling MPTCP socket on port {}!"
+msgstr "MPTCP недаступны ({}); адключэнне MPTCP-сокета на порце {}!"
+
+msgid "Unable to configure buffer sizes on MPTCP socket {}: {}!"
+msgstr "Не ўдалося наладзіць памеры буфераў на MPTCP-сокеце {}: {}!"
+
+msgid "Unable to create and bind UDP socket on port {}: {}!"
+msgstr "Не ўдалося стварыць і прывязаць UDP-сокет на порце {}: {}!"
+
+msgid "Unable to create and bind UDP6 socket on port {}: {}!"
+msgstr "Не ўдалося стварыць і прывязаць UDP6-сокет на порце {}: {}!"
+
+msgid "DCCP is unavailable ({}); disabling DCCP socket on port {}!"
+msgstr "DCCP недаступны ({}); адключэнне DCCP-сокета на порце {}!"
+
+msgid "Unable to configure buffer sizes on DCCP socket {}: {}!"
+msgstr "Не ўдалося наладзіць памеры буфераў на DCCP-сокеце {}: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC socket on port {}!"
+msgstr "QUIC недаступны ({}); адключэнне QUIC-сокета на порце {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC socket {}: {}!"
+msgstr "Не ўдалося наладзіць QUIC ALPN (опцыя QUIC_SOCKOPT_ALPN) на QUIC-сокеце {}: {}!"
+
+msgid "Unable to configure buffer sizes on QUIC socket {}: {}!"
+msgstr "Не ўдалося наладзіць памеры буфераў на QUIC-сокеце {}: {}!"
+
+msgid "Unable to enable listening on QUIC socket {}: {}!"
+msgstr "Не ўдалося ўключыць праслухоўванне на QUIC-сокеце {}: {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC socket on port {}!"
+msgstr "Для QUIC патрабуюцца --tls-cert і --tls-key; адключэнне QUIC-сокета на порце {}!"
+
+msgid "Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "Не ўдалося наладзіць параметры INIT (опцыя SCTP_INITMSG) на SCTP-сокеце {}: {}!"
+
+msgid "Unable to configure buffer sizes on SCTP socket {}: {}!"
+msgstr "Не ўдалося наладзіць памеры буфераў на SCTP-сокеце {}: {}!"
+
+msgid "Unable to enable listening on SCTP socket {}: {}!"
+msgstr "Не ўдалося ўключыць праслухоўванне на SCTP-сокеце {}: {}!"
+
+msgid "Unable to create and bind SCTP socket on port {}: {}!"
+msgstr "Не ўдалося стварыць і прывязаць SCTP-сокет на порце {}: {}!"
+
+msgid ", and {} on port {}"
+msgstr ", а таксама {} на порце {}"
+
+msgid "Passive Mode: Waiting for incoming connections:"
+msgstr "Пасіўны рэжым: Чаканне ўваходных злучэнняў:"
+
+msgid "Control Channel"
+msgstr "Канал кіравання"
+
+msgid "{} on port {}"
+msgstr "{} на порце {}"
+
+msgid "Data Channel"
+msgstr "Канал даных"
+
+msgid "{} on port {}{}"
+msgstr "{} на порце {}{}"
+
+msgid "ERROR: Invalid remote address {}!"
+msgstr "ПАМЫЛКА: Недапушчальны аддалены адрас {}!"
+
+msgid "Active Mode:"
+msgstr "Актыўны рэжым:"
+
+msgid "Measurement ID"
+msgstr "ID вымярэння"
+
+msgid "${:x}"
+msgstr "${:x}"
+
+msgid "Remote Address"
+msgstr "Аддалены адрас"
+
+msgid " - connecting via {} ..."
+msgstr " - падключэнне праз {} ..."
+
+msgid "Control Address"
+msgstr "Адрас кіравання"
+
+msgid "Unable to create and bind {} control socket: {}!"
+msgstr "Не ўдалося стварыць і прывязаць кіравальны {}-сокет: {}!"
+
+msgid "Unable to establish {} control association: {}!"
+msgstr "Не ўдалося ўстанавіць кіравальную {}-асацыяцыю: {}!"
+
+msgid "NOTE: Try -y|--control-over-tcp for control over TCP in case of NAT traversal or restrictive firewalls!"
+msgstr "ЗАЎВАГА: Паспрабуйце -y|--control-over-tcp для кіравання праз TCP у выпадку праходжання NAT або абмежавальных міжсеткавых экранаў!"
+
+msgid "Unable to complete QUIC handshake on control connection!"
+msgstr "Не ўдалося завяршыць рукапацісканне QUIC на кіравальным злучэнні!"
+
+msgid "ERROR: Unable to add flow to remote node!"
+msgstr "ПАМЫЛКА: Не ўдалося дадаць паток на аддалены вузел!"
+
+msgid "ERROR: Unable to start measurement!"
+msgstr "ПАМЫЛКА: Не ўдалося запусціць вымярэнне!"
+
+msgid "*** Aborted ***"
+msgstr "*** Перапынена ***"
+
+msgid "Shutdown"
+msgstr "Завяршэнне работы"
+
+msgid "ERROR: Unable to stop measurement and download the results!"
+msgstr "ПАМЫЛКА: Не ўдалося спыніць вымярэнне і спампаваць вынікі!"
+
+msgid "ERROR: No flows specified!"
+msgstr "ПАМЫЛКА: Патокі не зададзены!"
+
+msgid "Network Performance Meter {} in {}"
+msgstr "Network Performance Meter {} ({})"
+
+msgid "Passive Mode"
+msgstr "Пасіўны рэжым"
+
+msgid "Active Mode"
+msgstr "Актыўны рэжым"
+
+msgid "ERROR: QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "ПАМЫЛКА: Злучэнне QUIC закрыта: код={}, кадр={}, прычына=\"{}\"!"
+
+msgid "QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "Злучэнне QUIC закрыта: код={}, кадр={}, прычына=\"{}\"!"
+
+msgid "Server certificate and private key are required for QUIC!"
+msgstr "Для QUIC патрабуюцца сертыфікат сервера і прыватны ключ!"
+
+msgid "TLS setup failed: {}!"
+msgstr "Збой наладжвання TLS: {}!"
+
+msgid "Loading CA certificate from {} failed!"
+msgstr "Не ўдалося загрузіць сертыфікат CA з {}!"
+
+msgid "Loading server certificate from {} and key from {} failed: {}!"
+msgstr "Не ўдалося загрузіць сертыфікат сервера з {} і ключ з {}: {}!"
+
+msgid "ERROR: TLS setup failed: {}!"
+msgstr "ПАМЫЛКА: Збой наладжвання TLS: {}!"
+
+msgid "ERROR: Loading CA certificate from {} failed!"
+msgstr "ПАМЫЛКА: Не ўдалося загрузіць сертыфікат CA з {}!"
+
+msgid "ERROR: Loading system CA certificates failed: {}!"
+msgstr "ПАМЫЛКА: Не ўдалося загрузіць сістэмныя сертыфікаты CA: {}!"
+
+msgid "ERROR: Loading client certificate from {} and key from {} failed: {}!"
+msgstr "ПАМЫЛКА: Не ўдалося загрузіць кліенцкі сертыфікат з {} і ключ з {}: {}!"
+
+msgid "Unable to start new thread: {}!"
+msgstr "Не ўдалося запусціць новую нітку: {}!"
+
+msgid "Thread is already running!"
+msgstr "Нітка ўжо выконваецца!"
+
+msgid "(unspecified)"
+msgstr "(не зададзена)"
+
+msgid "(invalid!)"
+msgstr "(недапушчальна!)"
+
+msgid "(unknown)"
+msgstr "(невядома)"
+
+msgid "WARNING: Currently, MPTCP does not support TCP_MULTIPATH_ADD. Binding to ANY address instead ..."
+msgstr "ПАПЯРЭДЖАННЕ: Цяпер MPTCP не падтрымлівае TCP_MULTIPATH_ADD. Замест гэтага выконваецца прывязка да любога адраса (ANY) ..."
+
+msgid "*** Break ***    Signal #{}"
+msgstr "*** Перапыненне ***    Сігнал #{}"
+
+msgid "Per-packet UDP Traffic Class via sendmsg() is unsupported on this OS ({}); falling back to plain send!"
+msgstr "Заданне класа трафіку UDP для асобных пакетаў праз sendmsg() не падтрымліваецца ў гэтай АС ({}); пераход да звычайнага адпраўлення!"
+
+msgid "SCTP option SCTP_PR_SCTP_RTX is not supported on this platform; sending reliably!"
+msgstr "Опцыя SCTP SCTP_PR_SCTP_RTX не падтрымліваецца на гэтай платформе; адпраўленне ў надзейным рэжыме!"
+
+msgid "Flow #{} on {} socket {} to {} has been aborted: {}!"
+msgstr "Паток #{} на {}-сокеце {} да {} быў перапынены: {}!"
+
+msgid "End of input for flow #{} on {} socket {} from {}!"
+msgstr "Канец уваходных даных для патоку #{} на {}-сокеце {} ад {}!"
+
+msgid "End of input for unidentified flow on {} socket {} from {}!"
+msgstr "Канец уваходных даных для неідэнтыфікаванага патоку на {}-сокеце {} ад {}!"
+
+msgid "Failed handling NETPERFMETER_IDENTIFY_FLOW on {} socket {} from {}!"
+msgstr "Памылка апрацоўкі NETPERFMETER_IDENTIFY_FLOW на {}-сокеце {} ад {}!"
+
+msgid "Received NETPERFMETER_DATA for unknown flow on {} socket {} from {}!"
+msgstr "Атрымана NETPERFMETER_DATA для невядомага патоку на {}-сокеце {} ад {}!"
+
+msgid "Received garbage on {} socket {} from {}!"
+msgstr "Атрыманы некарэктныя даныя на {}-сокеце {} ад {}!"

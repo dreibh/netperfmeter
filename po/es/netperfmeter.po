@@ -6,7 +6,7 @@
 #        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
 #
 #                  NetPerfMeter -- Network Performance Meter
-#                 Copyright (C) 2009-2026 by Thomas Dreibholz
+#                 Copyright (C) 2009-2027 by Thomas Dreibholz
 # ==========================================================================
 #
 # This program is free software: you can redistribute it and/or modify
@@ -356,7 +356,7 @@ msgstr "¡No se puede configurar el algoritmo de Nagle (opción TCP_NODELAY) en 
 msgid "Unable to configure congestion control {} (TCP_CONGESTION option) on {} socket {}: {}!"
 msgstr "¡No se puede configurar el control de congestión {} (opción TCP_CONGESTION) en el socket {} {}: {}!"
 
-msgid "Congestion control configuration to {} is not supported by {} socket {}!":
+msgid "Congestion control configuration to {} is not supported by {} socket {}!"
 msgstr "¡La configuración del control de congestión en {} no está soportada por el socket {} {}!"
 
 msgid "hbassocmaxrtx is not applicable to {} socket {}!"

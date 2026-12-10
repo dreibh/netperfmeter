@@ -1,0 +1,1095 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2027 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 17:46+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Persian\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Unable to create file {}: {}!"
+msgstr "امکان ایجاد فایل {} وجود ندارد: {}!"
+
+msgid "Received unexpected message type ${:02x} on {} socket {}!"
+msgstr "نوع پیام غیرمنتظره ${:02x} روی سوکت {} شماره {} دریافت شد!"
+
+msgid "Received malformed NETPERFMETER_RESULTS message!"
+msgstr "پیام NETPERFMETER_RESULTS بدشکل دریافت شد!"
+
+msgid "Unable to write results to file {}: {}!"
+msgstr "امکان نوشتن نتایج در فایل {} وجود ندارد: {}!"
+
+msgid "No results received for file {} from {} socket {}!"
+msgstr "هیچ نتیجه‌ای برای فایل {} از سوکت {} شماره {} دریافت نشد!"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_RESULTS [{}] on {} socket {} from {}!"
+msgstr "اتمام مهلت زمانی ({} میلی‌ثانیه) در انتظار NETPERFMETER_RESULTS [{}] روی سوکت {} شماره {} از {}!"
+
+msgid "Unable to download results from {} socket {}: {}!"
+msgstr "امکان دریافت نتایج از سوکت {} شماره {} وجود ندارد: {}!"
+
+msgid "ERROR: Failed to transform downloaded BZip2 file <{}> to target format: {}!"
+msgstr "خطا: تبدیل فایل BZip2 دریافت‌شده <{}> به قالب مقصد شکست خورد: {}!"
+
+msgid "Downloading results [{}] from {} socket {}"
+msgstr "در حال دریافت نتایج [{}] از سوکت {} شماره {}"
+
+msgid "Sending message failed on {} socket {}: {}!"
+msgstr "ارسال پیام روی سوکت {} شماره {} شکست خورد: {}!"
+
+msgid "Receiving message failed on {} socket {}: {}!"
+msgstr "دریافت پیام روی سوکت {} شماره {} شکست خورد: {}!"
+
+msgid "Unable to create config file {}: {}!"
+msgstr "امکان ایجاد فایل پیکربندی {} وجود ندارد: {}!"
+
+msgid "Starting measurement ${:x} on {} socket {} ..."
+msgstr "در حال آغاز اندازه‌گیری ${:x} روی سوکت {} شماره {} ..."
+
+msgid "ERROR: Failed to finish vector file <{}>: {}!"
+msgstr "خطا: نهایی‌سازی فایل برداری <{}> شکست خورد: {}!"
+
+msgid "Stopping measurement on {} socket {} ..."
+msgstr "در حال توقف اندازه‌گیری روی سوکت {} شماره {} ..."
+
+msgid "Downloading vector results [{}] from {} socket {}"
+msgstr "در حال دریافت نتایج برداری [{}] از سوکت {} شماره {}"
+
+msgid "Downloading scalar results [{}] from {} socket {}"
+msgstr "در حال دریافت نتایج نرده‌ای [{}] از سوکت {} شماره {}"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_ACKNOWLEDGE on {} socket {} from {}!"
+msgstr "اتمام مهلت زمانی ({} میلی‌ثانیه) در انتظار NETPERFMETER_ACKNOWLEDGE روی سوکت {} شماره {} از {}!"
+
+msgid "Received message type ${:02x} instead of NETPERFMETER_ACKNOWLEDGE on {} socket {}!"
+msgstr "نوع پیام ${:02x} به جای NETPERFMETER_ACKNOWLEDGE روی سوکت {} شماره {} دریافت شد!"
+
+msgid "Received NETPERFMETER_ACKNOWLEDGE for wrong measurement/flow/stream on {} socket {}!"
+msgstr "پیام NETPERFMETER_ACKNOWLEDGE برای اندازه‌گیری/جریان/زیرجریان اشتباه روی سوکت {} شماره {} دریافت شد!"
+
+msgid "Uploading results on {} socket {} ..."
+msgstr "در حال بارگذاری نتایج روی سوکت {} شماره {} ..."
+
+msgid "Unable to read results from {}: {}!"
+msgstr "امکان خواندن نتایج از {} وجود ندارد: {}!"
+
+msgid "Timeout ({} ms) uploading results on {} socket {} to {}!"
+msgstr "اتمام مهلت زمانی ({} میلی‌ثانیه) هنگام بارگذاری نتایج روی سوکت {} شماره {} به {}!"
+
+msgid "Unable to upload results on {} socket {}: {}!"
+msgstr "امکان بارگذاری نتایج روی سوکت {} شماره {} وجود ندارد: {}!"
+
+msgid "Received malformed NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "پیام کنترلی بدشکل NETPERFMETER_ADD_FLOW روی سوکت {} شماره {} از {} دریافت شد!"
+
+msgid "Too few start/stop entries in NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "تعداد مدخل‌های شروع/توقف در پیام کنترلی NETPERFMETER_ADD_FLOW روی سوکت {} شماره {} از {} بسیار کم است!"
+
+msgid "NETPERFMETER_ADD_FLOW tried to add already-existing flow on {} socket {}!"
+msgstr "پیام NETPERFMETER_ADD_FLOW تلاش کرد جریانی از پیش موجود را روی سوکت {} شماره {} اضافه کند!"
+
+msgid "Received malformed NETPERFMETER_REMOVE_FLOW control message on {} socket {} from {}!"
+msgstr "پیام کنترلی بدشکل NETPERFMETER_REMOVE_FLOW روی سوکت {} شماره {} از {} دریافت شد!"
+
+msgid "NETPERFMETER_REMOVE_FLOW tried to remove non-existent flow on {} socket {}!"
+msgstr "پیام NETPERFMETER_REMOVE_FLOW تلاش کرد جریانی ناموجود را از سوکت {} شماره {} حذف کند!"
+
+msgid "NETPERFMETER_REMOVE_FLOW received while measurement is still running on {} socket {} from {}!"
+msgstr "پیام NETPERFMETER_REMOVE_FLOW در حالی که اندازه‌گیری هنوز در حال اجراست روی سوکت {} شماره {} از {} دریافت شد!"
+
+msgid "Received malformed NETPERFMETER_START control message on {} socket {} from {}!"
+msgstr "پیام کنترلی بدشکل NETPERFMETER_START روی سوکت {} شماره {} از {} دریافت شد!"
+
+msgid "Received malformed NETPERFMETER_STOP control message on {} socket {} from {}!"
+msgstr "پیام کنترلی بدشکل NETPERFMETER_STOP روی سوکت {} شماره {} از {} دریافت شد!"
+
+msgid "Stopping measurement ${:x} on {} socket {} ..."
+msgstr "در حال توقف اندازه‌گیری ${:x} روی سوکت {} شماره {} ..."
+
+msgid "ERROR: Failed to finish measurement output files: {}!"
+msgstr "خطا: نهایی‌سازی فایل‌های خروجی اندازه‌گیری شکست خورد: {}!"
+
+msgid "Control connection is broken on {} socket {} from {}!"
+msgstr "اتصال کنترلی روی سوکت {} شماره {} از {} قطع شده است!"
+
+msgid "Truncated or unrecognised control message on {} socket {} from {}!"
+msgstr "پیام کنترلی ناقص یا ناشناخته روی سوکت {} شماره {} از {}!"
+
+msgid "End of input on {} control socket {} from {}."
+msgstr "پایان ورودی روی سوکت کنترلی {} شماره {} از {}."
+
+msgid "Received malformed control message on {} socket {} from {}: expected length {}, but received length {}!"
+msgstr "پیام کنترلی بدشکل روی سوکت {} شماره {} از {} دریافت شد: طول مورد انتظار {}، اما طول دریافتی {}!"
+
+msgid "Received invalid control message of type ${:02x} on {} socket {} from {}!"
+msgstr "پیام کنترلی نامعتبر از نوع ${:02x} روی سوکت {} شماره {} از {} دریافت شد!"
+
+msgid "NETPERFMETER_IDENTIFY_FLOW message for unknown flow on {} socket {} from {}!"
+msgstr "پیام NETPERFMETER_IDENTIFY_FLOW برای جریان ناشناخته روی سوکت {} شماره {} از {}!"
+
+msgid "Unable to open /proc/stat!"
+msgstr "امکان باز کردن /proc/stat وجود ندارد!"
+
+msgid "mach_host_self() failed!"
+msgstr "فراخوانی mach_host_self() شکست خورد!"
+
+msgid "host_info() failed with error code {}!"
+msgstr "فراخوانی host_info() با کد خطای {} شکست خورد!"
+
+msgid "Unable to read from /proc/stat!"
+msgstr "امکان خواندن از /proc/stat وجود ندارد!"
+
+msgid "Bad input format in /proc/stat!"
+msgstr "قالب ورودی نامعتبر در /proc/stat!"
+
+msgid "Unable to obtain kern.cp_times!"
+msgstr "امکان دریافت kern.cp_times وجود ندارد!"
+
+msgid "Unable to obtain per-core KERN_CPTIME2 for core {}!"
+msgstr "امکان دریافت KERN_CPTIME2 برای هسته پردازنده {} وجود ندارد!"
+
+msgid "Unable to open kstat!"
+msgstr "امکان باز کردن kstat وجود ندارد!"
+
+msgid "host_processor_info() failed with error code {}!"
+msgstr "فراخوانی host_processor_info() با کد خطای {} شکست خورد!"
+
+msgid "LTR"
+msgstr "RTL"
+
+msgid "Duration"
+msgstr "مدت زمان"
+
+msgid "{} s"
+msgstr "{} ثانیه"
+
+msgid "Bytes"
+msgstr "بایت‌ها"
+
+msgid "{} B"
+msgstr "{} بایت"
+
+msgid "{} B/s"
+msgstr "{} بایت/ثانیه"
+
+msgid "Bits"
+msgstr "بیت‌ها"
+
+msgid "{} bit"
+msgstr "{} بیت"
+
+msgid "{} bit/s"
+msgstr "{} بیت/ثانیه"
+
+msgid "Packets"
+msgstr "بسته‌ها"
+
+msgid "{} packets"
+msgstr "{} بسته"
+
+msgid "{} packets/s"
+msgstr "{} بسته/ثانیه"
+
+msgid "Frames"
+msgstr "قاب‌ها"
+
+msgid "{} frames"
+msgstr "{} قاب"
+
+msgid "{} frames/s"
+msgstr "{} قاب/ثانیه"
+
+msgid "{} -> {}"
+msgstr "{} -> {}"
+
+msgid "Transmission:"
+msgstr "ارسال:"
+
+msgid "Reception:"
+msgstr "دریافت:"
+
+msgid "Loss:"
+msgstr "اتلاف:"
+
+msgid "+ {} Flow (Flow #{} \"{}\" of Measurement ${:x}):"
+msgstr "+ جریان {} (جریان #{} \"{}\" از اندازه‌گیری ${:x}):"
+
+msgid "+ {} Flow (of Measurement ${:x}):"
+msgstr "+ جریان {} (از اندازه‌گیری ${:x}):"
+
+msgid "Stream #{} (Flow ID #{} \"{}\" of Measurement ${:x}):"
+msgstr "زیرجریان #{} (شناسه جریان #{} \"{}\" از اندازه‌گیری ${:x}):"
+
+msgid "Unable to configure send timeout (SO_SNDTIMEO option) on SCTP socket {}: {}!"
+msgstr "امکان پیکربندی مهلت زمانی ارسال (گزینه SO_SNDTIMEO) روی سوکت SCTP شماره {} وجود ندارد: {}!"
+
+msgid "Schedule is more than 10s behind clock time! Check on/off parameters!"
+msgstr "زمان‌بندی بیش از 10 ثانیه از زمان ساعت عقب است! پارامترهای روشن/خاموش (on/off) را بررسی کنید!"
+
+msgid "Unable to determine address family of {} socket {}: {}!"
+msgstr "امکان تشخیص خانواده نشانی سوکت {} شماره {} وجود ندارد: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on {} socket {}: {}!"
+msgstr "امکان پیکربندی کلاس ترافیک 0x{:02x} (گزینه IPV6_TCLASS) روی سوکت {} شماره {} وجود ندارد: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on {} socket {}: {}!"
+msgstr "امکان پیکربندی کلاس ترافیک 0x{:02x} (گزینه IP_TOS) روی سوکت {} شماره {} وجود ندارد: {}!"
+
+msgid "IP_TOS socket option is not supported on this platform!"
+msgstr "گزینه سوکت IP_TOS در این پلتفرم پشتیبانی نمی‌شود!"
+
+msgid "IPV6_TCLASS socket option is not supported on this platform!"
+msgstr "گزینه سوکت IPV6_TCLASS در این پلتفرم پشتیبانی نمی‌شود!"
+
+msgid "Unable to configure IPv4 Traffic Class 0x{:02x} (IP_TOS option) on dual-stack {} socket {}: {}!"
+msgstr "امکان پیکربندی کلاس ترافیک IPv4 با مقدار 0x{:02x} (گزینه IP_TOS) روی سوکت دوپشته‌ای {} شماره {} وجود ندارد: {}!"
+
+msgid "IPv6 Flow Label ignored on non-IPv6 {} socket {}!"
+msgstr "برچسب جریان IPv6 روی سوکت غیر IPv6 از نوع {} شماره {} نادیده گرفته شد!"
+
+msgid "IPv6 Flow Label ignored for IPv4 peer on {} socket {}!"
+msgstr "برچسب جریان IPv6 برای همتای IPv4 روی سوکت {} شماره {} نادیده گرفته شد!"
+
+msgid "Unable to enable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "امکان فعال‌سازی IPV6_AUTOFLOWLABEL روی سوکت {} شماره {} وجود ندارد: {}!"
+
+msgid "IPV6_AUTOFLOWLABEL is not supported on this platform!"
+msgstr "گزینه IPV6_AUTOFLOWLABEL در این پلتفرم پشتیبانی نمی‌شود!"
+
+msgid "Unable to enable IPv6 Flow Label reflection on {} socket {}: {}!"
+msgstr "امکان فعال‌سازی بازتاب برچسب جریان IPv6 روی سوکت {} شماره {} وجود ندارد: {}!"
+
+msgid "IPv6 Flow Label reflection is not supported on this platform!"
+msgstr "بازتاب برچسب جریان IPv6 در این پلتفرم پشتیبانی نمی‌شود!"
+
+msgid "Unable to disable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "امکان غیرفعال‌سازی IPV6_AUTOFLOWLABEL روی سوکت {} شماره {} وجود ندارد: {}!"
+
+msgid "Custom IPv6 Flow Label 0x{:05x} cannot be applied to accepted {} socket {} on this OS!"
+msgstr "برچسب جریان IPv6 سفارشی 0x{:05x} در این سیستم‌عامل روی سوکت پذیرفته‌شده {} شماره {} قابل اعمال نیست!"
+
+msgid "Unable to enable IPV6_FLOWINFO_SEND on {} socket {}: {}!"
+msgstr "امکان فعال‌سازی IPV6_FLOWINFO_SEND روی سوکت {} شماره {} وجود ندارد: {}!"
+
+msgid "Unable to acquire IPv6 Flow Label 0x{:05x} (IPV6_FLOWLABEL_MGR) on {} socket {}: {}!"
+msgstr "امکان دریافت برچسب جریان IPv6 با مقدار 0x{:05x} (IPV6_FLOWLABEL_MGR) روی سوکت {} شماره {} وجود ندارد: {}!"
+
+msgid "IPv6 Flow Label configuration is not supported on this platform ({} socket {})!"
+msgstr "پیکربندی برچسب جریان IPv6 در این پلتفرم پشتیبانی نمی‌شود (سوکت {} شماره {})!"
+
+msgid "Unable to disable SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "امکان غیرفعال‌سازی SO_KEEPALIVE روی سوکت {} شماره {} وجود ندارد: {}!"
+
+msgid "Unable to set SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "امکان تنظیم SO_KEEPALIVE روی سوکت {} شماره {} وجود ندارد: {}!"
+
+msgid "TCP keep-alive uses whole seconds; rounding {} ms on {} socket {}!"
+msgstr "سازوکار نگه‌داشت اتصال TCP از ثانیه‌های صحیح استفاده می‌کند؛ گرد کردن {} میلی‌ثانیه روی سوکت {} شماره {}!"
+
+msgid "Unable to set TCP_KEEPIDLE on {} socket {}: {}!"
+msgstr "امکان تنظیم TCP_KEEPIDLE روی سوکت {} شماره {} وجود ندارد: {}!"
+
+msgid "Unable to set TCP_KEEPALIVE on {} socket {}: {}!"
+msgstr "امکان تنظیم TCP_KEEPALIVE روی سوکت {} شماره {} وجود ندارد: {}!"
+
+msgid "TCP_KEEPIDLE option is not supported on this platform ({} socket {}); using system default."
+msgstr "گزینه TCP_KEEPIDLE در این پلتفرم پشتیبانی نمی‌شود (سوکت {} شماره {})؛ از مقدار پیش‌فرض سیستم استفاده می‌شود."
+
+msgid "Unable to set TCP_KEEPINTVL on {} socket {}: {}!"
+msgstr "امکان تنظیم TCP_KEEPINTVL روی سوکت {} شماره {} وجود ندارد: {}!"
+
+msgid "TCP_KEEPINTVL option is not supported on this platform ({} socket {}); using system default."
+msgstr "گزینه TCP_KEEPINTVL در این پلتفرم پشتیبانی نمی‌شود (سوکت {} شماره {})؛ از مقدار پیش‌فرض سیستم استفاده می‌شود."
+
+msgid "TCP_KEEPIDLE/TCP_KEEPINTVL options are not supported on this platform ({} socket {}); using system defaults."
+msgstr "گزینه‌های TCP_KEEPIDLE/TCP_KEEPINTVL در این پلتفرم پشتیبانی نمی‌شوند (سوکت {} شماره {})؛ از مقادیر پیش‌فرض سیستم استفاده می‌شود."
+
+msgid "Unable to set TCP_KEEPCNT on {} socket {}: {}!"
+msgstr "امکان تنظیم TCP_KEEPCNT روی سوکت {} شماره {} وجود ندارد: {}!"
+
+msgid "TCP_KEEPCNT option is not supported on this platform ({} socket {}); using system default."
+msgstr "گزینه TCP_KEEPCNT در این پلتفرم پشتیبانی نمی‌شود (سوکت {} شماره {})؛ از مقدار پیش‌فرض سیستم استفاده می‌شود."
+
+msgid "Unable to configure heartbeats (SCTP_PEER_ADDR_PARAMS option) on SCTP socket {}: {}!"
+msgstr "امکان پیکربندی ضربان‌های قلب (گزینه SCTP_PEER_ADDR_PARAMS) روی سوکت SCTP شماره {} وجود ندارد: {}!"
+
+msgid "Unable to configure retransmissions (SCTP_ASSOCINFO option) on SCTP socket {}: {}!"
+msgstr "امکان پیکربندی ارسال‌های مجدد (گزینه SCTP_ASSOCINFO) روی سوکت SCTP شماره {} وجود ندارد: {}!"
+
+msgid "Unable to configure Nagle algorithm (TCP_NODELAY option) on {} socket {}: {}!"
+msgstr "امکان پیکربندی الگوریتم Nagle (گزینه TCP_NODELAY) روی سوکت {} شماره {} وجود ندارد: {}!"
+
+msgid "Unable to configure congestion control {} (TCP_CONGESTION option) on {} socket {}: {}!"
+msgstr "امکان پیکربندی کنترل ازدحام {} (گزینه TCP_CONGESTION) روی سوکت {} شماره {} وجود ندارد: {}!"
+
+msgid "Congestion control configuration to {} is not supported by {} socket {}!"
+msgstr "پیکربندی کنترل ازدحام روی {} توسط سوکت {} شماره {} پشتیبانی نمی‌شود!"
+
+msgid "hbassocmaxrtx is not applicable to {} socket {}!"
+msgstr "پارامتر hbassocmaxrtx برای سوکت {} شماره {} قابل استفاده نیست!"
+
+msgid "Unable to configure Nagle algorithm (SCTP_NODELAY option) on SCTP socket {}: {}!"
+msgstr "امکان پیکربندی الگوریتم Nagle (گزینه SCTP_NODELAY) روی سوکت SCTP شماره {} وجود ندارد: {}!"
+
+msgid "Unable to configure CMT usage (SCTP_CMT_ON_OFF option) on SCTP socket {}: {}!"
+msgstr "امکان پیکربندی استفاده از CMT (گزینه SCTP_CMT_ON_OFF) روی سوکت SCTP شماره {} وجود ندارد: {}!"
+
+msgid "CMT usage on SCTP socket {} configured, but not supported by this system!"
+msgstr "استفاده از CMT روی سوکت SCTP شماره {} پیکربندی شد، اما توسط این سیستم پشتیبانی نمی‌شود!"
+
+msgid "Unable to configure CCID {} (DCCP_SOCKOPT_CCID option) on DCCP socket {}: {}!"
+msgstr "امکان پیکربندی CCID {} (گزینه DCCP_SOCKOPT_CCID) روی سوکت DCCP شماره {} وجود ندارد: {}!"
+
+msgid "Unable to configure DCCP service code {} (DCCP_SOCKOPT_SERVICE option) on DCCP socket {}: {}!"
+msgstr "امکان پیکربندی کد سرویس DCCP با مقدار {} (گزینه DCCP_SOCKOPT_SERVICE) روی سوکت DCCP شماره {} وجود ندارد: {}!"
+
+msgid "Unable to configure DCCP TX queue length {} (DCCP_SOCKOPT_QPOLICY_TXQLEN option) on DCCP socket {}: {}!"
+msgstr "امکان پیکربندی طول صف ارسال DCCP با مقدار {} (گزینه DCCP_SOCKOPT_QPOLICY_TXQLEN) روی سوکت DCCP شماره {} وجود ندارد: {}!"
+
+msgid "Unable to obtain configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "امکان دریافت پیکربندی (گزینه QUIC_SOCKOPT_CONFIG) روی سوکت QUIC شماره {} وجود ندارد: {}!"
+
+msgid "Invalid congestion control {} for QUIC requested on QUIC socket {}!"
+msgstr "کنترل ازدحام نامعتبر {} برای QUIC روی سوکت QUIC شماره {} درخواست شد!"
+
+msgid "QUIC keep-alive minimum probe interval is 5000 ms; clamping {} ms on QUIC socket {}!"
+msgstr "حداقل فاصله کاوش نگه‌داشت اتصال QUIC برابر 5000 میلی‌ثانیه است؛ محدودسازی {} میلی‌ثانیه روی سوکت QUIC شماره {}!"
+
+msgid "Unable to set configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "امکان اعمال پیکربندی (گزینه QUIC_SOCKOPT_CONFIG) روی سوکت QUIC شماره {} وجود ندارد: {}!"
+
+msgid "Unable to configure QUIC idle timeout on QUIC socket {}: {}!"
+msgstr "امکان پیکربندی مهلت زمانی بیکاری QUIC روی سوکت QUIC شماره {} وجود ندارد: {}!"
+
+msgid "Heartbeat/keep-alive options are not supported for {} socket {}!"
+msgstr "گزینه‌های ضربان قلب و نگه‌داشت اتصال برای سوکت {} شماره {} پشتیبانی نمی‌شوند!"
+
+msgid "FlowManager:"
+msgstr "مدیر جریان:"
+
+msgid "ERROR: Failed to prepare output files for measurement ${:x}: {}!"
+msgstr "خطا: آماده‌سازی فایل‌های خروجی برای اندازه‌گیری ${:x} شکست خورد: {}!"
+
+msgid "ERROR: Failed to prepare measurement ${:x}: {}!"
+msgstr "خطا: آماده‌سازی اندازه‌گیری ${:x} شکست خورد: {}!"
+
+msgid "Prepared measurement ${:x} on {} socket {}:"
+msgstr "اندازه‌گیری ${:x} روی سوکت {} شماره {} آماده شد:"
+
+msgid "Stopped measurement ${:x} on {} socket {}"
+msgstr "اندازه‌گیری ${:x} روی سوکت {} شماره {} متوقف شد"
+
+msgid "Measurements:"
+msgstr "اندازه‌گیری‌ها:"
+
+msgid "Closing disconnected {} socket {} from {}!"
+msgstr "در حال بستن سوکت قطع‌شده {} شماره {} از {}!"
+
+msgid "Shutdown of still unidentified incoming connection on {} socket {} from {}!"
+msgstr "بستن اتصال ورودی هنوز شناسایی‌نشده روی سوکت {} شماره {} از {}!"
+
+msgid "Unable to configure send buffer size {} (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "امکان پیکربندی اندازه بافر ارسال {} (گزینه SO_SNDBUF) روی سوکت {} شماره {} وجود ندارد: {}!"
+
+msgid "Unable to obtain send buffer size (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "امکان دریافت اندازه بافر ارسال (گزینه SO_SNDBUF) روی سوکت {} شماره {} وجود ندارد: {}!"
+
+msgid "Actual send buffer size {} < configured send buffer size {} on {} socket {}!"
+msgstr "اندازه واقعی بافر ارسال {} < اندازه پیکربندی‌شده {} روی سوکت {} شماره {}!"
+
+msgid "Unable to configure receive buffer size {} (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "امکان پیکربندی اندازه بافر دریافت {} (گزینه SO_RCVBUF) روی سوکت {} شماره {} وجود ندارد: {}!"
+
+msgid "Unable to obtain receive buffer size (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "امکان دریافت اندازه بافر دریافت (گزینه SO_RCVBUF) روی سوکت {} شماره {} وجود ندارد: {}!"
+
+msgid "Actual receive buffer size {} < configured receive buffer size {} on {} socket {}!"
+msgstr "اندازه واقعی بافر دریافت {} < اندازه پیکربندی‌شده {} روی سوکت {} شماره {}!"
+
+msgid "Unable to configure socket reuse (SO_REUSEADDR option) on {} socket {}: {}!"
+msgstr "امکان پیکربندی استفاده مجدد از سوکت (گزینه SO_REUSEADDR) روی سوکت {} شماره {} وجود ندارد: {}!"
+
+msgid "{:1.6f} (constant)"
+msgstr "{:1.6f} (ثابت)"
+
+msgid "mean={:1.6f} (neg. exp.)"
+msgstr "میانگین={:1.6f} (نمایی منفی)"
+
+msgid "interval=[{:1.6f}, {:1.6f}) (uniform)"
+msgstr "بازه=[{:1.6f}, {:1.6f}) (یکنواخت)"
+
+msgid "location={:1.6f}, shape={:1.6f} (pareto)"
+msgstr "مکان={:1.6f}، شکل={:1.6f} (پارتو)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (normal)"
+msgstr "میانگین={:1.6f}، انحراف معیار={:1.6f} (نرمال)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (truncated normal)"
+msgstr "میانگین={:1.6f}، انحراف معیار={:1.6f} (نرمال بریده‌شده)"
+
+msgid "unknown?!"
+msgstr "نامشخص؟!"
+
+msgid "Receive Buffer Size"
+msgstr "اندازه بافر دریافت"
+
+msgid "Send Buffer Size"
+msgstr "اندازه بافر ارسال"
+
+msgid "Max. Message Size"
+msgstr "حداکثر اندازه پیام"
+
+msgid "Defragment Timeout"
+msgstr "مهلت زمانی یکپارچه‌سازی قطعات"
+
+msgid "{} ms"
+msgstr "{} میلی‌ثانیه"
+
+msgid "Outbound Frame Rate"
+msgstr "نرخ قاب خروجی"
+
+msgid "Outbound Frame Size"
+msgstr "اندازه قاب خروجی"
+
+msgid "Inbound Frame Rate"
+msgstr "نرخ قاب ورودی"
+
+msgid "Inbound Frame Size"
+msgstr "اندازه قاب ورودی"
+
+msgid "Ordered Mode"
+msgstr "حالت مرتب"
+
+msgid "{:1.3f}%"
+msgstr "{:1.3f}%"
+
+msgid "Reliable Mode"
+msgstr "حالت مطمئن"
+
+msgid "unlimited"
+msgstr "نامحدود"
+
+msgid "{} trials"
+msgstr "{} تلاش"
+
+msgid "Retransmissions"
+msgstr "ارسال‌های مجدد"
+
+msgid "On/Off"
+msgstr "روشن/خاموش"
+
+msgid "🟢on"
+msgstr "🟢روشن"
+
+msgid "🔴off"
+msgstr "🔴خاموش"
+
+msgid "Repeat On/Off"
+msgstr "تکرار روشن/خاموش"
+
+msgid "yes"
+msgstr "بله"
+
+msgid "no"
+msgstr "خیر"
+
+msgid "Error on Abort"
+msgstr "خطا در صورت قطع ناگهانی"
+
+msgid "No Delay"
+msgstr "بدون تاخیر (No Delay)"
+
+msgid "Congestion Control"
+msgstr "کنترل ازدحام"
+
+msgid "(off)"
+msgstr "(خاموش)"
+
+msgid "CMT"
+msgstr "انتقال چندمسیره هم‌زمان (CMT)"
+
+msgid "#{}"
+msgstr "#{}"
+
+msgid "#{} {}"
+msgstr "#{} {}"
+
+msgid "CCID"
+msgstr "CCID"
+
+msgid "Traffic Class"
+msgstr "کلاس ترافیک"
+
+msgid "Flow Label"
+msgstr "برچسب جریان"
+
+msgid "default"
+msgstr "پیش‌فرض"
+
+msgid "disabled"
+msgstr "غیرفعال"
+
+msgid "Heartbeats"
+msgstr "ضربان‌های قلب"
+
+msgid "{} per path / {} per association / {}"
+msgstr "{} در هر مسیر / {} در هر ارتباط / {}"
+
+msgid "Logging started, log level is {}."
+msgstr "ثبت گزارش آغاز شد، سطح گزارش {} است."
+
+msgid "Logging finished."
+msgstr "ثبت گزارش پایان یافت."
+
+msgid "FATAL ERROR - ABORTING!"
+msgstr "خطای مهلک - در حال لغو!"
+
+msgid "Message size < TLV size in message on {} socket {} from {}!"
+msgstr "اندازه پیام < اندازه TLV در پیام روی سوکت {} شماره {} از {}!"
+
+msgid "Message too large to fit buffer for message on {} socket {} from {}!"
+msgstr "پیام بزرگ‌تر از ظرفیت بافر در سوکت {} شماره {} از {}!"
+
+msgid "Buffer size is too small (buffer {}, message {}) for message on {} socket {} from {}!"
+msgstr "اندازه بافر بسیار کوچک است (بافر {}، پیام {}) برای پیام روی سوکت {} شماره {} از {}!"
+
+msgid "{} socket {} should be new, but MessageReader already has a state!"
+msgstr "سوکت {} شماره {} باید جدید باشد، اما MessageReader از قبل وضعیت دارد!"
+
+msgid "SCTP message end before TLV message end (read {}, expected {}) for message on {} socket {} from {}!"
+msgstr "پایان پیام SCTP پیش از پایان پیام TLV (خوانده‌شده {}، مورد انتظار {}) برای پیام روی سوکت {} شماره {} از {}!"
+
+msgid "TLV message end does not match SCTP message end in message on {} socket {} from {}!"
+msgstr "پایان پیام TLV با پایان پیام SCTP در پیام روی سوکت {} شماره {} از {} مطابقت ندارد!"
+
+msgid "Invalid socket {}!"
+msgstr "سوکت نامعتبر {}!"
+
+msgid "Usage:"
+msgstr "نحوه استفاده:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "برای اطلاعات بیشتر، صفحه راهنمای {0} را ببینید، مستندات را در {1} بخوانید، کد منبع را در {2} بررسی کنید، یا از مدل زبانی بزرگ (LLM) دلخواه خود بپرسید."
+
+msgid "ERROR: Unable to read {} file \"{}\": {}!"
+msgstr "خطا: امکان خواندن فایل {} با نام \"{}\" وجود ندارد: {}!"
+
+msgid "ERROR: Unable to stat {} file \"{}\": {}!"
+msgstr "خطا: امکان دریافت وضعیت (stat) فایل {} با نام \"{}\" وجود ندارد: {}!"
+
+msgid "ERROR: Invalid {} file \"{}\": {}!"
+msgstr "خطا: فایل {} نامعتبر \"{}\": {}!"
+
+msgid "ERROR: SCTP support is not compiled in!"
+msgstr "خطا: پشتیبانی از SCTP هنگام کامپایل لحاظ نشده است!"
+
+msgid "ERROR: MPTCP support is not compiled in!"
+msgstr "خطا: پشتیبانی از MPTCP هنگام کامپایل لحاظ نشده است!"
+
+msgid "ERROR: QUIC support is not compiled in!"
+msgstr "خطا: پشتیبانی از QUIC هنگام کامپایل لحاظ نشده است!"
+
+msgid "ERROR: Bad address {} for local data endpoint! Use format <address:port>."
+msgstr "خطا: نشانی نامعتبر {} برای نقطه پایانی داده محلی! از قالب <address:port> استفاده کنید."
+
+msgid "ERROR: Bad address {} for local control endpoint! Use format <address:port>."
+msgstr "خطا: نشانی نامعتبر {} برای نقطه پایانی کنترل محلی! از قالب <address:port> استفاده کنید."
+
+msgid "ERROR: Invalid flow count {}!"
+msgstr "خطا: تعداد جریان نامعتبر {}!"
+
+msgid "ERROR: DCCP support is not compiled in!"
+msgstr "خطا: پشتیبانی از DCCP هنگام کامپایل لحاظ نشده است!"
+
+msgid "ERROR: Unable to initialise log file {}!"
+msgstr "خطا: امکان مقداردهی اولیه فایل گزارش {} وجود ندارد!"
+
+msgid "ERROR: Invalid Traffic Class \"{}\" for --control-tc!"
+msgstr "خطا: کلاس ترافیک نامعتبر \"{}\" برای --control-tc!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in --control-tc \"{}\" (using 0x{:02x})!"
+msgstr "هشدار: 2 بیت پایینی ECN در --control-tc \"{}\" پاک شدند (استفاده از 0x{:02x})!"
+
+msgid "ERROR: Invalid IPv6 Flow Label \"{}\" for --control-fl!"
+msgstr "خطا: برچسب جریان IPv6 نامعتبر \"{}\" برای --control-fl!"
+
+msgid "ERROR: At least one control channel protocol must be enabled!"
+msgstr "خطا: حداقل یک پروتکل کانال کنترل باید فعال باشد!"
+
+msgid "ERROR: Both --tls-cert and --tls-key must be specified together!"
+msgstr "خطا: هر دو گزینه --tls-cert و --tls-key باید با هم مشخص شوند!"
+
+msgid "(any)"
+msgstr "(هر نشانی)"
+
+msgid "Global Parameters:"
+msgstr "پارامترهای سراسری:"
+
+msgid "until manual stop"
+msgstr "تا توقف دستی"
+
+msgid "Runtime"
+msgstr "مدت اجرا"
+
+msgid "Minimum Logging Level"
+msgstr "حداقل سطح گزارش"
+
+msgid "Active Node Name"
+msgstr "نام گره فعال"
+
+msgid "Passive Node Name"
+msgstr "نام گره غیرفعال"
+
+msgid "Local Data Address(es)"
+msgstr "نشانی‌های داده محلی"
+
+msgid "Local Control Address(es)"
+msgstr "نشانی‌های کنترل محلی"
+
+msgid "Control Traffic Class"
+msgstr "کلاس ترافیک کنترل"
+
+msgid "Control Flow Label"
+msgstr "برچسب جریان کنترل"
+
+msgid "Control Heartbeats"
+msgstr "ضربان‌های قلب کنترل"
+
+msgid "ERROR: Invalid parameters {}!"
+msgstr "خطا: پارامترهای نامعتبر {}!"
+
+msgid "ERROR: Bad probability for \"ordered\" option in {}!"
+msgstr "خطا: مقدار احتمال نادرست برای گزینه \"ordered\" در {}!"
+
+msgid "ERROR: Bad probability for \"unordered\" option in {}!"
+msgstr "خطا: مقدار احتمال نادرست برای گزینه \"unordered\" در {}!"
+
+msgid "ERROR: Bad probability for \"reliable\" option in {}!"
+msgstr "خطا: مقدار احتمال نادرست برای گزینه \"reliable\" در {}!"
+
+msgid "ERROR: Bad probability for \"unreliable\" option in {}!"
+msgstr "خطا: مقدار احتمال نادرست برای گزینه \"unreliable\" در {}!"
+
+msgid "ERROR: Invalid \"cmt\" setting: {}!"
+msgstr "خطا: تنظیم نامعتبر برای \"cmt\": {}!"
+
+msgid "ERROR: Invalid \"ccid\" setting: {}!"
+msgstr "خطا: تنظیم نامعتبر برای \"ccid\": {}!"
+
+msgid "ERROR: Invalid \"error_on_abort\" setting: {}!"
+msgstr "خطا: تنظیم نامعتبر برای \"error_on_abort\": {}!"
+
+msgid "ERROR: Repeated on/off traffic needs even number of events!"
+msgstr "خطا: ترافیک روشن/خاموش تکرارشونده نیازمند تعداد زوجی از رویدادها است!"
+
+msgid "ERROR: Repeated on/off traffic needs relative times!"
+msgstr "خطا: ترافیک روشن/خاموش تکرارشونده نیازمند زمان‌های نسبی است!"
+
+msgid "ERROR: Invalid \"nodelay\" setting: {}!"
+msgstr "خطا: تنظیم نامعتبر برای \"nodelay\": {}!"
+
+msgid "ERROR: Invalid \"debug\" setting: {}!"
+msgstr "خطا: تنظیم نامعتبر برای \"debug\": {}!"
+
+msgid "ERROR: Invalid \"cc\" setting: {} - name too long!"
+msgstr "خطا: تنظیم نامعتبر برای \"cc\": {} - نام بیش از حد طولانی است!"
+
+msgid "ERROR: Invalid \"tc\" setting: {}!"
+msgstr "خطا: تنظیم نامعتبر برای \"tc\": {}!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in \"tc={}\" (using 0x{:02x})!"
+msgstr "هشدار: 2 بیت پایینی ECN در \"tc={}\" پاک شدند (استفاده از 0x{:02x})!"
+
+msgid "ERROR: Invalid \"fl\" setting: {}!"
+msgstr "خطا: تنظیم نامعتبر برای \"fl\": {}!"
+
+msgid "ERROR: Invalid option \"{}\"!"
+msgstr "خطا: گزینه نامعتبر \"{}\"!"
+
+msgid "Flow {}"
+msgstr "جریان {}"
+
+msgid "ERROR: Invalid \"cmt\" setting ({}) for MPTCP!"
+msgstr "خطا: تنظیم نامعتبر \"cmt\" ({}) برای MPTCP!"
+
+msgid "ERROR: Different Traffic Class settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "خطا: تنظیمات کلاس ترافیک متفاوت ({} در برابر {}) روی جریان‌هایی که از یک سوکت {} مشترک استفاده می‌کنند!"
+
+msgid "ERROR: Different Flow Label settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "خطا: تنظیمات برچسب جریان متفاوت ({} در برابر {}) روی جریان‌هایی که از یک سوکت {} مشترک استفاده می‌کنند!"
+
+msgid "ERROR: Different heartbeat/keep-alive settings on flows sharing the same {} socket!"
+msgstr "خطا: تنظیمات ضربان قلب / نگه‌داشت اتصال متفاوت روی جریان‌هایی که از یک سوکت {} مشترک استفاده می‌کنند!"
+
+msgid "ERROR: Flow ID {} is used twice. Ensure correct id=<ID> parameters!"
+msgstr "خطا: شناسه جریان {} دوبار استفاده شده است. از صحت پارامترهای id=<ID> اطمینان حاصل کنید!"
+
+msgid "Flow #{}: connecting {} socket to "
+msgstr "جریان #{}: در حال اتصال سوکت {} به "
+
+msgid " from "
+msgstr " از "
+
+msgid "Flow #{}: connected {} socket {}"
+msgstr "جریان #{}: سوکت {} شماره {} متصل شد"
+
+msgid "ERROR: Unable to create {} socket - {}!"
+msgstr "خطا: امکان ایجاد سوکت {} وجود ندارد - {}!"
+
+msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
+msgstr "امکان فعال‌سازی PR-SCTP (گزینه SCTP_PRSCTP) روی سوکت SCTP شماره {} وجود ندارد: {}!"
+
+msgid "ERROR: Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "خطا: امکان پیکربندی پارامترهای INIT (گزینه SCTP_INITMSG) روی سوکت SCTP شماره {} وجود ندارد: {}!"
+
+msgid "ERROR: Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "خطا: امکان پیکربندی رویدادها (گزینه SCTP_EVENTS) روی سوکت SCTP شماره {} وجود ندارد: {}!"
+
+msgid "ERROR: Unable to connect {} socket {}: {}!"
+msgstr "خطا: امکان اتصال سوکت {} شماره {} وجود ندارد: {}!"
+
+msgid "Unable to set TCP_NODELAY on {} control socket {}: {}!"
+msgstr "امکان تنظیم TCP_NODELAY روی سوکت کنترلی {} شماره {} وجود ندارد: {}!"
+
+msgid "Accept on SCTP control socket {} -> new SCTP control connection {} from {}"
+msgstr "پذیرش اتصال روی سوکت کنترلی SCTP شماره {} -> اتصال کنترلی SCTP جدید شماره {} از {}"
+
+msgid "Unable to configure default send parameters (SCTP_DEFAULT_SEND_PARAM option) on SCTP control socket {}: {}!"
+msgstr "امکان پیکربندی پارامترهای پیش‌فرض ارسال (گزینه SCTP_DEFAULT_SEND_PARAM) روی سوکت کنترلی SCTP شماره {} وجود ندارد: {}!"
+
+msgid "Accept on SCTP control socket {} failed: {}!"
+msgstr "پذیرش اتصال روی سوکت کنترلی SCTP شماره {} شکست خورد: {}!"
+
+msgid "Accept on {} control socket {} -> new {} control connection {} from {}"
+msgstr "پذیرش اتصال روی سوکت کنترلی {} شماره {} -> اتصال کنترلی {} جدید شماره {} از {}"
+
+msgid "Accept on {} control socket {} failed: {}!"
+msgstr "پذیرش اتصال روی سوکت کنترلی {} شماره {} شکست خورد: {}!"
+
+msgid "Accept on TCP6 control socket {} -> new TCP6 control connection {} from {}"
+msgstr "پذیرش اتصال روی سوکت کنترلی TCP6 شماره {} -> اتصال کنترلی TCP6 جدید شماره {} از {}"
+
+msgid "Accept on TCP6 control socket {} failed: {}!"
+msgstr "پذیرش اتصال روی سوکت کنترلی TCP6 شماره {} شکست خورد: {}!"
+
+msgid "Accept on QUIC control socket {} -> new QUIC control connection {} from {}"
+msgstr "پذیرش اتصال روی سوکت کنترلی QUIC شماره {} -> اتصال کنترلی QUIC جدید شماره {} از {}"
+
+msgid "QUIC handshake failed on incoming QUIC control socket {} from {}!"
+msgstr "دست‌دهی QUIC روی سوکت کنترلی ورودی QUIC شماره {} از {} شکست خورد!"
+
+msgid "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+msgstr "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+
+msgid "Accept on QUIC control socket {} failed: {}!"
+msgstr "پذیرش اتصال روی سوکت کنترلی QUIC شماره {} شکست خورد: {}!"
+
+msgid "Accept on TCP data socket {} -> new TCP data connection {} from {}"
+msgstr "پذیرش اتصال روی سوکت داده TCP شماره {} -> اتصال داده TCP جدید شماره {} از {}"
+
+msgid "Accept on TCP6 data socket {} -> new TCP6 data connection {} from {}"
+msgstr "پذیرش اتصال روی سوکت داده TCP6 شماره {} -> اتصال داده TCP6 جدید شماره {} از {}"
+
+msgid "Accept on MPTCP data socket {} -> new MPTCP data connection {} from {}"
+msgstr "پذیرش اتصال روی سوکت داده MPTCP شماره {} -> اتصال داده MPTCP جدید شماره {} از {}"
+
+msgid "Accept on SCTP data socket {} -> new SCTP data connection {} from {}"
+msgstr "پذیرش اتصال روی سوکت داده SCTP شماره {} -> اتصال داده SCTP جدید شماره {} از {}"
+
+msgid "Accept on DCCP data socket {} -> new DCCP data connection {} from {}"
+msgstr "پذیرش اتصال روی سوکت داده DCCP شماره {} -> اتصال داده DCCP جدید شماره {} از {}"
+
+msgid "Accept on QUIC data socket {} -> new QUIC data connection {} from {}"
+msgstr "پذیرش اتصال روی سوکت داده QUIC شماره {} -> اتصال داده QUIC جدید شماره {} از {}"
+
+msgid "QUIC handshake failed on incoming QUIC data socket {} from {}!"
+msgstr "دست‌دهی QUIC روی سوکت داده ورودی QUIC شماره {} از {} شکست خورد!"
+
+msgid "WARNING: This machine seems to have an interface with address 172.17.0.1! This is typically used by Docker setups. If you connect from another machine having the same configuration, in an environment with only private addresses SCTP may try to use this address -> OOTB ABORT."
+msgstr "هشدار: به نظر می‌رسد این دستگاه دارای یک رابط شبکه با نشانی 172.17.0.1 است! این نشانی معمولا توسط محیط‌های Docker استفاده می‌شود. اگر از دستگاه دیگری با همین پیکربندی در محیطی که فقط نشانی‌های خصوصی دارد متصل شوید، ممکن است SCTP تلاش کند از این نشانی استفاده کند -> OOTB ABORT."
+
+msgid "Unable to set SCTP_NODELAY on SCTP control socket {}: {}!"
+msgstr "امکان تنظیم SCTP_NODELAY روی سوکت کنترلی SCTP شماره {} وجود ندارد: {}!"
+
+msgid "Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "امکان پیکربندی رویدادها (گزینه SCTP_EVENTS) روی سوکت SCTP شماره {} وجود ندارد: {}!"
+
+msgid "Unable to create and bind SCTP control socket on port {}: {}!"
+msgstr "امکان ایجاد و مقیدسازی سوکت کنترلی SCTP روی درگاه {} وجود ندارد: {}!"
+
+msgid "SCTP is not available => Try -y|--control-over-tcp for control over TCP!"
+msgstr "پروتکل SCTP در دسترس نیست => برای کنترل از طریق TCP گزینه -y|--control-over-tcp را امتحان کنید!"
+
+msgid "WARNING: SCTP is not available => no control connections via SCTP possible!"
+msgstr "هشدار: پروتکل SCTP در دسترس نیست => برقراری اتصال کنترلی از طریق SCTP امکان‌پذیر نیست!"
+
+msgid "SCTP can be disabled by -X|--no-control-over-sctp."
+msgstr "پروتکل SCTP را می‌توان با -X|--no-control-over-sctp غیرفعال کرد."
+
+msgid "Unable to create and bind {} control socket on port {}: {}!"
+msgstr "امکان ایجاد و مقیدسازی سوکت کنترلی {} روی درگاه {} وجود ندارد: {}!"
+
+msgid "Unable to create and bind TCP6 control socket on port {}: {}!"
+msgstr "امکان ایجاد و مقیدسازی سوکت کنترلی TCP6 روی درگاه {} وجود ندارد: {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC control socket {}: {}!"
+msgstr "امکان پیکربندی QUIC ALPN (گزینه QUIC_SOCKOPT_ALPN) روی سوکت کنترلی QUIC شماره {} وجود ندارد: {}!"
+
+msgid "Unable to enable listening on QUIC control socket {}: {}!"
+msgstr "امکان فعال‌سازی شنود روی سوکت کنترلی QUIC شماره {} وجود ندارد: {}!"
+
+msgid "Unable to create and bind QUIC control socket on port {}: {}!"
+msgstr "امکان ایجاد و مقیدسازی سوکت کنترلی QUIC روی درگاه {} وجود ندارد: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC control socket on port {}!"
+msgstr "پروتکل QUIC در دسترس نیست ({})؛ در حال غیرفعال‌سازی سوکت کنترلی QUIC روی درگاه {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC control socket on port {}!"
+msgstr "پروتکل QUIC نیازمند --tls-cert و --tls-key است؛ در حال غیرفعال‌سازی سوکت کنترلی QUIC روی درگاه {}!"
+
+msgid "No control channel socket is available!"
+msgstr "هیچ سوکت کانال کنترلی در دسترس نیست!"
+
+msgid "Unable to create and bind TCP socket on port {}: {}!"
+msgstr "امکان ایجاد و مقیدسازی سوکت TCP روی درگاه {} وجود ندارد: {}!"
+
+msgid "Unable to configure buffer sizes on TCP socket {}: {}!"
+msgstr "امکان پیکربندی اندازه بافرها روی سوکت TCP شماره {} وجود ندارد: {}!"
+
+msgid "Unable to create and bind TCP6 socket on port {}: {}!"
+msgstr "امکان ایجاد و مقیدسازی سوکت TCP6 روی درگاه {} وجود ندارد: {}!"
+
+msgid "Unable to configure buffer sizes on TCP6 socket {}: {}!"
+msgstr "امکان پیکربندی اندازه بافرها روی سوکت TCP6 شماره {} وجود ندارد: {}!"
+
+msgid "MPTCP is unavailable ({}); disabling MPTCP socket on port {}!"
+msgstr "پروتکل MPTCP در دسترس نیست ({})؛ در حال غیرفعال‌سازی سوکت MPTCP روی درگاه {}!"
+
+msgid "Unable to configure buffer sizes on MPTCP socket {}: {}!"
+msgstr "امکان پیکربندی اندازه بافرها روی سوکت MPTCP شماره {} وجود ندارد: {}!"
+
+msgid "Unable to create and bind UDP socket on port {}: {}!"
+msgstr "امکان ایجاد و مقیدسازی سوکت UDP روی درگاه {} وجود ندارد: {}!"
+
+msgid "Unable to create and bind UDP6 socket on port {}: {}!"
+msgstr "امکان ایجاد و مقیدسازی سوکت UDP6 روی درگاه {} وجود ندارد: {}!"
+
+msgid "DCCP is unavailable ({}); disabling DCCP socket on port {}!"
+msgstr "پروتکل DCCP در دسترس نیست ({})؛ در حال غیرفعال‌سازی سوکت DCCP روی درگاه {}!"
+
+msgid "Unable to configure buffer sizes on DCCP socket {}: {}!"
+msgstr "امکان پیکربندی اندازه بافرها روی سوکت DCCP شماره {} وجود ندارد: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC socket on port {}!"
+msgstr "پروتکل QUIC در دسترس نیست ({})؛ در حال غیرفعال‌سازی سوکت QUIC روی درگاه {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC socket {}: {}!"
+msgstr "امکان پیکربندی QUIC ALPN (گزینه QUIC_SOCKOPT_ALPN) روی سوکت QUIC شماره {} وجود ندارد: {}!"
+
+msgid "Unable to configure buffer sizes on QUIC socket {}: {}!"
+msgstr "امکان پیکربندی اندازه بافرها روی سوکت QUIC شماره {} وجود ندارد: {}!"
+
+msgid "Unable to enable listening on QUIC socket {}: {}!"
+msgstr "امکان فعال‌سازی شنود روی سوکت QUIC شماره {} وجود ندارد: {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC socket on port {}!"
+msgstr "پروتکل QUIC نیازمند --tls-cert و --tls-key است؛ در حال غیرفعال‌سازی سوکت QUIC روی درگاه {}!"
+
+msgid "Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "امکان پیکربندی پارامترهای INIT (گزینه SCTP_INITMSG) روی سوکت SCTP شماره {} وجود ندارد: {}!"
+
+msgid "Unable to configure buffer sizes on SCTP socket {}: {}!"
+msgstr "امکان پیکربندی اندازه بافرها روی سوکت SCTP شماره {} وجود ندارد: {}!"
+
+msgid "Unable to enable listening on SCTP socket {}: {}!"
+msgstr "امکان فعال‌سازی شنود روی سوکت SCTP شماره {} وجود ندارد: {}!"
+
+msgid "Unable to create and bind SCTP socket on port {}: {}!"
+msgstr "امکان ایجاد و مقیدسازی سوکت SCTP روی درگاه {} وجود ندارد: {}!"
+
+msgid ", and {} on port {}"
+msgstr "، و {} روی درگاه {}"
+
+msgid "Passive Mode: Waiting for incoming connections:"
+msgstr "حالت غیرفعال: در انتظار اتصال‌های ورودی:"
+
+msgid "Control Channel"
+msgstr "کانال کنترل"
+
+msgid "{} on port {}"
+msgstr "{} روی درگاه {}"
+
+msgid "Data Channel"
+msgstr "کانال داده"
+
+msgid "{} on port {}{}"
+msgstr "{} روی درگاه {}{}"
+
+msgid "ERROR: Invalid remote address {}!"
+msgstr "خطا: نشانی دوردست نامعتبر {}!"
+
+msgid "Active Mode:"
+msgstr "حالت فعال:"
+
+msgid "Measurement ID"
+msgstr "شناسه اندازه‌گیری"
+
+msgid "${:x}"
+msgstr "${:x}"
+
+msgid "Remote Address"
+msgstr "نشانی دوردست"
+
+msgid " - connecting via {} ..."
+msgstr " - در حال اتصال از طریق {} ..."
+
+msgid "Control Address"
+msgstr "نشانی کنترل"
+
+msgid "Unable to create and bind {} control socket: {}!"
+msgstr "امکان ایجاد و مقیدسازی سوکت کنترلی {} وجود ندارد: {}!"
+
+msgid "Unable to establish {} control association: {}!"
+msgstr "امکان برقراری ارتباط کنترلی {} وجود ندارد: {}!"
+
+msgid "NOTE: Try -y|--control-over-tcp for control over TCP in case of NAT traversal or restrictive firewalls!"
+msgstr "توجه: در صورت عبور از NAT یا وجود دیوارهای آتش محدودکننده، برای کنترل از طریق TCP گزینه -y|--control-over-tcp را امتحان کنید!"
+
+msgid "Unable to complete QUIC handshake on control connection!"
+msgstr "امکان تکمیل دست‌دهی QUIC روی اتصال کنترلی وجود ندارد!"
+
+msgid "ERROR: Unable to add flow to remote node!"
+msgstr "خطا: امکان افزودن جریان به گره دوردست وجود ندارد!"
+
+msgid "ERROR: Unable to start measurement!"
+msgstr "خطا: امکان آغاز اندازه‌گیری وجود ندارد!"
+
+msgid "*** Aborted ***"
+msgstr "*** لغو شد ***"
+
+msgid "Shutdown"
+msgstr "خاموش‌سازی"
+
+msgid "ERROR: Unable to stop measurement and download the results!"
+msgstr "خطا: امکان توقف اندازه‌گیری و دریافت نتایج وجود ندارد!"
+
+msgid "ERROR: No flows specified!"
+msgstr "خطا: هیچ جریانی مشخص نشده است!"
+
+msgid "Network Performance Meter {} in {}"
+msgstr "سنجشگر کارایی شبکه (Network Performance Meter) نسخه {} در {}"
+
+msgid "Passive Mode"
+msgstr "حالت غیرفعال"
+
+msgid "Active Mode"
+msgstr "حالت فعال"
+
+msgid "ERROR: QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "خطا: اتصال QUIC بسته شد: کد خطا={}، قاب={}، علت=\"{}\"!"
+
+msgid "QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "اتصال QUIC بسته شد: کد خطا={}، قاب={}، علت=\"{}\"!"
+
+msgid "Server certificate and private key are required for QUIC!"
+msgstr "گواهی سرور و کلید خصوصی برای QUIC الزامی هستند!"
+
+msgid "TLS setup failed: {}!"
+msgstr "راه‌اندازی TLS شکست خورد: {}!"
+
+msgid "Loading CA certificate from {} failed!"
+msgstr "بارگذاری گواهی مرجع (CA) از {} شکست خورد!"
+
+msgid "Loading server certificate from {} and key from {} failed: {}!"
+msgstr "بارگذاری گواهی سرور از {} و کلید از {} شکست خورد: {}!"
+
+msgid "ERROR: TLS setup failed: {}!"
+msgstr "خطا: راه‌اندازی TLS شکست خورد: {}!"
+
+msgid "ERROR: Loading CA certificate from {} failed!"
+msgstr "خطا: بارگذاری گواهی مرجع (CA) از {} شکست خورد!"
+
+msgid "ERROR: Loading system CA certificates failed: {}!"
+msgstr "خطا: بارگذاری گواهی‌های مرجع (CA) سیستم شکست خورد: {}!"
+
+msgid "ERROR: Loading client certificate from {} and key from {} failed: {}!"
+msgstr "خطا: بارگذاری گواهی کارخواه از {} و کلید از {} شکست خورد: {}!"
+
+msgid "Unable to start new thread: {}!"
+msgstr "امکان آغاز رشته اجرایی جدید وجود ندارد: {}!"
+
+msgid "Thread is already running!"
+msgstr "رشته اجرایی از پیش در حال اجراست!"
+
+msgid "(unspecified)"
+msgstr "(مشخص‌نشده)"
+
+msgid "(invalid!)"
+msgstr "(نامعتبر!)"
+
+msgid "(unknown)"
+msgstr "(ناشناخته)"
+
+msgid "WARNING: Currently, MPTCP does not support TCP_MULTIPATH_ADD. Binding to ANY address instead ..."
+msgstr "هشدار: در حال حاضر MPTCP از TCP_MULTIPATH_ADD پشتیبانی نمی‌کند. در عوض به هر نشانی (ANY) مقید می‌شود ..."
+
+msgid "*** Break ***    Signal #{}"
+msgstr "*** وقفه ***    سیگنال #{}"
+
+msgid "Per-packet UDP Traffic Class via sendmsg() is unsupported on this OS ({}); falling back to plain send!"
+msgstr "تعیین کلاس ترافیک UDP به ازای هر بسته از طریق sendmsg() در این سیستم‌عامل پشتیبانی نمی‌شود ({})؛ بازگشت به ارسال معمولی!"
+
+msgid "SCTP option SCTP_PR_SCTP_RTX is not supported on this platform; sending reliably!"
+msgstr "گزینه SCTP با نام SCTP_PR_SCTP_RTX در این پلتفرم پشتیبانی نمی‌شود؛ ارسال به صورت مطمئن انجام می‌شود!"
+
+msgid "Flow #{} on {} socket {} to {} has been aborted: {}!"
+msgstr "جریان #{} روی سوکت {} شماره {} به {} متوقف شد: {}!"
+
+msgid "End of input for flow #{} on {} socket {} from {}!"
+msgstr "پایان ورودی برای جریان #{} روی سوکت {} شماره {} از {}!"
+
+msgid "End of input for unidentified flow on {} socket {} from {}!"
+msgstr "پایان ورودی برای جریان شناسایی‌نشده روی سوکت {} شماره {} از {}!"
+
+msgid "Failed handling NETPERFMETER_IDENTIFY_FLOW on {} socket {} from {}!"
+msgstr "پردازش NETPERFMETER_IDENTIFY_FLOW روی سوکت {} شماره {} از {} شکست خورد!"
+
+msgid "Received NETPERFMETER_DATA for unknown flow on {} socket {} from {}!"
+msgstr "پیام NETPERFMETER_DATA برای جریان ناشناخته روی سوکت {} شماره {} از {} دریافت شد!"
+
+msgid "Received garbage on {} socket {} from {}!"
+msgstr "داده نامعتبر روی سوکت {} شماره {} از {} دریافت شد!"

@@ -1,0 +1,159 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2027 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 22:31+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Ukrainian\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Skipping entry {}"
+msgstr "Пропуск запису {}"
+
+msgid "ERROR: File \"{}\", line {} - Object name expected for \"scalar\"!"
+msgstr "ПОМИЛКА: Файл \"{}\", рядок {} - очікувалася назва об'єкта для \"scalar\"!"
+
+msgid "ERROR: File \"{}\", line {} - Statistics name expected for \"scalar\"!"
+msgstr "ПОМИЛКА: Файл \"{}\", рядок {} - очікувалася назва статистики для \"scalar\"!"
+
+msgid "ERROR: File \"{}\", line {} - Value expected!"
+msgstr "ПОМИЛКА: Файл \"{}\", рядок {} - очікувалося значення!"
+
+msgid "ERROR: File \"{}\", line {} - \"field\" without \"statistic\"!"
+msgstr "ПОМИЛКА: Файл \"{}\", рядок {} - \"field\" без \"statistic\"!"
+
+msgid "ERROR: File \"{}\", line {} - Statistics name expected for \"statistic\"!"
+msgstr "ПОМИЛКА: Файл \"{}\", рядок {} - очікувалася назва статистики для \"statistic\"!"
+
+msgid "ERROR: File \"{}\", line {} - Object name expected for \"statistic\"!"
+msgstr "ПОМИЛКА: Файл \"{}\", рядок {} - очікувалася назва об'єкта для \"statistic\"!"
+
+msgid "NOTE: {}:{} - Ignoring line \"{}\""
+msgstr "ПРИМІТКА: {}:{} - ігнорування рядка \"{}\""
+
+msgid "{} lines"
+msgstr "{} рядків"
+
+msgid "Statistics \"{}\" ..."
+msgstr "Статистика \"{}\" ..."
+
+msgid "Wrote {} lines into {} files"
+msgstr "Записано {} рядків у {} файлів"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Usage:"
+msgstr "Використання:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "Докладнішу інформацію дивіться на сторінці підручника (man) для {0}, читайте в документації за адресою {1}, вивчайте в початковому коді за адресою {2} або зверніться до вашої улюбленої моделі LLM."
+
+msgid "ERROR: Invalid output format \"{}\"!"
+msgstr "ПОМИЛКА: Некоректний вихідний формат \"{}\"!"
+
+msgid "Allowed formats: plain, bz2, gzip, xz, lzma, zstd"
+msgstr "Допустимі формати: plain, bz2, gzip, xz, lzma, zstd"
+
+msgid "ERROR: Compression level {} is invalid for format {}!"
+msgstr "ПОМИЛКА: Рівень стиснення {} є некоректним для формату {}!"
+
+msgid "Compression level for Plain format must be 0."
+msgstr "Рівень стиснення для формату Plain має дорівнювати 0."
+
+msgid "Allowed range: {} to {}"
+msgstr "Допустимий діапазон: від {} до {}"
+
+msgid "ERROR: Invalid quotation in variable names string!"
+msgstr "ПОМИЛКА: Некоректні лапки в рядку імен змінних!"
+
+msgid "ERROR: Invalid option {}!"
+msgstr "ПОМИЛКА: Некоректний параметр {}!"
+
+msgid "Interactive Mode"
+msgstr "Інтерактивний режим"
+
+msgid "on"
+msgstr "увімк."
+
+msgid "off"
+msgstr "вимк."
+
+msgid "Output Format"
+msgstr "Вихідний формат"
+
+msgid "Compression Level"
+msgstr "Рівень стиснення"
+
+msgid "Separator"
+msgstr "Роздільник"
+
+msgid "Line Numbers"
+msgstr "Номери рядків"
+
+msgid "Scalar Splitting"
+msgstr "Розділення скалярів"
+
+msgid "Processing input ..."
+msgstr "Обробка вхідних даних ..."
+
+msgid "ERROR: Invalid quotation in variable values string!"
+msgstr "ПОМИЛКА: Некоректні лапки в рядку значень змінних!"
+
+msgid "ERROR: No values given (parameter --values=...)!"
+msgstr "ПОМИЛКА: Не вказано значень (параметр --values=...)!"
+
+msgid " => see logfile {}"
+msgstr " => див. файл журналу {}"
+
+msgid "Removing status file; restart simulation to re-create this run!"
+msgstr "Вилучення файлу стану; перезапустіть симуляцію, щоб повторно створити цей прогін!"
+
+msgid "ERROR: Invalid command \"{}\"!"
+msgstr "ПОМИЛКА: Некоректна команда \"{}\"!"
+
+msgid "Examples:"
+msgstr "Приклади:"
+
+msgid "ERROR: Not all scalar files have been read -> aborting!"
+msgstr "ПОМИЛКА: Прочитано не всі скалярні файли -> переривання!"
+
+msgid "WARNING: Not all scalar files have been read -> continuing!"
+msgstr "ПОПЕРЕДЖЕННЯ: Прочитано не всі скалярні файли -> продовження!"
+
+msgid "Writing scalar files ..."
+msgstr "Записування скалярних файлів ..."

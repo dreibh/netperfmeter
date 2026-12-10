@@ -1,0 +1,1095 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2027 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 18:25+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Unable to create file {}: {}!"
+msgstr "ไม่สามารถสร้างไฟล์ {} ได้: {}!"
+
+msgid "Received unexpected message type ${:02x} on {} socket {}!"
+msgstr "ได้รับข้อความประเภทที่ไม่คาดคิด ${:02x} บนซ็อกเก็ต {} หมายเลข {}!"
+
+msgid "Received malformed NETPERFMETER_RESULTS message!"
+msgstr "ได้รับข้อความ NETPERFMETER_RESULTS ที่ผิดรูปแบบ!"
+
+msgid "Unable to write results to file {}: {}!"
+msgstr "ไม่สามารถเขียนผลลัพธ์ลงในไฟล์ {} ได้: {}!"
+
+msgid "No results received for file {} from {} socket {}!"
+msgstr "ไม่ได้รับผลลัพธ์สำหรับไฟล์ {} จากซ็อกเก็ต {} หมายเลข {}!"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_RESULTS [{}] on {} socket {} from {}!"
+msgstr "หมดเวลา ({} ms) ขณะรอ NETPERFMETER_RESULTS [{}] บนซ็อกเก็ต {} หมายเลข {} จาก {}!"
+
+msgid "Unable to download results from {} socket {}: {}!"
+msgstr "ไม่สามารถดาวน์โหลดผลลัพธ์จากซ็อกเก็ต {} หมายเลข {} ได้: {}!"
+
+msgid "ERROR: Failed to transform downloaded BZip2 file <{}> to target format: {}!"
+msgstr "ข้อผิดพลาด: แปลงไฟล์ BZip2 ที่ดาวน์โหลดมา <{}> ไปเป็นรูปแบบเป้าหมายไม่สำเร็จ: {}!"
+
+msgid "Downloading results [{}] from {} socket {}"
+msgstr "กำลังดาวน์โหลดผลลัพธ์ [{}] จากซ็อกเก็ต {} หมายเลข {}"
+
+msgid "Sending message failed on {} socket {}: {}!"
+msgstr "ส่งข้อความไม่สำเร็จบนซ็อกเก็ต {} หมายเลข {}: {}!"
+
+msgid "Receiving message failed on {} socket {}: {}!"
+msgstr "รับข้อความไม่สำเร็จบนซ็อกเก็ต {} หมายเลข {}: {}!"
+
+msgid "Unable to create config file {}: {}!"
+msgstr "ไม่สามารถสร้างไฟล์กำหนดค่า {} ได้: {}!"
+
+msgid "Starting measurement ${:x} on {} socket {} ..."
+msgstr "กำลังเริ่มการวัดผล ${:x} บนซ็อกเก็ต {} หมายเลข {} ..."
+
+msgid "ERROR: Failed to finish vector file <{}>: {}!"
+msgstr "ข้อผิดพลาด: ปิดจบไฟล์เวกเตอร์ <{}> ไม่สำเร็จ: {}!"
+
+msgid "Stopping measurement on {} socket {} ..."
+msgstr "กำลังหยุดการวัดผลบนซ็อกเก็ต {} หมายเลข {} ..."
+
+msgid "Downloading vector results [{}] from {} socket {}"
+msgstr "กำลังดาวน์โหลดผลลัพธ์เวกเตอร์ [{}] จากซ็อกเก็ต {} หมายเลข {}"
+
+msgid "Downloading scalar results [{}] from {} socket {}"
+msgstr "กำลังดาวน์โหลดผลลัพธ์สเกลาร์ [{}] จากซ็อกเก็ต {} หมายเลข {}"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_ACKNOWLEDGE on {} socket {} from {}!"
+msgstr "หมดเวลา ({} ms) ขณะรอ NETPERFMETER_ACKNOWLEDGE บนซ็อกเก็ต {} หมายเลข {} จาก {}!"
+
+msgid "Received message type ${:02x} instead of NETPERFMETER_ACKNOWLEDGE on {} socket {}!"
+msgstr "ได้รับข้อความประเภท ${:02x} แทนที่จะเป็น NETPERFMETER_ACKNOWLEDGE บนซ็อกเก็ต {} หมายเลข {}!"
+
+msgid "Received NETPERFMETER_ACKNOWLEDGE for wrong measurement/flow/stream on {} socket {}!"
+msgstr "ได้รับ NETPERFMETER_ACKNOWLEDGE สำหรับการวัดผล/โฟลว์/สตรีมที่ไม่ถูกต้องบนซ็อกเก็ต {} หมายเลข {}!"
+
+msgid "Uploading results on {} socket {} ..."
+msgstr "กำลังอัปโหลดผลลัพธ์บนซ็อกเก็ต {} หมายเลข {} ..."
+
+msgid "Unable to read results from {}: {}!"
+msgstr "ไม่สามารถอ่านผลลัพธ์จาก {} ได้: {}!"
+
+msgid "Timeout ({} ms) uploading results on {} socket {} to {}!"
+msgstr "หมดเวลา ({} ms) ขณะอัปโหลดผลลัพธ์บนซ็อกเก็ต {} หมายเลข {} ไปยัง {}!"
+
+msgid "Unable to upload results on {} socket {}: {}!"
+msgstr "ไม่สามารถอัปโหลดผลลัพธ์บนซ็อกเก็ต {} หมายเลข {} ได้: {}!"
+
+msgid "Received malformed NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "ได้รับข้อความควบคุม NETPERFMETER_ADD_FLOW ที่ผิดรูปแบบบนซ็อกเก็ต {} หมายเลข {} จาก {}!"
+
+msgid "Too few start/stop entries in NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "มีรายการเริ่ม/หยุดน้อยเกินไปในข้อความควบคุม NETPERFMETER_ADD_FLOW บนซ็อกเก็ต {} หมายเลข {} จาก {}!"
+
+msgid "NETPERFMETER_ADD_FLOW tried to add already-existing flow on {} socket {}!"
+msgstr "NETPERFMETER_ADD_FLOW พยายามเพิ่มโฟลว์ที่มีอยู่แล้วบนซ็อกเก็ต {} หมายเลข {}!"
+
+msgid "Received malformed NETPERFMETER_REMOVE_FLOW control message on {} socket {} from {}!"
+msgstr "ได้รับข้อความควบคุม NETPERFMETER_REMOVE_FLOW ที่ผิดรูปแบบบนซ็อกเก็ต {} หมายเลข {} จาก {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW tried to remove non-existent flow on {} socket {}!"
+msgstr "NETPERFMETER_REMOVE_FLOW พยายามลบโฟลว์ที่ไม่มีอยู่บนซ็อกเก็ต {} หมายเลข {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW received while measurement is still running on {} socket {} from {}!"
+msgstr "ได้รับ NETPERFMETER_REMOVE_FLOW ขณะที่การวัดผลยังทำงานอยู่บนซ็อกเก็ต {} หมายเลข {} จาก {}!"
+
+msgid "Received malformed NETPERFMETER_START control message on {} socket {} from {}!"
+msgstr "ได้รับข้อความควบคุม NETPERFMETER_START ที่ผิดรูปแบบบนซ็อกเก็ต {} หมายเลข {} จาก {}!"
+
+msgid "Received malformed NETPERFMETER_STOP control message on {} socket {} from {}!"
+msgstr "ได้รับข้อความควบคุม NETPERFMETER_STOP ที่ผิดรูปแบบบนซ็อกเก็ต {} หมายเลข {} จาก {}!"
+
+msgid "Stopping measurement ${:x} on {} socket {} ..."
+msgstr "กำลังหยุดการวัดผล ${:x} บนซ็อกเก็ต {} หมายเลข {} ..."
+
+msgid "ERROR: Failed to finish measurement output files: {}!"
+msgstr "ข้อผิดพลาด: ปิดจบไฟล์เอาต์พุตของการวัดผลไม่สำเร็จ: {}!"
+
+msgid "Control connection is broken on {} socket {} from {}!"
+msgstr "การเชื่อมต่อควบคุมขาดหายบนซ็อกเก็ต {} หมายเลข {} จาก {}!"
+
+msgid "Truncated or unrecognised control message on {} socket {} from {}!"
+msgstr "ข้อความควบคุมถูกตัดทอนหรือไม่รู้จักบนซ็อกเก็ต {} หมายเลข {} จาก {}!"
+
+msgid "End of input on {} control socket {} from {}."
+msgstr "สิ้นสุดข้อมูลอินพุตบนซ็อกเก็ตควบคุม {} หมายเลข {} จาก {}"
+
+msgid "Received malformed control message on {} socket {} from {}: expected length {}, but received length {}!"
+msgstr "ได้รับข้อความควบคุมที่ผิดรูปแบบบนซ็อกเก็ต {} หมายเลข {} จาก {}: ความยาวที่คาดไว้คือ {} แต่ได้รับความยาว {}!"
+
+msgid "Received invalid control message of type ${:02x} on {} socket {} from {}!"
+msgstr "ได้รับข้อความควบคุมที่ไม่ถูกต้องประเภท ${:02x} บนซ็อกเก็ต {} หมายเลข {} จาก {}!"
+
+msgid "NETPERFMETER_IDENTIFY_FLOW message for unknown flow on {} socket {} from {}!"
+msgstr "ได้รับข้อความ NETPERFMETER_IDENTIFY_FLOW สำหรับโฟลว์ที่ไม่รู้จักบนซ็อกเก็ต {} หมายเลข {} จาก {}!"
+
+msgid "Unable to open /proc/stat!"
+msgstr "ไม่สามารถเปิด /proc/stat ได้!"
+
+msgid "mach_host_self() failed!"
+msgstr "การเรียก mach_host_self() ล้มเหลว!"
+
+msgid "host_info() failed with error code {}!"
+msgstr "การเรียก host_info() ล้มเหลวด้วยรหัสข้อผิดพลาด {}!"
+
+msgid "Unable to read from /proc/stat!"
+msgstr "ไม่สามารถอ่านข้อมูลจาก /proc/stat ได้!"
+
+msgid "Bad input format in /proc/stat!"
+msgstr "รูปแบบข้อมูลใน /proc/stat ไม่ถูกต้อง!"
+
+msgid "Unable to obtain kern.cp_times!"
+msgstr "ไม่สามารถดึงค่า kern.cp_times ได้!"
+
+msgid "Unable to obtain per-core KERN_CPTIME2 for core {}!"
+msgstr "ไม่สามารถดึงค่า KERN_CPTIME2 รายคอร์สำหรับคอร์ {} ได้!"
+
+msgid "Unable to open kstat!"
+msgstr "ไม่สามารถเปิด kstat ได้!"
+
+msgid "host_processor_info() failed with error code {}!"
+msgstr "การเรียก host_processor_info() ล้มเหลวด้วยรหัสข้อผิดพลาด {}!"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Duration"
+msgstr "ระยะเวลา"
+
+msgid "{} s"
+msgstr "{} วินาที"
+
+msgid "Bytes"
+msgstr "ไบต์"
+
+msgid "{} B"
+msgstr "{} ไบต์"
+
+msgid "{} B/s"
+msgstr "{} ไบต์/วินาที"
+
+msgid "Bits"
+msgstr "บิต"
+
+msgid "{} bit"
+msgstr "{} บิต"
+
+msgid "{} bit/s"
+msgstr "{} บิต/วินาที"
+
+msgid "Packets"
+msgstr "แพ็กเก็ต"
+
+msgid "{} packets"
+msgstr "{} แพ็กเก็ต"
+
+msgid "{} packets/s"
+msgstr "{} แพ็กเก็ต/วินาที"
+
+msgid "Frames"
+msgstr "เฟรม"
+
+msgid "{} frames"
+msgstr "{} เฟรม"
+
+msgid "{} frames/s"
+msgstr "{} เฟรม/วินาที"
+
+msgid "{} -> {}"
+msgstr "{} -> {}"
+
+msgid "Transmission:"
+msgstr "การส่ง:"
+
+msgid "Reception:"
+msgstr "การรับ:"
+
+msgid "Loss:"
+msgstr "การสูญหาย:"
+
+msgid "+ {} Flow (Flow #{} \"{}\" of Measurement ${:x}):"
+msgstr "+ โฟลว์ {} (โฟลว์ #{} \"{}\" ของการวัดผล ${:x}):"
+
+msgid "+ {} Flow (of Measurement ${:x}):"
+msgstr "+ โฟลว์ {} (ของการวัดผล ${:x}):"
+
+msgid "Stream #{} (Flow ID #{} \"{}\" of Measurement ${:x}):"
+msgstr "สตรีม #{} (รหัสโฟลว์ #{} \"{}\" ของการวัดผล ${:x}):"
+
+msgid "Unable to configure send timeout (SO_SNDTIMEO option) on SCTP socket {}: {}!"
+msgstr "ไม่สามารถกำหนดค่าเวลาหมดอายุของการส่ง (ตัวเลือก SO_SNDTIMEO) บนซ็อกเก็ต SCTP หมายเลข {} ได้: {}!"
+
+msgid "Schedule is more than 10s behind clock time! Check on/off parameters!"
+msgstr "ตารางเวลาช้ากว่าเวลาจริงเกิน 10 วินาที! โปรดตรวจสอบพารามิเตอร์เปิด/ปิด (on/off)!"
+
+msgid "Unable to determine address family of {} socket {}: {}!"
+msgstr "ไม่สามารถระบุตระกูลที่อยู่ของซ็อกเก็ต {} หมายเลข {} ได้: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on {} socket {}: {}!"
+msgstr "ไม่สามารถกำหนดค่าคลาสทราฟฟิก 0x{:02x} (ตัวเลือก IPV6_TCLASS) บนซ็อกเก็ต {} หมายเลข {} ได้: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on {} socket {}: {}!"
+msgstr "ไม่สามารถกำหนดค่าคลาสทราฟฟิก 0x{:02x} (ตัวเลือก IP_TOS) บนซ็อกเก็ต {} หมายเลข {} ได้: {}!"
+
+msgid "IP_TOS socket option is not supported on this platform!"
+msgstr "ตัวเลือกซ็อกเก็ต IP_TOS ไม่รองรับบนแพลตฟอร์มนี้!"
+
+msgid "IPV6_TCLASS socket option is not supported on this platform!"
+msgstr "ตัวเลือกซ็อกเก็ต IPV6_TCLASS ไม่รองรับบนแพลตฟอร์มนี้!"
+
+msgid "Unable to configure IPv4 Traffic Class 0x{:02x} (IP_TOS option) on dual-stack {} socket {}: {}!"
+msgstr "ไม่สามารถกำหนดค่าคลาสทราฟฟิก IPv4 เป็น 0x{:02x} (ตัวเลือก IP_TOS) บนซ็อกเก็ตดูอัลสแต็ก {} หมายเลข {} ได้: {}!"
+
+msgid "IPv6 Flow Label ignored on non-IPv6 {} socket {}!"
+msgstr "ละเว้นป้ายกำกับโฟลว์ IPv6 บนซ็อกเก็ตที่ไม่ใช่ IPv6 ประเภท {} หมายเลข {}!"
+
+msgid "IPv6 Flow Label ignored for IPv4 peer on {} socket {}!"
+msgstr "ละเว้นป้ายกำกับโฟลว์ IPv6 สำหรับเพียร์ IPv4 บนซ็อกเก็ต {} หมายเลข {}!"
+
+msgid "Unable to enable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "ไม่สามารถเปิดใช้งาน IPV6_AUTOFLOWLABEL บนซ็อกเก็ต {} หมายเลข {} ได้: {}!"
+
+msgid "IPV6_AUTOFLOWLABEL is not supported on this platform!"
+msgstr "ไม่รองรับ IPV6_AUTOFLOWLABEL บนแพลตฟอร์มนี้!"
+
+msgid "Unable to enable IPv6 Flow Label reflection on {} socket {}: {}!"
+msgstr "ไม่สามารถเปิดใช้งานการสะท้อนป้ายกำกับโฟลว์ IPv6 บนซ็อกเก็ต {} หมายเลข {} ได้: {}!"
+
+msgid "IPv6 Flow Label reflection is not supported on this platform!"
+msgstr "ไม่รองรับการสะท้อนป้ายกำกับโฟลว์ IPv6 บนแพลตฟอร์มนี้!"
+
+msgid "Unable to disable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "ไม่สามารถปิดใช้งาน IPV6_AUTOFLOWLABEL บนซ็อกเก็ต {} หมายเลข {} ได้: {}!"
+
+msgid "Custom IPv6 Flow Label 0x{:05x} cannot be applied to accepted {} socket {} on this OS!"
+msgstr "ไม่สามารถใช้ป้ายกำกับโฟลว์ IPv6 แบบกำหนดเอง 0x{:05x} กับซ็อกเก็ตที่ตอบรับแล้วประเภท {} หมายเลข {} บนระบบปฏิบัติการนี้ได้!"
+
+msgid "Unable to enable IPV6_FLOWINFO_SEND on {} socket {}: {}!"
+msgstr "ไม่สามารถเปิดใช้งาน IPV6_FLOWINFO_SEND บนซ็อกเก็ต {} หมายเลข {} ได้: {}!"
+
+msgid "Unable to acquire IPv6 Flow Label 0x{:05x} (IPV6_FLOWLABEL_MGR) on {} socket {}: {}!"
+msgstr "ไม่สามารถขอรับป้ายกำกับโฟลว์ IPv6 ค่า 0x{:05x} (IPV6_FLOWLABEL_MGR) บนซ็อกเก็ต {} หมายเลข {} ได้: {}!"
+
+msgid "IPv6 Flow Label configuration is not supported on this platform ({} socket {})!"
+msgstr "ไม่รองรับการกำหนดค่าป้ายกำกับโฟลว์ IPv6 บนแพลตฟอร์มนี้ (ซ็อกเก็ต {} หมายเลข {})!"
+
+msgid "Unable to disable SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "ไม่สามารถปิดใช้งาน SO_KEEPALIVE บนซ็อกเก็ต {} หมายเลข {} ได้: {}!"
+
+msgid "Unable to set SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "ไม่สามารถตั้งค่า SO_KEEPALIVE บนซ็อกเก็ต {} หมายเลข {} ได้: {}!"
+
+msgid "TCP keep-alive uses whole seconds; rounding {} ms on {} socket {}!"
+msgstr "TCP keep-alive ใช้หน่วยวินาทีเต็ม กำลังปัดเศษ {} ms บนซ็อกเก็ต {} หมายเลข {}!"
+
+msgid "Unable to set TCP_KEEPIDLE on {} socket {}: {}!"
+msgstr "ไม่สามารถตั้งค่า TCP_KEEPIDLE บนซ็อกเก็ต {} หมายเลข {} ได้: {}!"
+
+msgid "Unable to set TCP_KEEPALIVE on {} socket {}: {}!"
+msgstr "ไม่สามารถตั้งค่า TCP_KEEPALIVE บนซ็อกเก็ต {} หมายเลข {} ได้: {}!"
+
+msgid "TCP_KEEPIDLE option is not supported on this platform ({} socket {}); using system default."
+msgstr "ไม่รองรับตัวเลือก TCP_KEEPIDLE บนแพลตฟอร์มนี้ (ซ็อกเก็ต {} หมายเลข {}) กำลังใช้ค่าเริ่มต้นของระบบ"
+
+msgid "Unable to set TCP_KEEPINTVL on {} socket {}: {}!"
+msgstr "ไม่สามารถตั้งค่า TCP_KEEPINTVL บนซ็อกเก็ต {} หมายเลข {} ได้: {}!"
+
+msgid "TCP_KEEPINTVL option is not supported on this platform ({} socket {}); using system default."
+msgstr "ไม่รองรับตัวเลือก TCP_KEEPINTVL บนแพลตฟอร์มนี้ (ซ็อกเก็ต {} หมายเลข {}) กำลังใช้ค่าเริ่มต้นของระบบ"
+
+msgid "TCP_KEEPIDLE/TCP_KEEPINTVL options are not supported on this platform ({} socket {}); using system defaults."
+msgstr "ไม่รองรับตัวเลือก TCP_KEEPIDLE/TCP_KEEPINTVL บนแพลตฟอร์มนี้ (ซ็อกเก็ต {} หมายเลข {}) กำลังใช้ค่าเริ่มต้นของระบบ"
+
+msgid "Unable to set TCP_KEEPCNT on {} socket {}: {}!"
+msgstr "ไม่สามารถตั้งค่า TCP_KEEPCNT บนซ็อกเก็ต {} หมายเลข {} ได้: {}!"
+
+msgid "TCP_KEEPCNT option is not supported on this platform ({} socket {}); using system default."
+msgstr "ไม่รองรับตัวเลือก TCP_KEEPCNT บนแพลตฟอร์มนี้ (ซ็อกเก็ต {} หมายเลข {}) กำลังใช้ค่าเริ่มต้นของระบบ"
+
+msgid "Unable to configure heartbeats (SCTP_PEER_ADDR_PARAMS option) on SCTP socket {}: {}!"
+msgstr "ไม่สามารถกำหนดค่าฮาร์ตบีต (ตัวเลือก SCTP_PEER_ADDR_PARAMS) บนซ็อกเก็ต SCTP หมายเลข {} ได้: {}!"
+
+msgid "Unable to configure retransmissions (SCTP_ASSOCINFO option) on SCTP socket {}: {}!"
+msgstr "ไม่สามารถกำหนดค่าการส่งซ้ำ (ตัวเลือก SCTP_ASSOCINFO) บนซ็อกเก็ต SCTP หมายเลข {} ได้: {}!"
+
+msgid "Unable to configure Nagle algorithm (TCP_NODELAY option) on {} socket {}: {}!"
+msgstr "ไม่สามารถกำหนดค่าอัลกอริทึม Nagle (ตัวเลือก TCP_NODELAY) บนซ็อกเก็ต {} หมายเลข {} ได้: {}!"
+
+msgid "Unable to configure congestion control {} (TCP_CONGESTION option) on {} socket {}: {}!"
+msgstr "ไม่สามารถกำหนดค่าการควบคุมความคับคั่ง {} (ตัวเลือก TCP_CONGESTION) บนซ็อกเก็ต {} หมายเลข {} ได้: {}!"
+
+msgid "Congestion control configuration to {} is not supported by {} socket {}!"
+msgstr "การกำหนดค่าการควบคุมความคับคั่งเป็น {} ไม่รองรับโดยซ็อกเก็ต {} หมายเลข {}!"
+
+msgid "hbassocmaxrtx is not applicable to {} socket {}!"
+msgstr "ไม่สามารถใช้ hbassocmaxrtx กับซ็อกเก็ต {} หมายเลข {} ได้!"
+
+msgid "Unable to configure Nagle algorithm (SCTP_NODELAY option) on SCTP socket {}: {}!"
+msgstr "ไม่สามารถกำหนดค่าอัลกอริทึม Nagle (ตัวเลือก SCTP_NODELAY) บนซ็อกเก็ต SCTP หมายเลข {} ได้: {}!"
+
+msgid "Unable to configure CMT usage (SCTP_CMT_ON_OFF option) on SCTP socket {}: {}!"
+msgstr "ไม่สามารถกำหนดค่าการใช้งาน CMT (ตัวเลือก SCTP_CMT_ON_OFF) บนซ็อกเก็ต SCTP หมายเลข {} ได้: {}!"
+
+msgid "CMT usage on SCTP socket {} configured, but not supported by this system!"
+msgstr "กำหนดค่าการใช้งาน CMT บนซ็อกเก็ต SCTP หมายเลข {} แล้ว แต่ระบบนี้ไม่รองรับ!"
+
+msgid "Unable to configure CCID {} (DCCP_SOCKOPT_CCID option) on DCCP socket {}: {}!"
+msgstr "ไม่สามารถกำหนดค่า CCID {} (ตัวเลือก DCCP_SOCKOPT_CCID) บนซ็อกเก็ต DCCP หมายเลข {} ได้: {}!"
+
+msgid "Unable to configure DCCP service code {} (DCCP_SOCKOPT_SERVICE option) on DCCP socket {}: {}!"
+msgstr "ไม่สามารถกำหนดค่ารหัสบริการ DCCP {} (ตัวเลือก DCCP_SOCKOPT_SERVICE) บนซ็อกเก็ต DCCP หมายเลข {} ได้: {}!"
+
+msgid "Unable to configure DCCP TX queue length {} (DCCP_SOCKOPT_QPOLICY_TXQLEN option) on DCCP socket {}: {}!"
+msgstr "ไม่สามารถกำหนดค่าความยาวคิวส่ง DCCP {} (ตัวเลือก DCCP_SOCKOPT_QPOLICY_TXQLEN) บนซ็อกเก็ต DCCP หมายเลข {} ได้: {}!"
+
+msgid "Unable to obtain configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "ไม่สามารถดึงการกำหนดค่า (ตัวเลือก QUIC_SOCKOPT_CONFIG) บนซ็อกเก็ต QUIC หมายเลข {} ได้: {}!"
+
+msgid "Invalid congestion control {} for QUIC requested on QUIC socket {}!"
+msgstr "ร้องขอการควบคุมความคับคั่ง {} ที่ไม่ถูกต้องสำหรับ QUIC บนซ็อกเก็ต QUIC หมายเลข {}!"
+
+msgid "QUIC keep-alive minimum probe interval is 5000 ms; clamping {} ms on QUIC socket {}!"
+msgstr "ช่วงเวลาตรวจสอบขั้นต่ำของ QUIC keep-alive คือ 5000 ms กำลังปรับจำกัดค่า {} ms บนซ็อกเก็ต QUIC หมายเลข {}!"
+
+msgid "Unable to set configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "ไม่สามารถตั้งค่าการกำหนดค่า (ตัวเลือก QUIC_SOCKOPT_CONFIG) บนซ็อกเก็ต QUIC หมายเลข {} ได้: {}!"
+
+msgid "Unable to configure QUIC idle timeout on QUIC socket {}: {}!"
+msgstr "ไม่สามารถกำหนดค่าเวลาหมดอายุเมื่อไม่มีกิจกรรมของ QUIC บนซ็อกเก็ต QUIC หมายเลข {} ได้: {}!"
+
+msgid "Heartbeat/keep-alive options are not supported for {} socket {}!"
+msgstr "ไม่รองรับตัวเลือกฮาร์ตบีต/keep-alive สำหรับซ็อกเก็ต {} หมายเลข {}!"
+
+msgid "FlowManager:"
+msgstr "ตัวจัดการโฟลว์:"
+
+msgid "ERROR: Failed to prepare output files for measurement ${:x}: {}!"
+msgstr "ข้อผิดพลาด: เตรียมไฟล์เอาต์พุตสำหรับการวัดผล ${:x} ไม่สำเร็จ: {}!"
+
+msgid "ERROR: Failed to prepare measurement ${:x}: {}!"
+msgstr "ข้อผิดพลาด: เตรียมการวัดผล ${:x} ไม่สำเร็จ: {}!"
+
+msgid "Prepared measurement ${:x} on {} socket {}:"
+msgstr "เตรียมการวัดผล ${:x} บนซ็อกเก็ต {} หมายเลข {} แล้ว:"
+
+msgid "Stopped measurement ${:x} on {} socket {}"
+msgstr "หยุดการวัดผล ${:x} บนซ็อกเก็ต {} หมายเลข {} แล้ว"
+
+msgid "Measurements:"
+msgstr "การวัดผล:"
+
+msgid "Closing disconnected {} socket {} from {}!"
+msgstr "กำลังปิดซ็อกเก็ตที่ตัดการเชื่อมต่อแล้วประเภท {} หมายเลข {} จาก {}!"
+
+msgid "Shutdown of still unidentified incoming connection on {} socket {} from {}!"
+msgstr "ปิดการเชื่อมต่อขาเข้าที่ยังไม่ได้ระบุตัวตนบนซ็อกเก็ต {} หมายเลข {} จาก {}!"
+
+msgid "Unable to configure send buffer size {} (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "ไม่สามารถกำหนดค่าขนาดบัฟเฟอร์ส่ง {} (ตัวเลือก SO_SNDBUF) บนซ็อกเก็ต {} หมายเลข {} ได้: {}!"
+
+msgid "Unable to obtain send buffer size (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "ไม่สามารถดึงขนาดบัฟเฟอร์ส่ง (ตัวเลือก SO_SNDBUF) บนซ็อกเก็ต {} หมายเลข {} ได้: {}!"
+
+msgid "Actual send buffer size {} < configured send buffer size {} on {} socket {}!"
+msgstr "ขนาดบัฟเฟอร์ส่งจริง {} < ขนาดบัฟเฟอร์ส่งที่กำหนดค่าไว้ {} บนซ็อกเก็ต {} หมายเลข {}!"
+
+msgid "Unable to configure receive buffer size {} (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "ไม่สามารถกำหนดค่าขนาดบัฟเฟอร์รับ {} (ตัวเลือก SO_RCVBUF) บนซ็อกเก็ต {} หมายเลข {} ได้: {}!"
+
+msgid "Unable to obtain receive buffer size (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "ไม่สามารถดึงขนาดบัฟเฟอร์รับ (ตัวเลือก SO_RCVBUF) บนซ็อกเก็ต {} หมายเลข {} ได้: {}!"
+
+msgid "Actual receive buffer size {} < configured receive buffer size {} on {} socket {}!"
+msgstr "ขนาดบัฟเฟอร์รับจริง {} < ขนาดบัฟเฟอร์รับที่กำหนดค่าไว้ {} บนซ็อกเก็ต {} หมายเลข {}!"
+
+msgid "Unable to configure socket reuse (SO_REUSEADDR option) on {} socket {}: {}!"
+msgstr "ไม่สามารถกำหนดค่าการใช้ซ็อกเก็ตซ้ำ (ตัวเลือก SO_REUSEADDR) บนซ็อกเก็ต {} หมายเลข {} ได้: {}!"
+
+msgid "{:1.6f} (constant)"
+msgstr "{:1.6f} (คงที่)"
+
+msgid "mean={:1.6f} (neg. exp.)"
+msgstr "ค่าเฉลี่ย={:1.6f} (เอกซ์โพเนนเชียลเชิงลบ)"
+
+msgid "interval=[{:1.6f}, {:1.6f}) (uniform)"
+msgstr "ช่วง=[{:1.6f}, {:1.6f}) (สม่ำเสมอ)"
+
+msgid "location={:1.6f}, shape={:1.6f} (pareto)"
+msgstr "ตำแหน่ง={:1.6f}, รูปร่าง={:1.6f} (Pareto)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (normal)"
+msgstr "ค่าเฉลี่ย={:1.6f}, ส่วนเบี่ยงเบนมาตรฐาน={:1.6f} (ปกติ)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (truncated normal)"
+msgstr "ค่าเฉลี่ย={:1.6f}, ส่วนเบี่ยงเบนมาตรฐาน={:1.6f} (ปกติแบบตัดปลาย)"
+
+msgid "unknown?!"
+msgstr "ไม่ทราบ?!"
+
+msgid "Receive Buffer Size"
+msgstr "ขนาดบัฟเฟอร์รับ"
+
+msgid "Send Buffer Size"
+msgstr "ขนาดบัฟเฟอร์ส่ง"
+
+msgid "Max. Message Size"
+msgstr "ขนาดข้อความสูงสุด"
+
+msgid "Defragment Timeout"
+msgstr "เวลาหมดอายุของการรวมชิ้นส่วนข้อมูล"
+
+msgid "{} ms"
+msgstr "{} ms"
+
+msgid "Outbound Frame Rate"
+msgstr "อัตราเฟรมขาออก"
+
+msgid "Outbound Frame Size"
+msgstr "ขนาดเฟรมขาออก"
+
+msgid "Inbound Frame Rate"
+msgstr "อัตราเฟรมขาเข้า"
+
+msgid "Inbound Frame Size"
+msgstr "ขนาดเฟรมขาเข้า"
+
+msgid "Ordered Mode"
+msgstr "โหมดตามลำดับ"
+
+msgid "{:1.3f}%"
+msgstr "{:1.3f}%"
+
+msgid "Reliable Mode"
+msgstr "โหมดเชื่อถือได้"
+
+msgid "unlimited"
+msgstr "ไม่จำกัด"
+
+msgid "{} trials"
+msgstr "{} ครั้ง"
+
+msgid "Retransmissions"
+msgstr "การส่งซ้ำ"
+
+msgid "On/Off"
+msgstr "เปิด/ปิด"
+
+msgid "🟢on"
+msgstr "🟢เปิด"
+
+msgid "🔴off"
+msgstr "🔴ปิด"
+
+msgid "Repeat On/Off"
+msgstr "ทำซ้ำเปิด/ปิด"
+
+msgid "yes"
+msgstr "ใช่"
+
+msgid "no"
+msgstr "ไม่"
+
+msgid "Error on Abort"
+msgstr "แจ้งข้อผิดพลาดเมื่อถูกยกเลิก"
+
+msgid "No Delay"
+msgstr "ไม่หน่วงเวลา (No Delay)"
+
+msgid "Congestion Control"
+msgstr "การควบคุมความคับคั่ง"
+
+msgid "(off)"
+msgstr "(ปิด)"
+
+msgid "CMT"
+msgstr "CMT"
+
+msgid "#{}"
+msgstr "#{}"
+
+msgid "#{} {}"
+msgstr "#{} {}"
+
+msgid "CCID"
+msgstr "CCID"
+
+msgid "Traffic Class"
+msgstr "คลาสทราฟฟิก"
+
+msgid "Flow Label"
+msgstr "ป้ายกำกับโฟลว์"
+
+msgid "default"
+msgstr "ค่าเริ่มต้น"
+
+msgid "disabled"
+msgstr "ปิดใช้งาน"
+
+msgid "Heartbeats"
+msgstr "ฮาร์ตบีต"
+
+msgid "{} per path / {} per association / {}"
+msgstr "{} ต่อเส้นทาง / {} ต่อการเชื่อมโยง / {}"
+
+msgid "Logging started, log level is {}."
+msgstr "เริ่มการบันทึกแล้ว ระดับการบันทึกคือ {}"
+
+msgid "Logging finished."
+msgstr "สิ้นสุดการบันทึกแล้ว"
+
+msgid "FATAL ERROR - ABORTING!"
+msgstr "ข้อผิดพลาดร้ายแรง - กำลังยกเลิก!"
+
+msgid "Message size < TLV size in message on {} socket {} from {}!"
+msgstr "ขนาดข้อความ < ขนาด TLV ในข้อความบนซ็อกเก็ต {} หมายเลข {} จาก {}!"
+
+msgid "Message too large to fit buffer for message on {} socket {} from {}!"
+msgstr "ข้อความมีขนาดใหญ่เกินกว่าจะเก็บในบัฟเฟอร์ได้สำหรับข้อความบนซ็อกเก็ต {} หมายเลข {} จาก {}!"
+
+msgid "Buffer size is too small (buffer {}, message {}) for message on {} socket {} from {}!"
+msgstr "ขนาดบัฟเฟอร์เล็กเกินไป (บัฟเฟอร์ {}, ข้อความ {}) สำหรับข้อความบนซ็อกเก็ต {} หมายเลข {} จาก {}!"
+
+msgid "{} socket {} should be new, but MessageReader already has a state!"
+msgstr "ซ็อกเก็ต {} หมายเลข {} ควรเป็นซ็อกเก็ตใหม่ แต่ MessageReader มีสถานะอยู่ก่อนแล้ว!"
+
+msgid "SCTP message end before TLV message end (read {}, expected {}) for message on {} socket {} from {}!"
+msgstr "จุดสิ้นสุดข้อความ SCTP มาก่อนจุดสิ้นสุดข้อความ TLV (อ่านได้ {}, คาดไว้ {}) สำหรับข้อความบนซ็อกเก็ต {} หมายเลข {} จาก {}!"
+
+msgid "TLV message end does not match SCTP message end in message on {} socket {} from {}!"
+msgstr "จุดสิ้นสุดข้อความ TLV ไม่ตรงกับจุดสิ้นสุดข้อความ SCTP ในข้อความบนซ็อกเก็ต {} หมายเลข {} จาก {}!"
+
+msgid "Invalid socket {}!"
+msgstr "ซ็อกเก็ต {} ไม่ถูกต้อง!"
+
+msgid "Usage:"
+msgstr "วิธีใช้:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "สำหรับข้อมูลเพิ่มเติม โปรดดูหน้าคู่มือ (man page) ของ {0} อ่านเอกสารประกอบที่ {1} ตรวจสอบซอร์สโค้ดที่ {2} หรือปรึกษา LLM ที่คุณชื่นชอบ"
+
+msgid "ERROR: Unable to read {} file \"{}\": {}!"
+msgstr "ข้อผิดพลาด: ไม่สามารถอ่านไฟล์ {} \"{}\" ได้: {}!"
+
+msgid "ERROR: Unable to stat {} file \"{}\": {}!"
+msgstr "ข้อผิดพลาด: ไม่สามารถตรวจสอบสถานะ (stat) ของไฟล์ {} \"{}\" ได้: {}!"
+
+msgid "ERROR: Invalid {} file \"{}\": {}!"
+msgstr "ข้อผิดพลาด: ไฟล์ {} \"{}\" ไม่ถูกต้อง: {}!"
+
+msgid "ERROR: SCTP support is not compiled in!"
+msgstr "ข้อผิดพลาด: ไม่ได้คอมไพล์การรองรับ SCTP รวมไว้!"
+
+msgid "ERROR: MPTCP support is not compiled in!"
+msgstr "ข้อผิดพลาด: ไม่ได้คอมไพล์การรองรับ MPTCP รวมไว้!"
+
+msgid "ERROR: QUIC support is not compiled in!"
+msgstr "ข้อผิดพลาด: ไม่ได้คอมไพล์การรองรับ QUIC รวมไว้!"
+
+msgid "ERROR: Bad address {} for local data endpoint! Use format <address:port>."
+msgstr "ข้อผิดพลาด: ที่อยู่ {} สำหรับจุดปลายข้อมูลฝั่งโลคัลไม่ถูกต้อง! โปรดใช้รูปแบบ <address:port>"
+
+msgid "ERROR: Bad address {} for local control endpoint! Use format <address:port>."
+msgstr "ข้อผิดพลาด: ที่อยู่ {} สำหรับจุดปลายควบคุมฝั่งโลคัลไม่ถูกต้อง! โปรดใช้รูปแบบ <address:port>"
+
+msgid "ERROR: Invalid flow count {}!"
+msgstr "ข้อผิดพลาด: จำนวนโฟลว์ {} ไม่ถูกต้อง!"
+
+msgid "ERROR: DCCP support is not compiled in!"
+msgstr "ข้อผิดพลาด: ไม่ได้คอมไพล์การรองรับ DCCP รวมไว้!"
+
+msgid "ERROR: Unable to initialise log file {}!"
+msgstr "ข้อผิดพลาด: ไม่สามารถเริ่มต้นไฟล์บันทึก {} ได้!"
+
+msgid "ERROR: Invalid Traffic Class \"{}\" for --control-tc!"
+msgstr "ข้อผิดพลาด: คลาสทราฟฟิก \"{}\" สำหรับ --control-tc ไม่ถูกต้อง!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in --control-tc \"{}\" (using 0x{:02x})!"
+msgstr "คำเตือน: ล้างค่า 2 บิตล่างของ ECN ใน --control-tc \"{}\" แล้ว (ใช้ค่า 0x{:02x})!"
+
+msgid "ERROR: Invalid IPv6 Flow Label \"{}\" for --control-fl!"
+msgstr "ข้อผิดพลาด: ป้ายกำกับโฟลว์ IPv6 \"{}\" สำหรับ --control-fl ไม่ถูกต้อง!"
+
+msgid "ERROR: At least one control channel protocol must be enabled!"
+msgstr "ข้อผิดพลาด: ต้องเปิดใช้งานโพรโทคอลช่องสัญญาณควบคุมอย่างน้อยหนึ่งรายการ!"
+
+msgid "ERROR: Both --tls-cert and --tls-key must be specified together!"
+msgstr "ข้อผิดพลาด: ต้องระบุทั้ง --tls-cert และ --tls-key คู่กัน!"
+
+msgid "(any)"
+msgstr "(ใดๆ)"
+
+msgid "Global Parameters:"
+msgstr "พารามิเตอร์ส่วนกลาง:"
+
+msgid "until manual stop"
+msgstr "จนกว่าจะสั่งหยุดด้วยตนเอง"
+
+msgid "Runtime"
+msgstr "เวลาทำงาน"
+
+msgid "Minimum Logging Level"
+msgstr "ระดับการบันทึกขั้นต่ำ"
+
+msgid "Active Node Name"
+msgstr "ชื่อโหนดแอกทีฟ"
+
+msgid "Passive Node Name"
+msgstr "ชื่อโหนดแพสซีฟ"
+
+msgid "Local Data Address(es)"
+msgstr "ที่อยู่ข้อมูลฝั่งโลคัล"
+
+msgid "Local Control Address(es)"
+msgstr "ที่อยู่ควบคุมฝั่งโลคัล"
+
+msgid "Control Traffic Class"
+msgstr "คลาสทราฟฟิกควบคุม"
+
+msgid "Control Flow Label"
+msgstr "ป้ายกำกับโฟลว์ควบคุม"
+
+msgid "Control Heartbeats"
+msgstr "ฮาร์ตบีตควบคุม"
+
+msgid "ERROR: Invalid parameters {}!"
+msgstr "ข้อผิดพลาด: พารามิเตอร์ {} ไม่ถูกต้อง!"
+
+msgid "ERROR: Bad probability for \"ordered\" option in {}!"
+msgstr "ข้อผิดพลาด: ค่าความน่าจะเป็นของตัวเลือก \"ordered\" ใน {} ไม่ถูกต้อง!"
+
+msgid "ERROR: Bad probability for \"unordered\" option in {}!"
+msgstr "ข้อผิดพลาด: ค่าความน่าจะเป็นของตัวเลือก \"unordered\" ใน {} ไม่ถูกต้อง!"
+
+msgid "ERROR: Bad probability for \"reliable\" option in {}!"
+msgstr "ข้อผิดพลาด: ค่าความน่าจะเป็นของตัวเลือก \"reliable\" ใน {} ไม่ถูกต้อง!"
+
+msgid "ERROR: Bad probability for \"unreliable\" option in {}!"
+msgstr "ข้อผิดพลาด: ค่าความน่าจะเป็นของตัวเลือก \"unreliable\" ใน {} ไม่ถูกต้อง!"
+
+msgid "ERROR: Invalid \"cmt\" setting: {}!"
+msgstr "ข้อผิดพลาด: การตั้งค่า \"cmt\" ไม่ถูกต้อง: {}!"
+
+msgid "ERROR: Invalid \"ccid\" setting: {}!"
+msgstr "ข้อผิดพลาด: การตั้งค่า \"ccid\" ไม่ถูกต้อง: {}!"
+
+msgid "ERROR: Invalid \"error_on_abort\" setting: {}!"
+msgstr "ข้อผิดพลาด: การตั้งค่า \"error_on_abort\" ไม่ถูกต้อง: {}!"
+
+msgid "ERROR: Repeated on/off traffic needs even number of events!"
+msgstr "ข้อผิดพลาด: ทราฟฟิกเปิด/ปิดแบบทำซ้ำต้องมีจำนวนเหตุการณ์เป็นเลขคู่!"
+
+msgid "ERROR: Repeated on/off traffic needs relative times!"
+msgstr "ข้อผิดพลาด: ทราฟฟิกเปิด/ปิดแบบทำซ้ำต้องใช้เวลาสัมพัทธ์!"
+
+msgid "ERROR: Invalid \"nodelay\" setting: {}!"
+msgstr "ข้อผิดพลาด: การตั้งค่า \"nodelay\" ไม่ถูกต้อง: {}!"
+
+msgid "ERROR: Invalid \"debug\" setting: {}!"
+msgstr "ข้อผิดพลาด: การตั้งค่า \"debug\" ไม่ถูกต้อง: {}!"
+
+msgid "ERROR: Invalid \"cc\" setting: {} - name too long!"
+msgstr "ข้อผิดพลาด: การตั้งค่า \"cc\" ไม่ถูกต้อง: {} - ชื่อยาวเกินไป!"
+
+msgid "ERROR: Invalid \"tc\" setting: {}!"
+msgstr "ข้อผิดพลาด: การตั้งค่า \"tc\" ไม่ถูกต้อง: {}!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in \"tc={}\" (using 0x{:02x})!"
+msgstr "คำเตือน: ล้างค่า 2 บิตล่างของ ECN ใน \"tc={}\" แล้ว (ใช้ค่า 0x{:02x})!"
+
+msgid "ERROR: Invalid \"fl\" setting: {}!"
+msgstr "ข้อผิดพลาด: การตั้งค่า \"fl\" ไม่ถูกต้อง: {}!"
+
+msgid "ERROR: Invalid option \"{}\"!"
+msgstr "ข้อผิดพลาด: ตัวเลือก \"{}\" ไม่ถูกต้อง!"
+
+msgid "Flow {}"
+msgstr "โฟลว์ {}"
+
+msgid "ERROR: Invalid \"cmt\" setting ({}) for MPTCP!"
+msgstr "ข้อผิดพลาด: การตั้งค่า \"cmt\" ({}) ไม่ถูกต้องสำหรับ MPTCP!"
+
+msgid "ERROR: Different Traffic Class settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "ข้อผิดพลาด: การตั้งค่าคลาสทราฟฟิกแตกต่างกัน ({} กับ {}) บนโฟลว์ที่ใช้ซ็อกเก็ต {} เดียวกัน!"
+
+msgid "ERROR: Different Flow Label settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "ข้อผิดพลาด: การตั้งค่าป้ายกำกับโฟลว์แตกต่างกัน ({} กับ {}) บนโฟลว์ที่ใช้ซ็อกเก็ต {} เดียวกัน!"
+
+msgid "ERROR: Different heartbeat/keep-alive settings on flows sharing the same {} socket!"
+msgstr "ข้อผิดพลาด: การตั้งค่าฮาร์ตบีต/keep-alive แตกต่างกันบนโฟลว์ที่ใช้ซ็อกเก็ต {} เดียวกัน!"
+
+msgid "ERROR: Flow ID {} is used twice. Ensure correct id=<ID> parameters!"
+msgstr "ข้อผิดพลาด: รหัสโฟลว์ {} ถูกใช้ซ้ำสองครั้ง โปรดตรวจสอบพารามิเตอร์ id=<ID> ให้ถูกต้อง!"
+
+msgid "Flow #{}: connecting {} socket to "
+msgstr "โฟลว์ #{}: กำลังเชื่อมต่อซ็อกเก็ต {} ไปยัง "
+
+msgid " from "
+msgstr " จาก "
+
+msgid "Flow #{}: connected {} socket {}"
+msgstr "โฟลว์ #{}: เชื่อมต่อซ็อกเก็ต {} หมายเลข {} แล้ว"
+
+msgid "ERROR: Unable to create {} socket - {}!"
+msgstr "ข้อผิดพลาด: ไม่สามารถสร้างซ็อกเก็ต {} ได้ - {}!"
+
+msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
+msgstr "ไม่สามารถเปิดใช้งาน PR-SCTP (ตัวเลือก SCTP_PRSCTP) บนซ็อกเก็ต SCTP หมายเลข {} ได้: {}!"
+
+msgid "ERROR: Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "ข้อผิดพลาด: ไม่สามารถกำหนดค่าพารามิเตอร์ INIT (ตัวเลือก SCTP_INITMSG) บนซ็อกเก็ต SCTP หมายเลข {} ได้: {}!"
+
+msgid "ERROR: Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "ข้อผิดพลาด: ไม่สามารถกำหนดค่าเหตุการณ์ (ตัวเลือก SCTP_EVENTS) บนซ็อกเก็ต SCTP หมายเลข {} ได้: {}!"
+
+msgid "ERROR: Unable to connect {} socket {}: {}!"
+msgstr "ข้อผิดพลาด: ไม่สามารถเชื่อมต่อซ็อกเก็ต {} หมายเลข {} ได้: {}!"
+
+msgid "Unable to set TCP_NODELAY on {} control socket {}: {}!"
+msgstr "ไม่สามารถตั้งค่า TCP_NODELAY บนซ็อกเก็ตควบคุม {} หมายเลข {} ได้: {}!"
+
+msgid "Accept on SCTP control socket {} -> new SCTP control connection {} from {}"
+msgstr "ยอมรับการเชื่อมต่อบนซ็อกเก็ตควบคุม SCTP หมายเลข {} -> การเชื่อมต่อควบคุม SCTP ใหม่ หมายเลข {} จาก {}"
+
+msgid "Unable to configure default send parameters (SCTP_DEFAULT_SEND_PARAM option) on SCTP control socket {}: {}!"
+msgstr "ไม่สามารถกำหนดค่าพารามิเตอร์การส่งเริ่มต้น (ตัวเลือก SCTP_DEFAULT_SEND_PARAM) บนซ็อกเก็ตควบคุม SCTP หมายเลข {} ได้: {}!"
+
+msgid "Accept on SCTP control socket {} failed: {}!"
+msgstr "ยอมรับการเชื่อมต่อบนซ็อกเก็ตควบคุม SCTP หมายเลข {} ไม่สำเร็จ: {}!"
+
+msgid "Accept on {} control socket {} -> new {} control connection {} from {}"
+msgstr "ยอมรับการเชื่อมต่อบนซ็อกเก็ตควบคุม {} หมายเลข {} -> การเชื่อมต่อควบคุม {} ใหม่ หมายเลข {} จาก {}"
+
+msgid "Accept on {} control socket {} failed: {}!"
+msgstr "ยอมรับการเชื่อมต่อบนซ็อกเก็ตควบคุม {} หมายเลข {} ไม่สำเร็จ: {}!"
+
+msgid "Accept on TCP6 control socket {} -> new TCP6 control connection {} from {}"
+msgstr "ยอมรับการเชื่อมต่อบนซ็อกเก็ตควบคุม TCP6 หมายเลข {} -> การเชื่อมต่อควบคุม TCP6 ใหม่ หมายเลข {} จาก {}"
+
+msgid "Accept on TCP6 control socket {} failed: {}!"
+msgstr "ยอมรับการเชื่อมต่อบนซ็อกเก็ตควบคุม TCP6 หมายเลข {} ไม่สำเร็จ: {}!"
+
+msgid "Accept on QUIC control socket {} -> new QUIC control connection {} from {}"
+msgstr "ยอมรับการเชื่อมต่อบนซ็อกเก็ตควบคุม QUIC หมายเลข {} -> การเชื่อมต่อควบคุม QUIC ใหม่ หมายเลข {} จาก {}"
+
+msgid "QUIC handshake failed on incoming QUIC control socket {} from {}!"
+msgstr "การแฮนด์เชก QUIC ล้มเหลวบนซ็อกเก็ตควบคุม QUIC ขาเข้าหมายเลข {} จาก {}!"
+
+msgid "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+msgstr "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+
+msgid "Accept on QUIC control socket {} failed: {}!"
+msgstr "ยอมรับการเชื่อมต่อบนซ็อกเก็ตควบคุม QUIC หมายเลข {} ไม่สำเร็จ: {}!"
+
+msgid "Accept on TCP data socket {} -> new TCP data connection {} from {}"
+msgstr "ยอมรับการเชื่อมต่อบนซ็อกเก็ตข้อมูล TCP หมายเลข {} -> การเชื่อมต่อข้อมูล TCP ใหม่ หมายเลข {} จาก {}"
+
+msgid "Accept on TCP6 data socket {} -> new TCP6 data connection {} from {}"
+msgstr "ยอมรับการเชื่อมต่อบนซ็อกเก็ตข้อมูล TCP6 หมายเลข {} -> การเชื่อมต่อข้อมูล TCP6 ใหม่ หมายเลข {} จาก {}"
+
+msgid "Accept on MPTCP data socket {} -> new MPTCP data connection {} from {}"
+msgstr "ยอมรับการเชื่อมต่อบนซ็อกเก็ตข้อมูล MPTCP หมายเลข {} -> การเชื่อมต่อข้อมูล MPTCP ใหม่ หมายเลข {} จาก {}"
+
+msgid "Accept on SCTP data socket {} -> new SCTP data connection {} from {}"
+msgstr "ยอมรับการเชื่อมต่อบนซ็อกเก็ตข้อมูล SCTP หมายเลข {} -> การเชื่อมต่อข้อมูล SCTP ใหม่ หมายเลข {} จาก {}"
+
+msgid "Accept on DCCP data socket {} -> new DCCP data connection {} from {}"
+msgstr "ยอมรับการเชื่อมต่อบนซ็อกเก็ตข้อมูล DCCP หมายเลข {} -> การเชื่อมต่อข้อมูล DCCP ใหม่ หมายเลข {} จาก {}"
+
+msgid "Accept on QUIC data socket {} -> new QUIC data connection {} from {}"
+msgstr "ยอมรับการเชื่อมต่อบนซ็อกเก็ตข้อมูล QUIC หมายเลข {} -> การเชื่อมต่อข้อมูล QUIC ใหม่ หมายเลข {} จาก {}"
+
+msgid "QUIC handshake failed on incoming QUIC data socket {} from {}!"
+msgstr "การแฮนด์เชก QUIC ล้มเหลวบนซ็อกเก็ตข้อมูล QUIC ขาเข้าหมายเลข {} จาก {}!"
+
+msgid "WARNING: This machine seems to have an interface with address 172.17.0.1! This is typically used by Docker setups. If you connect from another machine having the same configuration, in an environment with only private addresses SCTP may try to use this address -> OOTB ABORT."
+msgstr "คำเตือน: เครื่องนี้ดูเหมือนจะมีอินเทอร์เฟซที่ใช้ที่อยู่ 172.17.0.1! ที่อยู่นี้มักถูกใช้โดยการติดตั้ง Docker หากคุณเชื่อมต่อจากเครื่องอื่นที่มีการกำหนดค่าแบบเดียวกันในสภาพแวดล้อมที่มีเฉพาะที่อยู่ส่วนตัว SCTP อาจพยายามใช้ที่อยู่นี้ -> OOTB ABORT."
+
+msgid "Unable to set SCTP_NODELAY on SCTP control socket {}: {}!"
+msgstr "ไม่สามารถตั้งค่า SCTP_NODELAY บนซ็อกเก็ตควบคุม SCTP หมายเลข {} ได้: {}!"
+
+msgid "Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "ไม่สามารถกำหนดค่าเหตุการณ์ (ตัวเลือก SCTP_EVENTS) บนซ็อกเก็ต SCTP หมายเลข {} ได้: {}!"
+
+msgid "Unable to create and bind SCTP control socket on port {}: {}!"
+msgstr "ไม่สามารถสร้างและผูกซ็อกเก็ตควบคุม SCTP บนพอร์ต {} ได้: {}!"
+
+msgid "SCTP is not available => Try -y|--control-over-tcp for control over TCP!"
+msgstr "ไม่สามารถใช้ SCTP ได้ => โปรดลองใช้ -y|--control-over-tcp เพื่อควบคุมผ่าน TCP!"
+
+msgid "WARNING: SCTP is not available => no control connections via SCTP possible!"
+msgstr "คำเตือน: ไม่สามารถใช้ SCTP ได้ => ไม่สามารถสร้างการเชื่อมต่อควบคุมผ่าน SCTP ได้!"
+
+msgid "SCTP can be disabled by -X|--no-control-over-sctp."
+msgstr "สามารถปิดใช้งาน SCTP ได้ด้วยตัวเลือก -X|--no-control-over-sctp"
+
+msgid "Unable to create and bind {} control socket on port {}: {}!"
+msgstr "ไม่สามารถสร้างและผูกซ็อกเก็ตควบคุม {} บนพอร์ต {} ได้: {}!"
+
+msgid "Unable to create and bind TCP6 control socket on port {}: {}!"
+msgstr "ไม่สามารถสร้างและผูกซ็อกเก็ตควบคุม TCP6 บนพอร์ต {} ได้: {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC control socket {}: {}!"
+msgstr "ไม่สามารถกำหนดค่า QUIC ALPN (ตัวเลือก QUIC_SOCKOPT_ALPN) บนซ็อกเก็ตควบคุม QUIC หมายเลข {} ได้: {}!"
+
+msgid "Unable to enable listening on QUIC control socket {}: {}!"
+msgstr "ไม่สามารถเปิดใช้งานการรอรับการเชื่อมต่อบนซ็อกเก็ตควบคุม QUIC หมายเลข {} ได้: {}!"
+
+msgid "Unable to create and bind QUIC control socket on port {}: {}!"
+msgstr "ไม่สามารถสร้างและผูกซ็อกเก็ตควบคุม QUIC บนพอร์ต {} ได้: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC control socket on port {}!"
+msgstr "ไม่สามารถใช้ QUIC ได้ ({}) กำลังปิดใช้งานซ็อกเก็ตควบคุม QUIC บนพอร์ต {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC control socket on port {}!"
+msgstr "QUIC ต้องระบุ --tls-cert และ --tls-key กำลังปิดใช้งานซ็อกเก็ตควบคุม QUIC บนพอร์ต {}!"
+
+msgid "No control channel socket is available!"
+msgstr "ไม่มีซ็อกเก็ตช่องสัญญาณควบคุมที่ใช้งานได้!"
+
+msgid "Unable to create and bind TCP socket on port {}: {}!"
+msgstr "ไม่สามารถสร้างและผูกซ็อกเก็ต TCP บนพอร์ต {} ได้: {}!"
+
+msgid "Unable to configure buffer sizes on TCP socket {}: {}!"
+msgstr "ไม่สามารถกำหนดค่าขนาดบัฟเฟอร์บนซ็อกเก็ต TCP หมายเลข {} ได้: {}!"
+
+msgid "Unable to create and bind TCP6 socket on port {}: {}!"
+msgstr "ไม่สามารถสร้างและผูกซ็อกเก็ต TCP6 บนพอร์ต {} ได้: {}!"
+
+msgid "Unable to configure buffer sizes on TCP6 socket {}: {}!"
+msgstr "ไม่สามารถกำหนดค่าขนาดบัฟเฟอร์บนซ็อกเก็ต TCP6 หมายเลข {} ได้: {}!"
+
+msgid "MPTCP is unavailable ({}); disabling MPTCP socket on port {}!"
+msgstr "ไม่สามารถใช้ MPTCP ได้ ({}) กำลังปิดใช้งานซ็อกเก็ต MPTCP บนพอร์ต {}!"
+
+msgid "Unable to configure buffer sizes on MPTCP socket {}: {}!"
+msgstr "ไม่สามารถกำหนดค่าขนาดบัฟเฟอร์บนซ็อกเก็ต MPTCP หมายเลข {} ได้: {}!"
+
+msgid "Unable to create and bind UDP socket on port {}: {}!"
+msgstr "ไม่สามารถสร้างและผูกซ็อกเก็ต UDP บนพอร์ต {} ได้: {}!"
+
+msgid "Unable to create and bind UDP6 socket on port {}: {}!"
+msgstr "ไม่สามารถสร้างและผูกซ็อกเก็ต UDP6 บนพอร์ต {} ได้: {}!"
+
+msgid "DCCP is unavailable ({}); disabling DCCP socket on port {}!"
+msgstr "ไม่สามารถใช้ DCCP ได้ ({}) กำลังปิดใช้งานซ็อกเก็ต DCCP บนพอร์ต {}!"
+
+msgid "Unable to configure buffer sizes on DCCP socket {}: {}!"
+msgstr "ไม่สามารถกำหนดค่าขนาดบัฟเฟอร์บนซ็อกเก็ต DCCP หมายเลข {} ได้: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC socket on port {}!"
+msgstr "ไม่สามารถใช้ QUIC ได้ ({}) กำลังปิดใช้งานซ็อกเก็ต QUIC บนพอร์ต {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC socket {}: {}!"
+msgstr "ไม่สามารถกำหนดค่า QUIC ALPN (ตัวเลือก QUIC_SOCKOPT_ALPN) บนซ็อกเก็ต QUIC หมายเลข {} ได้: {}!"
+
+msgid "Unable to configure buffer sizes on QUIC socket {}: {}!"
+msgstr "ไม่สามารถกำหนดค่าขนาดบัฟเฟอร์บนซ็อกเก็ต QUIC หมายเลข {} ได้: {}!"
+
+msgid "Unable to enable listening on QUIC socket {}: {}!"
+msgstr "ไม่สามารถเปิดใช้งานการรอรับการเชื่อมต่อบนซ็อกเก็ต QUIC หมายเลข {} ได้: {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC socket on port {}!"
+msgstr "QUIC ต้องระบุ --tls-cert และ --tls-key กำลังปิดใช้งานซ็อกเก็ต QUIC บนพอร์ต {}!"
+
+msgid "Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "ไม่สามารถกำหนดค่าพารามิเตอร์ INIT (ตัวเลือก SCTP_INITMSG) บนซ็อกเก็ต SCTP หมายเลข {} ได้: {}!"
+
+msgid "Unable to configure buffer sizes on SCTP socket {}: {}!"
+msgstr "ไม่สามารถกำหนดค่าขนาดบัฟเฟอร์บนซ็อกเก็ต SCTP หมายเลข {} ได้: {}!"
+
+msgid "Unable to enable listening on SCTP socket {}: {}!"
+msgstr "ไม่สามารถเปิดใช้งานการรอรับการเชื่อมต่อบนซ็อกเก็ต SCTP หมายเลข {} ได้: {}!"
+
+msgid "Unable to create and bind SCTP socket on port {}: {}!"
+msgstr "ไม่สามารถสร้างและผูกซ็อกเก็ต SCTP บนพอร์ต {} ได้: {}!"
+
+msgid ", and {} on port {}"
+msgstr " และ {} บนพอร์ต {}"
+
+msgid "Passive Mode: Waiting for incoming connections:"
+msgstr "โหมดแพสซีฟ: กำลังรอรับการเชื่อมต่อขาเข้า:"
+
+msgid "Control Channel"
+msgstr "ช่องสัญญาณควบคุม"
+
+msgid "{} on port {}"
+msgstr "{} บนพอร์ต {}"
+
+msgid "Data Channel"
+msgstr "ช่องสัญญาณข้อมูล"
+
+msgid "{} on port {}{}"
+msgstr "{} บนพอร์ต {}{}"
+
+msgid "ERROR: Invalid remote address {}!"
+msgstr "ข้อผิดพลาด: ที่อยู่ปลายทาง {} ไม่ถูกต้อง!"
+
+msgid "Active Mode:"
+msgstr "โหมดแอกทีฟ:"
+
+msgid "Measurement ID"
+msgstr "รหัสการวัดผล"
+
+msgid "${:x}"
+msgstr "${:x}"
+
+msgid "Remote Address"
+msgstr "ที่อยู่ปลายทาง"
+
+msgid " - connecting via {} ..."
+msgstr " - กำลังเชื่อมต่อผ่าน {} ..."
+
+msgid "Control Address"
+msgstr "ที่อยู่ควบคุม"
+
+msgid "Unable to create and bind {} control socket: {}!"
+msgstr "ไม่สามารถสร้างและผูกซ็อกเก็ตควบคุม {} ได้: {}!"
+
+msgid "Unable to establish {} control association: {}!"
+msgstr "ไม่สามารถสร้างการเชื่อมโยงควบคุม {} ได้: {}!"
+
+msgid "NOTE: Try -y|--control-over-tcp for control over TCP in case of NAT traversal or restrictive firewalls!"
+msgstr "หมายเหตุ: โปรดลองใช้ -y|--control-over-tcp เพื่อควบคุมผ่าน TCP ในกรณีที่ต้องผ่าน NAT หรือไฟร์วอลล์ที่เข้มงวด!"
+
+msgid "Unable to complete QUIC handshake on control connection!"
+msgstr "ไม่สามารถทำการแฮนด์เชก QUIC บนการเชื่อมต่อควบคุมให้เสร็จสมบูรณ์ได้!"
+
+msgid "ERROR: Unable to add flow to remote node!"
+msgstr "ข้อผิดพลาด: ไม่สามารถเพิ่มโฟลว์ไปยังโหนดปลายทางได้!"
+
+msgid "ERROR: Unable to start measurement!"
+msgstr "ข้อผิดพลาด: ไม่สามารถเริ่มการวัดผลได้!"
+
+msgid "*** Aborted ***"
+msgstr "*** ยกเลิกแล้ว ***"
+
+msgid "Shutdown"
+msgstr "ปิดการทำงาน"
+
+msgid "ERROR: Unable to stop measurement and download the results!"
+msgstr "ข้อผิดพลาด: ไม่สามารถหยุดการวัดผลและดาวน์โหลดผลลัพธ์ได้!"
+
+msgid "ERROR: No flows specified!"
+msgstr "ข้อผิดพลาด: ไม่ได้ระบุโฟลว์ใดๆ!"
+
+msgid "Network Performance Meter {} in {}"
+msgstr "Network Performance Meter {} ใน{}"
+
+msgid "Passive Mode"
+msgstr "โหมดแพสซีฟ"
+
+msgid "Active Mode"
+msgstr "โหมดแอกทีฟ"
+
+msgid "ERROR: QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "ข้อผิดพลาด: การเชื่อมต่อ QUIC ถูกปิด: รหัสข้อผิดพลาด={}, เฟรม={}, สาเหตุ=\"{}\"!"
+
+msgid "QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "การเชื่อมต่อ QUIC ถูกปิด: รหัสข้อผิดพลาด={}, เฟรม={}, สาเหตุ=\"{}\"!"
+
+msgid "Server certificate and private key are required for QUIC!"
+msgstr "ต้องใช้ใบรับรองเซิร์ฟเวอร์และกุญแจส่วนตัวสำหรับ QUIC!"
+
+msgid "TLS setup failed: {}!"
+msgstr "การตั้งค่า TLS ล้มเหลว: {}!"
+
+msgid "Loading CA certificate from {} failed!"
+msgstr "โหลดใบรับรอง CA จาก {} ไม่สำเร็จ!"
+
+msgid "Loading server certificate from {} and key from {} failed: {}!"
+msgstr "โหลดใบรับรองเซิร์ฟเวอร์จาก {} และกุญแจจาก {} ไม่สำเร็จ: {}!"
+
+msgid "ERROR: TLS setup failed: {}!"
+msgstr "ข้อผิดพลาด: การตั้งค่า TLS ล้มเหลว: {}!"
+
+msgid "ERROR: Loading CA certificate from {} failed!"
+msgstr "ข้อผิดพลาด: โหลดใบรับรอง CA จาก {} ไม่สำเร็จ!"
+
+msgid "ERROR: Loading system CA certificates failed: {}!"
+msgstr "ข้อผิดพลาด: โหลดใบรับรอง CA ของระบบไม่สำเร็จ: {}!"
+
+msgid "ERROR: Loading client certificate from {} and key from {} failed: {}!"
+msgstr "ข้อผิดพลาด: โหลดใบรับรองไคลเอนต์จาก {} และกุญแจจาก {} ไม่สำเร็จ: {}!"
+
+msgid "Unable to start new thread: {}!"
+msgstr "ไม่สามารถเริ่มเธรดใหม่ได้: {}!"
+
+msgid "Thread is already running!"
+msgstr "เธรดกำลังทำงานอยู่แล้ว!"
+
+msgid "(unspecified)"
+msgstr "(ไม่ได้ระบุ)"
+
+msgid "(invalid!)"
+msgstr "(ไม่ถูกต้อง!)"
+
+msgid "(unknown)"
+msgstr "(ไม่ทราบ)"
+
+msgid "WARNING: Currently, MPTCP does not support TCP_MULTIPATH_ADD. Binding to ANY address instead ..."
+msgstr "คำเตือน: ปัจจุบัน MPTCP ยังไม่รองรับ TCP_MULTIPATH_ADD กำลังผูกกับที่อยู่ใดๆ (ANY) แทน ..."
+
+msgid "*** Break ***    Signal #{}"
+msgstr "*** ขัดจังหวะ ***    สัญญาณ #{}"
+
+msgid "Per-packet UDP Traffic Class via sendmsg() is unsupported on this OS ({}); falling back to plain send!"
+msgstr "ไม่รองรับการกำหนดคลาสทราฟฟิก UDP รายแพ็กเก็ตผ่าน sendmsg() บนระบบปฏิบัติการนี้ ({}) กำลังเปลี่ยนไปใช้การส่งแบบปกติแทน!"
+
+msgid "SCTP option SCTP_PR_SCTP_RTX is not supported on this platform; sending reliably!"
+msgstr "ไม่รองรับตัวเลือก SCTP ชื่อ SCTP_PR_SCTP_RTX บนแพลตฟอร์มนี้ กำลังส่งในโหมดเชื่อถือได้แทน!"
+
+msgid "Flow #{} on {} socket {} to {} has been aborted: {}!"
+msgstr "โฟลว์ #{} บนซ็อกเก็ต {} หมายเลข {} ไปยัง {} ถูกยกเลิก: {}!"
+
+msgid "End of input for flow #{} on {} socket {} from {}!"
+msgstr "สิ้นสุดข้อมูลอินพุตสำหรับโฟลว์ #{} บนซ็อกเก็ต {} หมายเลข {} จาก {}!"
+
+msgid "End of input for unidentified flow on {} socket {} from {}!"
+msgstr "สิ้นสุดข้อมูลอินพุตสำหรับโฟลว์ที่ไม่ได้ระบุตัวตนบนซ็อกเก็ต {} หมายเลข {} จาก {}!"
+
+msgid "Failed handling NETPERFMETER_IDENTIFY_FLOW on {} socket {} from {}!"
+msgstr "จัดการ NETPERFMETER_IDENTIFY_FLOW ไม่สำเร็จบนซ็อกเก็ต {} หมายเลข {} จาก {}!"
+
+msgid "Received NETPERFMETER_DATA for unknown flow on {} socket {} from {}!"
+msgstr "ได้รับ NETPERFMETER_DATA สำหรับโฟลว์ที่ไม่รู้จักบนซ็อกเก็ต {} หมายเลข {} จาก {}!"
+
+msgid "Received garbage on {} socket {} from {}!"
+msgstr "ได้รับข้อมูลขยะบนซ็อกเก็ต {} หมายเลข {} จาก {}!"

@@ -1,0 +1,1095 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2027 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 21:44+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Mongolian\n"
+"Language: mn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Unable to create file {}: {}!"
+msgstr "{} файлыг үүсгэх боломжгүй: {}!"
+
+msgid "Received unexpected message type ${:02x} on {} socket {}!"
+msgstr "Гэнэтийн зурвасын төрөл ${:02x} хүлээн авлаа ({} №{} сокет дээр)!"
+
+msgid "Received malformed NETPERFMETER_RESULTS message!"
+msgstr "Эвдэрсэн бүтэцтэй NETPERFMETER_RESULTS зурвас хүлээн авлаа!"
+
+msgid "Unable to write results to file {}: {}!"
+msgstr "Үр дүнг {} файлд бичих боломжгүй: {}!"
+
+msgid "No results received for file {} from {} socket {}!"
+msgstr "{} файлын хувьд {} №{} сокетоос ямар ч үр дүн ирсэнгүй!"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_RESULTS [{}] on {} socket {} from {}!"
+msgstr "Хүлээлгийн хугацаа дууслаа ({} мс): NETPERFMETER_RESULTS [{}] хүлээх үед ({} №{} сокет дээр, эх хаяг: {})!"
+
+msgid "Unable to download results from {} socket {}: {}!"
+msgstr "{} №{} сокетоос үр дүнг татаж авах боломжгүй: {}!"
+
+msgid "ERROR: Failed to transform downloaded BZip2 file <{}> to target format: {}!"
+msgstr "АЛДАА: Татаж авсан BZip2 файлыг (<{}>) зорилтот формат руу хөрвүүлж чадсангүй: {}!"
+
+msgid "Downloading results [{}] from {} socket {}"
+msgstr "Үр дүнг [{}] татаж авч байна ({} №{} сокетоос)"
+
+msgid "Sending message failed on {} socket {}: {}!"
+msgstr "Зурвас илгээх үйлдэл {} №{} сокет дээр амжилтгүй боллоо: {}!"
+
+msgid "Receiving message failed on {} socket {}: {}!"
+msgstr "Зурвас хүлээн авах үйлдэл {} №{} сокет дээр амжилтгүй боллоо: {}!"
+
+msgid "Unable to create config file {}: {}!"
+msgstr "{} тохиргооны файлыг үүсгэх боломжгүй: {}!"
+
+msgid "Starting measurement ${:x} on {} socket {} ..."
+msgstr "${:x} хэмжилтийг {} №{} сокет дээр эхлүүлж байна ..."
+
+msgid "ERROR: Failed to finish vector file <{}>: {}!"
+msgstr "АЛДАА: Вектор файлыг (<{}>) гүйцээж хааж чадсангүй: {}!"
+
+msgid "Stopping measurement on {} socket {} ..."
+msgstr "{} №{} сокет дээрх хэмжилтийг зогсоож байна ..."
+
+msgid "Downloading vector results [{}] from {} socket {}"
+msgstr "Вектор үр дүнг [{}] татаж авч байна ({} №{} сокетоос)"
+
+msgid "Downloading scalar results [{}] from {} socket {}"
+msgstr "Скаляр үр дүнг [{}] татаж авч байна ({} №{} сокетоос)"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_ACKNOWLEDGE on {} socket {} from {}!"
+msgstr "Хүлээлгийн хугацаа дууслаа ({} мс): NETPERFMETER_ACKNOWLEDGE хүлээх үед ({} №{} сокет дээр, эх хаяг: {})!"
+
+msgid "Received message type ${:02x} instead of NETPERFMETER_ACKNOWLEDGE on {} socket {}!"
+msgstr "Зурвасын төрөл ${:02x} ирлээ (NETPERFMETER_ACKNOWLEDGE-ийн оронд, {} №{} сокет дээр)!"
+
+msgid "Received NETPERFMETER_ACKNOWLEDGE for wrong measurement/flow/stream on {} socket {}!"
+msgstr "Буруу хэмжилт/урсгал/дэд урсгалд зориулсан NETPERFMETER_ACKNOWLEDGE ирлээ ({} №{} сокет дээр)!"
+
+msgid "Uploading results on {} socket {} ..."
+msgstr "{} №{} сокет дээр үр дүнг илгээж байна ..."
+
+msgid "Unable to read results from {}: {}!"
+msgstr "Үр дүнг унших боломжгүй (эх файл: {}): {}!"
+
+msgid "Timeout ({} ms) uploading results on {} socket {} to {}!"
+msgstr "Хүлээлгийн хугацаа дууслаа ({} мс): {} №{} сокет дээр үр дүнг илгээх үед (хүлээн авагч: {})!"
+
+msgid "Unable to upload results on {} socket {}: {}!"
+msgstr "{} №{} сокет дээр үр дүнг илгээх боломжгүй: {}!"
+
+msgid "Received malformed NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "Эвдэрсэн бүтэцтэй NETPERFMETER_ADD_FLOW удирдлагын зурвас ирлээ ({} №{} сокет дээр, эх хаяг: {})!"
+
+msgid "Too few start/stop entries in NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "NETPERFMETER_ADD_FLOW удирдлагын зурвас дахь эхлэх/зогсох бичлэгийн тоо хэт цөөн байна ({} №{} сокет дээр, эх хаяг: {})!"
+
+msgid "NETPERFMETER_ADD_FLOW tried to add already-existing flow on {} socket {}!"
+msgstr "NETPERFMETER_ADD_FLOW нь аль хэдийн оршин буй урсгалыг {} №{} сокет дээр нэмэхийг оролдлоо!"
+
+msgid "Received malformed NETPERFMETER_REMOVE_FLOW control message on {} socket {} from {}!"
+msgstr "Эвдэрсэн бүтэцтэй NETPERFMETER_REMOVE_FLOW удирдлагын зурвас ирлээ ({} №{} сокет дээр, эх хаяг: {})!"
+
+msgid "NETPERFMETER_REMOVE_FLOW tried to remove non-existent flow on {} socket {}!"
+msgstr "NETPERFMETER_REMOVE_FLOW нь байхгүй урсгалыг {} №{} сокет дээр устгахыг оролдлоо!"
+
+msgid "NETPERFMETER_REMOVE_FLOW received while measurement is still running on {} socket {} from {}!"
+msgstr "Хэмжилт үргэлжилж байх үед NETPERFMETER_REMOVE_FLOW ирлээ ({} №{} сокет дээр, эх хаяг: {})!"
+
+msgid "Received malformed NETPERFMETER_START control message on {} socket {} from {}!"
+msgstr "Эвдэрсэн бүтэцтэй NETPERFMETER_START удирдлагын зурвас ирлээ ({} №{} сокет дээр, эх хаяг: {})!"
+
+msgid "Received malformed NETPERFMETER_STOP control message on {} socket {} from {}!"
+msgstr "Эвдэрсэн бүтэцтэй NETPERFMETER_STOP удирдлагын зурвас ирлээ ({} №{} сокет дээр, эх хаяг: {})!"
+
+msgid "Stopping measurement ${:x} on {} socket {} ..."
+msgstr "${:x} хэмжилтийг {} №{} сокет дээр зогсоож байна ..."
+
+msgid "ERROR: Failed to finish measurement output files: {}!"
+msgstr "АЛДАА: Хэмжилтийн гаралтын файлуудыг гүйцээж хааж чадсангүй: {}!"
+
+msgid "Control connection is broken on {} socket {} from {}!"
+msgstr "Удирдлагын холболт {} №{} сокет дээр тасарлаа (эх хаяг: {})!"
+
+msgid "Truncated or unrecognised control message on {} socket {} from {}!"
+msgstr "Тайрагдсан эсвэл танигдаагүй удирдлагын зурвас {} №{} сокет дээр ирлээ (эх хаяг: {})!"
+
+msgid "End of input on {} control socket {} from {}."
+msgstr "{} удирдлагын №{} сокет дээр оролт дууслаа (эх хаяг: {})."
+
+msgid "Received malformed control message on {} socket {} from {}: expected length {}, but received length {}!"
+msgstr "Эвдэрсэн бүтэцтэй удирдлагын зурвас {} №{} сокет дээр ирлээ (эх хаяг: {}): хүлээгдэж буй урт {}, харин ирсэн урт {}!"
+
+msgid "Received invalid control message of type ${:02x} on {} socket {} from {}!"
+msgstr "Буруу төрлийн (${:02x}) удирдлагын зурвас {} №{} сокет дээр ирлээ (эх хаяг: {})!"
+
+msgid "NETPERFMETER_IDENTIFY_FLOW message for unknown flow on {} socket {} from {}!"
+msgstr "Үл мэдэгдэх урсгалд зориулсан NETPERFMETER_IDENTIFY_FLOW зурвас {} №{} сокет дээр ирлээ (эх хаяг: {})!"
+
+msgid "Unable to open /proc/stat!"
+msgstr "/proc/stat файлыг нээх боломжгүй!"
+
+msgid "mach_host_self() failed!"
+msgstr "mach_host_self() дуудалт амжилтгүй боллоо!"
+
+msgid "host_info() failed with error code {}!"
+msgstr "host_info() дуудалт амжилтгүй боллоо (алдааны код: {})!"
+
+msgid "Unable to read from /proc/stat!"
+msgstr "/proc/stat файлаас унших боломжгүй!"
+
+msgid "Bad input format in /proc/stat!"
+msgstr "/proc/stat доторх оролтын формат буруу байна!"
+
+msgid "Unable to obtain kern.cp_times!"
+msgstr "kern.cp_times утгыг авах боломжгүй!"
+
+msgid "Unable to obtain per-core KERN_CPTIME2 for core {}!"
+msgstr "Цөм тус бүрийн KERN_CPTIME2 утгыг {} дугаар цөмд авах боломжгүй!"
+
+msgid "Unable to open kstat!"
+msgstr "kstat-ыг нээх боломжгүй!"
+
+msgid "host_processor_info() failed with error code {}!"
+msgstr "host_processor_info() дуудалт амжилтгүй боллоо (алдааны код: {})!"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Duration"
+msgstr "Үргэлжлэх хугацаа"
+
+msgid "{} s"
+msgstr "{} с"
+
+msgid "Bytes"
+msgstr "Байт"
+
+msgid "{} B"
+msgstr "{} байт"
+
+msgid "{} B/s"
+msgstr "{} байт/с"
+
+msgid "Bits"
+msgstr "Бит"
+
+msgid "{} bit"
+msgstr "{} бит"
+
+msgid "{} bit/s"
+msgstr "{} бит/с"
+
+msgid "Packets"
+msgstr "Пакет"
+
+msgid "{} packets"
+msgstr "{} пакет"
+
+msgid "{} packets/s"
+msgstr "{} пакет/с"
+
+msgid "Frames"
+msgstr "Фрейм"
+
+msgid "{} frames"
+msgstr "{} фрейм"
+
+msgid "{} frames/s"
+msgstr "{} фрейм/с"
+
+msgid "{} -> {}"
+msgstr "{} -> {}"
+
+msgid "Transmission:"
+msgstr "Дамжуулалт:"
+
+msgid "Reception:"
+msgstr "Хүлээн авалт:"
+
+msgid "Loss:"
+msgstr "Алдагдал:"
+
+msgid "+ {} Flow (Flow #{} \"{}\" of Measurement ${:x}):"
+msgstr "+ {} урсгал (Урсгал #{} \"{}\", хэмжилт ${:x}):"
+
+msgid "+ {} Flow (of Measurement ${:x}):"
+msgstr "+ {} урсгал (хэмжилт ${:x}):"
+
+msgid "Stream #{} (Flow ID #{} \"{}\" of Measurement ${:x}):"
+msgstr "Дэд урсгал #{} (Урсгалын ID #{} \"{}\", хэмжилт ${:x}):"
+
+msgid "Unable to configure send timeout (SO_SNDTIMEO option) on SCTP socket {}: {}!"
+msgstr "Илгээх хүлээлгийн хугацааг (SO_SNDTIMEO сонголт) SCTP №{} сокет дээр тохируулах боломжгүй: {}!"
+
+msgid "Schedule is more than 10s behind clock time! Check on/off parameters!"
+msgstr "Хуваарь нь цагийн хугацаанаас 10 с-ээс илүү хоцорч байна! Асаах/унтраах (on/off) параметрүүдийг шалгана уу!"
+
+msgid "Unable to determine address family of {} socket {}: {}!"
+msgstr "{} №{} сокетын хаягийн бүлийг тодорхойлох боломжгүй: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on {} socket {}: {}!"
+msgstr "Трафикийн ангиллыг (0x{:02x}, IPV6_TCLASS сонголт) {} №{} сокет дээр тохируулах боломжгүй: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on {} socket {}: {}!"
+msgstr "Трафикийн ангиллыг (0x{:02x}, IP_TOS сонголт) {} №{} сокет дээр тохируулах боломжгүй: {}!"
+
+msgid "IP_TOS socket option is not supported on this platform!"
+msgstr "IP_TOS сокетын сонголт энэ платформ дээр дэмжигдэхгүй!"
+
+msgid "IPV6_TCLASS socket option is not supported on this platform!"
+msgstr "IPV6_TCLASS сокетын сонголт энэ платформ дээр дэмжигдэхгүй!"
+
+msgid "Unable to configure IPv4 Traffic Class 0x{:02x} (IP_TOS option) on dual-stack {} socket {}: {}!"
+msgstr "IPv4 трафикийн ангиллыг (0x{:02x}, IP_TOS сонголт) хос стекийн {} №{} сокет дээр тохируулах боломжгүй: {}!"
+
+msgid "IPv6 Flow Label ignored on non-IPv6 {} socket {}!"
+msgstr "IPv6 бус {} №{} сокет дээр IPv6 урсгалын шошгыг үл хэрэгслээ!"
+
+msgid "IPv6 Flow Label ignored for IPv4 peer on {} socket {}!"
+msgstr "{} №{} сокет дээрх IPv4 зангилааны хувьд IPv6 урсгалын шошгыг үл хэрэгслээ!"
+
+msgid "Unable to enable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "{} №{} сокет дээр IPV6_AUTOFLOWLABEL сонголтыг идэвхжүүлэх боломжгүй: {}!"
+
+msgid "IPV6_AUTOFLOWLABEL is not supported on this platform!"
+msgstr "IPV6_AUTOFLOWLABEL нь энэ платформ дээр дэмжигдэхгүй!"
+
+msgid "Unable to enable IPv6 Flow Label reflection on {} socket {}: {}!"
+msgstr "{} №{} сокет дээр IPv6 урсгалын шошгын тусгалыг идэвхжүүлэх боломжгүй: {}!"
+
+msgid "IPv6 Flow Label reflection is not supported on this platform!"
+msgstr "IPv6 урсгалын шошгын тусгал энэ платформ дээр дэмжигдэхгүй!"
+
+msgid "Unable to disable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "{} №{} сокет дээр IPV6_AUTOFLOWLABEL сонголтыг идэвхгүй болгох боломжгүй: {}!"
+
+msgid "Custom IPv6 Flow Label 0x{:05x} cannot be applied to accepted {} socket {} on this OS!"
+msgstr "Тухайлсан IPv6 урсгалын шошгыг (0x{:05x}) энэ үйлдлийн систем дээр хүлээн авсан {} №{} сокетод хэрэглэх боломжгүй!"
+
+msgid "Unable to enable IPV6_FLOWINFO_SEND on {} socket {}: {}!"
+msgstr "{} №{} сокет дээр IPV6_FLOWINFO_SEND сонголтыг идэвхжүүлэх боломжгүй: {}!"
+
+msgid "Unable to acquire IPv6 Flow Label 0x{:05x} (IPV6_FLOWLABEL_MGR) on {} socket {}: {}!"
+msgstr "IPv6 урсгалын шошгыг (0x{:05x}, IPV6_FLOWLABEL_MGR) {} №{} сокет дээр авах боломжгүй: {}!"
+
+msgid "IPv6 Flow Label configuration is not supported on this platform ({} socket {})!"
+msgstr "IPv6 урсгалын шошгын тохиргоо энэ платформ дээр дэмжигдэхгүй ({} №{} сокет)!"
+
+msgid "Unable to disable SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "{} №{} сокет дээр SO_KEEPALIVE сонголтыг идэвхгүй болгох боломжгүй: {}!"
+
+msgid "Unable to set SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "{} №{} сокет дээр SO_KEEPALIVE сонголтыг тохируулах боломжгүй: {}!"
+
+msgid "TCP keep-alive uses whole seconds; rounding {} ms on {} socket {}!"
+msgstr "TCP keep-alive нь бүхэл секунд ашигладаг тул {} мс утгыг {} №{} сокет дээр бүхэл болгон тоймлов!"
+
+msgid "Unable to set TCP_KEEPIDLE on {} socket {}: {}!"
+msgstr "{} №{} сокет дээр TCP_KEEPIDLE сонголтыг тохируулах боломжгүй: {}!"
+
+msgid "Unable to set TCP_KEEPALIVE on {} socket {}: {}!"
+msgstr "{} №{} сокет дээр TCP_KEEPALIVE сонголтыг тохируулах боломжгүй: {}!"
+
+msgid "TCP_KEEPIDLE option is not supported on this platform ({} socket {}); using system default."
+msgstr "TCP_KEEPIDLE сонголт энэ платформ дээр дэмжигдэхгүй ({} №{} сокет); системийн анхдагч утгыг ашиглана."
+
+msgid "Unable to set TCP_KEEPINTVL on {} socket {}: {}!"
+msgstr "{} №{} сокет дээр TCP_KEEPINTVL сонголтыг тохируулах боломжгүй: {}!"
+
+msgid "TCP_KEEPINTVL option is not supported on this platform ({} socket {}); using system default."
+msgstr "TCP_KEEPINTVL сонголт энэ платформ дээр дэмжигдэхгүй ({} №{} сокет); системийн анхдагч утгыг ашиглана."
+
+msgid "TCP_KEEPIDLE/TCP_KEEPINTVL options are not supported on this platform ({} socket {}); using system defaults."
+msgstr "TCP_KEEPIDLE/TCP_KEEPINTVL сонголтууд энэ платформ дээр дэмжигдэхгүй ({} №{} сокет); системийн анхдагч утгуудыг ашиглана."
+
+msgid "Unable to set TCP_KEEPCNT on {} socket {}: {}!"
+msgstr "{} №{} сокет дээр TCP_KEEPCNT сонголтыг тохируулах боломжгүй: {}!"
+
+msgid "TCP_KEEPCNT option is not supported on this platform ({} socket {}); using system default."
+msgstr "TCP_KEEPCNT сонголт энэ платформ дээр дэмжигдэхгүй ({} №{} сокет); системийн анхдагч утгыг ашиглана."
+
+msgid "Unable to configure heartbeats (SCTP_PEER_ADDR_PARAMS option) on SCTP socket {}: {}!"
+msgstr "Ажиллагааны дохиог (SCTP_PEER_ADDR_PARAMS сонголт) SCTP №{} сокет дээр тохируулах боломжгүй: {}!"
+
+msgid "Unable to configure retransmissions (SCTP_ASSOCINFO option) on SCTP socket {}: {}!"
+msgstr "Дахин дамжуулалтыг (SCTP_ASSOCINFO сонголт) SCTP №{} сокет дээр тохируулах боломжгүй: {}!"
+
+msgid "Unable to configure Nagle algorithm (TCP_NODELAY option) on {} socket {}: {}!"
+msgstr "Nagle алгоритмыг (TCP_NODELAY сонголт) {} №{} сокет дээр тохируулах боломжгүй: {}!"
+
+msgid "Unable to configure congestion control {} (TCP_CONGESTION option) on {} socket {}: {}!"
+msgstr "Түгжрэлийн удирдлагыг ({}, TCP_CONGESTION сонголт) {} №{} сокет дээр тохируулах боломжгүй: {}!"
+
+msgid "Congestion control configuration to {} is not supported by {} socket {}!"
+msgstr "Түгжрэлийн удирдлагыг {} болгож тохируулахыг {} №{} сокет дэмжихгүй!"
+
+msgid "hbassocmaxrtx is not applicable to {} socket {}!"
+msgstr "hbassocmaxrtx параметр нь {} №{} сокетод хамаарахгүй!"
+
+msgid "Unable to configure Nagle algorithm (SCTP_NODELAY option) on SCTP socket {}: {}!"
+msgstr "Nagle алгоритмыг (SCTP_NODELAY сонголт) SCTP №{} сокет дээр тохируулах боломжгүй: {}!"
+
+msgid "Unable to configure CMT usage (SCTP_CMT_ON_OFF option) on SCTP socket {}: {}!"
+msgstr "CMT хэрэглээг (SCTP_CMT_ON_OFF сонголт) SCTP №{} сокет дээр тохируулах боломжгүй: {}!"
+
+msgid "CMT usage on SCTP socket {} configured, but not supported by this system!"
+msgstr "SCTP №{} сокет дээр CMT хэрэглээг тохируулсан боловч энэ систем дэмжихгүй байна!"
+
+msgid "Unable to configure CCID {} (DCCP_SOCKOPT_CCID option) on DCCP socket {}: {}!"
+msgstr "CCID утгыг ({}, DCCP_SOCKOPT_CCID сонголт) DCCP №{} сокет дээр тохируулах боломжгүй: {}!"
+
+msgid "Unable to configure DCCP service code {} (DCCP_SOCKOPT_SERVICE option) on DCCP socket {}: {}!"
+msgstr "DCCP үйлчилгээний кодыг ({}, DCCP_SOCKOPT_SERVICE сонголт) DCCP №{} сокет дээр тохируулах боломжгүй: {}!"
+
+msgid "Unable to configure DCCP TX queue length {} (DCCP_SOCKOPT_QPOLICY_TXQLEN option) on DCCP socket {}: {}!"
+msgstr "DCCP илгээх дарааллын уртыг ({}, DCCP_SOCKOPT_QPOLICY_TXQLEN сонголт) DCCP №{} сокет дээр тохируулах боломжгүй: {}!"
+
+msgid "Unable to obtain configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "QUIC №{} сокет дээрх тохиргоог (QUIC_SOCKOPT_CONFIG сонголт) авах боломжгүй: {}!"
+
+msgid "Invalid congestion control {} for QUIC requested on QUIC socket {}!"
+msgstr "QUIC-д буруу түгжрэлийн удирдлага ({}) QUIC №{} сокет дээр хүссэн байна!"
+
+msgid "QUIC keep-alive minimum probe interval is 5000 ms; clamping {} ms on QUIC socket {}!"
+msgstr "QUIC keep-alive шалгах хамгийн бага интервал 5000 мс тул {} мс утгыг QUIC №{} сокет дээр хязгаарлав!"
+
+msgid "Unable to set configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "QUIC №{} сокет дээр тохиргоог (QUIC_SOCKOPT_CONFIG сонголт) оноох боломжгүй: {}!"
+
+msgid "Unable to configure QUIC idle timeout on QUIC socket {}: {}!"
+msgstr "QUIC сул зогсолтын хугацааг QUIC №{} сокет дээр тохируулах боломжгүй: {}!"
+
+msgid "Heartbeat/keep-alive options are not supported for {} socket {}!"
+msgstr "Ажиллагааны дохио / keep-alive сонголтууд {} №{} сокетод дэмжигдэхгүй!"
+
+msgid "FlowManager:"
+msgstr "Урсгал удирдагч:"
+
+msgid "ERROR: Failed to prepare output files for measurement ${:x}: {}!"
+msgstr "АЛДАА: ${:x} хэмжилтийн гаралтын файлуудыг бэлтгэж чадсангүй: {}!"
+
+msgid "ERROR: Failed to prepare measurement ${:x}: {}!"
+msgstr "АЛДАА: ${:x} хэмжилтийг бэлтгэж чадсангүй: {}!"
+
+msgid "Prepared measurement ${:x} on {} socket {}:"
+msgstr "${:x} хэмжилтийг {} №{} сокет дээр бэлтгэлээ:"
+
+msgid "Stopped measurement ${:x} on {} socket {}"
+msgstr "${:x} хэмжилтийг {} №{} сокет дээр зогсоолоо"
+
+msgid "Measurements:"
+msgstr "Хэмжилтүүд:"
+
+msgid "Closing disconnected {} socket {} from {}!"
+msgstr "Салсан {} №{} сокетыг хааж байна (эх хаяг: {})!"
+
+msgid "Shutdown of still unidentified incoming connection on {} socket {} from {}!"
+msgstr "Танигдаагүй хэвээр байгаа орох холболтыг {} №{} сокет дээр хааж байна (эх хаяг: {})!"
+
+msgid "Unable to configure send buffer size {} (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "Илгээх буферийн хэмжээг ({}, SO_SNDBUF сонголт) {} №{} сокет дээр тохируулах боломжгүй: {}!"
+
+msgid "Unable to obtain send buffer size (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "Илгээх буферийн хэмжээг (SO_SNDBUF сонголт) {} №{} сокет дээр авах боломжгүй: {}!"
+
+msgid "Actual send buffer size {} < configured send buffer size {} on {} socket {}!"
+msgstr "Бодит илгээх буферийн хэмжээ {} < тохируулсан илгээх буферийн хэмжээ {} ({} №{} сокет дээр)!"
+
+msgid "Unable to configure receive buffer size {} (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "Хүлээн авах буферийн хэмжээг ({}, SO_RCVBUF сонголт) {} №{} сокет дээр тохируулах боломжгүй: {}!"
+
+msgid "Unable to obtain receive buffer size (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "Хүлээн авах буферийн хэмжээг (SO_RCVBUF сонголт) {} №{} сокет дээр авах боломжгүй: {}!"
+
+msgid "Actual receive buffer size {} < configured receive buffer size {} on {} socket {}!"
+msgstr "Бодит хүлээн авах буферийн хэмжээ {} < тохируулсан хүлээн авах буферийн хэмжээ {} ({} №{} сокет дээр)!"
+
+msgid "Unable to configure socket reuse (SO_REUSEADDR option) on {} socket {}: {}!"
+msgstr "Сокет дахин ашиглах тохиргоог (SO_REUSEADDR сонголт) {} №{} сокет дээр тохируулах боломжгүй: {}!"
+
+msgid "{:1.6f} (constant)"
+msgstr "{:1.6f} (тогтмол)"
+
+msgid "mean={:1.6f} (neg. exp.)"
+msgstr "дундаж={:1.6f} (сөрөг илтг.)"
+
+msgid "interval=[{:1.6f}, {:1.6f}) (uniform)"
+msgstr "интервал=[{:1.6f}, {:1.6f}) (жигд)"
+
+msgid "location={:1.6f}, shape={:1.6f} (pareto)"
+msgstr "байршил={:1.6f}, хэлбэр={:1.6f} (Парето)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (normal)"
+msgstr "дундаж={:1.6f}, станд. хазайлт={:1.6f} (хэвийн)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (truncated normal)"
+msgstr "дундаж={:1.6f}, станд. хазайлт={:1.6f} (тайрагдсан хэвийн)"
+
+msgid "unknown?!"
+msgstr "үл мэдэгдэх?!"
+
+msgid "Receive Buffer Size"
+msgstr "Хүлээн авах буферийн хэмжээ"
+
+msgid "Send Buffer Size"
+msgstr "Илгээх буферийн хэмжээ"
+
+msgid "Max. Message Size"
+msgstr "Зурвасын дээд хэмжээ"
+
+msgid "Defragment Timeout"
+msgstr "Эвлүүлэх хүлээлгийн хугацаа"
+
+msgid "{} ms"
+msgstr "{} мс"
+
+msgid "Outbound Frame Rate"
+msgstr "Гарах фреймийн хурд"
+
+msgid "Outbound Frame Size"
+msgstr "Гарах фреймийн хэмжээ"
+
+msgid "Inbound Frame Rate"
+msgstr "Орох фреймийн хурд"
+
+msgid "Inbound Frame Size"
+msgstr "Орох фреймийн хэмжээ"
+
+msgid "Ordered Mode"
+msgstr "Дараалалтай горим"
+
+msgid "{:1.3f}%"
+msgstr "{:1.3f}%"
+
+msgid "Reliable Mode"
+msgstr "Найдвартай горим"
+
+msgid "unlimited"
+msgstr "хязгааргүй"
+
+msgid "{} trials"
+msgstr "{} оролдлого"
+
+msgid "Retransmissions"
+msgstr "Дахин дамжуулалт"
+
+msgid "On/Off"
+msgstr "Асаах/Унтраах"
+
+msgid "🟢on"
+msgstr "🟢асаалттай"
+
+msgid "🔴off"
+msgstr "🔴унтраалттай"
+
+msgid "Repeat On/Off"
+msgstr "Асаах/Унтраахыг давтах"
+
+msgid "yes"
+msgstr "тийм"
+
+msgid "no"
+msgstr "үгүй"
+
+msgid "Error on Abort"
+msgstr "Таслах үед алдаа гаргах"
+
+msgid "No Delay"
+msgstr "Сааталгүй (No Delay)"
+
+msgid "Congestion Control"
+msgstr "Түгжрэлийн удирдлага"
+
+msgid "(off)"
+msgstr "(унтраалттай)"
+
+msgid "CMT"
+msgstr "CMT"
+
+msgid "#{}"
+msgstr "#{}"
+
+msgid "#{} {}"
+msgstr "#{} {}"
+
+msgid "CCID"
+msgstr "CCID"
+
+msgid "Traffic Class"
+msgstr "Трафикийн ангилал"
+
+msgid "Flow Label"
+msgstr "Урсгалын шошго"
+
+msgid "default"
+msgstr "анхдагч"
+
+msgid "disabled"
+msgstr "идэвхгүй"
+
+msgid "Heartbeats"
+msgstr "Ажиллагааны дохио"
+
+msgid "{} per path / {} per association / {}"
+msgstr "зам бүрт {} / ассоциаци бүрт {} / {}"
+
+msgid "Logging started, log level is {}."
+msgstr "Бүртгэл эхэллээ, бүртгэлийн түвшин: {}."
+
+msgid "Logging finished."
+msgstr "Бүртгэл дууслаа."
+
+msgid "FATAL ERROR - ABORTING!"
+msgstr "НОЦТОЙ АЛДАА - ЗОГСООЖ БАЙНА!"
+
+msgid "Message size < TLV size in message on {} socket {} from {}!"
+msgstr "Зурвасын хэмжээ < TLV хэмжээ ({} №{} сокет дээрх зурваст, эх хаяг: {})!"
+
+msgid "Message too large to fit buffer for message on {} socket {} from {}!"
+msgstr "Зурвас буферт багтахааргүй хэт том байна ({} №{} сокет дээр, эх хаяг: {})!"
+
+msgid "Buffer size is too small (buffer {}, message {}) for message on {} socket {} from {}!"
+msgstr "Буферийн хэмжээ хэт бага байна (буфер {}, зурвас {}) — {} №{} сокет дээрх зурвас (эх хаяг: {})!"
+
+msgid "{} socket {} should be new, but MessageReader already has a state!"
+msgstr "{} №{} сокет шинэ байх ёстой боловч MessageReader аль хэдийн төлөвтэй байна!"
+
+msgid "SCTP message end before TLV message end (read {}, expected {}) for message on {} socket {} from {}!"
+msgstr "SCTP зурвасын төгсгөл TLV зурвасын төгсгөлөөс өмнө таарлаа (уншсан {}, хүлээгдэж буй {}) — {} №{} сокет дээрх зурвас (эх хаяг: {})!"
+
+msgid "TLV message end does not match SCTP message end in message on {} socket {} from {}!"
+msgstr "TLV зурвасын төгсгөл нь SCTP зурвасын төгсгөлтэй таарахгүй байна ({} №{} сокет дээрх зурваст, эх хаяг: {})!"
+
+msgid "Invalid socket {}!"
+msgstr "Буруу сокет: {}!"
+
+msgid "Usage:"
+msgstr "Хэрэглээ:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "Дэлгэрэнгүй мэдээллийг {0} командын гарын авлагын хуудаснаас (man) үзэх, {1} хаяг дахь баримт бичгийг унших, {2} хаяг дахь эх кодыг судлах, эсвэл өөрийн дуртай LLM-ээс асууж лавлана уу."
+
+msgid "ERROR: Unable to read {} file \"{}\": {}!"
+msgstr "АЛДАА: {} файлыг (\"{}\") унших боломжгүй: {}!"
+
+msgid "ERROR: Unable to stat {} file \"{}\": {}!"
+msgstr "АЛДАА: {} файлын (\"{}\") төлөвийг (stat) шалгах боломжгүй: {}!"
+
+msgid "ERROR: Invalid {} file \"{}\": {}!"
+msgstr "АЛДАА: Буруу {} файл \"{}\": {}!"
+
+msgid "ERROR: SCTP support is not compiled in!"
+msgstr "АЛДАА: SCTP дэмжлэг хөрвүүлэлтэд ороогүй байна!"
+
+msgid "ERROR: MPTCP support is not compiled in!"
+msgstr "АЛДАА: MPTCP дэмжлэг хөрвүүлэлтэд ороогүй байна!"
+
+msgid "ERROR: QUIC support is not compiled in!"
+msgstr "АЛДАА: QUIC дэмжлэг хөрвүүлэлтэд ороогүй байна!"
+
+msgid "ERROR: Bad address {} for local data endpoint! Use format <address:port>."
+msgstr "АЛДАА: Дотоод өгөгдлийн төгсгөлийн цэгийн {} хаяг буруу байна! <хаяг:порт> форматыг ашиглана уу."
+
+msgid "ERROR: Bad address {} for local control endpoint! Use format <address:port>."
+msgstr "АЛДАА: Дотоод удирдлагын төгсгөлийн цэгийн {} хаяг буруу байна! <хаяг:порт> форматыг ашиглана уу."
+
+msgid "ERROR: Invalid flow count {}!"
+msgstr "АЛДАА: Урсгалын тоо буруу байна: {}!"
+
+msgid "ERROR: DCCP support is not compiled in!"
+msgstr "АЛДАА: DCCP дэмжлэг хөрвүүлэлтэд ороогүй байна!"
+
+msgid "ERROR: Unable to initialise log file {}!"
+msgstr "АЛДАА: Бүртгэлийн файлыг ({}) эхлүүлэх боломжгүй!"
+
+msgid "ERROR: Invalid Traffic Class \"{}\" for --control-tc!"
+msgstr "АЛДАА: --control-tc сонголтын трафикийн ангилал \"{}\" буруу байна!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in --control-tc \"{}\" (using 0x{:02x})!"
+msgstr "АНХААРУУЛГА: --control-tc \"{}\" доторх бага 2 ECN битийг тэглэв (0x{:02x} ашиглана)!"
+
+msgid "ERROR: Invalid IPv6 Flow Label \"{}\" for --control-fl!"
+msgstr "АЛДАА: --control-fl сонголтын IPv6 урсгалын шошго \"{}\" буруу байна!"
+
+msgid "ERROR: At least one control channel protocol must be enabled!"
+msgstr "АЛДАА: Удирдлагын сувгийн ядаж нэг протокол идэвхтэй байх ёстой!"
+
+msgid "ERROR: Both --tls-cert and --tls-key must be specified together!"
+msgstr "АЛДАА: --tls-cert болон --tls-key сонголтуудыг заавал хамтад нь заах ёстой!"
+
+msgid "(any)"
+msgstr "(аль ч)"
+
+msgid "Global Parameters:"
+msgstr "Ерөнхий параметрүүд:"
+
+msgid "until manual stop"
+msgstr "гараар зогсоох хүртэл"
+
+msgid "Runtime"
+msgstr "Ажиллах хугацаа"
+
+msgid "Minimum Logging Level"
+msgstr "Бүртгэлийн доод түвшин"
+
+msgid "Active Node Name"
+msgstr "Идэвхтэй зангилааны нэр"
+
+msgid "Passive Node Name"
+msgstr "Идэвхгүй зангилааны нэр"
+
+msgid "Local Data Address(es)"
+msgstr "Дотоод өгөгдлийн хаяг(ууд)"
+
+msgid "Local Control Address(es)"
+msgstr "Дотоод удирдлагын хаяг(ууд)"
+
+msgid "Control Traffic Class"
+msgstr "Удирдлагын трафикийн ангилал"
+
+msgid "Control Flow Label"
+msgstr "Удирдлагын урсгалын шошго"
+
+msgid "Control Heartbeats"
+msgstr "Удирдлагын ажиллагааны дохио"
+
+msgid "ERROR: Invalid parameters {}!"
+msgstr "АЛДАА: Буруу параметрүүд: {}!"
+
+msgid "ERROR: Bad probability for \"ordered\" option in {}!"
+msgstr "АЛДАА: \"ordered\" сонголтын магадлал буруу байна ({} дотор)!"
+
+msgid "ERROR: Bad probability for \"unordered\" option in {}!"
+msgstr "АЛДАА: \"unordered\" сонголтын магадлал буруу байна ({} дотор)!"
+
+msgid "ERROR: Bad probability for \"reliable\" option in {}!"
+msgstr "АЛДАА: \"reliable\" сонголтын магадлал буруу байна ({} дотор)!"
+
+msgid "ERROR: Bad probability for \"unreliable\" option in {}!"
+msgstr "АЛДАА: \"unreliable\" сонголтын магадлал буруу байна ({} дотор)!"
+
+msgid "ERROR: Invalid \"cmt\" setting: {}!"
+msgstr "АЛДАА: \"cmt\" тохируулга буруу байна: {}!"
+
+msgid "ERROR: Invalid \"ccid\" setting: {}!"
+msgstr "АЛДАА: \"ccid\" тохируулга буруу байна: {}!"
+
+msgid "ERROR: Invalid \"error_on_abort\" setting: {}!"
+msgstr "АЛДАА: \"error_on_abort\" тохируулга буруу байна: {}!"
+
+msgid "ERROR: Repeated on/off traffic needs even number of events!"
+msgstr "АЛДАА: Давтагдах асаах/унтраах трафикт тэгш тооны үзэгдэл шаардлагатай!"
+
+msgid "ERROR: Repeated on/off traffic needs relative times!"
+msgstr "АЛДАА: Давтагдах асаах/унтраах трафикт харьцангуй хугацаа шаардлагатай!"
+
+msgid "ERROR: Invalid \"nodelay\" setting: {}!"
+msgstr "АЛДАА: \"nodelay\" тохируулга буруу байна: {}!"
+
+msgid "ERROR: Invalid \"debug\" setting: {}!"
+msgstr "АЛДАА: \"debug\" тохируулга буруу байна: {}!"
+
+msgid "ERROR: Invalid \"cc\" setting: {} - name too long!"
+msgstr "АЛДАА: \"cc\" тохируулга буруу байна: {} - нэр хэт урт байна!"
+
+msgid "ERROR: Invalid \"tc\" setting: {}!"
+msgstr "АЛДАА: \"tc\" тохируулга буруу байна: {}!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in \"tc={}\" (using 0x{:02x})!"
+msgstr "АНХААРУУЛГА: \"tc={}\" доторх бага 2 ECN битийг тэглэв (0x{:02x} ашиглана)!"
+
+msgid "ERROR: Invalid \"fl\" setting: {}!"
+msgstr "АЛДАА: \"fl\" тохируулга буруу байна: {}!"
+
+msgid "ERROR: Invalid option \"{}\"!"
+msgstr "АЛДАА: Буруу сонголт: \"{}\"!"
+
+msgid "Flow {}"
+msgstr "Урсгал {}"
+
+msgid "ERROR: Invalid \"cmt\" setting ({}) for MPTCP!"
+msgstr "АЛДАА: MPTCP-д зориулсан \"cmt\" тохируулга ({}) буруу байна!"
+
+msgid "ERROR: Different Traffic Class settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "АЛДАА: Трафикийн ангиллын тохируулга өөр байна ({} болон {}) — ижил {} сокет хуваалцаж буй урсгалууд дээр!"
+
+msgid "ERROR: Different Flow Label settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "АЛДАА: Урсгалын шошгын тохируулга өөр байна ({} болон {}) — ижил {} сокет хуваалцаж буй урсгалууд дээр!"
+
+msgid "ERROR: Different heartbeat/keep-alive settings on flows sharing the same {} socket!"
+msgstr "АЛДАА: Ажиллагааны дохио / keep-alive тохируулга өөр байна — ижил {} сокет хуваалцаж буй урсгалууд дээр!"
+
+msgid "ERROR: Flow ID {} is used twice. Ensure correct id=<ID> parameters!"
+msgstr "АЛДАА: Урсгалын ID {} хоёр удаа ашиглагдсан байна. id=<ID> параметрүүдийг зөв эсэхийг шалгана уу!"
+
+msgid "Flow #{}: connecting {} socket to "
+msgstr "Урсгал #{}: {} сокетыг холбож байна -> очих хаяг: "
+
+msgid " from "
+msgstr " / эх хаяг: "
+
+msgid "Flow #{}: connected {} socket {}"
+msgstr "Урсгал #{}: {} №{} сокет холбогдлоо"
+
+msgid "ERROR: Unable to create {} socket - {}!"
+msgstr "АЛДАА: {} сокет үүсгэх боломжгүй - {}!"
+
+msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
+msgstr "SCTP №{} сокет дээр PR-SCTP горимыг (SCTP_PRSCTP сонголт) идэвхжүүлэх боломжгүй: {}!"
+
+msgid "ERROR: Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "АЛДАА: INIT параметрүүдийг (SCTP_INITMSG сонголт) SCTP №{} сокет дээр тохируулах боломжгүй: {}!"
+
+msgid "ERROR: Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "АЛДАА: Үзэгдлүүдийг (SCTP_EVENTS сонголт) SCTP №{} сокет дээр тохируулах боломжгүй: {}!"
+
+msgid "ERROR: Unable to connect {} socket {}: {}!"
+msgstr "АЛДАА: {} №{} сокетыг холбох боломжгүй: {}!"
+
+msgid "Unable to set TCP_NODELAY on {} control socket {}: {}!"
+msgstr "{} удирдлагын №{} сокет дээр TCP_NODELAY сонголтыг тохируулах боломжгүй: {}!"
+
+msgid "Accept on SCTP control socket {} -> new SCTP control connection {} from {}"
+msgstr "SCTP удирдлагын №{} сокет дээр холболт хүлээн авлаа -> шинэ SCTP удирдлагын холболт {} (эх хаяг: {})"
+
+msgid "Unable to configure default send parameters (SCTP_DEFAULT_SEND_PARAM option) on SCTP control socket {}: {}!"
+msgstr "Илгээх анхдагч параметрүүдийг (SCTP_DEFAULT_SEND_PARAM сонголт) SCTP удирдлагын №{} сокет дээр тохируулах боломжгүй: {}!"
+
+msgid "Accept on SCTP control socket {} failed: {}!"
+msgstr "SCTP удирдлагын №{} сокет дээр холболт хүлээн авах амжилтгүй боллоо: {}!"
+
+msgid "Accept on {} control socket {} -> new {} control connection {} from {}"
+msgstr "{} удирдлагын №{} сокет дээр холболт хүлээн авлаа -> шинэ {} удирдлагын холболт {} (эх хаяг: {})"
+
+msgid "Accept on {} control socket {} failed: {}!"
+msgstr "{} удирдлагын №{} сокет дээр холболт хүлээн авах амжилтгүй боллоо: {}!"
+
+msgid "Accept on TCP6 control socket {} -> new TCP6 control connection {} from {}"
+msgstr "TCP6 удирдлагын №{} сокет дээр холболт хүлээн авлаа -> шинэ TCP6 удирдлагын холболт {} (эх хаяг: {})"
+
+msgid "Accept on TCP6 control socket {} failed: {}!"
+msgstr "TCP6 удирдлагын №{} сокет дээр холболт хүлээн авах амжилтгүй боллоо: {}!"
+
+msgid "Accept on QUIC control socket {} -> new QUIC control connection {} from {}"
+msgstr "QUIC удирдлагын №{} сокет дээр холболт хүлээн авлаа -> шинэ QUIC удирдлагын холболт {} (эх хаяг: {})"
+
+msgid "QUIC handshake failed on incoming QUIC control socket {} from {}!"
+msgstr "Орж ирсэн QUIC удирдлагын №{} сокет дээр QUIC гар барилт амжилтгүй боллоо (эх хаяг: {})!"
+
+msgid "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+msgstr "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+
+msgid "Accept on QUIC control socket {} failed: {}!"
+msgstr "QUIC удирдлагын №{} сокет дээр холболт хүлээн авах амжилтгүй боллоо: {}!"
+
+msgid "Accept on TCP data socket {} -> new TCP data connection {} from {}"
+msgstr "TCP өгөгдлийн №{} сокет дээр холболт хүлээн авлаа -> шинэ TCP өгөгдлийн холболт {} (эх хаяг: {})"
+
+msgid "Accept on TCP6 data socket {} -> new TCP6 data connection {} from {}"
+msgstr "TCP6 өгөгдлийн №{} сокет дээр холболт хүлээн авлаа -> шинэ TCP6 өгөгдлийн холболт {} (эх хаяг: {})"
+
+msgid "Accept on MPTCP data socket {} -> new MPTCP data connection {} from {}"
+msgstr "MPTCP өгөгдлийн №{} сокет дээр холболт хүлээн авлаа -> шинэ MPTCP өгөгдлийн холболт {} (эх хаяг: {})"
+
+msgid "Accept on SCTP data socket {} -> new SCTP data connection {} from {}"
+msgstr "SCTP өгөгдлийн №{} сокет дээр холболт хүлээн авлаа -> шинэ SCTP өгөгдлийн холболт {} (эх хаяг: {})"
+
+msgid "Accept on DCCP data socket {} -> new DCCP data connection {} from {}"
+msgstr "DCCP өгөгдлийн №{} сокет дээр холболт хүлээн авлаа -> шинэ DCCP өгөгдлийн холболт {} (эх хаяг: {})"
+
+msgid "Accept on QUIC data socket {} -> new QUIC data connection {} from {}"
+msgstr "QUIC өгөгдлийн №{} сокет дээр холболт хүлээн авлаа -> шинэ QUIC өгөгдлийн холболт {} (эх хаяг: {})"
+
+msgid "QUIC handshake failed on incoming QUIC data socket {} from {}!"
+msgstr "Орж ирсэн QUIC өгөгдлийн №{} сокет дээр QUIC гар барилт амжилтгүй боллоо (эх хаяг: {})!"
+
+msgid "WARNING: This machine seems to have an interface with address 172.17.0.1! This is typically used by Docker setups. If you connect from another machine having the same configuration, in an environment with only private addresses SCTP may try to use this address -> OOTB ABORT."
+msgstr "АНХААРУУЛГА: Энэ компьютерт 172.17.0.1 хаягтай сүлжээний интерфэйс байгаа бололтой! Үүнийг ихэвчлэн Docker орчин ашигладаг. Хэрэв зөвхөн хувийн хаягтай орчинд ижил тохиргоотой өөр компьютерээс холбогдвол SCTP энэ хаягийг ашиглах гэж оролдож магадгүй -> OOTB ABORT."
+
+msgid "Unable to set SCTP_NODELAY on SCTP control socket {}: {}!"
+msgstr "SCTP удирдлагын №{} сокет дээр SCTP_NODELAY сонголтыг тохируулах боломжгүй: {}!"
+
+msgid "Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "Үзэгдлүүдийг (SCTP_EVENTS сонголт) SCTP №{} сокет дээр тохируулах боломжгүй: {}!"
+
+msgid "Unable to create and bind SCTP control socket on port {}: {}!"
+msgstr "SCTP удирдлагын сокетыг {} дугаар порт дээр үүсгэж холбох боломжгүй: {}!"
+
+msgid "SCTP is not available => Try -y|--control-over-tcp for control over TCP!"
+msgstr "SCTP боломжгүй байна => TCP-ээр удирдахын тулд -y|--control-over-tcp сонголтыг туршина уу!"
+
+msgid "WARNING: SCTP is not available => no control connections via SCTP possible!"
+msgstr "АНХААРУУЛГА: SCTP боломжгүй байна => SCTP-ээр удирдлагын холболт хийх боломжгүй!"
+
+msgid "SCTP can be disabled by -X|--no-control-over-sctp."
+msgstr "SCTP-г -X|--no-control-over-sctp сонголтоор идэвхгүй болгож болно."
+
+msgid "Unable to create and bind {} control socket on port {}: {}!"
+msgstr "{} удирдлагын сокетыг {} дугаар порт дээр үүсгэж холбох боломжгүй: {}!"
+
+msgid "Unable to create and bind TCP6 control socket on port {}: {}!"
+msgstr "TCP6 удирдлагын сокетыг {} дугаар порт дээр үүсгэж холбох боломжгүй: {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC control socket {}: {}!"
+msgstr "QUIC ALPN тохиргоог (QUIC_SOCKOPT_ALPN сонголт) QUIC удирдлагын №{} сокет дээр тохируулах боломжгүй: {}!"
+
+msgid "Unable to enable listening on QUIC control socket {}: {}!"
+msgstr "QUIC удирдлагын №{} сокет дээр сонсох горимыг идэвхжүүлэх боломжгүй: {}!"
+
+msgid "Unable to create and bind QUIC control socket on port {}: {}!"
+msgstr "QUIC удирдлагын сокетыг {} дугаар порт дээр үүсгэж холбох боломжгүй: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC control socket on port {}!"
+msgstr "QUIC боломжгүй байна ({}); {} дугаар порт дээрх QUIC удирдлагын сокетыг идэвхгүй болгож байна!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC control socket on port {}!"
+msgstr "QUIC-д --tls-cert болон --tls-key шаардлагатай; {} дугаар порт дээрх QUIC удирдлагын сокетыг идэвхгүй болгож байна!"
+
+msgid "No control channel socket is available!"
+msgstr "Удирдлагын сувгийн ямар ч сокет боломжгүй байна!"
+
+msgid "Unable to create and bind TCP socket on port {}: {}!"
+msgstr "TCP сокетыг {} дугаар порт дээр үүсгэж холбох боломжгүй: {}!"
+
+msgid "Unable to configure buffer sizes on TCP socket {}: {}!"
+msgstr "Буферийн хэмжээнүүдийг TCP №{} сокет дээр тохируулах боломжгүй: {}!"
+
+msgid "Unable to create and bind TCP6 socket on port {}: {}!"
+msgstr "TCP6 сокетыг {} дугаар порт дээр үүсгэж холбох боломжгүй: {}!"
+
+msgid "Unable to configure buffer sizes on TCP6 socket {}: {}!"
+msgstr "Буферийн хэмжээнүүдийг TCP6 №{} сокет дээр тохируулах боломжгүй: {}!"
+
+msgid "MPTCP is unavailable ({}); disabling MPTCP socket on port {}!"
+msgstr "MPTCP боломжгүй байна ({}); {} дугаар порт дээрх MPTCP сокетыг идэвхгүй болгож байна!"
+
+msgid "Unable to configure buffer sizes on MPTCP socket {}: {}!"
+msgstr "Буферийн хэмжээнүүдийг MPTCP №{} сокет дээр тохируулах боломжгүй: {}!"
+
+msgid "Unable to create and bind UDP socket on port {}: {}!"
+msgstr "UDP сокетыг {} дугаар порт дээр үүсгэж холбох боломжгүй: {}!"
+
+msgid "Unable to create and bind UDP6 socket on port {}: {}!"
+msgstr "UDP6 сокетыг {} дугаар порт дээр үүсгэж холбох боломжгүй: {}!"
+
+msgid "DCCP is unavailable ({}); disabling DCCP socket on port {}!"
+msgstr "DCCP боломжгүй байна ({}); {} дугаар порт дээрх DCCP сокетыг идэвхгүй болгож байна!"
+
+msgid "Unable to configure buffer sizes on DCCP socket {}: {}!"
+msgstr "Буферийн хэмжээнүүдийг DCCP №{} сокет дээр тохируулах боломжгүй: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC socket on port {}!"
+msgstr "QUIC боломжгүй байна ({}); {} дугаар порт дээрх QUIC сокетыг идэвхгүй болгож байна!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC socket {}: {}!"
+msgstr "QUIC ALPN тохиргоог (QUIC_SOCKOPT_ALPN сонголт) QUIC №{} сокет дээр тохируулах боломжгүй: {}!"
+
+msgid "Unable to configure buffer sizes on QUIC socket {}: {}!"
+msgstr "Буферийн хэмжээнүүдийг QUIC №{} сокет дээр тохируулах боломжгүй: {}!"
+
+msgid "Unable to enable listening on QUIC socket {}: {}!"
+msgstr "QUIC №{} сокет дээр сонсох горимыг идэвхжүүлэх боломжгүй: {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC socket on port {}!"
+msgstr "QUIC-д --tls-cert болон --tls-key шаардлагатай; {} дугаар порт дээрх QUIC сокетыг идэвхгүй болгож байна!"
+
+msgid "Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "INIT параметрүүдийг (SCTP_INITMSG сонголт) SCTP №{} сокет дээр тохируулах боломжгүй: {}!"
+
+msgid "Unable to configure buffer sizes on SCTP socket {}: {}!"
+msgstr "Буферийн хэмжээнүүдийг SCTP №{} сокет дээр тохируулах боломжгүй: {}!"
+
+msgid "Unable to enable listening on SCTP socket {}: {}!"
+msgstr "SCTP №{} сокет дээр сонсох горимыг идэвхжүүлэх боломжгүй: {}!"
+
+msgid "Unable to create and bind SCTP socket on port {}: {}!"
+msgstr "SCTP сокетыг {} дугаар порт дээр үүсгэж холбох боломжгүй: {}!"
+
+msgid ", and {} on port {}"
+msgstr ", мөн {} ({} дугаар порт дээр)"
+
+msgid "Passive Mode: Waiting for incoming connections:"
+msgstr "Идэвхгүй горим: Орох холболтуудыг хүлээж байна:"
+
+msgid "Control Channel"
+msgstr "Удирдлагын суваг"
+
+msgid "{} on port {}"
+msgstr "{} ({} дугаар порт дээр)"
+
+msgid "Data Channel"
+msgstr "Өгөгдлийн суваг"
+
+msgid "{} on port {}{}"
+msgstr "{} ({} дугаар порт дээр){}"
+
+msgid "ERROR: Invalid remote address {}!"
+msgstr "АЛДАА: Алсын хаяг буруу байна: {}!"
+
+msgid "Active Mode:"
+msgstr "Идэвхтэй горим:"
+
+msgid "Measurement ID"
+msgstr "Хэмжилтийн ID"
+
+msgid "${:x}"
+msgstr "${:x}"
+
+msgid "Remote Address"
+msgstr "Алсын хаяг"
+
+msgid " - connecting via {} ..."
+msgstr " - {} протоколоор холбогдож байна ..."
+
+msgid "Control Address"
+msgstr "Удирдлагын хаяг"
+
+msgid "Unable to create and bind {} control socket: {}!"
+msgstr "{} удирдлагын сокетыг үүсгэж холбох боломжгүй: {}!"
+
+msgid "Unable to establish {} control association: {}!"
+msgstr "{} удирдлагын ассоциаци тогтоох боломжгүй: {}!"
+
+msgid "NOTE: Try -y|--control-over-tcp for control over TCP in case of NAT traversal or restrictive firewalls!"
+msgstr "ТАЙЛБАР: NAT нэвтрэлт эсвэл хязгаарлалттай галт ханатай тохиолдолд TCP-ээр удирдахын тулд -y|--control-over-tcp сонголтыг туршина уу!"
+
+msgid "Unable to complete QUIC handshake on control connection!"
+msgstr "Удирдлагын холболт дээр QUIC гар барилтыг гүйцээх боломжгүй!"
+
+msgid "ERROR: Unable to add flow to remote node!"
+msgstr "АЛДАА: Алсын зангилаанд урсгал нэмэх боломжгүй!"
+
+msgid "ERROR: Unable to start measurement!"
+msgstr "АЛДАА: Хэмжилтийг эхлүүлэх боломжгүй!"
+
+msgid "*** Aborted ***"
+msgstr "*** Тасаллаа ***"
+
+msgid "Shutdown"
+msgstr "Унтраалт"
+
+msgid "ERROR: Unable to stop measurement and download the results!"
+msgstr "АЛДАА: Хэмжилтийг зогсоож, үр дүнг татаж авах боломжгүй!"
+
+msgid "ERROR: No flows specified!"
+msgstr "АЛДАА: Ямар ч урсгал заагаагүй байна!"
+
+msgid "Network Performance Meter {} in {}"
+msgstr "Network Performance Meter {} ({})"
+
+msgid "Passive Mode"
+msgstr "Идэвхгүй горим"
+
+msgid "Active Mode"
+msgstr "Идэвхтэй горим"
+
+msgid "ERROR: QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "АЛДАА: QUIC холболт хаагдлаа: алдааны код={}, фрейм={}, шалтгаан=\"{}\"!"
+
+msgid "QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "QUIC холболт хаагдлаа: алдааны код={}, фрейм={}, шалтгаан=\"{}\"!"
+
+msgid "Server certificate and private key are required for QUIC!"
+msgstr "QUIC ашиглахад серверийн гэрчилгээ болон хувийн түлхүүр шаардлагатай!"
+
+msgid "TLS setup failed: {}!"
+msgstr "TLS тохируулга амжилтгүй боллоо: {}!"
+
+msgid "Loading CA certificate from {} failed!"
+msgstr "CA гэрчилгээг {} файлаас ачаалж чадсангүй!"
+
+msgid "Loading server certificate from {} and key from {} failed: {}!"
+msgstr "Серверийн гэрчилгээг {} файлаас, түлхүүрийг {} файлаас ачаалж чадсангүй: {}!"
+
+msgid "ERROR: TLS setup failed: {}!"
+msgstr "АЛДАА: TLS тохируулга амжилтгүй боллоо: {}!"
+
+msgid "ERROR: Loading CA certificate from {} failed!"
+msgstr "АЛДАА: CA гэрчилгээг {} файлаас ачаалж чадсангүй!"
+
+msgid "ERROR: Loading system CA certificates failed: {}!"
+msgstr "АЛДАА: Системийн CA гэрчилгээнүүдийг ачаалж чадсангүй: {}!"
+
+msgid "ERROR: Loading client certificate from {} and key from {} failed: {}!"
+msgstr "АЛДАА: Клиентийн гэрчилгээг {} файлаас, түлхүүрийг {} файлаас ачаалж чадсангүй: {}!"
+
+msgid "Unable to start new thread: {}!"
+msgstr "Шинэ салбар процесс (thread) эхлүүлэх боломжгүй: {}!"
+
+msgid "Thread is already running!"
+msgstr "Салбар процесс (thread) аль хэдийн ажиллаж байна!"
+
+msgid "(unspecified)"
+msgstr "(тодорхойгүй)"
+
+msgid "(invalid!)"
+msgstr "(буруу!)"
+
+msgid "(unknown)"
+msgstr "(үл мэдэгдэх)"
+
+msgid "WARNING: Currently, MPTCP does not support TCP_MULTIPATH_ADD. Binding to ANY address instead ..."
+msgstr "АНХААРУУЛГА: Одоогоор MPTCP нь TCP_MULTIPATH_ADD сонголтыг дэмждэггүй. Оронд нь дурын хаягтай (ANY) холбож байна ..."
+
+msgid "*** Break ***    Signal #{}"
+msgstr "*** Тасалдал ***    Дохио #{}"
+
+msgid "Per-packet UDP Traffic Class via sendmsg() is unsupported on this OS ({}); falling back to plain send!"
+msgstr "Пакет бүрийн UDP трафикийн ангиллыг sendmsg() функцээр дамжуулах нь энэ үйлдлийн системд дэмжигдэхгүй ({}); энгийн илгээлт рүү шилжлээ!"
+
+msgid "SCTP option SCTP_PR_SCTP_RTX is not supported on this platform; sending reliably!"
+msgstr "SCTP_PR_SCTP_RTX гэсэн SCTP сонголт энэ платформ дээр дэмжигдэхгүй; найдвартай горимоор илгээж байна!"
+
+msgid "Flow #{} on {} socket {} to {} has been aborted: {}!"
+msgstr "Урсгал #{} ({} №{} сокет дээр, очих хаяг: {}) таслагдлаа: {}!"
+
+msgid "End of input for flow #{} on {} socket {} from {}!"
+msgstr "#{} урсгалын оролт {} №{} сокет дээр дууслаа (эх хаяг: {})!"
+
+msgid "End of input for unidentified flow on {} socket {} from {}!"
+msgstr "Танигдаагүй урсгалын оролт {} №{} сокет дээр дууслаа (эх хаяг: {})!"
+
+msgid "Failed handling NETPERFMETER_IDENTIFY_FLOW on {} socket {} from {}!"
+msgstr "NETPERFMETER_IDENTIFY_FLOW боловсруулалт {} №{} сокет дээр амжилтгүй боллоо (эх хаяг: {})!"
+
+msgid "Received NETPERFMETER_DATA for unknown flow on {} socket {} from {}!"
+msgstr "Үл мэдэгдэх урсгалд зориулсан NETPERFMETER_DATA {} №{} сокет дээр ирлээ (эх хаяг: {})!"
+
+msgid "Received garbage on {} socket {} from {}!"
+msgstr "Буруу өгөгдөл {} №{} сокет дээр ирлээ (эх хаяг: {})!"

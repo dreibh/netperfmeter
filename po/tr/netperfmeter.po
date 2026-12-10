@@ -1,0 +1,1095 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2027 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 16:43+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Unable to create file {}: {}!"
+msgstr "Dosya ({}) oluşturulamadı: {}!"
+
+msgid "Received unexpected message type ${:02x} on {} socket {}!"
+msgstr "Beklenmeyen mesaj türü (${:02x}) alındı ({} soketi #{})!"
+
+msgid "Received malformed NETPERFMETER_RESULTS message!"
+msgstr "Bozuk biçimli NETPERFMETER_RESULTS mesajı alındı!"
+
+msgid "Unable to write results to file {}: {}!"
+msgstr "Sonuçlar dosyaya ({}) yazılamadı: {}!"
+
+msgid "No results received for file {} from {} socket {}!"
+msgstr "Dosya ({}) için {} soketinden (#{}) hiçbir sonuç alınmadı!"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_RESULTS [{}] on {} socket {} from {}!"
+msgstr "Zaman aşımı ({} ms): NETPERFMETER_RESULTS [{}] bekleniyor ({} soketi #{}, kaynak: {})!"
+
+msgid "Unable to download results from {} socket {}: {}!"
+msgstr "Sonuçlar {} soketinden (#{}) indirilemedi: {}!"
+
+msgid "ERROR: Failed to transform downloaded BZip2 file <{}> to target format: {}!"
+msgstr "HATA: İndirilen BZip2 dosyası (<{}>) hedef biçime dönüştürülemedi: {}!"
+
+msgid "Downloading results [{}] from {} socket {}"
+msgstr "Sonuçlar [{}] {} soketinden (#{}) indiriliyor"
+
+msgid "Sending message failed on {} socket {}: {}!"
+msgstr "Mesaj gönderme işlemi {} soketinde (#{}) başarısız oldu: {}!"
+
+msgid "Receiving message failed on {} socket {}: {}!"
+msgstr "Mesaj alma işlemi {} soketinde (#{}) başarısız oldu: {}!"
+
+msgid "Unable to create config file {}: {}!"
+msgstr "Yapılandırma dosyası ({}) oluşturulamadı: {}!"
+
+msgid "Starting measurement ${:x} on {} socket {} ..."
+msgstr "Ölçüm (${:x}) {} soketinde (#{}) başlatılıyor ..."
+
+msgid "ERROR: Failed to finish vector file <{}>: {}!"
+msgstr "HATA: Vektör dosyası (<{}>) tamamlanamadı: {}!"
+
+msgid "Stopping measurement on {} socket {} ..."
+msgstr "Ölçüm {} soketinde (#{}) durduruluyor ..."
+
+msgid "Downloading vector results [{}] from {} socket {}"
+msgstr "Vektör sonuçları [{}] {} soketinden (#{}) indiriliyor"
+
+msgid "Downloading scalar results [{}] from {} socket {}"
+msgstr "Skaler sonuçlar [{}] {} soketinden (#{}) indiriliyor"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_ACKNOWLEDGE on {} socket {} from {}!"
+msgstr "Zaman aşımı ({} ms): NETPERFMETER_ACKNOWLEDGE bekleniyor ({} soketi #{}, kaynak: {})!"
+
+msgid "Received message type ${:02x} instead of NETPERFMETER_ACKNOWLEDGE on {} socket {}!"
+msgstr "NETPERFMETER_ACKNOWLEDGE yerine ${:02x} mesaj türü alındı ({} soketi #{})!"
+
+msgid "Received NETPERFMETER_ACKNOWLEDGE for wrong measurement/flow/stream on {} socket {}!"
+msgstr "Yanlış ölçüm/akış/akım için NETPERFMETER_ACKNOWLEDGE alındı ({} soketi #{})!"
+
+msgid "Uploading results on {} socket {} ..."
+msgstr "Sonuçlar {} soketi (#{}) üzerinden yükleniyor ..."
+
+msgid "Unable to read results from {}: {}!"
+msgstr "Sonuçlar okunamadı (kaynak: {}): {}!"
+
+msgid "Timeout ({} ms) uploading results on {} socket {} to {}!"
+msgstr "Zaman aşımı ({} ms): sonuçlar yüklenirken ({} soketi #{}, hedef: {})!"
+
+msgid "Unable to upload results on {} socket {}: {}!"
+msgstr "Sonuçlar {} soketi (#{}) üzerinden yüklenemedi: {}!"
+
+msgid "Received malformed NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "Bozuk biçimli NETPERFMETER_ADD_FLOW denetim mesajı alındı ({} soketi #{}, kaynak: {})!"
+
+msgid "Too few start/stop entries in NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "NETPERFMETER_ADD_FLOW denetim mesajında çok az başlatma/durdurma kaydı var ({} soketi #{}, kaynak: {})!"
+
+msgid "NETPERFMETER_ADD_FLOW tried to add already-existing flow on {} socket {}!"
+msgstr "NETPERFMETER_ADD_FLOW zaten mevcut olan bir akışı {} soketine (#{}) eklemeye çalıştı!"
+
+msgid "Received malformed NETPERFMETER_REMOVE_FLOW control message on {} socket {} from {}!"
+msgstr "Bozuk biçimli NETPERFMETER_REMOVE_FLOW denetim mesajı alındı ({} soketi #{}, kaynak: {})!"
+
+msgid "NETPERFMETER_REMOVE_FLOW tried to remove non-existent flow on {} socket {}!"
+msgstr "NETPERFMETER_REMOVE_FLOW mevcut olmayan bir akışı {} soketinden (#{}) kaldırmaya çalıştı!"
+
+msgid "NETPERFMETER_REMOVE_FLOW received while measurement is still running on {} socket {} from {}!"
+msgstr "Ölçüm halen çalışırken NETPERFMETER_REMOVE_FLOW alındı ({} soketi #{}, kaynak: {})!"
+
+msgid "Received malformed NETPERFMETER_START control message on {} socket {} from {}!"
+msgstr "Bozuk biçimli NETPERFMETER_START denetim mesajı alındı ({} soketi #{}, kaynak: {})!"
+
+msgid "Received malformed NETPERFMETER_STOP control message on {} socket {} from {}!"
+msgstr "Bozuk biçimli NETPERFMETER_STOP denetim mesajı alındı ({} soketi #{}, kaynak: {})!"
+
+msgid "Stopping measurement ${:x} on {} socket {} ..."
+msgstr "Ölçüm (${:x}) {} soketinde (#{}) durduruluyor ..."
+
+msgid "ERROR: Failed to finish measurement output files: {}!"
+msgstr "HATA: Ölçüm çıktı dosyaları tamamlanamadı: {}!"
+
+msgid "Control connection is broken on {} socket {} from {}!"
+msgstr "Denetim bağlantısı koptu ({} soketi #{}, kaynak: {})!"
+
+msgid "Truncated or unrecognised control message on {} socket {} from {}!"
+msgstr "Kesik veya tanınmayan denetim mesajı ({} soketi #{}, kaynak: {})!"
+
+msgid "End of input on {} control socket {} from {}."
+msgstr "{} denetim soketinde (#{}, kaynak: {}) girdi sonu."
+
+msgid "Received malformed control message on {} socket {} from {}: expected length {}, but received length {}!"
+msgstr "Bozuk biçimli denetim mesajı alındı ({} soketi #{}, kaynak: {}): beklenen uzunluk {}, alınan uzunluk {}!"
+
+msgid "Received invalid control message of type ${:02x} on {} socket {} from {}!"
+msgstr "Geçersiz denetim mesajı (tür: ${:02x}) alındı ({} soketi #{}, kaynak: {})!"
+
+msgid "NETPERFMETER_IDENTIFY_FLOW message for unknown flow on {} socket {} from {}!"
+msgstr "Bilinmeyen akış için NETPERFMETER_IDENTIFY_FLOW mesajı ({} soketi #{}, kaynak: {})!"
+
+msgid "Unable to open /proc/stat!"
+msgstr "/proc/stat açılamadı!"
+
+msgid "mach_host_self() failed!"
+msgstr "mach_host_self() çağrısı başarısız oldu!"
+
+msgid "host_info() failed with error code {}!"
+msgstr "host_info() çağrısı başarısız oldu (hata kodu: {})!"
+
+msgid "Unable to read from /proc/stat!"
+msgstr "/proc/stat dosyasından okunamadı!"
+
+msgid "Bad input format in /proc/stat!"
+msgstr "/proc/stat içinde hatalı girdi biçimi!"
+
+msgid "Unable to obtain kern.cp_times!"
+msgstr "kern.cp_times alınamadı!"
+
+msgid "Unable to obtain per-core KERN_CPTIME2 for core {}!"
+msgstr "Çekirdek başına KERN_CPTIME2 alınamadı (çekirdek: #{})!"
+
+msgid "Unable to open kstat!"
+msgstr "kstat açılamadı!"
+
+msgid "host_processor_info() failed with error code {}!"
+msgstr "host_processor_info() çağrısı başarısız oldu (hata kodu: {})!"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Duration"
+msgstr "Süre"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "Bytes"
+msgstr "Bayt"
+
+msgid "{} B"
+msgstr "{} B"
+
+msgid "{} B/s"
+msgstr "{} B/s"
+
+msgid "Bits"
+msgstr "Bit"
+
+msgid "{} bit"
+msgstr "{} bit"
+
+msgid "{} bit/s"
+msgstr "{} bit/s"
+
+msgid "Packets"
+msgstr "Paket"
+
+msgid "{} packets"
+msgstr "{} paket"
+
+msgid "{} packets/s"
+msgstr "{} paket/s"
+
+msgid "Frames"
+msgstr "Çerçeve"
+
+msgid "{} frames"
+msgstr "{} çerçeve"
+
+msgid "{} frames/s"
+msgstr "{} çerçeve/s"
+
+msgid "{} -> {}"
+msgstr "{} -> {}"
+
+msgid "Transmission:"
+msgstr "Gönderim:"
+
+msgid "Reception:"
+msgstr "Alım:"
+
+msgid "Loss:"
+msgstr "Kayıp:"
+
+msgid "+ {} Flow (Flow #{} \"{}\" of Measurement ${:x}):"
+msgstr "+ {} Akışı (Akış #{} \"{}\", Ölçüm ${:x}):"
+
+msgid "+ {} Flow (of Measurement ${:x}):"
+msgstr "+ {} Akışı (Ölçüm ${:x}):"
+
+msgid "Stream #{} (Flow ID #{} \"{}\" of Measurement ${:x}):"
+msgstr "Akım #{} (Akış Kimliği #{} \"{}\", Ölçüm ${:x}):"
+
+msgid "Unable to configure send timeout (SO_SNDTIMEO option) on SCTP socket {}: {}!"
+msgstr "SCTP soketinde (#{}) gönderme zaman aşımı (SO_SNDTIMEO seçeneği) yapılandırılamadı: {}!"
+
+msgid "Schedule is more than 10s behind clock time! Check on/off parameters!"
+msgstr "Zamanlama, sistem saatinden 10 saniyeden fazla geride! Açık/kapalı (on/off) parametrelerini kontrol edin!"
+
+msgid "Unable to determine address family of {} socket {}: {}!"
+msgstr "{} soketinin (#{}) adres ailesi belirlenemedi: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on {} socket {}: {}!"
+msgstr "Trafik sınıfı 0x{:02x} (IPV6_TCLASS seçeneği) {} soketinde (#{}) yapılandırılamadı: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on {} socket {}: {}!"
+msgstr "Trafik sınıfı 0x{:02x} (IP_TOS seçeneği) {} soketinde (#{}) yapılandırılamadı: {}!"
+
+msgid "IP_TOS socket option is not supported on this platform!"
+msgstr "IP_TOS soket seçeneği bu platformda desteklenmiyor!"
+
+msgid "IPV6_TCLASS socket option is not supported on this platform!"
+msgstr "IPV6_TCLASS soket seçeneği bu platformda desteklenmiyor!"
+
+msgid "Unable to configure IPv4 Traffic Class 0x{:02x} (IP_TOS option) on dual-stack {} socket {}: {}!"
+msgstr "IPv4 trafik sınıfı 0x{:02x} (IP_TOS seçeneği) çift yığınlı {} soketinde (#{}) yapılandırılamadı: {}!"
+
+msgid "IPv6 Flow Label ignored on non-IPv6 {} socket {}!"
+msgstr "IPv6 olmayan {} soketinde (#{}) IPv6 akış etiketi yok sayıldı!"
+
+msgid "IPv6 Flow Label ignored for IPv4 peer on {} socket {}!"
+msgstr "{} soketindeki (#{}) IPv4 karşı ucu için IPv6 akış etiketi yok sayıldı!"
+
+msgid "Unable to enable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "IPV6_AUTOFLOWLABEL seçeneği {} soketinde (#{}) etkinleştirilemedi: {}!"
+
+msgid "IPV6_AUTOFLOWLABEL is not supported on this platform!"
+msgstr "IPV6_AUTOFLOWLABEL bu platformda desteklenmiyor!"
+
+msgid "Unable to enable IPv6 Flow Label reflection on {} socket {}: {}!"
+msgstr "IPv6 akış etiketi yansıtması {} soketinde (#{}) etkinleştirilemedi: {}!"
+
+msgid "IPv6 Flow Label reflection is not supported on this platform!"
+msgstr "IPv6 akış etiketi yansıtması bu platformda desteklenmiyor!"
+
+msgid "Unable to disable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "IPV6_AUTOFLOWLABEL seçeneği {} soketinde (#{}) devre dışı bırakılamadı: {}!"
+
+msgid "Custom IPv6 Flow Label 0x{:05x} cannot be applied to accepted {} socket {} on this OS!"
+msgstr "Özel IPv6 akış etiketi (0x{:05x}) bu işletim sisteminde kabul edilmiş {} soketine (#{}) uygulanamaz!"
+
+msgid "Unable to enable IPV6_FLOWINFO_SEND on {} socket {}: {}!"
+msgstr "IPV6_FLOWINFO_SEND seçeneği {} soketinde (#{}) etkinleştirilemedi: {}!"
+
+msgid "Unable to acquire IPv6 Flow Label 0x{:05x} (IPV6_FLOWLABEL_MGR) on {} socket {}: {}!"
+msgstr "IPv6 akış etiketi 0x{:05x} (IPV6_FLOWLABEL_MGR) {} soketinde (#{}) alınamadı: {}!"
+
+msgid "IPv6 Flow Label configuration is not supported on this platform ({} socket {})!"
+msgstr "IPv6 akış etiketi yapılandırması bu platformda desteklenmiyor ({} soketi #{})!"
+
+msgid "Unable to disable SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "SO_KEEPALIVE seçeneği {} soketinde (#{}) devre dışı bırakılamadı: {}!"
+
+msgid "Unable to set SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "SO_KEEPALIVE seçeneği {} soketinde (#{}) ayarlanamadı: {}!"
+
+msgid "TCP keep-alive uses whole seconds; rounding {} ms on {} socket {}!"
+msgstr "TCP keep-alive tam saniye kullanır; {} ms değeri {} soketinde (#{}) yuvarlanıyor!"
+
+msgid "Unable to set TCP_KEEPIDLE on {} socket {}: {}!"
+msgstr "TCP_KEEPIDLE seçeneği {} soketinde (#{}) ayarlanamadı: {}!"
+
+msgid "Unable to set TCP_KEEPALIVE on {} socket {}: {}!"
+msgstr "TCP_KEEPALIVE seçeneği {} soketinde (#{}) ayarlanamadı: {}!"
+
+msgid "TCP_KEEPIDLE option is not supported on this platform ({} socket {}); using system default."
+msgstr "TCP_KEEPIDLE seçeneği bu platformda desteklenmiyor ({} soketi #{}); sistem öntanımlı değeri kullanılıyor."
+
+msgid "Unable to set TCP_KEEPINTVL on {} socket {}: {}!"
+msgstr "TCP_KEEPINTVL seçeneği {} soketinde (#{}) ayarlanamadı: {}!"
+
+msgid "TCP_KEEPINTVL option is not supported on this platform ({} socket {}); using system default."
+msgstr "TCP_KEEPINTVL seçeneği bu platformda desteklenmiyor ({} soketi #{}); sistem öntanımlı değeri kullanılıyor."
+
+msgid "TCP_KEEPIDLE/TCP_KEEPINTVL options are not supported on this platform ({} socket {}); using system defaults."
+msgstr "TCP_KEEPIDLE/TCP_KEEPINTVL seçenekleri bu platformda desteklenmiyor ({} soketi #{}); sistem öntanımlı değerleri kullanılıyor."
+
+msgid "Unable to set TCP_KEEPCNT on {} socket {}: {}!"
+msgstr "TCP_KEEPCNT seçeneği {} soketinde (#{}) ayarlanamadı: {}!"
+
+msgid "TCP_KEEPCNT option is not supported on this platform ({} socket {}); using system default."
+msgstr "TCP_KEEPCNT seçeneği bu platformda desteklenmiyor ({} soketi #{}); sistem öntanımlı değeri kullanılıyor."
+
+msgid "Unable to configure heartbeats (SCTP_PEER_ADDR_PARAMS option) on SCTP socket {}: {}!"
+msgstr "Canlılık sinyalleri (SCTP_PEER_ADDR_PARAMS seçeneği) SCTP soketinde (#{}) yapılandırılamadı: {}!"
+
+msgid "Unable to configure retransmissions (SCTP_ASSOCINFO option) on SCTP socket {}: {}!"
+msgstr "Yeniden iletimler (SCTP_ASSOCINFO seçeneği) SCTP soketinde (#{}) yapılandırılamadı: {}!"
+
+msgid "Unable to configure Nagle algorithm (TCP_NODELAY option) on {} socket {}: {}!"
+msgstr "Nagle algoritması (TCP_NODELAY seçeneği) {} soketinde (#{}) yapılandırılamadı: {}!"
+
+msgid "Unable to configure congestion control {} (TCP_CONGESTION option) on {} socket {}: {}!"
+msgstr "Tıkanıklık denetimi ({}, TCP_CONGESTION seçeneği) {} soketinde (#{}) yapılandırılamadı: {}!"
+
+msgid "Congestion control configuration to {} is not supported by {} socket {}!"
+msgstr "Tıkanıklık denetiminin ({}) yapılandırılması {} soketi (#{}) tarafından desteklenmiyor!"
+
+msgid "hbassocmaxrtx is not applicable to {} socket {}!"
+msgstr "hbassocmaxrtx parametresi {} soketi (#{}) için geçerli değildir!"
+
+msgid "Unable to configure Nagle algorithm (SCTP_NODELAY option) on SCTP socket {}: {}!"
+msgstr "Nagle algoritması (SCTP_NODELAY seçeneği) SCTP soketinde (#{}) yapılandırılamadı: {}!"
+
+msgid "Unable to configure CMT usage (SCTP_CMT_ON_OFF option) on SCTP socket {}: {}!"
+msgstr "CMT kullanımı (SCTP_CMT_ON_OFF seçeneği) SCTP soketinde (#{}) yapılandırılamadı: {}!"
+
+msgid "CMT usage on SCTP socket {} configured, but not supported by this system!"
+msgstr "CMT kullanımı SCTP soketinde (#{}) yapılandırıldı, ancak bu sistem tarafından desteklenmiyor!"
+
+msgid "Unable to configure CCID {} (DCCP_SOCKOPT_CCID option) on DCCP socket {}: {}!"
+msgstr "CCID ({}, DCCP_SOCKOPT_CCID seçeneği) DCCP soketinde (#{}) yapılandırılamadı: {}!"
+
+msgid "Unable to configure DCCP service code {} (DCCP_SOCKOPT_SERVICE option) on DCCP socket {}: {}!"
+msgstr "DCCP hizmet kodu ({}, DCCP_SOCKOPT_SERVICE seçeneği) DCCP soketinde (#{}) yapılandırılamadı: {}!"
+
+msgid "Unable to configure DCCP TX queue length {} (DCCP_SOCKOPT_QPOLICY_TXQLEN option) on DCCP socket {}: {}!"
+msgstr "DCCP gönderme kuyruğu uzunluğu ({}, DCCP_SOCKOPT_QPOLICY_TXQLEN seçeneği) DCCP soketinde (#{}) yapılandırılamadı: {}!"
+
+msgid "Unable to obtain configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "QUIC soketinde (#{}) yapılandırma (QUIC_SOCKOPT_CONFIG seçeneği) alınamadı: {}!"
+
+msgid "Invalid congestion control {} for QUIC requested on QUIC socket {}!"
+msgstr "QUIC için geçersiz tıkanıklık denetimi ({}) QUIC soketinde (#{}) istendi!"
+
+msgid "QUIC keep-alive minimum probe interval is 5000 ms; clamping {} ms on QUIC socket {}!"
+msgstr "QUIC keep-alive en düşük yoklama aralığı 5000 ms'dir; {} ms değeri QUIC soketinde (#{}) sınırlandırılıyor!"
+
+msgid "Unable to set configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "QUIC soketinde (#{}) yapılandırma (QUIC_SOCKOPT_CONFIG seçeneği) ayarlanamadı: {}!"
+
+msgid "Unable to configure QUIC idle timeout on QUIC socket {}: {}!"
+msgstr "QUIC soketinde (#{}) QUIC boşta kalma zaman aşımı yapılandırılamadı: {}!"
+
+msgid "Heartbeat/keep-alive options are not supported for {} socket {}!"
+msgstr "Canlılık sinyali / keep-alive seçenekleri {} soketi (#{}) için desteklenmiyor!"
+
+msgid "FlowManager:"
+msgstr "Akış Yöneticisi:"
+
+msgid "ERROR: Failed to prepare output files for measurement ${:x}: {}!"
+msgstr "HATA: Ölçüm (${:x}) için çıktı dosyaları hazırlanamadı: {}!"
+
+msgid "ERROR: Failed to prepare measurement ${:x}: {}!"
+msgstr "HATA: Ölçüm (${:x}) hazırlanamadı: {}!"
+
+msgid "Prepared measurement ${:x} on {} socket {}:"
+msgstr "Ölçüm (${:x}) {} soketinde (#{}) hazırlandı:"
+
+msgid "Stopped measurement ${:x} on {} socket {}"
+msgstr "Ölçüm (${:x}) {} soketinde (#{}) durduruldu"
+
+msgid "Measurements:"
+msgstr "Ölçümler:"
+
+msgid "Closing disconnected {} socket {} from {}!"
+msgstr "Bağlantısı kesilmiş {} soketi (#{}, kaynak: {}) kapatılıyor!"
+
+msgid "Shutdown of still unidentified incoming connection on {} socket {} from {}!"
+msgstr "Henüz tanımlanmamış gelen bağlantı kapatılıyor ({} soketi #{}, kaynak: {})!"
+
+msgid "Unable to configure send buffer size {} (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "Gönderme arabelleği boyutu ({}, SO_SNDBUF seçeneği) {} soketinde (#{}) yapılandırılamadı: {}!"
+
+msgid "Unable to obtain send buffer size (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "Gönderme arabelleği boyutu (SO_SNDBUF seçeneği) {} soketinde (#{}) alınamadı: {}!"
+
+msgid "Actual send buffer size {} < configured send buffer size {} on {} socket {}!"
+msgstr "Gerçek gönderme arabelleği boyutu ({}) < yapılandırılan boyut ({}) ({} soketi #{})!"
+
+msgid "Unable to configure receive buffer size {} (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "Alma arabelleği boyutu ({}, SO_RCVBUF seçeneği) {} soketinde (#{}) yapılandırılamadı: {}!"
+
+msgid "Unable to obtain receive buffer size (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "Alma arabelleği boyutu (SO_RCVBUF seçeneği) {} soketinde (#{}) alınamadı: {}!"
+
+msgid "Actual receive buffer size {} < configured receive buffer size {} on {} socket {}!"
+msgstr "Gerçek alma arabelleği boyutu ({}) < yapılandırılan boyut ({}) ({} soketi #{})!"
+
+msgid "Unable to configure socket reuse (SO_REUSEADDR option) on {} socket {}: {}!"
+msgstr "Soketin yeniden kullanımı (SO_REUSEADDR seçeneği) {} soketinde (#{}) yapılandırılamadı: {}!"
+
+msgid "{:1.6f} (constant)"
+msgstr "{:1.6f} (sabit)"
+
+msgid "mean={:1.6f} (neg. exp.)"
+msgstr "ortalama={:1.6f} (neg. üstel)"
+
+msgid "interval=[{:1.6f}, {:1.6f}) (uniform)"
+msgstr "aralık=[{:1.6f}, {:1.6f}) (tekdüze)"
+
+msgid "location={:1.6f}, shape={:1.6f} (pareto)"
+msgstr "konum={:1.6f}, şekil={:1.6f} (Pareto)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (normal)"
+msgstr "ortalama={:1.6f}, std.sapma={:1.6f} (normal)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (truncated normal)"
+msgstr "ortalama={:1.6f}, std.sapma={:1.6f} (kesilmiş normal)"
+
+msgid "unknown?!"
+msgstr "bilinmiyor?!"
+
+msgid "Receive Buffer Size"
+msgstr "Alma Arabelleği Boyutu"
+
+msgid "Send Buffer Size"
+msgstr "Gönderme Arabelleği Boyutu"
+
+msgid "Max. Message Size"
+msgstr "Azami Mesaj Boyutu"
+
+msgid "Defragment Timeout"
+msgstr "Yeniden Birleştirme Zaman Aşımı"
+
+msgid "{} ms"
+msgstr "{} ms"
+
+msgid "Outbound Frame Rate"
+msgstr "Giden Çerçeve Hızı"
+
+msgid "Outbound Frame Size"
+msgstr "Giden Çerçeve Boyutu"
+
+msgid "Inbound Frame Rate"
+msgstr "Gelen Çerçeve Hızı"
+
+msgid "Inbound Frame Size"
+msgstr "Gelen Çerçeve Boyutu"
+
+msgid "Ordered Mode"
+msgstr "Sıralı Kip"
+
+msgid "{:1.3f}%"
+msgstr "%{:1.3f}"
+
+msgid "Reliable Mode"
+msgstr "Güvenilir Kip"
+
+msgid "unlimited"
+msgstr "sınırsız"
+
+msgid "{} trials"
+msgstr "{} deneme"
+
+msgid "Retransmissions"
+msgstr "Yeniden İletimler"
+
+msgid "On/Off"
+msgstr "Açık/Kapalı"
+
+msgid "🟢on"
+msgstr "🟢açık"
+
+msgid "🔴off"
+msgstr "🔴kapalı"
+
+msgid "Repeat On/Off"
+msgstr "Açık/Kapalı Yinele"
+
+msgid "yes"
+msgstr "evet"
+
+msgid "no"
+msgstr "hayır"
+
+msgid "Error on Abort"
+msgstr "İptalde Hata"
+
+msgid "No Delay"
+msgstr "Gecikmesiz (No Delay)"
+
+msgid "Congestion Control"
+msgstr "Tıkanıklık Denetimi"
+
+msgid "(off)"
+msgstr "(kapalı)"
+
+msgid "CMT"
+msgstr "CMT"
+
+msgid "#{}"
+msgstr "#{}"
+
+msgid "#{} {}"
+msgstr "#{} {}"
+
+msgid "CCID"
+msgstr "CCID"
+
+msgid "Traffic Class"
+msgstr "Trafik Sınıfı"
+
+msgid "Flow Label"
+msgstr "Akış Etiketi"
+
+msgid "default"
+msgstr "öntanımlı"
+
+msgid "disabled"
+msgstr "devre dışı"
+
+msgid "Heartbeats"
+msgstr "Canlılık Sinyalleri"
+
+msgid "{} per path / {} per association / {}"
+msgstr "yol başına {} / ilişkilendirme başına {} / {}"
+
+msgid "Logging started, log level is {}."
+msgstr "Günlük kaydı başlatıldı, günlük düzeyi: {}."
+
+msgid "Logging finished."
+msgstr "Günlük kaydı tamamlandı."
+
+msgid "FATAL ERROR - ABORTING!"
+msgstr "ÖLÜMCÜL HATA - İPTAL EDİLİYOR!"
+
+msgid "Message size < TLV size in message on {} socket {} from {}!"
+msgstr "Mesaj boyutu < TLV boyutu ({} soketi #{}, kaynak: {})!"
+
+msgid "Message too large to fit buffer for message on {} socket {} from {}!"
+msgstr "Mesaj arabelleğe sığmayacak kadar büyük ({} soketi #{}, kaynak: {})!"
+
+msgid "Buffer size is too small (buffer {}, message {}) for message on {} socket {} from {}!"
+msgstr "Arabellek boyutu çok küçük (arabellek: {}, mesaj: {}) ({} soketi #{}, kaynak: {})!"
+
+msgid "{} socket {} should be new, but MessageReader already has a state!"
+msgstr "{} soketi (#{}) yeni olmalıydı, ancak MessageReader zaten bir duruma sahip!"
+
+msgid "SCTP message end before TLV message end (read {}, expected {}) for message on {} socket {} from {}!"
+msgstr "SCTP mesaj sonu, TLV mesaj sonundan önce geldi (okunan: {}, beklenen: {}) ({} soketi #{}, kaynak: {})!"
+
+msgid "TLV message end does not match SCTP message end in message on {} socket {} from {}!"
+msgstr "TLV mesaj sonu ile SCTP mesaj sonu eşleşmiyor ({} soketi #{}, kaynak: {})!"
+
+msgid "Invalid socket {}!"
+msgstr "Geçersiz soket: #{}!"
+
+msgid "Usage:"
+msgstr "Kullanım:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "Daha fazla bilgi için {0} kılavuz sayfasına bakın, {1} adresindeki belgelendirmeyi okuyun, {2} adresindeki kaynak kodunu inceleyin veya tercih ettiğiniz LLM'ye danışın."
+
+msgid "ERROR: Unable to read {} file \"{}\": {}!"
+msgstr "HATA: {} dosyası (\"{}\") okunamadı: {}!"
+
+msgid "ERROR: Unable to stat {} file \"{}\": {}!"
+msgstr "HATA: {} dosyasının durumu (stat, \"{}\") alınamadı: {}!"
+
+msgid "ERROR: Invalid {} file \"{}\": {}!"
+msgstr "HATA: Geçersiz {} dosyası (\"{}\"): {}!"
+
+msgid "ERROR: SCTP support is not compiled in!"
+msgstr "HATA: SCTP desteği derlemeye dahil edilmemiş!"
+
+msgid "ERROR: MPTCP support is not compiled in!"
+msgstr "HATA: MPTCP desteği derlemeye dahil edilmemiş!"
+
+msgid "ERROR: QUIC support is not compiled in!"
+msgstr "HATA: QUIC desteği derlemeye dahil edilmemiş!"
+
+msgid "ERROR: Bad address {} for local data endpoint! Use format <address:port>."
+msgstr "HATA: Yerel veri uç noktası için geçersiz adres ({})! <adres:port> biçimini kullanın."
+
+msgid "ERROR: Bad address {} for local control endpoint! Use format <address:port>."
+msgstr "HATA: Yerel denetim uç noktası için geçersiz adres ({})! <adres:port> biçimini kullanın."
+
+msgid "ERROR: Invalid flow count {}!"
+msgstr "HATA: Geçersiz akış sayısı: {}!"
+
+msgid "ERROR: DCCP support is not compiled in!"
+msgstr "HATA: DCCP desteği derlemeye dahil edilmemiş!"
+
+msgid "ERROR: Unable to initialise log file {}!"
+msgstr "HATA: Günlük dosyası başlatılamadı: {}!"
+
+msgid "ERROR: Invalid Traffic Class \"{}\" for --control-tc!"
+msgstr "HATA: --control-tc için geçersiz trafik sınıfı: \"{}\"!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in --control-tc \"{}\" (using 0x{:02x})!"
+msgstr "UYARI: --control-tc \"{}\" değerindeki alt 2 ECN biti sıfırlandı (kullanılan: 0x{:02x})!"
+
+msgid "ERROR: Invalid IPv6 Flow Label \"{}\" for --control-fl!"
+msgstr "HATA: --control-fl için geçersiz IPv6 akış etiketi: \"{}\"!"
+
+msgid "ERROR: At least one control channel protocol must be enabled!"
+msgstr "HATA: En az bir denetim kanalı protokolü etkinleştirilmelidir!"
+
+msgid "ERROR: Both --tls-cert and --tls-key must be specified together!"
+msgstr "HATA: --tls-cert ve --tls-key seçenekleri birlikte belirtilmelidir!"
+
+msgid "(any)"
+msgstr "(herhangi)"
+
+msgid "Global Parameters:"
+msgstr "Genel Parametreler:"
+
+msgid "until manual stop"
+msgstr "elle durdurulana kadar"
+
+msgid "Runtime"
+msgstr "Çalışma Süresi"
+
+msgid "Minimum Logging Level"
+msgstr "En Düşük Günlük Düzeyi"
+
+msgid "Active Node Name"
+msgstr "Aktif Düğüm Adı"
+
+msgid "Passive Node Name"
+msgstr "Pasif Düğüm Adı"
+
+msgid "Local Data Address(es)"
+msgstr "Yerel Veri Adres(ler)i"
+
+msgid "Local Control Address(es)"
+msgstr "Yerel Denetim Adres(ler)i"
+
+msgid "Control Traffic Class"
+msgstr "Denetim Trafik Sınıfı"
+
+msgid "Control Flow Label"
+msgstr "Denetim Akış Etiketi"
+
+msgid "Control Heartbeats"
+msgstr "Denetim Canlılık Sinyalleri"
+
+msgid "ERROR: Invalid parameters {}!"
+msgstr "HATA: Geçersiz parametreler: {}!"
+
+msgid "ERROR: Bad probability for \"ordered\" option in {}!"
+msgstr "HATA: \"ordered\" seçeneği için hatalı olasılık değeri ({})!"
+
+msgid "ERROR: Bad probability for \"unordered\" option in {}!"
+msgstr "HATA: \"unordered\" seçeneği için hatalı olasılık değeri ({})!"
+
+msgid "ERROR: Bad probability for \"reliable\" option in {}!"
+msgstr "HATA: \"reliable\" seçeneği için hatalı olasılık değeri ({})!"
+
+msgid "ERROR: Bad probability for \"unreliable\" option in {}!"
+msgstr "HATA: \"unreliable\" seçeneği için hatalı olasılık değeri ({})!"
+
+msgid "ERROR: Invalid \"cmt\" setting: {}!"
+msgstr "HATA: Geçersiz \"cmt\" ayarı: {}!"
+
+msgid "ERROR: Invalid \"ccid\" setting: {}!"
+msgstr "HATA: Geçersiz \"ccid\" ayarı: {}!"
+
+msgid "ERROR: Invalid \"error_on_abort\" setting: {}!"
+msgstr "HATA: Geçersiz \"error_on_abort\" ayarı: {}!"
+
+msgid "ERROR: Repeated on/off traffic needs even number of events!"
+msgstr "HATA: Yinelenen açık/kapalı trafiği için çift sayıda olay gereklidir!"
+
+msgid "ERROR: Repeated on/off traffic needs relative times!"
+msgstr "HATA: Yinelenen açık/kapalı trafiği için göreli zaman değerleri gereklidir!"
+
+msgid "ERROR: Invalid \"nodelay\" setting: {}!"
+msgstr "HATA: Geçersiz \"nodelay\" ayarı: {}!"
+
+msgid "ERROR: Invalid \"debug\" setting: {}!"
+msgstr "HATA: Geçersiz \"debug\" ayarı: {}!"
+
+msgid "ERROR: Invalid \"cc\" setting: {} - name too long!"
+msgstr "HATA: Geçersiz \"cc\" ayarı: {} - ad çok uzun!"
+
+msgid "ERROR: Invalid \"tc\" setting: {}!"
+msgstr "HATA: Geçersiz \"tc\" ayarı: {}!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in \"tc={}\" (using 0x{:02x})!"
+msgstr "UYARI: \"tc={}\" ayarındaki alt 2 ECN biti sıfırlandı (kullanılan: 0x{:02x})!"
+
+msgid "ERROR: Invalid \"fl\" setting: {}!"
+msgstr "HATA: Geçersiz \"fl\" ayarı: {}!"
+
+msgid "ERROR: Invalid option \"{}\"!"
+msgstr "HATA: Geçersiz seçenek: \"{}\"!"
+
+msgid "Flow {}"
+msgstr "Akış #{}"
+
+msgid "ERROR: Invalid \"cmt\" setting ({}) for MPTCP!"
+msgstr "HATA: MPTCP için geçersiz \"cmt\" ayarı ({})!"
+
+msgid "ERROR: Different Traffic Class settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "HATA: Farklı trafik sınıfı ayarları ({} ve {}) aynı {} soketini paylaşan akışlarda kullanılmış!"
+
+msgid "ERROR: Different Flow Label settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "HATA: Farklı akış etiketi ayarları ({} ve {}) aynı {} soketini paylaşan akışlarda kullanılmış!"
+
+msgid "ERROR: Different heartbeat/keep-alive settings on flows sharing the same {} socket!"
+msgstr "HATA: Aynı {} soketini paylaşan akışlarda farklı canlılık sinyali / keep-alive ayarları kullanılmış!"
+
+msgid "ERROR: Flow ID {} is used twice. Ensure correct id=<ID> parameters!"
+msgstr "HATA: Akış kimliği ({}) iki kez kullanılmış. id=<ID> parametrelerinin doğruluğunu kontrol edin!"
+
+msgid "Flow #{}: connecting {} socket to "
+msgstr "Akış #{}: {} soketi bağlanıyor -> hedef: "
+
+msgid " from "
+msgstr " / kaynak: "
+
+msgid "Flow #{}: connected {} socket {}"
+msgstr "Akış #{}: {} soketi bağlandı (#{})"
+
+msgid "ERROR: Unable to create {} socket - {}!"
+msgstr "HATA: {} soketi oluşturulamadı - {}!"
+
+msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
+msgstr "PR-SCTP (SCTP_PRSCTP seçeneği) SCTP soketinde (#{}) etkinleştirilemedi: {}!"
+
+msgid "ERROR: Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "HATA: INIT parametreleri (SCTP_INITMSG seçeneği) SCTP soketinde (#{}) yapılandırılamadı: {}!"
+
+msgid "ERROR: Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "HATA: Olaylar (SCTP_EVENTS seçeneği) SCTP soketinde (#{}) yapılandırılamadı: {}!"
+
+msgid "ERROR: Unable to connect {} socket {}: {}!"
+msgstr "HATA: {} soketi (#{}) bağlanamadı: {}!"
+
+msgid "Unable to set TCP_NODELAY on {} control socket {}: {}!"
+msgstr "TCP_NODELAY seçeneği {} denetim soketinde (#{}) ayarlanamadı: {}!"
+
+msgid "Accept on SCTP control socket {} -> new SCTP control connection {} from {}"
+msgstr "SCTP denetim soketinde (#{}) bağlantı kabul edildi -> yeni SCTP denetim bağlantısı (#{}, kaynak: {})"
+
+msgid "Unable to configure default send parameters (SCTP_DEFAULT_SEND_PARAM option) on SCTP control socket {}: {}!"
+msgstr "Öntanımlı gönderme parametreleri (SCTP_DEFAULT_SEND_PARAM seçeneği) SCTP denetim soketinde (#{}) yapılandırılamadı: {}!"
+
+msgid "Accept on SCTP control socket {} failed: {}!"
+msgstr "SCTP denetim soketinde (#{}) bağlantı kabulü başarısız oldu: {}!"
+
+msgid "Accept on {} control socket {} -> new {} control connection {} from {}"
+msgstr "{} denetim soketinde (#{}) bağlantı kabul edildi -> yeni {} denetim bağlantısı (#{}, kaynak: {})"
+
+msgid "Accept on {} control socket {} failed: {}!"
+msgstr "{} denetim soketinde (#{}) bağlantı kabulü başarısız oldu: {}!"
+
+msgid "Accept on TCP6 control socket {} -> new TCP6 control connection {} from {}"
+msgstr "TCP6 denetim soketinde (#{}) bağlantı kabul edildi -> yeni TCP6 denetim bağlantısı (#{}, kaynak: {})"
+
+msgid "Accept on TCP6 control socket {} failed: {}!"
+msgstr "TCP6 denetim soketinde (#{}) bağlantı kabulü başarısız oldu: {}!"
+
+msgid "Accept on QUIC control socket {} -> new QUIC control connection {} from {}"
+msgstr "QUIC denetim soketinde (#{}) bağlantı kabul edildi -> yeni QUIC denetim bağlantısı (#{}, kaynak: {})"
+
+msgid "QUIC handshake failed on incoming QUIC control socket {} from {}!"
+msgstr "Gelen QUIC denetim soketinde (#{}, kaynak: {}) QUIC el sıkışması başarısız oldu!"
+
+msgid "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+msgstr "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+
+msgid "Accept on QUIC control socket {} failed: {}!"
+msgstr "QUIC denetim soketinde (#{}) bağlantı kabulü başarısız oldu: {}!"
+
+msgid "Accept on TCP data socket {} -> new TCP data connection {} from {}"
+msgstr "TCP veri soketinde (#{}) bağlantı kabul edildi -> yeni TCP veri bağlantısı (#{}, kaynak: {})"
+
+msgid "Accept on TCP6 data socket {} -> new TCP6 data connection {} from {}"
+msgstr "TCP6 veri soketinde (#{}) bağlantı kabul edildi -> yeni TCP6 veri bağlantısı (#{}, kaynak: {})"
+
+msgid "Accept on MPTCP data socket {} -> new MPTCP data connection {} from {}"
+msgstr "MPTCP veri soketinde (#{}) bağlantı kabul edildi -> yeni MPTCP veri bağlantısı (#{}, kaynak: {})"
+
+msgid "Accept on SCTP data socket {} -> new SCTP data connection {} from {}"
+msgstr "SCTP veri soketinde (#{}) bağlantı kabul edildi -> yeni SCTP veri bağlantısı (#{}, kaynak: {})"
+
+msgid "Accept on DCCP data socket {} -> new DCCP data connection {} from {}"
+msgstr "DCCP veri soketinde (#{}) bağlantı kabul edildi -> yeni DCCP veri bağlantısı (#{}, kaynak: {})"
+
+msgid "Accept on QUIC data socket {} -> new QUIC data connection {} from {}"
+msgstr "QUIC veri soketinde (#{}) bağlantı kabul edildi -> yeni QUIC veri bağlantısı (#{}, kaynak: {})"
+
+msgid "QUIC handshake failed on incoming QUIC data socket {} from {}!"
+msgstr "Gelen QUIC veri soketinde (#{}, kaynak: {}) QUIC el sıkışması başarısız oldu!"
+
+msgid "WARNING: This machine seems to have an interface with address 172.17.0.1! This is typically used by Docker setups. If you connect from another machine having the same configuration, in an environment with only private addresses SCTP may try to use this address -> OOTB ABORT."
+msgstr "UYARI: Bu makinede 172.17.0.1 adresine sahip bir ağ arayüzü bulunuyor! Bu adres genellikle Docker kurulumları tarafından kullanılır. Yalnızca özel adreslerin bulunduğu bir ortamda aynı yapılandırmaya sahip başka bir makineden bağlanırsanız, SCTP bu adresi kullanmayı deneyebilir -> OOTB ABORT."
+
+msgid "Unable to set SCTP_NODELAY on SCTP control socket {}: {}!"
+msgstr "SCTP_NODELAY seçeneği SCTP denetim soketinde (#{}) ayarlanamadı: {}!"
+
+msgid "Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "Olaylar (SCTP_EVENTS seçeneği) SCTP soketinde (#{}) yapılandırılamadı: {}!"
+
+msgid "Unable to create and bind SCTP control socket on port {}: {}!"
+msgstr "SCTP denetim soketi {} portunda oluşturulamadı ve bağlanamadı: {}!"
+
+msgid "SCTP is not available => Try -y|--control-over-tcp for control over TCP!"
+msgstr "SCTP kullanılamıyor => TCP üzerinden denetim için -y|--control-over-tcp seçeneğini deneyin!"
+
+msgid "WARNING: SCTP is not available => no control connections via SCTP possible!"
+msgstr "UYARI: SCTP kullanılamıyor => SCTP üzerinden denetim bağlantısı kurulamaz!"
+
+msgid "SCTP can be disabled by -X|--no-control-over-sctp."
+msgstr "SCTP, -X|--no-control-over-sctp seçeneğiyle devre dışı bırakılabilir."
+
+msgid "Unable to create and bind {} control socket on port {}: {}!"
+msgstr "{} denetim soketi {} portunda oluşturulamadı ve bağlanamadı: {}!"
+
+msgid "Unable to create and bind TCP6 control socket on port {}: {}!"
+msgstr "TCP6 denetim soketi {} portunda oluşturulamadı ve bağlanamadı: {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC control socket {}: {}!"
+msgstr "QUIC ALPN (QUIC_SOCKOPT_ALPN seçeneği) QUIC denetim soketinde (#{}) yapılandırılamadı: {}!"
+
+msgid "Unable to enable listening on QUIC control socket {}: {}!"
+msgstr "QUIC denetim soketinde (#{}) dinleme etkinleştirilemedi: {}!"
+
+msgid "Unable to create and bind QUIC control socket on port {}: {}!"
+msgstr "QUIC denetim soketi {} portunda oluşturulamadı ve bağlanamadı: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC control socket on port {}!"
+msgstr "QUIC kullanılamıyor ({}); {} portundaki QUIC denetim soketi devre dışı bırakılıyor!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC control socket on port {}!"
+msgstr "QUIC için --tls-cert ve --tls-key gereklidir; {} portundaki QUIC denetim soketi devre dışı bırakılıyor!"
+
+msgid "No control channel socket is available!"
+msgstr "Kullanılabilir denetim kanalı soketi yok!"
+
+msgid "Unable to create and bind TCP socket on port {}: {}!"
+msgstr "TCP soketi {} portunda oluşturulamadı ve bağlanamadı: {}!"
+
+msgid "Unable to configure buffer sizes on TCP socket {}: {}!"
+msgstr "TCP soketinde (#{}) arabellek boyutları yapılandırılamadı: {}!"
+
+msgid "Unable to create and bind TCP6 socket on port {}: {}!"
+msgstr "TCP6 soketi {} portunda oluşturulamadı ve bağlanamadı: {}!"
+
+msgid "Unable to configure buffer sizes on TCP6 socket {}: {}!"
+msgstr "TCP6 soketinde (#{}) arabellek boyutları yapılandırılamadı: {}!"
+
+msgid "MPTCP is unavailable ({}); disabling MPTCP socket on port {}!"
+msgstr "MPTCP kullanılamıyor ({}); {} portundaki MPTCP soketi devre dışı bırakılıyor!"
+
+msgid "Unable to configure buffer sizes on MPTCP socket {}: {}!"
+msgstr "MPTCP soketinde (#{}) arabellek boyutları yapılandırılamadı: {}!"
+
+msgid "Unable to create and bind UDP socket on port {}: {}!"
+msgstr "UDP soketi {} portunda oluşturulamadı ve bağlanamadı: {}!"
+
+msgid "Unable to create and bind UDP6 socket on port {}: {}!"
+msgstr "UDP6 soketi {} portunda oluşturulamadı ve bağlanamadı: {}!"
+
+msgid "DCCP is unavailable ({}); disabling DCCP socket on port {}!"
+msgstr "DCCP kullanılamıyor ({}); {} portundaki DCCP soketi devre dışı bırakılıyor!"
+
+msgid "Unable to configure buffer sizes on DCCP socket {}: {}!"
+msgstr "DCCP soketinde (#{}) arabellek boyutları yapılandırılamadı: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC socket on port {}!"
+msgstr "QUIC kullanılamıyor ({}); {} portundaki QUIC soketi devre dışı bırakılıyor!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC socket {}: {}!"
+msgstr "QUIC ALPN (QUIC_SOCKOPT_ALPN seçeneği) QUIC soketinde (#{}) yapılandırılamadı: {}!"
+
+msgid "Unable to configure buffer sizes on QUIC socket {}: {}!"
+msgstr "QUIC soketinde (#{}) arabellek boyutları yapılandırılamadı: {}!"
+
+msgid "Unable to enable listening on QUIC socket {}: {}!"
+msgstr "QUIC soketinde (#{}) dinleme etkinleştirilemedi: {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC socket on port {}!"
+msgstr "QUIC için --tls-cert ve --tls-key gereklidir; {} portundaki QUIC soketi devre dışı bırakılıyor!"
+
+msgid "Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "INIT parametreleri (SCTP_INITMSG seçeneği) SCTP soketinde (#{}) yapılandırılamadı: {}!"
+
+msgid "Unable to configure buffer sizes on SCTP socket {}: {}!"
+msgstr "SCTP soketinde (#{}) arabellek boyutları yapılandırılamadı: {}!"
+
+msgid "Unable to enable listening on SCTP socket {}: {}!"
+msgstr "SCTP soketinde (#{}) dinleme etkinleştirilemedi: {}!"
+
+msgid "Unable to create and bind SCTP socket on port {}: {}!"
+msgstr "SCTP soketi {} portunda oluşturulamadı ve bağlanamadı: {}!"
+
+msgid ", and {} on port {}"
+msgstr " ve {} ({} portunda)"
+
+msgid "Passive Mode: Waiting for incoming connections:"
+msgstr "Pasif Kip: Gelen bağlantılar bekleniyor:"
+
+msgid "Control Channel"
+msgstr "Denetim Kanalı"
+
+msgid "{} on port {}"
+msgstr "{} ({} portunda)"
+
+msgid "Data Channel"
+msgstr "Veri Kanalı"
+
+msgid "{} on port {}{}"
+msgstr "{} ({} portunda){}"
+
+msgid "ERROR: Invalid remote address {}!"
+msgstr "HATA: Geçersiz uzak adres: {}!"
+
+msgid "Active Mode:"
+msgstr "Aktif Kip:"
+
+msgid "Measurement ID"
+msgstr "Ölçüm Kimliği"
+
+msgid "${:x}"
+msgstr "${:x}"
+
+msgid "Remote Address"
+msgstr "Uzak Adres"
+
+msgid " - connecting via {} ..."
+msgstr " - {} üzerinden bağlanılıyor ..."
+
+msgid "Control Address"
+msgstr "Denetim Adresi"
+
+msgid "Unable to create and bind {} control socket: {}!"
+msgstr "{} denetim soketi oluşturulamadı ve bağlanamadı: {}!"
+
+msgid "Unable to establish {} control association: {}!"
+msgstr "{} denetim bağlantısı kurulamadı: {}!"
+
+msgid "NOTE: Try -y|--control-over-tcp for control over TCP in case of NAT traversal or restrictive firewalls!"
+msgstr "NOT: NAT geçişi veya kısıtlayıcı güvenlik duvarları durumunda TCP üzerinden denetim için -y|--control-over-tcp seçeneğini deneyin!"
+
+msgid "Unable to complete QUIC handshake on control connection!"
+msgstr "Denetim bağlantısında QUIC el sıkışması tamamlanamadı!"
+
+msgid "ERROR: Unable to add flow to remote node!"
+msgstr "HATA: Uzak düğüme akış eklenemedi!"
+
+msgid "ERROR: Unable to start measurement!"
+msgstr "HATA: Ölçüm başlatılamadı!"
+
+msgid "*** Aborted ***"
+msgstr "*** İptal Edildi ***"
+
+msgid "Shutdown"
+msgstr "Kapatma"
+
+msgid "ERROR: Unable to stop measurement and download the results!"
+msgstr "HATA: Ölçüm durdurulamadı ve sonuçlar indirilemedi!"
+
+msgid "ERROR: No flows specified!"
+msgstr "HATA: Hiçbir akış belirtilmedi!"
+
+msgid "Network Performance Meter {} in {}"
+msgstr "Network Performance Meter {} ({})"
+
+msgid "Passive Mode"
+msgstr "Pasif Kip"
+
+msgid "Active Mode"
+msgstr "Aktif Kip"
+
+msgid "ERROR: QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "HATA: QUIC bağlantısı kapandı: hata kodu={}, çerçeve={}, neden=\"{}\"!"
+
+msgid "QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "QUIC bağlantısı kapandı: hata kodu={}, çerçeve={}, neden=\"{}\"!"
+
+msgid "Server certificate and private key are required for QUIC!"
+msgstr "QUIC için sunucu sertifikası ve özel anahtar gereklidir!"
+
+msgid "TLS setup failed: {}!"
+msgstr "TLS kurulumu başarısız oldu: {}!"
+
+msgid "Loading CA certificate from {} failed!"
+msgstr "CA sertifikası yüklenemedi (kaynak: {})!"
+
+msgid "Loading server certificate from {} and key from {} failed: {}!"
+msgstr "Sunucu sertifikası ({}) ve özel anahtar ({}) yüklenemedi: {}!"
+
+msgid "ERROR: TLS setup failed: {}!"
+msgstr "HATA: TLS kurulumu başarısız oldu: {}!"
+
+msgid "ERROR: Loading CA certificate from {} failed!"
+msgstr "HATA: CA sertifikası yüklenemedi (kaynak: {})!"
+
+msgid "ERROR: Loading system CA certificates failed: {}!"
+msgstr "HATA: Sistem CA sertifikaları yüklenemedi: {}!"
+
+msgid "ERROR: Loading client certificate from {} and key from {} failed: {}!"
+msgstr "HATA: İstemci sertifikası ({}) ve özel anahtar ({}) yüklenemedi: {}!"
+
+msgid "Unable to start new thread: {}!"
+msgstr "Yeni iş parçacığı başlatılamadı: {}!"
+
+msgid "Thread is already running!"
+msgstr "İş parçacığı zaten çalışıyor!"
+
+msgid "(unspecified)"
+msgstr "(belirtilmemiş)"
+
+msgid "(invalid!)"
+msgstr "(geçersiz!)"
+
+msgid "(unknown)"
+msgstr "(bilinmiyor)"
+
+msgid "WARNING: Currently, MPTCP does not support TCP_MULTIPATH_ADD. Binding to ANY address instead ..."
+msgstr "UYARI: MPTCP şu anda TCP_MULTIPATH_ADD seçeneğini desteklemiyor. Bunun yerine herhangi bir adrese (ANY) bağlanılıyor ..."
+
+msgid "*** Break ***    Signal #{}"
+msgstr "*** Kesme ***    Sinyal #{}"
+
+msgid "Per-packet UDP Traffic Class via sendmsg() is unsupported on this OS ({}); falling back to plain send!"
+msgstr "sendmsg() üzerinden paket başına UDP trafik sınıfı bu işletim sisteminde desteklenmiyor ({}); standart gönderime dönülüyor!"
+
+msgid "SCTP option SCTP_PR_SCTP_RTX is not supported on this platform; sending reliably!"
+msgstr "SCTP_PR_SCTP_RTX SCTP seçeneği bu platformda desteklenmiyor; güvenilir kipte gönderiliyor!"
+
+msgid "Flow #{} on {} socket {} to {} has been aborted: {}!"
+msgstr "Akış #{} ({} soketi #{}, hedef: {}) iptal edildi: {}!"
+
+msgid "End of input for flow #{} on {} socket {} from {}!"
+msgstr "Akış #{} için girdi sonu ({} soketi #{}, kaynak: {})!"
+
+msgid "End of input for unidentified flow on {} socket {} from {}!"
+msgstr "Tanımlanmamış akış için girdi sonu ({} soketi #{}, kaynak: {})!"
+
+msgid "Failed handling NETPERFMETER_IDENTIFY_FLOW on {} socket {} from {}!"
+msgstr "NETPERFMETER_IDENTIFY_FLOW işlenemedi ({} soketi #{}, kaynak: {})!"
+
+msgid "Received NETPERFMETER_DATA for unknown flow on {} socket {} from {}!"
+msgstr "Bilinmeyen akış için NETPERFMETER_DATA alındı ({} soketi #{}, kaynak: {})!"
+
+msgid "Received garbage on {} socket {} from {}!"
+msgstr "Geçersiz veri alındı ({} soketi #{}, kaynak: {})!"

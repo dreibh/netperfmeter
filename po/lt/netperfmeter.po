@@ -1,0 +1,1095 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2027 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 21:34+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Lithuanian\n"
+"Language: lt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Unable to create file {}: {}!"
+msgstr "Nepavyko sukurti failo {}: {}!"
+
+msgid "Received unexpected message type ${:02x} on {} socket {}!"
+msgstr "Gautas netikėtas pranešimo tipas ${:02x} {} lizde {}!"
+
+msgid "Received malformed NETPERFMETER_RESULTS message!"
+msgstr "Gautas netaisyklingos struktūros NETPERFMETER_RESULTS pranešimas!"
+
+msgid "Unable to write results to file {}: {}!"
+msgstr "Nepavyko įrašyti rezultatų į failą {}: {}!"
+
+msgid "No results received for file {} from {} socket {}!"
+msgstr "Negauta jokių failo {} rezultatų iš {} lizdo {}!"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_RESULTS [{}] on {} socket {} from {}!"
+msgstr "Baigėsi skirtasis laikas ({} ms) laukiant NETPERFMETER_RESULTS [{}] {} lizde {} iš {}!"
+
+msgid "Unable to download results from {} socket {}: {}!"
+msgstr "Nepavyko atsisiųsti rezultatų iš {} lizdo {}: {}!"
+
+msgid "ERROR: Failed to transform downloaded BZip2 file <{}> to target format: {}!"
+msgstr "KLAIDA: Nepavyko konvertuoti atsisiųsto BZip2 failo <{}> į paskirties formatą: {}!"
+
+msgid "Downloading results [{}] from {} socket {}"
+msgstr "Atsisiunčiami rezultatai [{}] iš {} lizdo {}"
+
+msgid "Sending message failed on {} socket {}: {}!"
+msgstr "Nepavyko išsiųsti pranešimo {} lizde {}: {}!"
+
+msgid "Receiving message failed on {} socket {}: {}!"
+msgstr "Nepavyko priimti pranešimo {} lizde {}: {}!"
+
+msgid "Unable to create config file {}: {}!"
+msgstr "Nepavyko sukurti konfigūracijos failo {}: {}!"
+
+msgid "Starting measurement ${:x} on {} socket {} ..."
+msgstr "Pradedamas matavimas ${:x} {} lizde {} ..."
+
+msgid "ERROR: Failed to finish vector file <{}>: {}!"
+msgstr "KLAIDA: Nepavyko užbaigti vektorinio failo <{}>: {}!"
+
+msgid "Stopping measurement on {} socket {} ..."
+msgstr "Stabdomas matavimas {} lizde {} ..."
+
+msgid "Downloading vector results [{}] from {} socket {}"
+msgstr "Atsisiunčiami vektoriniai rezultatai [{}] iš {} lizdo {}"
+
+msgid "Downloading scalar results [{}] from {} socket {}"
+msgstr "Atsisiunčiami skaliariniai rezultatai [{}] iš {} lizdo {}"
+
+msgid "Timeout ({} ms) waiting for NETPERFMETER_ACKNOWLEDGE on {} socket {} from {}!"
+msgstr "Baigėsi skirtasis laikas ({} ms) laukiant NETPERFMETER_ACKNOWLEDGE {} lizde {} iš {}!"
+
+msgid "Received message type ${:02x} instead of NETPERFMETER_ACKNOWLEDGE on {} socket {}!"
+msgstr "Gautas pranešimo tipas ${:02x} vietoj NETPERFMETER_ACKNOWLEDGE {} lizde {}!"
+
+msgid "Received NETPERFMETER_ACKNOWLEDGE for wrong measurement/flow/stream on {} socket {}!"
+msgstr "Gautas NETPERFMETER_ACKNOWLEDGE netinkamam matavimui/srautui/posraučiui {} lizde {}!"
+
+msgid "Uploading results on {} socket {} ..."
+msgstr "Įkeliami rezultatai {} lizde {} ..."
+
+msgid "Unable to read results from {}: {}!"
+msgstr "Nepavyko perskaityti rezultatų iš {}: {}!"
+
+msgid "Timeout ({} ms) uploading results on {} socket {} to {}!"
+msgstr "Baigėsi skirtasis laikas ({} ms) įkeliant rezultatus {} lizde {} į {}!"
+
+msgid "Unable to upload results on {} socket {}: {}!"
+msgstr "Nepavyko įkelti rezultatų {} lizde {}: {}!"
+
+msgid "Received malformed NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "Gautas netaisyklingos struktūros valdymo pranešimas NETPERFMETER_ADD_FLOW {} lizde {} iš {}!"
+
+msgid "Too few start/stop entries in NETPERFMETER_ADD_FLOW control message on {} socket {} from {}!"
+msgstr "Per mažai paleidimo/stabdymo įrašų valdymo pranešime NETPERFMETER_ADD_FLOW {} lizde {} iš {}!"
+
+msgid "NETPERFMETER_ADD_FLOW tried to add already-existing flow on {} socket {}!"
+msgstr "NETPERFMETER_ADD_FLOW bandė pridėti jau esantį srautą {} lizde {}!"
+
+msgid "Received malformed NETPERFMETER_REMOVE_FLOW control message on {} socket {} from {}!"
+msgstr "Gautas netaisyklingos struktūros valdymo pranešimas NETPERFMETER_REMOVE_FLOW {} lizde {} iš {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW tried to remove non-existent flow on {} socket {}!"
+msgstr "NETPERFMETER_REMOVE_FLOW bandė pašalinti neegzistuojantį srautą {} lizde {}!"
+
+msgid "NETPERFMETER_REMOVE_FLOW received while measurement is still running on {} socket {} from {}!"
+msgstr "Gautas NETPERFMETER_REMOVE_FLOW, kol matavimas vis dar vykdomas {} lizde {} iš {}!"
+
+msgid "Received malformed NETPERFMETER_START control message on {} socket {} from {}!"
+msgstr "Gautas netaisyklingos struktūros valdymo pranešimas NETPERFMETER_START {} lizde {} iš {}!"
+
+msgid "Received malformed NETPERFMETER_STOP control message on {} socket {} from {}!"
+msgstr "Gautas netaisyklingos struktūros valdymo pranešimas NETPERFMETER_STOP {} lizde {} iš {}!"
+
+msgid "Stopping measurement ${:x} on {} socket {} ..."
+msgstr "Stabdomas matavimas ${:x} {} lizde {} ..."
+
+msgid "ERROR: Failed to finish measurement output files: {}!"
+msgstr "KLAIDA: Nepavyko užbaigti matavimo išvesties failų: {}!"
+
+msgid "Control connection is broken on {} socket {} from {}!"
+msgstr "Valdymo ryšys nutrūko {} lizde {} iš {}!"
+
+msgid "Truncated or unrecognised control message on {} socket {} from {}!"
+msgstr "Nukirstas arba neatpažintas valdymo pranešimas {} lizde {} iš {}!"
+
+msgid "End of input on {} control socket {} from {}."
+msgstr "Įvesties pabaiga {} valdymo lizde {} iš {}."
+
+msgid "Received malformed control message on {} socket {} from {}: expected length {}, but received length {}!"
+msgstr "Gautas netaisyklingos struktūros valdymo pranešimas {} lizde {} iš {}: tikėtasi ilgio {}, bet gautas ilgis {}!"
+
+msgid "Received invalid control message of type ${:02x} on {} socket {} from {}!"
+msgstr "Gautas neleistinas ${:02x} tipo valdymo pranešimas {} lizde {} iš {}!"
+
+msgid "NETPERFMETER_IDENTIFY_FLOW message for unknown flow on {} socket {} from {}!"
+msgstr "NETPERFMETER_IDENTIFY_FLOW pranešimas nežinomam srautui {} lizde {} iš {}!"
+
+msgid "Unable to open /proc/stat!"
+msgstr "Nepavyko atverti /proc/stat!"
+
+msgid "mach_host_self() failed!"
+msgstr "Kvietimas mach_host_self() nepavyko!"
+
+msgid "host_info() failed with error code {}!"
+msgstr "Kvietimas host_info() nepavyko, klaidos kodas {}!"
+
+msgid "Unable to read from /proc/stat!"
+msgstr "Nepavyko skaityti iš /proc/stat!"
+
+msgid "Bad input format in /proc/stat!"
+msgstr "Netinkamas įvesties formatas faile /proc/stat!"
+
+msgid "Unable to obtain kern.cp_times!"
+msgstr "Nepavyko gauti kern.cp_times!"
+
+msgid "Unable to obtain per-core KERN_CPTIME2 for core {}!"
+msgstr "Nepavyko gauti atskiro branduolio KERN_CPTIME2 branduoliui {}!"
+
+msgid "Unable to open kstat!"
+msgstr "Nepavyko atverti kstat!"
+
+msgid "host_processor_info() failed with error code {}!"
+msgstr "Kvietimas host_processor_info() nepavyko, klaidos kodas {}!"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Duration"
+msgstr "Trukmė"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "Bytes"
+msgstr "Baitai"
+
+msgid "{} B"
+msgstr "{} B"
+
+msgid "{} B/s"
+msgstr "{} B/s"
+
+msgid "Bits"
+msgstr "Bitai"
+
+msgid "{} bit"
+msgstr "{} bit"
+
+msgid "{} bit/s"
+msgstr "{} bit/s"
+
+msgid "Packets"
+msgstr "Paketai"
+
+msgid "{} packets"
+msgstr "{} pak."
+
+msgid "{} packets/s"
+msgstr "{} pak./s"
+
+msgid "Frames"
+msgstr "Kadrai"
+
+msgid "{} frames"
+msgstr "{} kadr."
+
+msgid "{} frames/s"
+msgstr "{} kadr./s"
+
+msgid "{} -> {}"
+msgstr "{} -> {}"
+
+msgid "Transmission:"
+msgstr "Siuntimas:"
+
+msgid "Reception:"
+msgstr "Priėmimas:"
+
+msgid "Loss:"
+msgstr "Nuostoliai:"
+
+msgid "+ {} Flow (Flow #{} \"{}\" of Measurement ${:x}):"
+msgstr "+ {} srautas (Srautas #{} \"{}\" iš matavimo ${:x}):"
+
+msgid "+ {} Flow (of Measurement ${:x}):"
+msgstr "+ {} srautas (iš matavimo ${:x}):"
+
+msgid "Stream #{} (Flow ID #{} \"{}\" of Measurement ${:x}):"
+msgstr "Posrautis #{} (srauto ID #{} \"{}\" iš matavimo ${:x}):"
+
+msgid "Unable to configure send timeout (SO_SNDTIMEO option) on SCTP socket {}: {}!"
+msgstr "Nepavyko sukonfigūruoti siuntimo skirtojo laiko (parinktis SO_SNDTIMEO) SCTP lizde {}: {}!"
+
+msgid "Schedule is more than 10s behind clock time! Check on/off parameters!"
+msgstr "Tvarkaraštis atsilieka nuo laikrodžio daugiau nei 10 s! Patikrinkite įj./išj. (on/off) parametrus!"
+
+msgid "Unable to determine address family of {} socket {}: {}!"
+msgstr "Nepavyko nustatyti {} lizdo {} adresų šeimos: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IPV6_TCLASS option) on {} socket {}: {}!"
+msgstr "Nepavyko sukonfigūruoti eismo klasės 0x{:02x} (parinktis IPV6_TCLASS) {} lizde {}: {}!"
+
+msgid "Unable to configure Traffic Class 0x{:02x} (IP_TOS option) on {} socket {}: {}!"
+msgstr "Nepavyko sukonfigūruoti eismo klasės 0x{:02x} (parinktis IP_TOS) {} lizde {}: {}!"
+
+msgid "IP_TOS socket option is not supported on this platform!"
+msgstr "Lizdo parinktis IP_TOS nepalaikoma šioje platformoje!"
+
+msgid "IPV6_TCLASS socket option is not supported on this platform!"
+msgstr "Lizdo parinktis IPV6_TCLASS nepalaikoma šioje platformoje!"
+
+msgid "Unable to configure IPv4 Traffic Class 0x{:02x} (IP_TOS option) on dual-stack {} socket {}: {}!"
+msgstr "Nepavyko sukonfigūruoti IPv4 eismo klasės 0x{:02x} (parinktis IP_TOS) dvigubo dėklo {} lizde {}: {}!"
+
+msgid "IPv6 Flow Label ignored on non-IPv6 {} socket {}!"
+msgstr "IPv6 srauto žymės nepaisoma ne IPv6 {} lizde {}!"
+
+msgid "IPv6 Flow Label ignored for IPv4 peer on {} socket {}!"
+msgstr "IPv6 srauto žymės nepaisoma IPv4 mazgui {} lizde {}!"
+
+msgid "Unable to enable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "Nepavyko įjungti IPV6_AUTOFLOWLABEL {} lizde {}: {}!"
+
+msgid "IPV6_AUTOFLOWLABEL is not supported on this platform!"
+msgstr "Parinktis IPV6_AUTOFLOWLABEL nepalaikoma šioje platformoje!"
+
+msgid "Unable to enable IPv6 Flow Label reflection on {} socket {}: {}!"
+msgstr "Nepavyko įjungti IPv6 srauto žymės atspindėjimo {} lizde {}: {}!"
+
+msgid "IPv6 Flow Label reflection is not supported on this platform!"
+msgstr "IPv6 srauto žymės atspindėjimas nepalaikomas šioje platformoje!"
+
+msgid "Unable to disable IPV6_AUTOFLOWLABEL on {} socket {}: {}!"
+msgstr "Nepavyko išjungti IPV6_AUTOFLOWLABEL {} lizde {}: {}!"
+
+msgid "Custom IPv6 Flow Label 0x{:05x} cannot be applied to accepted {} socket {} on this OS!"
+msgstr "Pasirinktinės IPv6 srauto žymės 0x{:05x} negalima pritaikyti priimtam {} lizdui {} šioje OS!"
+
+msgid "Unable to enable IPV6_FLOWINFO_SEND on {} socket {}: {}!"
+msgstr "Nepavyko įjungti IPV6_FLOWINFO_SEND {} lizde {}: {}!"
+
+msgid "Unable to acquire IPv6 Flow Label 0x{:05x} (IPV6_FLOWLABEL_MGR) on {} socket {}: {}!"
+msgstr "Nepavyko gauti IPv6 srauto žymės 0x{:05x} (IPV6_FLOWLABEL_MGR) {} lizde {}: {}!"
+
+msgid "IPv6 Flow Label configuration is not supported on this platform ({} socket {})!"
+msgstr "IPv6 srauto žymės konfigūravimas nepalaikomas šioje platformoje ({} lizdas {})!"
+
+msgid "Unable to disable SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "Nepavyko išjungti SO_KEEPALIVE {} lizde {}: {}!"
+
+msgid "Unable to set SO_KEEPALIVE on {} socket {}: {}!"
+msgstr "Nepavyko nustatyti SO_KEEPALIVE {} lizde {}: {}!"
+
+msgid "TCP keep-alive uses whole seconds; rounding {} ms on {} socket {}!"
+msgstr "TCP keep-alive naudoja sveikąsias sekundes; suapvalinama {} ms {} lizde {}!"
+
+msgid "Unable to set TCP_KEEPIDLE on {} socket {}: {}!"
+msgstr "Nepavyko nustatyti TCP_KEEPIDLE {} lizde {}: {}!"
+
+msgid "Unable to set TCP_KEEPALIVE on {} socket {}: {}!"
+msgstr "Nepavyko nustatyti TCP_KEEPALIVE {} lizde {}: {}!"
+
+msgid "TCP_KEEPIDLE option is not supported on this platform ({} socket {}); using system default."
+msgstr "Parinktis TCP_KEEPIDLE nepalaikoma šioje platformoje ({} lizdas {}); naudojama numatytoji sistemos reikšmė."
+
+msgid "Unable to set TCP_KEEPINTVL on {} socket {}: {}!"
+msgstr "Nepavyko nustatyti TCP_KEEPINTVL {} lizde {}: {}!"
+
+msgid "TCP_KEEPINTVL option is not supported on this platform ({} socket {}); using system default."
+msgstr "Parinktis TCP_KEEPINTVL nepalaikoma šioje platformoje ({} lizdas {}); naudojama numatytoji sistemos reikšmė."
+
+msgid "TCP_KEEPIDLE/TCP_KEEPINTVL options are not supported on this platform ({} socket {}); using system defaults."
+msgstr "Parinktys TCP_KEEPIDLE/TCP_KEEPINTVL nepalaikomos šioje platformoje ({} lizdas {}); naudojamos numatytosios sistemos reikšmės."
+
+msgid "Unable to set TCP_KEEPCNT on {} socket {}: {}!"
+msgstr "Nepavyko nustatyti TCP_KEEPCNT {} lizde {}: {}!"
+
+msgid "TCP_KEEPCNT option is not supported on this platform ({} socket {}); using system default."
+msgstr "Parinktis TCP_KEEPCNT nepalaikoma šioje platformoje ({} lizdas {}); naudojama numatytoji sistemos reikšmė."
+
+msgid "Unable to configure heartbeats (SCTP_PEER_ADDR_PARAMS option) on SCTP socket {}: {}!"
+msgstr "Nepavyko sukonfigūruoti gyvybingumo signalų (parinktis SCTP_PEER_ADDR_PARAMS) SCTP lizde {}: {}!"
+
+msgid "Unable to configure retransmissions (SCTP_ASSOCINFO option) on SCTP socket {}: {}!"
+msgstr "Nepavyko sukonfigūruoti pakartotinių persiuntimų (parinktis SCTP_ASSOCINFO) SCTP lizde {}: {}!"
+
+msgid "Unable to configure Nagle algorithm (TCP_NODELAY option) on {} socket {}: {}!"
+msgstr "Nepavyko sukonfigūruoti Nagle algoritmo (parinktis TCP_NODELAY) {} lizde {}: {}!"
+
+msgid "Unable to configure congestion control {} (TCP_CONGESTION option) on {} socket {}: {}!"
+msgstr "Nepavyko sukonfigūruoti perkrovos valdymo {} (parinktis TCP_CONGESTION) {} lizde {}: {}!"
+
+msgid "Congestion control configuration to {} is not supported by {} socket {}!"
+msgstr "Perkrovos valdymo konfigūravimas į {} nepalaikomas {} lizde {}!"
+
+msgid "hbassocmaxrtx is not applicable to {} socket {}!"
+msgstr "Parametras hbassocmaxrtx netaikomas {} lizdui {}!"
+
+msgid "Unable to configure Nagle algorithm (SCTP_NODELAY option) on SCTP socket {}: {}!"
+msgstr "Nepavyko sukonfigūruoti Nagle algoritmo (parinktis SCTP_NODELAY) SCTP lizde {}: {}!"
+
+msgid "Unable to configure CMT usage (SCTP_CMT_ON_OFF option) on SCTP socket {}: {}!"
+msgstr "Nepavyko sukonfigūruoti CMT naudojimo (parinktis SCTP_CMT_ON_OFF) SCTP lizde {}: {}!"
+
+msgid "CMT usage on SCTP socket {} configured, but not supported by this system!"
+msgstr "CMT naudojimas SCTP lizde {} sukonfigūruotas, bet ši sistema jo nepalaiko!"
+
+msgid "Unable to configure CCID {} (DCCP_SOCKOPT_CCID option) on DCCP socket {}: {}!"
+msgstr "Nepavyko sukonfigūruoti CCID {} (parinktis DCCP_SOCKOPT_CCID) DCCP lizde {}: {}!"
+
+msgid "Unable to configure DCCP service code {} (DCCP_SOCKOPT_SERVICE option) on DCCP socket {}: {}!"
+msgstr "Nepavyko sukonfigūruoti DCCP paslaugos kodo {} (parinktis DCCP_SOCKOPT_SERVICE) DCCP lizde {}: {}!"
+
+msgid "Unable to configure DCCP TX queue length {} (DCCP_SOCKOPT_QPOLICY_TXQLEN option) on DCCP socket {}: {}!"
+msgstr "Nepavyko sukonfigūruoti DCCP siuntimo eilės ilgio {} (parinktis DCCP_SOCKOPT_QPOLICY_TXQLEN) DCCP lizde {}: {}!"
+
+msgid "Unable to obtain configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "Nepavyko gauti konfigūracijos (parinktis QUIC_SOCKOPT_CONFIG) QUIC lizde {}: {}!"
+
+msgid "Invalid congestion control {} for QUIC requested on QUIC socket {}!"
+msgstr "Paprašyta neleistino QUIC perkrovos valdymo {} QUIC lizde {}!"
+
+msgid "QUIC keep-alive minimum probe interval is 5000 ms; clamping {} ms on QUIC socket {}!"
+msgstr "Mažiausias QUIC keep-alive patikros intervalas yra 5000 ms; apribojama {} ms reikšmė QUIC lizde {}!"
+
+msgid "Unable to set configuration (QUIC_SOCKOPT_CONFIG option) on QUIC socket {}: {}!"
+msgstr "Nepavyko nustatyti konfigūracijos (parinktis QUIC_SOCKOPT_CONFIG) QUIC lizde {}: {}!"
+
+msgid "Unable to configure QUIC idle timeout on QUIC socket {}: {}!"
+msgstr "Nepavyko sukonfigūruoti QUIC neveiklumo skirtojo laiko QUIC lizde {}: {}!"
+
+msgid "Heartbeat/keep-alive options are not supported for {} socket {}!"
+msgstr "Gyvybingumo signalų / keep-alive parinktys nepalaikomos {} lizdui {}!"
+
+msgid "FlowManager:"
+msgstr "Srautų tvarkytuvė:"
+
+msgid "ERROR: Failed to prepare output files for measurement ${:x}: {}!"
+msgstr "KLAIDA: Nepavyko paruošti išvesties failų matavimui ${:x}: {}!"
+
+msgid "ERROR: Failed to prepare measurement ${:x}: {}!"
+msgstr "KLAIDA: Nepavyko paruošti matavimo ${:x}: {}!"
+
+msgid "Prepared measurement ${:x} on {} socket {}:"
+msgstr "Paruoštas matavimas ${:x} {} lizde {}:"
+
+msgid "Stopped measurement ${:x} on {} socket {}"
+msgstr "Sustabdytas matavimas ${:x} {} lizde {}"
+
+msgid "Measurements:"
+msgstr "Matavimai:"
+
+msgid "Closing disconnected {} socket {} from {}!"
+msgstr "Užveriamas atjungtas {} lizdas {} iš {}!"
+
+msgid "Shutdown of still unidentified incoming connection on {} socket {} from {}!"
+msgstr "Užveriamas vis dar neatpažintas įeinantis ryšys {} lizde {} iš {}!"
+
+msgid "Unable to configure send buffer size {} (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "Nepavyko sukonfigūruoti siuntimo buferio dydžio {} (parinktis SO_SNDBUF) {} lizde {}: {}!"
+
+msgid "Unable to obtain send buffer size (SO_SNDBUF option) on {} socket {}: {}!"
+msgstr "Nepavyko gauti siuntimo buferio dydžio (parinktis SO_SNDBUF) {} lizde {}: {}!"
+
+msgid "Actual send buffer size {} < configured send buffer size {} on {} socket {}!"
+msgstr "Faktinis siuntimo buferio dydis {} < sukonfigūruotas siuntimo buferio dydis {} {} lizde {}!"
+
+msgid "Unable to configure receive buffer size {} (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "Nepavyko sukonfigūruoti priėmimo buferio dydžio {} (parinktis SO_RCVBUF) {} lizde {}: {}!"
+
+msgid "Unable to obtain receive buffer size (SO_RCVBUF option) on {} socket {}: {}!"
+msgstr "Nepavyko gauti priėmimo buferio dydžio (parinktis SO_RCVBUF) {} lizde {}: {}!"
+
+msgid "Actual receive buffer size {} < configured receive buffer size {} on {} socket {}!"
+msgstr "Faktinis priėmimo buferio dydis {} < sukonfigūruotas priėmimo buferio dydis {} {} lizde {}!"
+
+msgid "Unable to configure socket reuse (SO_REUSEADDR option) on {} socket {}: {}!"
+msgstr "Nepavyko sukonfigūruoti pakartotinio lizdo naudojimo (parinktis SO_REUSEADDR) {} lizde {}: {}!"
+
+msgid "{:1.6f} (constant)"
+msgstr "{:1.6f} (pastovusis)"
+
+msgid "mean={:1.6f} (neg. exp.)"
+msgstr "vidurkis={:1.6f} (neig. eksp.)"
+
+msgid "interval=[{:1.6f}, {:1.6f}) (uniform)"
+msgstr "intervalas=[{:1.6f}, {:1.6f}) (tolygusis)"
+
+msgid "location={:1.6f}, shape={:1.6f} (pareto)"
+msgstr "padėtis={:1.6f}, forma={:1.6f} (Pareto)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (normal)"
+msgstr "vidurkis={:1.6f}, stand. nuokr.={:1.6f} (normalusis)"
+
+msgid "mean={:1.6f}, stddev={:1.6f} (truncated normal)"
+msgstr "vidurkis={:1.6f}, stand. nuokr.={:1.6f} (nupjautasis normalusis)"
+
+msgid "unknown?!"
+msgstr "nežinoma?!"
+
+msgid "Receive Buffer Size"
+msgstr "Priėmimo buferio dydis"
+
+msgid "Send Buffer Size"
+msgstr "Siuntimo buferio dydis"
+
+msgid "Max. Message Size"
+msgstr "Didž. pranešimo dydis"
+
+msgid "Defragment Timeout"
+msgstr "Defragmentavimo skirtasis laikas"
+
+msgid "{} ms"
+msgstr "{} ms"
+
+msgid "Outbound Frame Rate"
+msgstr "Išeinančių kadrų dažnis"
+
+msgid "Outbound Frame Size"
+msgstr "Išeinančio kadro dydis"
+
+msgid "Inbound Frame Rate"
+msgstr "Įeinančių kadrų dažnis"
+
+msgid "Inbound Frame Size"
+msgstr "Įeinančio kadro dydis"
+
+msgid "Ordered Mode"
+msgstr "Tvarkioji veiksena"
+
+msgid "{:1.3f}%"
+msgstr "{:1.3f}%"
+
+msgid "Reliable Mode"
+msgstr "Patikimoji veiksena"
+
+msgid "unlimited"
+msgstr "neribota"
+
+msgid "{} trials"
+msgstr "{} band."
+
+msgid "Retransmissions"
+msgstr "Pakartotiniai persiuntimai"
+
+msgid "On/Off"
+msgstr "Įj./Išj."
+
+msgid "🟢on"
+msgstr "🟢įj."
+
+msgid "🔴off"
+msgstr "🔴išj."
+
+msgid "Repeat On/Off"
+msgstr "Kartoti Įj./Išj."
+
+msgid "yes"
+msgstr "taip"
+
+msgid "no"
+msgstr "ne"
+
+msgid "Error on Abort"
+msgstr "Klaida nutraukus"
+
+msgid "No Delay"
+msgstr "Be delsos (No Delay)"
+
+msgid "Congestion Control"
+msgstr "Perkrovos valdymas"
+
+msgid "(off)"
+msgstr "(išj.)"
+
+msgid "CMT"
+msgstr "CMT"
+
+msgid "#{}"
+msgstr "#{}"
+
+msgid "#{} {}"
+msgstr "#{} {}"
+
+msgid "CCID"
+msgstr "CCID"
+
+msgid "Traffic Class"
+msgstr "Eismo klasė"
+
+msgid "Flow Label"
+msgstr "Srauto žymė"
+
+msgid "default"
+msgstr "numatytoji"
+
+msgid "disabled"
+msgstr "išjungta"
+
+msgid "Heartbeats"
+msgstr "Gyvybingumo signalai"
+
+msgid "{} per path / {} per association / {}"
+msgstr "{} keliui / {} asociacijai / {}"
+
+msgid "Logging started, log level is {}."
+msgstr "Registravimas pradėtas, žurnalo lygis yra {}."
+
+msgid "Logging finished."
+msgstr "Registravimas baigtas."
+
+msgid "FATAL ERROR - ABORTING!"
+msgstr "KRITINĖ KLAIDA - NUTRAUKIAMA!"
+
+msgid "Message size < TLV size in message on {} socket {} from {}!"
+msgstr "Pranešimo dydis < TLV dydis pranešime {} lizde {} iš {}!"
+
+msgid "Message too large to fit buffer for message on {} socket {} from {}!"
+msgstr "Pranešimas per didelis buferiui {} lizde {} iš {}!"
+
+msgid "Buffer size is too small (buffer {}, message {}) for message on {} socket {} from {}!"
+msgstr "Buferio dydis per mažas (buferis {}, pranešimas {}) pranešimui {} lizde {} iš {}!"
+
+msgid "{} socket {} should be new, but MessageReader already has a state!"
+msgstr "{} lizdas {} turėtų būti naujas, bet MessageReader jau turi būseną!"
+
+msgid "SCTP message end before TLV message end (read {}, expected {}) for message on {} socket {} from {}!"
+msgstr "SCTP pranešimo pabaiga prieš TLV pranešimo pabaigą (perskaityta {}, tikėtasi {}) pranešimui {} lizde {} iš {}!"
+
+msgid "TLV message end does not match SCTP message end in message on {} socket {} from {}!"
+msgstr "TLV pranešimo pabaiga nesutampa su SCTP pranešimo pabaiga pranešime {} lizde {} iš {}!"
+
+msgid "Invalid socket {}!"
+msgstr "Neleistinas lizdas {}!"
+
+msgid "Usage:"
+msgstr "Naudojimas:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "Daugiau informacijos rasite {0} žinyno puslapyje (man), dokumentacijoje adresu {1}, pirminiame kode adresu {2} arba pasikonsultavę su savo mėgstamu LLM."
+
+msgid "ERROR: Unable to read {} file \"{}\": {}!"
+msgstr "KLAIDA: Nepavyko perskaityti {} failo \"{}\": {}!"
+
+msgid "ERROR: Unable to stat {} file \"{}\": {}!"
+msgstr "KLAIDA: Nepavyko gauti {} failo \"{}\" būsenos (stat): {}!"
+
+msgid "ERROR: Invalid {} file \"{}\": {}!"
+msgstr "KLAIDA: Netinkamas {} failas \"{}\": {}!"
+
+msgid "ERROR: SCTP support is not compiled in!"
+msgstr "KLAIDA: SCTP palaikymas neįtrauktas kompiliuojant!"
+
+msgid "ERROR: MPTCP support is not compiled in!"
+msgstr "KLAIDA: MPTCP palaikymas neįtrauktas kompiliuojant!"
+
+msgid "ERROR: QUIC support is not compiled in!"
+msgstr "KLAIDA: QUIC palaikymas neįtrauktas kompiliuojant!"
+
+msgid "ERROR: Bad address {} for local data endpoint! Use format <address:port>."
+msgstr "KLAIDA: Netinkamas vietinio duomenų galinio taško adresas {}! Naudokite formatą <adresas:prievadas>."
+
+msgid "ERROR: Bad address {} for local control endpoint! Use format <address:port>."
+msgstr "KLAIDA: Netinkamas vietinio valdymo galinio taško adresas {}! Naudokite formatą <adresas:prievadas>."
+
+msgid "ERROR: Invalid flow count {}!"
+msgstr "KLAIDA: Neleistinas srautų skaičius {}!"
+
+msgid "ERROR: DCCP support is not compiled in!"
+msgstr "KLAIDA: DCCP palaikymas neįtrauktas kompiliuojant!"
+
+msgid "ERROR: Unable to initialise log file {}!"
+msgstr "KLAIDA: Nepavyko inicijuoti žurnalo failo {}!"
+
+msgid "ERROR: Invalid Traffic Class \"{}\" for --control-tc!"
+msgstr "KLAIDA: Neleistina eismo klasė \"{}\" parinkčiai --control-tc!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in --control-tc \"{}\" (using 0x{:02x})!"
+msgstr "ĮSPĖJIMAS: Žemesnieji 2 ECN bitai išvalyti parinktyje --control-tc \"{}\" (naudojama 0x{:02x})!"
+
+msgid "ERROR: Invalid IPv6 Flow Label \"{}\" for --control-fl!"
+msgstr "KLAIDA: Neleistina IPv6 srauto žymė \"{}\" parinkčiai --control-fl!"
+
+msgid "ERROR: At least one control channel protocol must be enabled!"
+msgstr "KLAIDA: Turi būti įjungtas bent vienas valdymo kanalo protokolas!"
+
+msgid "ERROR: Both --tls-cert and --tls-key must be specified together!"
+msgstr "KLAIDA: Parinktys --tls-cert ir --tls-key turi būti nurodytos kartu!"
+
+msgid "(any)"
+msgstr "(bet koks)"
+
+msgid "Global Parameters:"
+msgstr "Bendrieji parametrai:"
+
+msgid "until manual stop"
+msgstr "iki sustabdymo rankiniu būdu"
+
+msgid "Runtime"
+msgstr "Veikimo trukmė"
+
+msgid "Minimum Logging Level"
+msgstr "Mažiausias registravimo lygis"
+
+msgid "Active Node Name"
+msgstr "Aktyviojo mazgo pavadinimas"
+
+msgid "Passive Node Name"
+msgstr "Pasyviojo mazgo pavadinimas"
+
+msgid "Local Data Address(es)"
+msgstr "Vietiniai duomenų adresai"
+
+msgid "Local Control Address(es)"
+msgstr "Vietiniai valdymo adresai"
+
+msgid "Control Traffic Class"
+msgstr "Valdymo eismo klasė"
+
+msgid "Control Flow Label"
+msgstr "Valdymo srauto žymė"
+
+msgid "Control Heartbeats"
+msgstr "Valdymo gyvybingumo signalai"
+
+msgid "ERROR: Invalid parameters {}!"
+msgstr "KLAIDA: Neleistini parametrai {}!"
+
+msgid "ERROR: Bad probability for \"ordered\" option in {}!"
+msgstr "KLAIDA: Netinkama parinkties \"ordered\" tikimybė parametre {}!"
+
+msgid "ERROR: Bad probability for \"unordered\" option in {}!"
+msgstr "KLAIDA: Netinkama parinkties \"unordered\" tikimybė parametre {}!"
+
+msgid "ERROR: Bad probability for \"reliable\" option in {}!"
+msgstr "KLAIDA: Netinkama parinkties \"reliable\" tikimybė parametre {}!"
+
+msgid "ERROR: Bad probability for \"unreliable\" option in {}!"
+msgstr "KLAIDA: Netinkama parinkties \"unreliable\" tikimybė parametre {}!"
+
+msgid "ERROR: Invalid \"cmt\" setting: {}!"
+msgstr "KLAIDA: Neleistina \"cmt\" nuostata: {}!"
+
+msgid "ERROR: Invalid \"ccid\" setting: {}!"
+msgstr "KLAIDA: Neleistina \"ccid\" nuostata: {}!"
+
+msgid "ERROR: Invalid \"error_on_abort\" setting: {}!"
+msgstr "KLAIDA: Neleistina \"error_on_abort\" nuostata: {}!"
+
+msgid "ERROR: Repeated on/off traffic needs even number of events!"
+msgstr "KLAIDA: Kartotiniam įj./išj. eismui reikalingas lyginis įvykių skaičius!"
+
+msgid "ERROR: Repeated on/off traffic needs relative times!"
+msgstr "KLAIDA: Kartotiniam įj./išj. eismui reikalingi santykiniai laikai!"
+
+msgid "ERROR: Invalid \"nodelay\" setting: {}!"
+msgstr "KLAIDA: Neleistina \"nodelay\" nuostata: {}!"
+
+msgid "ERROR: Invalid \"debug\" setting: {}!"
+msgstr "KLAIDA: Neleistina \"debug\" nuostata: {}!"
+
+msgid "ERROR: Invalid \"cc\" setting: {} - name too long!"
+msgstr "KLAIDA: Neleistina \"cc\" nuostata: {} - pavadinimas per ilgas!"
+
+msgid "ERROR: Invalid \"tc\" setting: {}!"
+msgstr "KLAIDA: Neleistina \"tc\" nuostata: {}!"
+
+msgid "WARNING: Lower 2 ECN bits cleared in \"tc={}\" (using 0x{:02x})!"
+msgstr "ĮSPĖJIMAS: Žemesnieji 2 ECN bitai išvalyti nuostatoje \"tc={}\" (naudojama 0x{:02x})!"
+
+msgid "ERROR: Invalid \"fl\" setting: {}!"
+msgstr "KLAIDA: Neleistina \"fl\" nuostata: {}!"
+
+msgid "ERROR: Invalid option \"{}\"!"
+msgstr "KLAIDA: Neleistina parinktis \"{}\"!"
+
+msgid "Flow {}"
+msgstr "Srautas {}"
+
+msgid "ERROR: Invalid \"cmt\" setting ({}) for MPTCP!"
+msgstr "KLAIDA: Neleistina \"cmt\" nuostata ({}) protokolui MPTCP!"
+
+msgid "ERROR: Different Traffic Class settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "KLAIDA: Skirtingos eismo klasės nuostatos ({} ir {}) srautuose, kurie dalijasi tuo pačiu {} lizdu!"
+
+msgid "ERROR: Different Flow Label settings ({} vs. {}) on flows sharing the same {} socket!"
+msgstr "KLAIDA: Skirtingos srauto žymės nuostatos ({} ir {}) srautuose, kurie dalijasi tuo pačiu {} lizdu!"
+
+msgid "ERROR: Different heartbeat/keep-alive settings on flows sharing the same {} socket!"
+msgstr "KLAIDA: Skirtingos gyvybingumo signalų / keep-alive nuostatos srautuose, kurie dalijasi tuo pačiu {} lizdu!"
+
+msgid "ERROR: Flow ID {} is used twice. Ensure correct id=<ID> parameters!"
+msgstr "KLAIDA: Srauto ID {} panaudotas du kartus. Įsitikinkite, kad parametrai id=<ID> yra teisingi!"
+
+msgid "Flow #{}: connecting {} socket to "
+msgstr "Srautas #{}: jungiamas {} lizdas prie "
+
+msgid " from "
+msgstr " iš adreso "
+
+msgid "Flow #{}: connected {} socket {}"
+msgstr "Srautas #{}: prijungtas {} lizdas {}"
+
+msgid "ERROR: Unable to create {} socket - {}!"
+msgstr "KLAIDA: Nepavyko sukurti {} lizdo - {}!"
+
+msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
+msgstr "Nepavyko įjungti PR-SCTP (parinktis SCTP_PRSCTP) SCTP lizde {}: {}!"
+
+msgid "ERROR: Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "KLAIDA: Nepavyko sukonfigūruoti INIT parametrų (parinktis SCTP_INITMSG) SCTP lizde {}: {}!"
+
+msgid "ERROR: Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "KLAIDA: Nepavyko sukonfigūruoti įvykių (parinktis SCTP_EVENTS) SCTP lizde {}: {}!"
+
+msgid "ERROR: Unable to connect {} socket {}: {}!"
+msgstr "KLAIDA: Nepavyko prijungti {} lizdo {}: {}!"
+
+msgid "Unable to set TCP_NODELAY on {} control socket {}: {}!"
+msgstr "Nepavyko nustatyti TCP_NODELAY {} valdymo lizde {}: {}!"
+
+msgid "Accept on SCTP control socket {} -> new SCTP control connection {} from {}"
+msgstr "Priėmimas SCTP valdymo lizde {} -> naujas SCTP valdymo ryšys {} iš {}"
+
+msgid "Unable to configure default send parameters (SCTP_DEFAULT_SEND_PARAM option) on SCTP control socket {}: {}!"
+msgstr "Nepavyko sukonfigūruoti numatytųjų siuntimo parametrų (parinktis SCTP_DEFAULT_SEND_PARAM) SCTP valdymo lizde {}: {}!"
+
+msgid "Accept on SCTP control socket {} failed: {}!"
+msgstr "Priėmimas SCTP valdymo lizde {} nepavyko: {}!"
+
+msgid "Accept on {} control socket {} -> new {} control connection {} from {}"
+msgstr "Priėmimas {} valdymo lizde {} -> naujas {} valdymo ryšys {} iš {}"
+
+msgid "Accept on {} control socket {} failed: {}!"
+msgstr "Priėmimas {} valdymo lizde {} nepavyko: {}!"
+
+msgid "Accept on TCP6 control socket {} -> new TCP6 control connection {} from {}"
+msgstr "Priėmimas TCP6 valdymo lizde {} -> naujas TCP6 valdymo ryšys {} iš {}"
+
+msgid "Accept on TCP6 control socket {} failed: {}!"
+msgstr "Priėmimas TCP6 valdymo lizde {} nepavyko: {}!"
+
+msgid "Accept on QUIC control socket {} -> new QUIC control connection {} from {}"
+msgstr "Priėmimas QUIC valdymo lizde {} -> naujas QUIC valdymo ryšys {} iš {}"
+
+msgid "QUIC handshake failed on incoming QUIC control socket {} from {}!"
+msgstr "QUIC ryšio suderinimas nepavyko įeinančiame QUIC valdymo lizde {} iš {}!"
+
+msgid "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+msgstr "getsockopt(QUIC_SOCKOPT_SESSION_TICKET): {}"
+
+msgid "Accept on QUIC control socket {} failed: {}!"
+msgstr "Priėmimas QUIC valdymo lizde {} nepavyko: {}!"
+
+msgid "Accept on TCP data socket {} -> new TCP data connection {} from {}"
+msgstr "Priėmimas TCP duomenų lizde {} -> naujas TCP duomenų ryšys {} iš {}"
+
+msgid "Accept on TCP6 data socket {} -> new TCP6 data connection {} from {}"
+msgstr "Priėmimas TCP6 duomenų lizde {} -> naujas TCP6 duomenų ryšys {} iš {}"
+
+msgid "Accept on MPTCP data socket {} -> new MPTCP data connection {} from {}"
+msgstr "Priėmimas MPTCP duomenų lizde {} -> naujas MPTCP duomenų ryšys {} iš {}"
+
+msgid "Accept on SCTP data socket {} -> new SCTP data connection {} from {}"
+msgstr "Priėmimas SCTP duomenų lizde {} -> naujas SCTP duomenų ryšys {} iš {}"
+
+msgid "Accept on DCCP data socket {} -> new DCCP data connection {} from {}"
+msgstr "Priėmimas DCCP duomenų lizde {} -> naujas DCCP duomenų ryšys {} iš {}"
+
+msgid "Accept on QUIC data socket {} -> new QUIC data connection {} from {}"
+msgstr "Priėmimas QUIC duomenų lizde {} -> naujas QUIC duomenų ryšys {} iš {}"
+
+msgid "QUIC handshake failed on incoming QUIC data socket {} from {}!"
+msgstr "QUIC ryšio suderinimas nepavyko įeinančiame QUIC duomenų lizde {} iš {}!"
+
+msgid "WARNING: This machine seems to have an interface with address 172.17.0.1! This is typically used by Docker setups. If you connect from another machine having the same configuration, in an environment with only private addresses SCTP may try to use this address -> OOTB ABORT."
+msgstr "ĮSPĖJIMAS: Atrodo, kad šiame kompiuteryje yra sąsaja su adresu 172.17.0.1! Ją paprastai naudoja Docker sąrankos. Jei jungiatės iš kito kompiuterio su tokia pačia konfigūracija aplinkoje, kurioje naudojami tik privatūs adresai, SCTP gali bandyti naudoti šį adresą -> OOTB ABORT."
+
+msgid "Unable to set SCTP_NODELAY on SCTP control socket {}: {}!"
+msgstr "Nepavyko nustatyti SCTP_NODELAY SCTP valdymo lizde {}: {}!"
+
+msgid "Unable to configure events (SCTP_EVENTS option) on SCTP socket {}: {}!"
+msgstr "Nepavyko sukonfigūruoti įvykių (parinktis SCTP_EVENTS) SCTP lizde {}: {}!"
+
+msgid "Unable to create and bind SCTP control socket on port {}: {}!"
+msgstr "Nepavyko sukurti ir susieti SCTP valdymo lizdo prievade {}: {}!"
+
+msgid "SCTP is not available => Try -y|--control-over-tcp for control over TCP!"
+msgstr "SCTP nepasiekiamas => Išbandykite -y|--control-over-tcp valdymui per TCP!"
+
+msgid "WARNING: SCTP is not available => no control connections via SCTP possible!"
+msgstr "ĮSPĖJIMAS: SCTP nepasiekiamas => valdymo ryšiai per SCTP negalimi!"
+
+msgid "SCTP can be disabled by -X|--no-control-over-sctp."
+msgstr "SCTP galima išjungti parinktimi -X|--no-control-over-sctp."
+
+msgid "Unable to create and bind {} control socket on port {}: {}!"
+msgstr "Nepavyko sukurti ir susieti {} valdymo lizdo prievade {}: {}!"
+
+msgid "Unable to create and bind TCP6 control socket on port {}: {}!"
+msgstr "Nepavyko sukurti ir susieti TCP6 valdymo lizdo prievade {}: {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC control socket {}: {}!"
+msgstr "Nepavyko sukonfigūruoti QUIC ALPN (parinktis QUIC_SOCKOPT_ALPN) QUIC valdymo lizde {}: {}!"
+
+msgid "Unable to enable listening on QUIC control socket {}: {}!"
+msgstr "Nepavyko įjungti klausymosi QUIC valdymo lizde {}: {}!"
+
+msgid "Unable to create and bind QUIC control socket on port {}: {}!"
+msgstr "Nepavyko sukurti ir susieti QUIC valdymo lizdo prievade {}: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC control socket on port {}!"
+msgstr "QUIC nepasiekiamas ({}); išjungiamas QUIC valdymo lizdas prievade {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC control socket on port {}!"
+msgstr "Protokolui QUIC būtinos parinktys --tls-cert ir --tls-key; išjungiamas QUIC valdymo lizdas prievade {}!"
+
+msgid "No control channel socket is available!"
+msgstr "Nėra pasiekiamo jokio valdymo kanalo lizdo!"
+
+msgid "Unable to create and bind TCP socket on port {}: {}!"
+msgstr "Nepavyko sukurti ir susieti TCP lizdo prievade {}: {}!"
+
+msgid "Unable to configure buffer sizes on TCP socket {}: {}!"
+msgstr "Nepavyko sukonfigūruoti buferių dydžių TCP lizde {}: {}!"
+
+msgid "Unable to create and bind TCP6 socket on port {}: {}!"
+msgstr "Nepavyko sukurti ir susieti TCP6 lizdo prievade {}: {}!"
+
+msgid "Unable to configure buffer sizes on TCP6 socket {}: {}!"
+msgstr "Nepavyko sukonfigūruoti buferių dydžių TCP6 lizde {}: {}!"
+
+msgid "MPTCP is unavailable ({}); disabling MPTCP socket on port {}!"
+msgstr "MPTCP nepasiekiamas ({}); išjungiamas MPTCP lizdas prievade {}!"
+
+msgid "Unable to configure buffer sizes on MPTCP socket {}: {}!"
+msgstr "Nepavyko sukonfigūruoti buferių dydžių MPTCP lizde {}: {}!"
+
+msgid "Unable to create and bind UDP socket on port {}: {}!"
+msgstr "Nepavyko sukurti ir susieti UDP lizdo prievade {}: {}!"
+
+msgid "Unable to create and bind UDP6 socket on port {}: {}!"
+msgstr "Nepavyko sukurti ir susieti UDP6 lizdo prievade {}: {}!"
+
+msgid "DCCP is unavailable ({}); disabling DCCP socket on port {}!"
+msgstr "DCCP nepasiekiamas ({}); išjungiamas DCCP lizdas prievade {}!"
+
+msgid "Unable to configure buffer sizes on DCCP socket {}: {}!"
+msgstr "Nepavyko sukonfigūruoti buferių dydžių DCCP lizde {}: {}!"
+
+msgid "QUIC is unavailable ({}); disabling QUIC socket on port {}!"
+msgstr "QUIC nepasiekiamas ({}); išjungiamas QUIC lizdas prievade {}!"
+
+msgid "Unable to configure QUIC ALPN (QUIC_SOCKOPT_ALPN option) on QUIC socket {}: {}!"
+msgstr "Nepavyko sukonfigūruoti QUIC ALPN (parinktis QUIC_SOCKOPT_ALPN) QUIC lizde {}: {}!"
+
+msgid "Unable to configure buffer sizes on QUIC socket {}: {}!"
+msgstr "Nepavyko sukonfigūruoti buferių dydžių QUIC lizde {}: {}!"
+
+msgid "Unable to enable listening on QUIC socket {}: {}!"
+msgstr "Nepavyko įjungti klausymosi QUIC lizde {}: {}!"
+
+msgid "QUIC requires --tls-cert and --tls-key; disabling QUIC socket on port {}!"
+msgstr "Protokolui QUIC būtinos parinktys --tls-cert ir --tls-key; išjungiamas QUIC lizdas prievade {}!"
+
+msgid "Unable to configure INIT parameters (SCTP_INITMSG option) on SCTP socket {}: {}!"
+msgstr "Nepavyko sukonfigūruoti INIT parametrų (parinktis SCTP_INITMSG) SCTP lizde {}: {}!"
+
+msgid "Unable to configure buffer sizes on SCTP socket {}: {}!"
+msgstr "Nepavyko sukonfigūruoti buferių dydžių SCTP lizde {}: {}!"
+
+msgid "Unable to enable listening on SCTP socket {}: {}!"
+msgstr "Nepavyko įjungti klausymosi SCTP lizde {}: {}!"
+
+msgid "Unable to create and bind SCTP socket on port {}: {}!"
+msgstr "Nepavyko sukurti ir susieti SCTP lizdo prievade {}: {}!"
+
+msgid ", and {} on port {}"
+msgstr " ir {} prievade {}"
+
+msgid "Passive Mode: Waiting for incoming connections:"
+msgstr "Pasyvioji veiksena: laukiama įeinančių ryšių:"
+
+msgid "Control Channel"
+msgstr "Valdymo kanalas"
+
+msgid "{} on port {}"
+msgstr "{} prievade {}"
+
+msgid "Data Channel"
+msgstr "Duomenų kanalas"
+
+msgid "{} on port {}{}"
+msgstr "{} prievade {}{}"
+
+msgid "ERROR: Invalid remote address {}!"
+msgstr "KLAIDA: Neleistinas nutolęs adresas {}!"
+
+msgid "Active Mode:"
+msgstr "Aktyvioji veiksena:"
+
+msgid "Measurement ID"
+msgstr "Matavimo ID"
+
+msgid "${:x}"
+msgstr "${:x}"
+
+msgid "Remote Address"
+msgstr "Nutolęs adresas"
+
+msgid " - connecting via {} ..."
+msgstr " - jungiama per {} ..."
+
+msgid "Control Address"
+msgstr "Valdymo adresas"
+
+msgid "Unable to create and bind {} control socket: {}!"
+msgstr "Nepavyko sukurti ir susieti {} valdymo lizdo: {}!"
+
+msgid "Unable to establish {} control association: {}!"
+msgstr "Nepavyko užmegzti {} valdymo asociacijos: {}!"
+
+msgid "NOTE: Try -y|--control-over-tcp for control over TCP in case of NAT traversal or restrictive firewalls!"
+msgstr "PASTABA: Esant NAT perėjimui arba ribojančioms užkardoms, išbandykite -y|--control-over-tcp valdymui per TCP!"
+
+msgid "Unable to complete QUIC handshake on control connection!"
+msgstr "Nepavyko užbaigti QUIC ryšio suderinimo valdymo ryšyje!"
+
+msgid "ERROR: Unable to add flow to remote node!"
+msgstr "KLAIDA: Nepavyko pridėti srauto į nutolusį mazgą!"
+
+msgid "ERROR: Unable to start measurement!"
+msgstr "KLAIDA: Nepavyko pradėti matavimo!"
+
+msgid "*** Aborted ***"
+msgstr "*** Nutraukta ***"
+
+msgid "Shutdown"
+msgstr "Išjungimas"
+
+msgid "ERROR: Unable to stop measurement and download the results!"
+msgstr "KLAIDA: Nepavyko sustabdyti matavimo ir atsisiųsti rezultatų!"
+
+msgid "ERROR: No flows specified!"
+msgstr "KLAIDA: Nenurodyti jokie srautai!"
+
+msgid "Network Performance Meter {} in {}"
+msgstr "Network Performance Meter {} ({})"
+
+msgid "Passive Mode"
+msgstr "Pasyvioji veiksena"
+
+msgid "Active Mode"
+msgstr "Aktyvioji veiksena"
+
+msgid "ERROR: QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "KLAIDA: QUIC ryšys užvertas: klaidos kodas={}, kadras={}, priežastis=\"{}\"!"
+
+msgid "QUIC connection closed: errcode={}, frame={}, phrase=\"{}\"!"
+msgstr "QUIC ryšys užvertas: klaidos kodas={}, kadras={}, priežastis=\"{}\"!"
+
+msgid "Server certificate and private key are required for QUIC!"
+msgstr "Protokolui QUIC būtini serverio sertifikatas ir privatusis raktas!"
+
+msgid "TLS setup failed: {}!"
+msgstr "TLS sąranka nepavyko: {}!"
+
+msgid "Loading CA certificate from {} failed!"
+msgstr "Nepavyko įkelti CA sertifikato iš {}!"
+
+msgid "Loading server certificate from {} and key from {} failed: {}!"
+msgstr "Nepavyko įkelti serverio sertifikato iš {} ir rakto iš {}: {}!"
+
+msgid "ERROR: TLS setup failed: {}!"
+msgstr "KLAIDA: TLS sąranka nepavyko: {}!"
+
+msgid "ERROR: Loading CA certificate from {} failed!"
+msgstr "KLAIDA: Nepavyko įkelti CA sertifikato iš {}!"
+
+msgid "ERROR: Loading system CA certificates failed: {}!"
+msgstr "KLAIDA: Nepavyko įkelti sistemos CA sertifikatų: {}!"
+
+msgid "ERROR: Loading client certificate from {} and key from {} failed: {}!"
+msgstr "KLAIDA: Nepavyko įkelti kliento sertifikato iš {} ir rakto iš {}: {}!"
+
+msgid "Unable to start new thread: {}!"
+msgstr "Nepavyko paleisti naujos gijos: {}!"
+
+msgid "Thread is already running!"
+msgstr "Gija jau vykdoma!"
+
+msgid "(unspecified)"
+msgstr "(nenurodyta)"
+
+msgid "(invalid!)"
+msgstr "(neleistina!)"
+
+msgid "(unknown)"
+msgstr "(nežinoma)"
+
+msgid "WARNING: Currently, MPTCP does not support TCP_MULTIPATH_ADD. Binding to ANY address instead ..."
+msgstr "ĮSPĖJIMAS: Šiuo metu MPTCP nepalaiko TCP_MULTIPATH_ADD. Vietoj to susiejama su bet kuriuo adresu (ANY) ..."
+
+msgid "*** Break ***    Signal #{}"
+msgstr "*** Pertraukimas ***    Signalas #{}"
+
+msgid "Per-packet UDP Traffic Class via sendmsg() is unsupported on this OS ({}); falling back to plain send!"
+msgstr "Kiekvieno paketo UDP eismo klasė per sendmsg() nepalaikoma šioje OS ({}); grįžtama prie paprasto siuntimo!"
+
+msgid "SCTP option SCTP_PR_SCTP_RTX is not supported on this platform; sending reliably!"
+msgstr "SCTP parinktis SCTP_PR_SCTP_RTX nepalaikoma šioje platformoje; siunčiama patikimąja veiksena!"
+
+msgid "Flow #{} on {} socket {} to {} has been aborted: {}!"
+msgstr "Srautas #{} {} lizde {} į {} buvo nutrauktas: {}!"
+
+msgid "End of input for flow #{} on {} socket {} from {}!"
+msgstr "Srauto #{} įvesties pabaiga {} lizde {} iš {}!"
+
+msgid "End of input for unidentified flow on {} socket {} from {}!"
+msgstr "Neatpažinto srauto įvesties pabaiga {} lizde {} iš {}!"
+
+msgid "Failed handling NETPERFMETER_IDENTIFY_FLOW on {} socket {} from {}!"
+msgstr "Nepavyko apdoroti NETPERFMETER_IDENTIFY_FLOW {} lizde {} iš {}!"
+
+msgid "Received NETPERFMETER_DATA for unknown flow on {} socket {} from {}!"
+msgstr "Gautas NETPERFMETER_DATA nežinomam srautui {} lizde {} iš {}!"
+
+msgid "Received garbage on {} socket {} from {}!"
+msgstr "Gauti netinkami duomenys {} lizde {} iš {}!"

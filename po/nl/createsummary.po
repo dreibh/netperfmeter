@@ -1,0 +1,159 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2027 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 21:48+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Dutch\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Skipping entry {}"
+msgstr "Item {} wordt overgeslagen"
+
+msgid "ERROR: File \"{}\", line {} - Object name expected for \"scalar\"!"
+msgstr "FOUT: Bestand \"{}\", regel {} - objectnaam verwacht voor \"scalar\"!"
+
+msgid "ERROR: File \"{}\", line {} - Statistics name expected for \"scalar\"!"
+msgstr "FOUT: Bestand \"{}\", regel {} - statistieknaam verwacht voor \"scalar\"!"
+
+msgid "ERROR: File \"{}\", line {} - Value expected!"
+msgstr "FOUT: Bestand \"{}\", regel {} - waarde verwacht!"
+
+msgid "ERROR: File \"{}\", line {} - \"field\" without \"statistic\"!"
+msgstr "FOUT: Bestand \"{}\", regel {} - \"field\" zonder \"statistic\"!"
+
+msgid "ERROR: File \"{}\", line {} - Statistics name expected for \"statistic\"!"
+msgstr "FOUT: Bestand \"{}\", regel {} - statistieknaam verwacht voor \"statistic\"!"
+
+msgid "ERROR: File \"{}\", line {} - Object name expected for \"statistic\"!"
+msgstr "FOUT: Bestand \"{}\", regel {} - objectnaam verwacht voor \"statistic\"!"
+
+msgid "NOTE: {}:{} - Ignoring line \"{}\""
+msgstr "OPMERKING: {}:{} - regel \"{}\" wordt genegeerd"
+
+msgid "{} lines"
+msgstr "{} regels"
+
+msgid "Statistics \"{}\" ..."
+msgstr "Statistiek \"{}\" ..."
+
+msgid "Wrote {} lines into {} files"
+msgstr "{} regels geschreven naar {} bestanden"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Usage:"
+msgstr "Gebruik:"
+
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "Zie voor meer informatie de man-pagina voor {0}, lees de documentatie op {1}, bekijk de broncode op {2} of raadpleeg uw favoriete LLM."
+
+msgid "ERROR: Invalid output format \"{}\"!"
+msgstr "FOUT: Ongeldige uitvoerindeling \"{}\"!"
+
+msgid "Allowed formats: plain, bz2, gzip, xz, lzma, zstd"
+msgstr "Toegestane indelingen: plain, bz2, gzip, xz, lzma, zstd"
+
+msgid "ERROR: Compression level {} is invalid for format {}!"
+msgstr "FOUT: Compressieniveau {} is ongeldig voor indeling {}!"
+
+msgid "Compression level for Plain format must be 0."
+msgstr "Compressieniveau voor de indeling Plain moet 0 zijn."
+
+msgid "Allowed range: {} to {}"
+msgstr "Toegestaan bereik: {} tot {}"
+
+msgid "ERROR: Invalid quotation in variable names string!"
+msgstr "FOUT: Ongeldige aanhalingstekens in tekenreeks met variabelenamen!"
+
+msgid "ERROR: Invalid option {}!"
+msgstr "FOUT: Ongeldige optie {}!"
+
+msgid "Interactive Mode"
+msgstr "Interactieve modus"
+
+msgid "on"
+msgstr "aan"
+
+msgid "off"
+msgstr "uit"
+
+msgid "Output Format"
+msgstr "Uitvoerindeling"
+
+msgid "Compression Level"
+msgstr "Compressieniveau"
+
+msgid "Separator"
+msgstr "Scheidingsteken"
+
+msgid "Line Numbers"
+msgstr "Regelnummers"
+
+msgid "Scalar Splitting"
+msgstr "Scalairen splitsen"
+
+msgid "Processing input ..."
+msgstr "Invoer wordt verwerkt ..."
+
+msgid "ERROR: Invalid quotation in variable values string!"
+msgstr "FOUT: Ongeldige aanhalingstekens in tekenreeks met variabelewaarden!"
+
+msgid "ERROR: No values given (parameter --values=...)!"
+msgstr "FOUT: Geen waarden opgegeven (parameter --values=...)!"
+
+msgid " => see logfile {}"
+msgstr " => zie logbestand {}"
+
+msgid "Removing status file; restart simulation to re-create this run!"
+msgstr "Statusbestand wordt verwijderd; herstart de simulatie om deze uitvoering opnieuw aan te maken!"
+
+msgid "ERROR: Invalid command \"{}\"!"
+msgstr "FOUT: Ongeldige opdracht \"{}\"!"
+
+msgid "Examples:"
+msgstr "Voorbeelden:"
+
+msgid "ERROR: Not all scalar files have been read -> aborting!"
+msgstr "FOUT: Niet alle scalaire bestanden zijn gelezen -> afbreken!"
+
+msgid "WARNING: Not all scalar files have been read -> continuing!"
+msgstr "WAARSCHUWING: Niet alle scalaire bestanden zijn gelezen -> doorgaan!"
+
+msgid "Writing scalar files ..."
+msgstr "Scalaire bestanden worden geschreven ..."

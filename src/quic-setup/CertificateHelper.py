@@ -10,7 +10,7 @@
 # ==========================================================================
 #
 # X.509 CA and Certificate Helper Library
-# Copyright (C) 2015-2026 by Thomas Dreibholz
+# Copyright (C) 2015-2027 by Thomas Dreibholz
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by

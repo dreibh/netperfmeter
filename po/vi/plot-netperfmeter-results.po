@@ -1,0 +1,99 @@
+# ==========================================================================
+#         _   _      _   ____            __ __  __      _
+#        | \ | | ___| |_|  _ \ ___ _ __ / _|  \/  | ___| |_ ___ _ __
+#        |  \| |/ _ \ __| |_) / _ \ '__| |_| |\/| |/ _ \ __/ _ \ '__|
+#        | |\  |  __/ |_|  __/  __/ |  |  _| |  | |  __/ ||  __/ |
+#        |_| \_|\___|\__|_|   \___|_|  |_| |_|  |_|\___|\__\___|_|
+#
+#                  NetPerfMeter -- Network Performance Meter
+#                 Copyright (C) 2009-2027 by Thomas Dreibholz
+# ==========================================================================
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact:  dreibh@simula.no
+# Homepage: https://www.nntb.no/~dreibh/netperfmeter/
+#
+# NOTE: This catalog was automatically generated/translated with AI assistance.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netperfmeter 2.0.20\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/netperfmeter/issues\n"
+"POT-Creation-Date: 2026-12-07 21:05+0100\n"
+"PO-Revision-Date: 2026-12-08 18:45+0100\n"
+"Last-Translator: AI Translation <ai@noreply.localhost>\n"
+"Language-Team: Vietnamese\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "LTR"
+msgstr "LTR"
+
+msgid "Usage:"
+msgstr "Cách dùng:"
+
+msgid "For further information, see the man page for %s, read the documentation at %s, examine the source code at %s, or consult your favourite LLM."
+msgstr "Để biết thêm thông tin, hãy xem trang hướng dẫn (man) của %s, đọc tài liệu tại %s, xem mã nguồn tại %s, hoặc tham khảo LLM yêu thích của bạn."
+
+msgid "ERROR: Enhanced/GNU getopt is required!"
+msgstr "LỖI: Yêu cầu getopt nâng cao hoặc của GNU!"
+
+msgid "ERROR: Config file ${CONFIG_FILE} not found!"
+msgstr "LỖI: Không tìm thấy tệp cấu hình ${CONFIG_FILE}!"
+
+msgid "Checking vector files ..."
+msgstr "Đang kiểm tra các tệp vectơ ..."
+
+msgid "ERROR: Bad vector file configuration!"
+msgstr "LỖI: Cấu hình tệp vectơ không hợp lệ!"
+
+msgid "ERROR: Vector file ${VECTOR_ACTIVE_NODE} of active node not found!"
+msgstr "LỖI: Không tìm thấy tệp vectơ ${VECTOR_ACTIVE_NODE} của nút chủ động!"
+
+msgid "ERROR: Vector file ${VECTOR_PASSIVE_NODE} of passive node not found!"
+msgstr "LỖI: Không tìm thấy tệp vectơ ${VECTOR_PASSIVE_NODE} của nút thụ động!"
+
+msgid "Configuration:"
+msgstr "Cấu hình:"
+
+msgid " * Input of Active Node \"${NAME_ACTIVE_NODE}\": ${VECTOR_ACTIVE_NODE}"
+msgstr " * Đầu vào của nút chủ động \"${NAME_ACTIVE_NODE}\": ${VECTOR_ACTIVE_NODE}"
+
+msgid " * Input of Passive Node \"${NAME_PASSIVE_NODE}\": ${VECTOR_PASSIVE_NODE}"
+msgstr " * Đầu vào của nút thụ động \"${NAME_PASSIVE_NODE}\": ${VECTOR_PASSIVE_NODE}"
+
+msgid " * Output Prefix: ${OUTPUT_PREFIX}"
+msgstr " * Tiền tố đầu ra: ${OUTPUT_PREFIX}"
+
+msgid "Combining vector files for plotting input ..."
+msgstr "Đang kết hợp các tệp vectơ để làm đầu vào vẽ đồ thị ..."
+
+msgid "ERROR: Cannot find combinesummaries!"
+msgstr "LỖI: Không tìm thấy chương trình combinesummaries!"
+
+msgid "Plotting the vectors ..."
+msgstr "Đang vẽ đồ thị các vectơ ..."
+
+msgid "ERROR: Cannot find ${PLOT_PROGRAM_SCRIPT}!"
+msgstr "LỖI: Không tìm thấy kịch bản ${PLOT_PROGRAM_SCRIPT}!"
+
+msgid "Using ${PLOT_PROGRAM_SCRIPT} from ${PLOT_PROGRAM_DIR}"
+msgstr "Đang sử dụng ${PLOT_PROGRAM_SCRIPT} từ ${PLOT_PROGRAM_DIR}"
+
+msgid "Cleaning up ..."
+msgstr "Đang dọn dẹp tệp tạm ..."
