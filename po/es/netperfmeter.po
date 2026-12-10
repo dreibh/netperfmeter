@@ -767,8 +767,8 @@ msgstr " desde "
 msgid "Flow #{}: connected {} socket {}"
 msgstr "Flujo #{}: socket {} {} conectado"
 
-msgid "ERROR: Unable to create {} socket - {}!"
-msgstr "ERROR: ¡No se puede crear el socket {} - {}!"
+msgid "ERROR: Unable to create {} socket: {}!"
+msgstr "ERROR: ¡No se puede crear el socket {}: {}!"
 
 msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
 msgstr "¡No se puede activar PR-SCTP (opción SCTP_PRSCTP) en el socket SCTP {}: {}!"
@@ -942,7 +942,7 @@ msgid "Unable to create and bind SCTP socket on port {}: {}!"
 msgstr "¡No se puede crear y enlazar el socket SCTP en el puerto {}: {}!"
 
 msgid ", and {} on port {}"
-msgstr ", y {} en el puerto {}"
+msgstr " y {} en el puerto {}"
 
 msgid "Passive Mode: Waiting for incoming connections:"
 msgstr "Modo pasivo: Esperando conexiones entrantes:"

@@ -767,8 +767,8 @@ msgstr " iš adreso "
 msgid "Flow #{}: connected {} socket {}"
 msgstr "Srautas #{}: prijungtas {} lizdas {}"
 
-msgid "ERROR: Unable to create {} socket - {}!"
-msgstr "KLAIDA: Nepavyko sukurti {} lizdo - {}!"
+msgid "ERROR: Unable to create {} socket: {}!"
+msgstr "KLAIDA: Nepavyko sukurti {} lizdo: {}!"
 
 msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
 msgstr "Nepavyko įjungti PR-SCTP (parinktis SCTP_PRSCTP) SCTP lizde {}: {}!"

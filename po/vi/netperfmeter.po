@@ -767,8 +767,8 @@ msgstr " từ "
 msgid "Flow #{}: connected {} socket {}"
 msgstr "Luồng #{}: đã kết nối socket {} số {}"
 
-msgid "ERROR: Unable to create {} socket - {}!"
-msgstr "LỖI: Không thể tạo socket {} - {}!"
+msgid "ERROR: Unable to create {} socket: {}!"
+msgstr "LỖI: Không thể tạo socket {}: {}!"
 
 msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
 msgstr "Không thể bật PR-SCTP (tùy chọn SCTP_PRSCTP) trên socket SCTP số {}: {}!"

@@ -767,8 +767,8 @@ msgstr " / উৎস: "
 msgid "Flow #{}: connected {} socket {}"
 msgstr "প্রবাহ #{}: {} সকেট {} সংযুক্ত হয়েছে"
 
-msgid "ERROR: Unable to create {} socket - {}!"
-msgstr "ত্রুটি: {} সকেট তৈরি করা যায়নি - {}!"
+msgid "ERROR: Unable to create {} socket: {}!"
+msgstr "ত্রুটি: {} সকেট তৈরি করা যায়নি: {}!"
 
 msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
 msgstr "SCTP সকেট {}-এ PR-SCTP (SCTP_PRSCTP বিকল্প) সক্ষম করা যায়নি: {}!"

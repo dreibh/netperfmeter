@@ -767,8 +767,8 @@ msgstr " از "
 msgid "Flow #{}: connected {} socket {}"
 msgstr "جریان #{}: سوکت {} شماره {} متصل شد"
 
-msgid "ERROR: Unable to create {} socket - {}!"
-msgstr "خطا: امکان ایجاد سوکت {} وجود ندارد - {}!"
+msgid "ERROR: Unable to create {} socket: {}!"
+msgstr "خطا: امکان ایجاد سوکت {} وجود ندارد: {}!"
 
 msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
 msgstr "امکان فعال‌سازی PR-SCTP (گزینه SCTP_PRSCTP) روی سوکت SCTP شماره {} وجود ندارد: {}!"

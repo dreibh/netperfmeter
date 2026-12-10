@@ -767,8 +767,8 @@ msgstr " innen: "
 msgid "Flow #{}: connected {} socket {}"
 msgstr "Folyam #{}: {} foglalat csatlakoztatva (#{})"
 
-msgid "ERROR: Unable to create {} socket - {}!"
-msgstr "HIBA: Nem sikerült létrehozni a foglalatot ({}) - {}!"
+msgid "ERROR: Unable to create {} socket: {}!"
+msgstr "HIBA: Nem sikerült létrehozni a foglalatot ({}): {}!"
 
 msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
 msgstr "Nem sikerült engedélyezni a PR-SCTP funkciót (SCTP_PRSCTP opció) az SCTP-foglalaton (#{}): {}!"

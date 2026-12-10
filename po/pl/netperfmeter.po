@@ -767,8 +767,8 @@ msgstr " z adresu "
 msgid "Flow #{}: connected {} socket {}"
 msgstr "Przepływ #{}: połączono gniazdo {} nr {}"
 
-msgid "ERROR: Unable to create {} socket - {}!"
-msgstr "BŁĄD: Nie można utworzyć gniazda {} - {}!"
+msgid "ERROR: Unable to create {} socket: {}!"
+msgstr "BŁĄD: Nie można utworzyć gniazda {}: {}!"
 
 msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
 msgstr "Nie można włączyć PR-SCTP (opcja SCTP_PRSCTP) na gnieździe SCTP nr {}: {}!"

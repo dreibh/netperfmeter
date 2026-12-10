@@ -767,8 +767,8 @@ msgstr " <- 來源位址 "
 msgid "Flow #{}: connected {} socket {}"
 msgstr "流 #{}: 已連線 {} socket {}"
 
-msgid "ERROR: Unable to create {} socket - {}!"
-msgstr "錯誤: 無法建立 {} socket - {}!"
+msgid "ERROR: Unable to create {} socket: {}!"
+msgstr "錯誤: 無法建立 {} socket: {}!"
 
 msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
 msgstr "無法於 SCTP socket {} 啟用 PR-SCTP (SCTP_PRSCTP 選項): {}!"

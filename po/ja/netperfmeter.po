@@ -767,8 +767,8 @@ msgstr " / 送信元: "
 msgid "Flow #{}: connected {} socket {}"
 msgstr "フロー #{}: {} ソケット {} を接続しました"
 
-msgid "ERROR: Unable to create {} socket - {}!"
-msgstr "エラー: {} ソケットを作成できません - {}!"
+msgid "ERROR: Unable to create {} socket: {}!"
+msgstr "エラー: {} ソケットを作成できません: {}!"
 
 msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
 msgstr "SCTP ソケット {} で PR-SCTP (SCTP_PRSCTP オプション) を有効化できません: {}!"

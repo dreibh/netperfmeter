@@ -767,8 +767,8 @@ msgstr " mai i "
 msgid "Flow #{}: connected {} socket {}"
 msgstr "Rerenga #{}: kua tūhono te kōhao {} nama {}"
 
-msgid "ERROR: Unable to create {} socket - {}!"
-msgstr "HAPA: Kāore e taea te waihanga i te kōhao {} - {}!"
+msgid "ERROR: Unable to create {} socket: {}!"
+msgstr "HAPA: Kāore e taea te waihanga i te kōhao {}: {}!"
 
 msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
 msgstr "Kāore e taea te whakahohe i a PR-SCTP (kōwhiringa SCTP_PRSCTP) i te kōhao SCTP nama {}: {}!"

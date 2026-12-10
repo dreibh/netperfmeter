@@ -767,8 +767,8 @@ msgstr " nga "
 msgid "Flow #{}: connected {} socket {}"
 msgstr "Rrjedha #{}: u lidh soketi {} {}"
 
-msgid "ERROR: Unable to create {} socket - {}!"
-msgstr "GABIM: Nuk mund të krijohet soketi {} - {}!"
+msgid "ERROR: Unable to create {} socket: {}!"
+msgstr "GABIM: Nuk mund të krijohet soketi {}: {}!"
 
 msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
 msgstr "Nuk mund të aktivizohet PR-SCTP (mundësia SCTP_PRSCTP) në soketin SCTP {}: {}!"

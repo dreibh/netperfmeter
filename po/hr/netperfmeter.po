@@ -767,8 +767,8 @@ msgstr " s adrese "
 msgid "Flow #{}: connected {} socket {}"
 msgstr "Tok #{}: povezana {} utičnica {}"
 
-msgid "ERROR: Unable to create {} socket - {}!"
-msgstr "GREŠKA: Nije moguće stvoriti {} utičnicu - {}!"
+msgid "ERROR: Unable to create {} socket: {}!"
+msgstr "GREŠKA: Nije moguće stvoriti {} utičnicu: {}!"
 
 msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
 msgstr "Nije moguće omogućiti PR-SCTP (opcija SCTP_PRSCTP) na SCTP utičnici {}: {}!"

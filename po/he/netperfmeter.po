@@ -767,8 +767,8 @@ msgstr " מאת "
 msgid "Flow #{}: connected {} socket {}"
 msgstr "זרימה #{}: חובר שקע {} מס' {}"
 
-msgid "ERROR: Unable to create {} socket - {}!"
-msgstr "שגיאה: לא ניתן ליצור שקע {} - {}!"
+msgid "ERROR: Unable to create {} socket: {}!"
+msgstr "שגיאה: לא ניתן ליצור שקע {}: {}!"
 
 msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
 msgstr "לא ניתן להפעיל PR-SCTP (האפשרות SCTP_PRSCTP) בשקע SCTP מס' {}: {}!"

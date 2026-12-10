@@ -767,8 +767,8 @@ msgstr " من "
 msgid "Flow #{}: connected {} socket {}"
 msgstr "التدفق #{}: تم توصيل مقبس {} رقم {}"
 
-msgid "ERROR: Unable to create {} socket - {}!"
-msgstr "خطأ: تعذّر إنشاء مقبس {} - {}!"
+msgid "ERROR: Unable to create {} socket: {}!"
+msgstr "خطأ: تعذّر إنشاء مقبس {}: {}!"
 
 msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
 msgstr "تعذّر تفعيل PR-SCTP (الخيار SCTP_PRSCTP) على مقبس SCTP رقم {}: {}!"

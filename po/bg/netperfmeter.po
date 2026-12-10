@@ -767,8 +767,8 @@ msgstr " от "
 msgid "Flow #{}: connected {} socket {}"
 msgstr "Поток #{}: свързан е {} сокет {}"
 
-msgid "ERROR: Unable to create {} socket - {}!"
-msgstr "ГРЕШКА: Неуспешно създаване на {} сокет - {}!"
+msgid "ERROR: Unable to create {} socket: {}!"
+msgstr "ГРЕШКА: Неуспешно създаване на {} сокет: {}!"
 
 msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
 msgstr "Неуспешно активиране на PR-SCTP (опция SCTP_PRSCTP) на SCTP сокет {}: {}!"

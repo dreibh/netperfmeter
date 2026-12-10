@@ -767,8 +767,8 @@ msgstr " de la "
 msgid "Flow #{}: connected {} socket {}"
 msgstr "Fluxul #{}: soclul {} {} a fost conectat"
 
-msgid "ERROR: Unable to create {} socket - {}!"
-msgstr "EROARE: Nu s-a putut crea soclul {} - {}!"
+msgid "ERROR: Unable to create {} socket: {}!"
+msgstr "EROARE: Nu s-a putut crea soclul {}: {}!"
 
 msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
 msgstr "Nu s-a putut activa PR-SCTP (opțiunea SCTP_PRSCTP) pe soclul SCTP {}: {}!"

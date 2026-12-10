@@ -767,8 +767,8 @@ msgstr " frá "
 msgid "Flow #{}: connected {} socket {}"
 msgstr "Flæði #{}: tengdur {}-sökkull {}"
 
-msgid "ERROR: Unable to create {} socket - {}!"
-msgstr "VILLA: Ekki tókst að búa til {}-sökkul - {}!"
+msgid "ERROR: Unable to create {} socket: {}!"
+msgstr "VILLA: Ekki tókst að búa til {}-sökkul: {}!"
 
 msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
 msgstr "Ekki tókst að virkja PR-SCTP (valkostur SCTP_PRSCTP) á SCTP-sökkli {}: {}!"

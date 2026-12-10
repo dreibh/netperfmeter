@@ -767,8 +767,8 @@ msgstr " จาก "
 msgid "Flow #{}: connected {} socket {}"
 msgstr "โฟลว์ #{}: เชื่อมต่อซ็อกเก็ต {} หมายเลข {} แล้ว"
 
-msgid "ERROR: Unable to create {} socket - {}!"
-msgstr "ข้อผิดพลาด: ไม่สามารถสร้างซ็อกเก็ต {} ได้ - {}!"
+msgid "ERROR: Unable to create {} socket: {}!"
+msgstr "ข้อผิดพลาด: ไม่สามารถสร้างซ็อกเก็ต {} ได้: {}!"
 
 msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
 msgstr "ไม่สามารถเปิดใช้งาน PR-SCTP (ตัวเลือก SCTP_PRSCTP) บนซ็อกเก็ต SCTP หมายเลข {} ได้: {}!"

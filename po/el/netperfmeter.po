@@ -767,8 +767,8 @@ msgstr " από "
 msgid "Flow #{}: connected {} socket {}"
 msgstr "Ροή #{}: συνδέθηκε η υποδοχή {} {}"
 
-msgid "ERROR: Unable to create {} socket - {}!"
-msgstr "ΣΦΑΛΜΑ: Αδυναμία δημιουργίας υποδοχής {} - {}!"
+msgid "ERROR: Unable to create {} socket: {}!"
+msgstr "ΣΦΑΛΜΑ: Αδυναμία δημιουργίας υποδοχής {}: {}!"
 
 msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
 msgstr "Αδυναμία ενεργοποίησης του PR-SCTP (επιλογή SCTP_PRSCTP) στην υποδοχή SCTP {}: {}!"

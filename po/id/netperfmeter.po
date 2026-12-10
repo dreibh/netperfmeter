@@ -767,8 +767,8 @@ msgstr " dari "
 msgid "Flow #{}: connected {} socket {}"
 msgstr "Aliran #{}: soket {} {} terhubung"
 
-msgid "ERROR: Unable to create {} socket - {}!"
-msgstr "GALAT: Tidak dapat membuat soket {} - {}!"
+msgid "ERROR: Unable to create {} socket: {}!"
+msgstr "GALAT: Tidak dapat membuat soket {}: {}!"
 
 msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
 msgstr "Tidak dapat mengaktifkan PR-SCTP (opsi SCTP_PRSCTP) pada soket SCTP {}: {}!"

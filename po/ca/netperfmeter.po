@@ -767,8 +767,8 @@ msgstr " des de "
 msgid "Flow #{}: connected {} socket {}"
 msgstr "Flux #{}: sòcol {} {} connectat"
 
-msgid "ERROR: Unable to create {} socket - {}!"
-msgstr "ERROR: No es pot crear el sòcol {} - {}!"
+msgid "ERROR: Unable to create {} socket: {}!"
+msgstr "ERROR: No es pot crear el sòcol {}: {}!"
 
 msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
 msgstr "No es pot activar PR-SCTP (opció SCTP_PRSCTP) al sòcol SCTP {}: {}!"

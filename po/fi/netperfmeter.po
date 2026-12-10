@@ -767,8 +767,8 @@ msgstr " osoitteesta "
 msgid "Flow #{}: connected {} socket {}"
 msgstr "Virta #{}: yhdistetty {}-pistoke {}"
 
-msgid "ERROR: Unable to create {} socket - {}!"
-msgstr "VIRHE: Ei voitu luoda {}-pistoketta - {}!"
+msgid "ERROR: Unable to create {} socket: {}!"
+msgstr "VIRHE: Ei voitu luoda {}-pistoketta: {}!"
 
 msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
 msgstr "Valitsinta PR-SCTP (SCTP_PRSCTP) ei voitu ottaa käyttöön SCTP-pistokkeessa {}: {}!"

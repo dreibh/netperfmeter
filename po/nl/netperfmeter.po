@@ -767,8 +767,8 @@ msgstr " vanaf "
 msgid "Flow #{}: connected {} socket {}"
 msgstr "Stroom #{}: {}-socket {} verbonden"
 
-msgid "ERROR: Unable to create {} socket - {}!"
-msgstr "FOUT: Kan {}-socket niet aanmaken - {}!"
+msgid "ERROR: Unable to create {} socket: {}!"
+msgstr "FOUT: Kan {}-socket niet aanmaken: {}!"
 
 msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
 msgstr "Kan PR-SCTP (optie SCTP_PRSCTP) niet inschakelen op SCTP-socket {}: {}!"

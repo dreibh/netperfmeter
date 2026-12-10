@@ -767,8 +767,8 @@ msgstr " z naslova "
 msgid "Flow #{}: connected {} socket {}"
 msgstr "Tok #{}: povezana vtičnica {} št. {}"
 
-msgid "ERROR: Unable to create {} socket - {}!"
-msgstr "NAPAKA: Ni mogoče ustvariti vtičnice {} - {}!"
+msgid "ERROR: Unable to create {} socket: {}!"
+msgstr "NAPAKA: Ni mogoče ustvariti vtičnice {}: {}!"
 
 msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
 msgstr "Ni mogoče omogočiti PR-SCTP (možnost SCTP_PRSCTP) na vtičnici SCTP št. {}: {}!"

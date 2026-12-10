@@ -767,8 +767,8 @@ msgstr " <- 源地址 "
 msgid "Flow #{}: connected {} socket {}"
 msgstr "流 #{}: 已连接 {} 套接字 {}"
 
-msgid "ERROR: Unable to create {} socket - {}!"
-msgstr "错误: 无法创建 {} 套接字 - {}!"
+msgid "ERROR: Unable to create {} socket: {}!"
+msgstr "错误: 无法创建 {} 套接字: {}!"
 
 msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
 msgstr "无法在 SCTP 套接字 {} 上启用 PR-SCTP (SCTP_PRSCTP 选项): {}!"

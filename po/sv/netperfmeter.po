@@ -767,8 +767,8 @@ msgstr " från "
 msgid "Flow #{}: connected {} socket {}"
 msgstr "Flöde #{}: anslöt {}-uttag {}"
 
-msgid "ERROR: Unable to create {} socket - {}!"
-msgstr "FEL: Kan inte skapa {}-uttag - {}!"
+msgid "ERROR: Unable to create {} socket: {}!"
+msgstr "FEL: Kan inte skapa {}-uttag: {}!"
 
 msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
 msgstr "Kan inte aktivera PR-SCTP (alternativet SCTP_PRSCTP) på SCTP-uttag {}: {}!"

@@ -767,8 +767,8 @@ msgstr " frå "
 msgid "Flow #{}: connected {} socket {}"
 msgstr "Flyt #{}: kopla til {}-sokkel {}"
 
-msgid "ERROR: Unable to create {} socket - {}!"
-msgstr "FEIL: Kan ikkje opprette {}-sokkel - {}!"
+msgid "ERROR: Unable to create {} socket: {}!"
+msgstr "FEIL: Kan ikkje opprette {}-sokkel: {}!"
 
 msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
 msgstr "Kan ikkje aktivere PR-SCTP (valet SCTP_PRSCTP) på SCTP-sokkel {}: {}!"

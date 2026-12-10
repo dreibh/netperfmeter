@@ -767,8 +767,8 @@ msgstr " ab "
 msgid "Flow #{}: connected {} socket {}"
 msgstr "Fluxus #{}: conexum est receptaculum {} {}"
 
-msgid "ERROR: Unable to create {} socket - {}!"
-msgstr "ERROR: Receptaculum {} creari non potest - {}!"
+msgid "ERROR: Unable to create {} socket: {}!"
+msgstr "ERROR: Receptaculum {} creari non potest: {}!"
 
 msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
 msgstr "PR-SCTP (optio SCTP_PRSCTP) in receptaculo SCTP {} activari non potest: {}!"

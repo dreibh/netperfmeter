@@ -767,8 +767,8 @@ msgstr " / kaynak: "
 msgid "Flow #{}: connected {} socket {}"
 msgstr "Akış #{}: {} soketi bağlandı (#{})"
 
-msgid "ERROR: Unable to create {} socket - {}!"
-msgstr "HATA: {} soketi oluşturulamadı - {}!"
+msgid "ERROR: Unable to create {} socket: {}!"
+msgstr "HATA: {} soketi oluşturulamadı: {}!"
 
 msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
 msgstr "PR-SCTP (SCTP_PRSCTP seçeneği) SCTP soketinde (#{}) etkinleştirilemedi: {}!"

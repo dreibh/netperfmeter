@@ -767,8 +767,8 @@ msgstr " ó "
 msgid "Flow #{}: connected {} socket {}"
 msgstr "Sreabhadh #{}: ceanglaíodh soicéad {} {}"
 
-msgid "ERROR: Unable to create {} socket - {}!"
-msgstr "EARRÁID: Ní féidir soicéad {} a chruthú - {}!"
+msgid "ERROR: Unable to create {} socket: {}!"
+msgstr "EARRÁID: Ní féidir soicéad {} a chruthú: {}!"
 
 msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
 msgstr "Ní féidir PR-SCTP (rogha SCTP_PRSCTP) a chumasú ar shoicéad SCTP {}: {}!"

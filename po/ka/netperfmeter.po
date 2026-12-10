@@ -767,8 +767,8 @@ msgstr " მისამართიდან "
 msgid "Flow #{}: connected {} socket {}"
 msgstr "ნაკადი #{}: დაკავშირებულია {}-სოკეტი {}"
 
-msgid "ERROR: Unable to create {} socket - {}!"
-msgstr "შეცდომა: ვერ მოხერხდა {}-სოკეტის შექმნა - {}!"
+msgid "ERROR: Unable to create {} socket: {}!"
+msgstr "შეცდომა: ვერ მოხერხდა {}-სოკეტის შექმნა: {}!"
 
 msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
 msgstr "ვერ მოხერხდა PR-SCTP-ის (პარამეტრი SCTP_PRSCTP) ჩართვა SCTP-სოკეტზე {}: {}!"

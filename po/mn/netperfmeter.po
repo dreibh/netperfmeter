@@ -767,8 +767,8 @@ msgstr " / эх хаяг: "
 msgid "Flow #{}: connected {} socket {}"
 msgstr "Урсгал #{}: {} №{} сокет холбогдлоо"
 
-msgid "ERROR: Unable to create {} socket - {}!"
-msgstr "АЛДАА: {} сокет үүсгэх боломжгүй - {}!"
+msgid "ERROR: Unable to create {} socket: {}!"
+msgstr "АЛДАА: {} сокет үүсгэх боломжгүй: {}!"
 
 msgid "Unable to enable PR-SCTP (SCTP_PRSCTP option) on SCTP socket {}: {}!"
 msgstr "SCTP №{} сокет дээр PR-SCTP горимыг (SCTP_PRSCTP сонголт) идэвхжүүлэх боломжгүй: {}!"
