@@ -15,8 +15,8 @@ ${PLIST.libfileio}include/fileio/inputfile.h
 ${PLIST.libfileio}include/fileio/outputfile.h
 ${PLIST.libfileio}lib/libfileio.a
 ${PLIST.libfileio}lib/libfileio.so
-${PLIST.libfileio}lib/libfileio.so.${PKGVERSION_NOREV}
 ${PLIST.libfileio}lib/libfileio.so.2
+${PLIST.libfileio}lib/libfileio.so.${PKGVERSION_NOREV}
 ${PLIST.libfileio}lib/pkgconfig/libfileio.pc
 ${PLIST.combinesummaries}man/man1/combinesummaries.1
 ${PLIST.createsummary}man/man1/createsummary.1
@@ -40,6 +40,8 @@ ${PLIST.pdfembedfonts}share/bash-completion/completions/pdfembedfonts
 ${PLIST.plot_programs}share/bash-completion/completions/plot-netperfmeter-results
 ${PLIST.runtimeestimator}share/bash-completion/completions/runtimeestimator
 ${PLIST.setpdfmetadata}share/bash-completion/completions/setpdfmetadata
+${PLIST.netperfmeter}share/examples/rc.d/netperfmeter
+${PLIST.netperfmeter}share/examples/rc.d/netperfmeter-module-loader
 ${PLIST.icons}share/icons/hicolor/128x128/apps/netperfmeter.png
 ${PLIST.icons}share/icons/hicolor/150x150/apps/netperfmeter.png
 ${PLIST.icons}share/icons/hicolor/16x16/apps/netperfmeter.png

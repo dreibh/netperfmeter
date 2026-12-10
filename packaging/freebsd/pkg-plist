@@ -16,8 +16,8 @@
 %%LIBFILEIO%%include/fileio/outputfile.h
 %%LIBFILEIO%%lib/libfileio.a
 %%LIBFILEIO%%lib/libfileio.so
-%%LIBFILEIO%%lib/libfileio.so.%%DISTVERSION%%
 %%LIBFILEIO%%lib/libfileio.so.2
+%%LIBFILEIO%%lib/libfileio.so.%%DISTVERSION%%
 %%LIBFILEIO%%libdata/pkgconfig/libfileio.pc
 %%COMBINESUMMARIES%%share/bash-completion/completions/combinesummaries
 %%CREATESUMMARY%%share/bash-completion/completions/createsummary
