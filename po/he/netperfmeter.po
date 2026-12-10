@@ -234,7 +234,7 @@ msgid "{} frames/s"
 msgstr "{} מסגרות/שנייה"
 
 msgid "{} -> {}"
-msgstr "{} -> {}"
+msgstr "{} <- {}"
 
 msgid "Transmission:"
 msgstr "שידור:"

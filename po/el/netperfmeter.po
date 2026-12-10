@@ -198,7 +198,7 @@ msgid "{} s"
 msgstr "{} s"
 
 msgid "Bytes"
-msgstr "Bytes"
+msgstr "Ψηφιολέξεις"
 
 msgid "{} B"
 msgstr "{} B"
@@ -207,7 +207,7 @@ msgid "{} B/s"
 msgstr "{} B/s"
 
 msgid "Bits"
-msgstr "Bits"
+msgstr "Δυαδικά ψηφία"
 
 msgid "{} bit"
 msgstr "{} bit"
