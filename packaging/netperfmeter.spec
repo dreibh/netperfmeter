@@ -1,5 +1,5 @@
 Name: netperfmeter
-Version: 2.0.20
+Version: 3.0.0~rc1
 Release: 1
 Summary: Network performance meter for the UDP, TCP, MPTCP, SCTP, DCCP and QUIC protocols
 License: GPL-3.0-or-later

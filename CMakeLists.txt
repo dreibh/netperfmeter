@@ -26,9 +26,9 @@
 # Homepage: https://www.nntb.no/~dreibh/netperfmeter/
 
 CMAKE_MINIMUM_REQUIRED(VERSION 3.12)
-SET(BUILD_MAJOR "2")
+SET(BUILD_MAJOR "3")
 SET(BUILD_MINOR "0")
-SET(BUILD_PATCH "20")
+SET(BUILD_PATCH "0~rc1")
 STRING(REGEX MATCH "^[0-9]+(\\.[0-9]+)?(\\.[0-9]+)?(\\.[0-9]+)?" CMAKE_COMPAT_VERSION "${BUILD_MAJOR}.${BUILD_MINOR}.${BUILD_PATCH}")
 PROJECT(netperfmeter
         VERSION      "${CMAKE_COMPAT_VERSION}"

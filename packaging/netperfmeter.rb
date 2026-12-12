@@ -1,7 +1,7 @@
 class Netperfmeter < Formula
   desc "Network Performance Meter"
   homepage "https://www.nntb.no/~dreibh/netperfmeter/"
-  url "https://www.nntb.no/~dreibh/netperfmeter/download/netperfmeter-2.0.20.tar.xz"
+  url "https://www.nntb.no/~dreibh/netperfmeter/download/netperfmeter-3.0.0~rc1.tar.xz"
   sha256 "d166ab9570071a6056791cd6c45cf15facdfb3e55a5c6105a34891ff77e1079a"
   license "GPL-3.0-or-later"
 

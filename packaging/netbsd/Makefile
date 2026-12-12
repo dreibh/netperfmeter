@@ -1,6 +1,6 @@
 # $NetBSD$
 
-DISTNAME=	netperfmeter-2.0.20
+DISTNAME=	netperfmeter-3.0.0~rc1
 CATEGORIES=	benchmarks net
 MASTER_SITES=	https://www.nntb.no/~dreibh/netperfmeter/download/
 EXTRACT_SUFX=	.tar.xz
