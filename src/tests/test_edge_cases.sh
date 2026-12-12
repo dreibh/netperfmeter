@@ -53,6 +53,7 @@ CLIENT_PID=""
 CLIENT2_PID=""
 RELAY_PID=""
 
+# shellcheck disable=SC2317,SC2329
 cleanup_processes() {
     for _pid in ${CLIENT_PID} ${CLIENT2_PID} ${RELAY_PID} ${SERVER_PID}; do
         if [ -n "${_pid}" ] && kill -0 "${_pid}" 2>/dev/null; then
@@ -720,47 +721,59 @@ case "${SCENARIO}" in
 
     # 3. Passive control-protocol disable flags (-Y, -X, -W, -Z)
     passive_disable_ctrl_tcp|passive_disable_ctrl_sctp|passive_disable_ctrl_mptcp|passive_disable_ctrl_quic)
-        SERVER_TLS_ARGS=""
-        CLIENT_TLS_ARGS=""
         READY_PROTO="tcp"
         READY_PORT="${CONTROL_PORT}"
 
         case "${SCENARIO}" in
             passive_disable_ctrl_tcp)
-                SERVER_CTRL_ARGS="-no-control-over-tcp -no-control-over-mptcp -control-over-sctp"
+                set -- "${NETPERFMETER}" "${PORT}" \
+                    -no-control-over-tcp -no-control-over-mptcp -control-over-sctp
                 CLIENT_CTRL_ARG="-control-over-tcp"
                 READY_PROTO="sctp"
                 ;;
             passive_disable_ctrl_sctp)
-                SERVER_CTRL_ARGS="-control-over-tcp -no-control-over-sctp"
+                set -- "${NETPERFMETER}" "${PORT}" \
+                    -control-over-tcp -no-control-over-sctp
                 CLIENT_CTRL_ARG="-control-over-sctp"
                 ;;
             passive_disable_ctrl_mptcp)
-                SERVER_CTRL_ARGS="-no-control-over-tcp -no-control-over-mptcp -control-over-sctp"
+                set -- "${NETPERFMETER}" "${PORT}" \
+                    -no-control-over-tcp -no-control-over-mptcp -control-over-sctp
                 CLIENT_CTRL_ARG="-control-over-mptcp"
                 READY_PROTO="sctp"
                 ;;
             passive_disable_ctrl_quic)
                 generate_ca_and_certs "qdis"
-                SERVER_CTRL_ARGS="-control-over-tcp -no-control-over-sctp -no-control-over-quic"
+                set -- "${NETPERFMETER}" "${PORT}" \
+                    -control-over-tcp -no-control-over-sctp -no-control-over-quic \
+                    --tls-key "${TMP_DIR}/qdis_srv.key" \
+                    --tls-cert "${TMP_DIR}/qdis_srv.crt" \
+                    --tls-ca "${TMP_DIR}/qdis_ca.crt"
                 CLIENT_CTRL_ARG="-control-over-quic"
-                SERVER_TLS_ARGS="--tls-key ${TMP_DIR}/qdis_srv.key --tls-cert ${TMP_DIR}/qdis_srv.crt --tls-ca ${TMP_DIR}/qdis_ca.crt"
-                CLIENT_TLS_ARGS="--tls-hostname localhost --tls-ca ${TMP_DIR}/qdis_ca.crt --tls-key ${TMP_DIR}/qdis_cli.key --tls-cert ${TMP_DIR}/qdis_cli.crt --control-hbinterval 500 --control-hbassocmaxrtx 2"
                 ;;
         esac
 
-        "${NETPERFMETER}" "${PORT}" ${SERVER_CTRL_ARGS} ${SERVER_TLS_ARGS} \
-            >"${TMP_DIR}/server.log" 2>&1 &
+        "$@" >"${TMP_DIR}/server.log" 2>&1 &
         SERVER_PID=$!
 
         if ! wait_for_listener "${ADDRESS}" "${READY_PORT}" "${READY_PROTO}" 5; then
             exit 1
         fi
 
+        set -- "${NETPERFMETER}" "${TARGET}:${PORT}" "${CLIENT_CTRL_ARG}"
+        if [ "${SCENARIO}" = "passive_disable_ctrl_quic" ]; then
+            set -- "$@" \
+                --tls-hostname localhost \
+                --tls-ca "${TMP_DIR}/qdis_ca.crt" \
+                --tls-key "${TMP_DIR}/qdis_cli.key" \
+                --tls-cert "${TMP_DIR}/qdis_cli.crt" \
+                --control-hbinterval 500 \
+                --control-hbassocmaxrtx 2
+        fi
+        set -- "$@" -runtime=2 -udp const10:const1000:const10:const1000
+
         CLIENT_RC=0
-        "${NETPERFMETER}" "${TARGET}:${PORT}" "${CLIENT_CTRL_ARG}" ${CLIENT_TLS_ARGS} \
-            -runtime=2 -udp const10:const1000:const10:const1000 \
-            >"${TMP_DIR}/client.log" 2>&1 || CLIENT_RC=$?
+        "$@" >"${TMP_DIR}/client.log" 2>&1 || CLIENT_RC=$?
         check_clean_client_failure "${CLIENT_RC}"
 
         stop_and_check_server
@@ -810,20 +823,29 @@ case "${SCENARIO}" in
             exit 1
         fi
 
+        CLIENT_TLS_HOSTNAME="localhost"
+        CLIENT_TLS_CA="${TMP_DIR}/ca1_ca.crt"
+        CLIENT_TLS_KEY="${TMP_DIR}/ca1_cli.key"
+        CLIENT_TLS_CERT="${TMP_DIR}/ca1_cli.crt"
         case "${SCENARIO}" in
             quic_tls_untrusted_ca)
-                CLIENT_TLS_ARGS="--tls-hostname localhost --tls-ca ${TMP_DIR}/ca2_ca.crt --tls-key ${TMP_DIR}/ca1_cli.key --tls-cert ${TMP_DIR}/ca1_cli.crt"
+                CLIENT_TLS_CA="${TMP_DIR}/ca2_ca.crt"
                 ;;
             quic_tls_untrusted_client_cert)
-                CLIENT_TLS_ARGS="--tls-hostname localhost --tls-ca ${TMP_DIR}/ca1_ca.crt --tls-key ${TMP_DIR}/ca2_cli.key --tls-cert ${TMP_DIR}/ca2_cli.crt"
+                CLIENT_TLS_KEY="${TMP_DIR}/ca2_cli.key"
+                CLIENT_TLS_CERT="${TMP_DIR}/ca2_cli.crt"
                 ;;
             quic_tls_hostname_mismatch)
-                CLIENT_TLS_ARGS="--tls-hostname wrong.hostname.example --tls-ca ${TMP_DIR}/ca1_ca.crt --tls-key ${TMP_DIR}/ca1_cli.key --tls-cert ${TMP_DIR}/ca1_cli.crt"
+                CLIENT_TLS_HOSTNAME="wrong.hostname.example"
                 ;;
         esac
 
         CLIENT_RC=0
-        "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-quic ${CLIENT_TLS_ARGS} \
+        "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-quic \
+            --tls-hostname "${CLIENT_TLS_HOSTNAME}" \
+            --tls-ca "${CLIENT_TLS_CA}" \
+            --tls-key "${CLIENT_TLS_KEY}" \
+            --tls-cert "${CLIENT_TLS_CERT}" \
             -runtime=2 -quic const10:const1000:const10:const1000 \
             >"${TMP_DIR}/client.log" 2>&1 || CLIENT_RC=$?
         check_clean_client_failure "${CLIENT_RC}"

@@ -134,11 +134,16 @@ wait_for_listener() {
 }
 
 # ====== TLS Setup for QUIC Scenarios (Mutual TLS: CA + Server + Client) ====
-SERVER_TLS_ARGS=""
-CLIENT_TLS_ARGS=""
+HAS_TLS=0
+CA_CRT=""
+SRV_KEY=""
+SRV_CRT=""
+CLI_KEY=""
+CLI_CRT=""
 
 case "${SCENARIO}" in
     *quic*|*all_protocols*|*5clients*|*mixed_protocol_all*)
+        HAS_TLS=1
         CA_KEY="${TMP_DIR}/test_ca.key"
         CA_CRT="${TMP_DIR}/test_ca.crt"
         SRV_KEY="${TMP_DIR}/test_server.key"
@@ -181,9 +186,6 @@ EOF
         openssl x509 -req -in "${CLI_CSR}" -CA "${CA_CRT}" -CAkey "${CA_KEY}" \
             -CAcreateserial -out "${CLI_CRT}" -days 1 \
             -extfile "${CLI_EXT}" 2>/dev/null
-
-        SERVER_TLS_ARGS="--tls-key ${SRV_KEY} --tls-cert ${SRV_CRT} --tls-ca ${CA_CRT}"
-        CLIENT_TLS_ARGS="--tls-hostname localhost --tls-ca ${CA_CRT} --tls-key ${CLI_KEY} --tls-cert ${CLI_CRT}"
         ;;
 esac
 
@@ -249,16 +251,67 @@ wait_for_client_started() {
     return 0
 }
 
+run_sequential_gen() {
+    _gen_id="$1"
+    shift
+    "$@" >"${TMP_DIR}/client${_gen_id}.log" 2>&1 &
+    _bg_pid=$!
+    _gen_rc=0
+    case "${_gen_id}" in
+        1)
+            CLIENT1_PID="${_bg_pid}"
+            wait "${CLIENT1_PID}" || _gen_rc=$?
+            CLIENT1_PID=""
+            CLIENT1_RC="${_gen_rc}"
+            ;;
+        2)
+            CLIENT2_PID="${_bg_pid}"
+            wait "${CLIENT2_PID}" || _gen_rc=$?
+            CLIENT2_PID=""
+            CLIENT2_RC="${_gen_rc}"
+            ;;
+        3)
+            CLIENT3_PID="${_bg_pid}"
+            wait "${CLIENT3_PID}" || _gen_rc=$?
+            CLIENT3_PID=""
+            CLIENT3_RC="${_gen_rc}"
+            ;;
+        4)
+            CLIENT4_PID="${_bg_pid}"
+            wait "${CLIENT4_PID}" || _gen_rc=$?
+            CLIENT4_PID=""
+            CLIENT4_RC="${_gen_rc}"
+            ;;
+        5)
+            CLIENT5_PID="${_bg_pid}"
+            wait "${CLIENT5_PID}" || _gen_rc=$?
+            CLIENT5_PID=""
+            CLIENT5_RC="${_gen_rc}"
+            ;;
+        *)
+            echo "FAIL: Unsupported client generation '${_gen_id}'." >&2
+            exit 1
+            ;;
+    esac
+    return "${_gen_rc}"
+}
+
 # ====== Start Server =======================================================
-SERVER_CONTROL_ARGS="-control-over-tcp"
-SERVER_EXTRA_ARGS=""
+set -- "${NETPERFMETER}" "${PORT}" -control-over-tcp
 case "${SCENARIO}" in
-    *mptcp*|*5clients*) SERVER_CONTROL_ARGS="-control-over-tcp -control-over-mptcp" ;;
+    *mptcp*|*5clients*)
+        set -- "$@" -control-over-mptcp
+        ;;
 esac
+if [ "${HAS_TLS}" -eq 1 ]; then
+    set -- "$@" --tls-key "${SRV_KEY}" --tls-cert "${SRV_CRT}" --tls-ca "${CA_CRT}"
+fi
 case "${SCENARIO}" in
-    *after_sigkill*) SERVER_EXTRA_ARGS="--loglevel 1 --control-hbinterval 5000 --control-hbassocmaxrtx 1" ;;
+    *after_sigkill*)
+        set -- "$@" --loglevel 1 --control-hbinterval 5000 --control-hbassocmaxrtx 1
+        ;;
 esac
-"${NETPERFMETER}" "${PORT}" ${SERVER_CONTROL_ARGS} ${SERVER_TLS_ARGS} ${SERVER_EXTRA_ARGS} >"${TMP_DIR}/server.log" 2>&1 &
+"$@" >"${TMP_DIR}/server.log" 2>&1 &
 SERVER_PID=$!
 
 if ! wait_for_listener "${ADDRESS}" "${CONTROL_PORT}" 5; then
@@ -429,11 +482,13 @@ case "${SCENARIO}" in
 
     # 10. Two clients simultaneously running QUIC flows
     concurrent_2clients_quic)
-        "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp ${CLIENT_TLS_ARGS} -runtime=3 \
-            -quic const10:const1000:const10:const1000 >"${TMP_DIR}/client1.log" 2>&1 &
+        "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp \
+            --tls-hostname localhost --tls-ca "${CA_CRT}" --tls-key "${CLI_KEY}" --tls-cert "${CLI_CRT}" \
+            -runtime=3 -quic const10:const1000:const10:const1000 >"${TMP_DIR}/client1.log" 2>&1 &
         CLIENT1_PID=$!
-        "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp ${CLIENT_TLS_ARGS} -runtime=3 \
-            -quic const10:const1000:const10:const1000 >"${TMP_DIR}/client2.log" 2>&1 &
+        "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp \
+            --tls-hostname localhost --tls-ca "${CA_CRT}" --tls-key "${CLI_KEY}" --tls-cert "${CLI_CRT}" \
+            -runtime=3 -quic const10:const1000:const10:const1000 >"${TMP_DIR}/client2.log" 2>&1 &
         CLIENT2_PID=$!
 
         wait "${CLIENT1_PID}" || CLIENT1_RC=$?
@@ -444,12 +499,14 @@ case "${SCENARIO}" in
 
     # 11. Staggered overlapping clients over QUIC
     staggered_overlap_quic)
-        "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp ${CLIENT_TLS_ARGS} -runtime=5 \
-            -quic const10:const1000:const10:const1000 >"${TMP_DIR}/client1.log" 2>&1 &
+        "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp \
+            --tls-hostname localhost --tls-ca "${CA_CRT}" --tls-key "${CLI_KEY}" --tls-cert "${CLI_CRT}" \
+            -runtime=5 -quic const10:const1000:const10:const1000 >"${TMP_DIR}/client1.log" 2>&1 &
         CLIENT1_PID=$!
         sleep 1
-        "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp ${CLIENT_TLS_ARGS} -runtime=2 \
-            -quic const10:const1000:const10:const1000 >"${TMP_DIR}/client2.log" 2>&1 &
+        "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp \
+            --tls-hostname localhost --tls-ca "${CA_CRT}" --tls-key "${CLI_KEY}" --tls-cert "${CLI_CRT}" \
+            -runtime=2 -quic const10:const1000:const10:const1000 >"${TMP_DIR}/client2.log" 2>&1 &
         CLIENT2_PID=$!
 
         wait "${CLIENT2_PID}" || CLIENT2_RC=$?
@@ -460,8 +517,9 @@ case "${SCENARIO}" in
 
     # 12. Quad-protocol concurrent stress: 4 clients (QUIC + SCTP + TCP + UDP)
     concurrent_4clients_all_protocols)
-        "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp ${CLIENT_TLS_ARGS} -runtime=4 \
-            -quic const10:const1000:const10:const1000 >"${TMP_DIR}/client1.log" 2>&1 &
+        "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp \
+            --tls-hostname localhost --tls-ca "${CA_CRT}" --tls-key "${CLI_KEY}" --tls-cert "${CLI_CRT}" \
+            -runtime=4 -quic const10:const1000:const10:const1000 >"${TMP_DIR}/client1.log" 2>&1 &
         CLIENT1_PID=$!
         "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp -runtime=4 \
             -sctp const10:const1000:const10:const1000 >"${TMP_DIR}/client2.log" 2>&1 &
@@ -485,8 +543,9 @@ case "${SCENARIO}" in
 
     # 13. Penta-protocol concurrent stress: 5 clients (QUIC + MPTCP + SCTP + TCP + UDP)
     concurrent_5clients_all_protocols)
-        "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp ${CLIENT_TLS_ARGS} -runtime=4 \
-            -quic const10:const1000:const10:const1000 >"${TMP_DIR}/client1.log" 2>&1 &
+        "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp \
+            --tls-hostname localhost --tls-ca "${CA_CRT}" --tls-key "${CLI_KEY}" --tls-cert "${CLI_CRT}" \
+            -runtime=4 -quic const10:const1000:const10:const1000 >"${TMP_DIR}/client1.log" 2>&1 &
         CLIENT1_PID=$!
         "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-mptcp -runtime=4 \
             -mptcp const10:const1000:const10:const1000 >"${TMP_DIR}/client2.log" 2>&1 &
@@ -517,17 +576,13 @@ case "${SCENARIO}" in
     sequential_multistream_sctp)
         for _gen in 1 2 3; do
             _prefix="${TMP_DIR}/gen${_gen}"
-            "${NETPERFMETER}" "${TARGET}:${PORT}" --control-over-sctp --runtime 1 \
+            if ! run_sequential_gen "${_gen}" \
+                "${NETPERFMETER}" "${TARGET}:${PORT}" --control-over-sctp --runtime 1 \
                 --config "${_prefix}.config" \
                 --scalar "${_prefix}.sca.bz2" \
                 --vector "${_prefix}.vec.bz2" \
-                --sctp const5:const1000:const5:const1000 const5:const1000:const5:const1000 const5:const1000:const5:const1000 \
-                >"${TMP_DIR}/client${_gen}.log" 2>&1 &
-            eval "CLIENT${_gen}_PID=\$!"
-            eval "wait \"\${CLIENT${_gen}_PID}\" || CLIENT${_gen}_RC=\$?"
-            eval "CLIENT${_gen}_PID=\"\""
-            eval "_rc=\$CLIENT${_gen}_RC"
-            if [ "${_rc}" -ne 0 ]; then
+                --sctp const5:const1000:const5:const1000 const5:const1000:const5:const1000 const5:const1000:const5:const1000
+            then
                 break
             fi
             verify_server_alive "sequential_multistream_sctp gen ${_gen}"
@@ -539,17 +594,15 @@ case "${SCENARIO}" in
     sequential_multistream_quic)
         for _gen in 1 2 3; do
             _prefix="${TMP_DIR}/gen${_gen}"
-            "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp ${CLIENT_TLS_ARGS} --runtime 2 \
+            if ! run_sequential_gen "${_gen}" \
+                "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp \
+                --tls-hostname localhost --tls-ca "${CA_CRT}" --tls-key "${CLI_KEY}" --tls-cert "${CLI_CRT}" \
+                --runtime 2 \
                 --config "${_prefix}.config" \
                 --scalar "${_prefix}.sca" \
                 --vector "${_prefix}.vec" \
-                --quic const5:const1000:const5:const1000 const5:const500:const5:const500 const5:const500:const5:const500 \
-                >"${TMP_DIR}/client${_gen}.log" 2>&1 &
-            eval "CLIENT${_gen}_PID=\$!"
-            eval "wait \"\${CLIENT${_gen}_PID}\" || CLIENT${_gen}_RC=\$?"
-            eval "CLIENT${_gen}_PID=\"\""
-            eval "_rc=\$CLIENT${_gen}_RC"
-            if [ "${_rc}" -ne 0 ]; then
+                --quic const5:const1000:const5:const1000 const5:const500:const5:const500 const5:const500:const5:const500
+            then
                 break
             fi
             verify_server_alive "sequential_multistream_quic gen ${_gen}"
@@ -561,17 +614,15 @@ case "${SCENARIO}" in
     sequential_multistream_quic_ctrl_quic)
         for _gen in 1 2 3; do
             _prefix="${TMP_DIR}/gen${_gen}"
-            "${NETPERFMETER}" "${TARGET}:${PORT}" --control-over-quic ${CLIENT_TLS_ARGS} --runtime 2 \
+            if ! run_sequential_gen "${_gen}" \
+                "${NETPERFMETER}" "${TARGET}:${PORT}" --control-over-quic \
+                --tls-hostname localhost --tls-ca "${CA_CRT}" --tls-key "${CLI_KEY}" --tls-cert "${CLI_CRT}" \
+                --runtime 2 \
                 --config "${_prefix}.config" \
                 --scalar "${_prefix}.sca" \
                 --vector "${_prefix}.vec" \
-                --quic const5:const1000:const5:const1000 const5:const500:const5:const500 const5:const500:const5:const500 \
-                >"${TMP_DIR}/client${_gen}.log" 2>&1 &
-            eval "CLIENT${_gen}_PID=\$!"
-            eval "wait \"\${CLIENT${_gen}_PID}\" || CLIENT${_gen}_RC=\$?"
-            eval "CLIENT${_gen}_PID=\"\""
-            eval "_rc=\$CLIENT${_gen}_RC"
-            if [ "${_rc}" -ne 0 ]; then
+                --quic const5:const1000:const5:const1000 const5:const500:const5:const500 const5:const500:const5:const500
+            then
                 break
             fi
             verify_server_alive "sequential_multistream_quic_ctrl_quic gen ${_gen}"
@@ -583,18 +634,14 @@ case "${SCENARIO}" in
     sequential_multi_assoc_multistream_sctp)
         for _gen in 1 2; do
             _prefix="${TMP_DIR}/gen${_gen}"
-            "${NETPERFMETER}" "${TARGET}:${PORT}" --control-over-sctp --runtime 2 \
+            if ! run_sequential_gen "${_gen}" \
+                "${NETPERFMETER}" "${TARGET}:${PORT}" --control-over-sctp --runtime 2 \
                 --config "${_prefix}.config" \
                 --scalar "${_prefix}.sca" \
                 --vector "${_prefix}.vec" \
                 --sctp const5:const1000:const5:const1000 const5:const500:const5:const500 const5:const500:const5:const500 \
-                --sctp const5:const1000:const5:const1000 const5:const500:const5:const500 const5:const500:const5:const500 \
-                >"${TMP_DIR}/client${_gen}.log" 2>&1 &
-            eval "CLIENT${_gen}_PID=\$!"
-            eval "wait \"\${CLIENT${_gen}_PID}\" || CLIENT${_gen}_RC=\$?"
-            eval "CLIENT${_gen}_PID=\"\""
-            eval "_rc=\$CLIENT${_gen}_RC"
-            if [ "${_rc}" -ne 0 ]; then
+                --sctp const5:const1000:const5:const1000 const5:const500:const5:const500 const5:const500:const5:const500
+            then
                 break
             fi
             verify_server_alive "sequential_multi_assoc_multistream_sctp gen ${_gen}"
@@ -606,18 +653,16 @@ case "${SCENARIO}" in
     sequential_multi_assoc_multistream_quic)
         for _gen in 1 2; do
             _prefix="${TMP_DIR}/gen${_gen}"
-            "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp ${CLIENT_TLS_ARGS} --runtime 2 \
+            if ! run_sequential_gen "${_gen}" \
+                "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp \
+                --tls-hostname localhost --tls-ca "${CA_CRT}" --tls-key "${CLI_KEY}" --tls-cert "${CLI_CRT}" \
+                --runtime 2 \
                 --config "${_prefix}.config" \
                 --scalar "${_prefix}.sca" \
                 --vector "${_prefix}.vec" \
                 --quic const5:const1000:const5:const1000 const5:const500:const5:const500 const5:const500:const5:const500 \
-                --quic const5:const1000:const5:const1000 const5:const500:const5:const500 const5:const500:const5:const500 \
-                >"${TMP_DIR}/client${_gen}.log" 2>&1 &
-            eval "CLIENT${_gen}_PID=\$!"
-            eval "wait \"\${CLIENT${_gen}_PID}\" || CLIENT${_gen}_RC=\$?"
-            eval "CLIENT${_gen}_PID=\"\""
-            eval "_rc=\$CLIENT${_gen}_RC"
-            if [ "${_rc}" -ne 0 ]; then
+                --quic const5:const1000:const5:const1000 const5:const500:const5:const500 const5:const500:const5:const500
+            then
                 break
             fi
             verify_server_alive "sequential_multi_assoc_multistream_quic gen ${_gen}"
@@ -657,7 +702,9 @@ case "${SCENARIO}" in
 
     # 20. Abrupt SIGKILL of 3-stream QUIC client mid-transfer followed by clean 3-stream QUIC session
     sequential_multistream_quic_after_sigkill)
-        "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp ${CLIENT_TLS_ARGS} --runtime 10 \
+        "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp \
+            --tls-hostname localhost --tls-ca "${CA_CRT}" --tls-key "${CLI_KEY}" --tls-cert "${CLI_CRT}" \
+            --runtime 10 \
             --quic const10:const1000:const10:const1000 const10:const500:const10:const500 const10:const500:const10:const500 \
             >"${TMP_DIR}/client1.log" 2>&1 &
         CLIENT1_PID=$!
@@ -670,7 +717,9 @@ case "${SCENARIO}" in
         verify_server_alive "after client1 SIGKILL (QUIC)"
 
         _prefix="${TMP_DIR}/gen2"
-        "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp ${CLIENT_TLS_ARGS} --runtime 2 \
+        "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp \
+            --tls-hostname localhost --tls-ca "${CA_CRT}" --tls-key "${CLI_KEY}" --tls-cert "${CLI_CRT}" \
+            --runtime 2 \
             --config "${_prefix}.config" \
             --scalar "${_prefix}.sca" \
             --vector "${_prefix}.vec" \
@@ -687,7 +736,8 @@ case "${SCENARIO}" in
 
     # 20b. Abrupt SIGKILL of 3-stream QUIC client over QUIC control followed by clean 3-stream QUIC session
     sequential_multistream_quic_ctrl_quic_after_sigkill)
-        "${NETPERFMETER}" "${TARGET}:${PORT}" --control-over-quic ${CLIENT_TLS_ARGS} \
+        "${NETPERFMETER}" "${TARGET}:${PORT}" --control-over-quic \
+            --tls-hostname localhost --tls-ca "${CA_CRT}" --tls-key "${CLI_KEY}" --tls-cert "${CLI_CRT}" \
             --control-hbinterval 5000 --control-hbassocmaxrtx 1 --runtime 15 \
             --quic const10:const1000:const10:const1000:hbinterval=5000:hbassocmaxrtx=1 \
                    const10:const500:const10:const500:hbinterval=5000:hbassocmaxrtx=1 \
@@ -703,7 +753,8 @@ case "${SCENARIO}" in
         verify_server_alive "after client1 SIGKILL (QUIC control + 3-stream QUIC)"
 
         _prefix="${TMP_DIR}/gen2"
-        "${NETPERFMETER}" "${TARGET}:${PORT}" --control-over-quic ${CLIENT_TLS_ARGS} \
+        "${NETPERFMETER}" "${TARGET}:${PORT}" --control-over-quic \
+            --tls-hostname localhost --tls-ca "${CA_CRT}" --tls-key "${CLI_KEY}" --tls-cert "${CLI_CRT}" \
             --control-hbinterval 5000 --control-hbassocmaxrtx 2 --runtime 2 \
             --config "${_prefix}.config" \
             --scalar "${_prefix}.sca" \
@@ -746,12 +797,16 @@ case "${SCENARIO}" in
 
     # 22. Staggered overlap + sequential fd reuse on 3-stream QUIC
     staggered_overlap_multistream_quic)
-        "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp ${CLIENT_TLS_ARGS} --runtime 6 \
+        "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp \
+            --tls-hostname localhost --tls-ca "${CA_CRT}" --tls-key "${CLI_KEY}" --tls-cert "${CLI_CRT}" \
+            --runtime 6 \
             --quic const5:const1000:const5:const1000 const5:const500:const5:const500 const5:const500:const5:const500 \
             >"${TMP_DIR}/client1.log" 2>&1 &
         CLIENT1_PID=$!
         sleep 1
-        "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp ${CLIENT_TLS_ARGS} --runtime 1 \
+        "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp \
+            --tls-hostname localhost --tls-ca "${CA_CRT}" --tls-key "${CLI_KEY}" --tls-cert "${CLI_CRT}" \
+            --runtime 1 \
             --quic const5:const1000:const5:const1000 const5:const500:const5:const500 const5:const500:const5:const500 \
             >"${TMP_DIR}/client2.log" 2>&1 &
         CLIENT2_PID=$!
@@ -759,7 +814,9 @@ case "${SCENARIO}" in
         CLIENT2_PID=""
         verify_server_alive "staggered_overlap_multistream_quic after client2"
 
-        "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp ${CLIENT_TLS_ARGS} --runtime 1 \
+        "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp \
+            --tls-hostname localhost --tls-ca "${CA_CRT}" --tls-key "${CLI_KEY}" --tls-cert "${CLI_CRT}" \
+            --runtime 1 \
             --quic const5:const1000:const5:const1000 const5:const500:const5:const500 const5:const500:const5:const500 \
             >"${TMP_DIR}/client3.log" 2>&1 &
         CLIENT3_PID=$!
@@ -785,17 +842,13 @@ case "${SCENARIO}" in
         esac
         for _gen in 1 2 3; do
             _prefix="${TMP_DIR}/gen${_gen}"
-            "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp --runtime 2 \
+            if ! run_sequential_gen "${_gen}" \
+                "${NETPERFMETER}" "${TARGET}:${PORT}" -control-over-tcp --runtime 2 \
                 --config "${_prefix}.config" \
                 --scalar "${_prefix}.sca" \
                 --vector "${_prefix}.vec" \
-                --udp "${_f1}" --udp "${_f2}" --udp "${_f3}" \
-                >"${TMP_DIR}/client${_gen}.log" 2>&1 &
-            eval "CLIENT${_gen}_PID=\$!"
-            eval "wait \"\${CLIENT${_gen}_PID}\" || CLIENT${_gen}_RC=\$?"
-            eval "CLIENT${_gen}_PID=\"\""
-            eval "_rc=\$CLIENT${_gen}_RC"
-            if [ "${_rc}" -ne 0 ]; then
+                --udp "${_f1}" --udp "${_f2}" --udp "${_f3}"
+            then
                 break
             fi
             verify_server_alive "sequential_multiflow_udp_qos gen ${_gen}"
@@ -878,7 +931,9 @@ case "${SCENARIO}" in
         fi
 
         _prefix="${TMP_DIR}/gen3"
-        "${NETPERFMETER}" "${TARGET}:${PORT}" --control-over-quic ${CLIENT_TLS_ARGS} --runtime 2 \
+        "${NETPERFMETER}" "${TARGET}:${PORT}" --control-over-quic \
+            --tls-hostname localhost --tls-ca "${CA_CRT}" --tls-key "${CLI_KEY}" --tls-cert "${CLI_CRT}" \
+            --runtime 2 \
             --config "${_prefix}.config" --scalar "${_prefix}.sca" --vector "${_prefix}.vec" \
             --quic const5:const1000:const5:const1000 const5:const500:const5:const500 const5:const500:const5:const500 \
             >"${TMP_DIR}/client3.log" 2>&1 &
@@ -912,7 +967,14 @@ esac
 
 # ====== Check Client Results ==============================================
 for _c in 1 2 3 4 5; do
-    eval "_rc=\$CLIENT${_c}_RC"
+    _rc=0
+    case "${_c}" in
+        1) _rc="${CLIENT1_RC}" ;;
+        2) _rc="${CLIENT2_RC}" ;;
+        3) _rc="${CLIENT3_RC}" ;;
+        4) _rc="${CLIENT4_RC}" ;;
+        5) _rc="${CLIENT5_RC}" ;;
+    esac
     if [ "${_rc}" -ne 0 ]; then
         echo "FAIL: Client ${_c} exited with error code ${_rc}." >&2
         if [ -s "${TMP_DIR}/client${_c}.log" ]; then

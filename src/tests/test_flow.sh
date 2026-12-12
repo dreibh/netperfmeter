@@ -199,28 +199,38 @@ GLOBAL_ACTIVE_FRAG_TX=0
 GLOBAL_ACTIVE_FRAG_RX=0
 HAS_DEFAULT_FLOW=0
 
-OLD_IFS="$IFS"
-IFS=";"
-for _fspec in ${ALL_FLOW_SPECS}; do
-    IFS=":"
-    set -- ${_fspec}
-    _first="${1:-0}"
+_specs_rem="${ALL_FLOW_SPECS};"
+while [ -n "${_specs_rem}" ]; do
+    _fspec="${_specs_rem%%;*}"
+    _specs_rem="${_specs_rem#*;}"
+    if [ -z "${_fspec}" ]; then
+        continue
+    fi
+
+    _fields_rem="${_fspec}:"
+    _first="${_fields_rem%%:*}"
+    _fields_rem="${_fields_rem#*:}"
+    _first="${_first:-0}"
 
     if [ "${_first}" = "default" ]; then
         HAS_DEFAULT_FLOW=1
     else
-        _o_rate="${1:-0}"
-        _o_size="${2:-0}"
-        _i_rate="${3:-0}"
-        _i_size="${4:-0}"
+        _o_size="${_fields_rem%%:*}"
+        _fields_rem="${_fields_rem#*:}"
+        # Skip incoming frame rate field
+        _fields_rem="${_fields_rem#*:}"
+        _i_size="${_fields_rem%%:*}"
+        _fields_rem="${_fields_rem#*:}"
+        _o_size="${_o_size:-0}"
+        _i_size="${_i_size:-0}"
 
         _f_maxmsgsize=0
-        shift 4 2>/dev/null || true
-        while [ "$#" -gt 0 ]; do
-            case "$1" in
-                maxmsgsize=*) _f_maxmsgsize="${1#maxmsgsize=}" ;;
+        while [ -n "${_fields_rem}" ]; do
+            _opt="${_fields_rem%%:*}"
+            _fields_rem="${_fields_rem#*:}"
+            case "${_opt}" in
+                maxmsgsize=*) _f_maxmsgsize="${_opt#maxmsgsize=}" ;;
             esac
-            shift
         done
 
         # A flow is active if its frame size > 0 (supports both constant/stochastic rate and saturated const0 bulk)
@@ -244,9 +254,7 @@ for _fspec in ${ALL_FLOW_SPECS}; do
                 ;;
         esac
     fi
-    IFS=";"
 done
-IFS="$OLD_IFS"
 
 GLOBAL_PASSIVE_EXPECT_TX="${GLOBAL_ACTIVE_EXPECT_RX}"
 GLOBAL_PASSIVE_EXPECT_RX="${GLOBAL_ACTIVE_EXPECT_TX}"
@@ -1121,9 +1129,6 @@ run_attempt() {
         esac
     fi
 
-    SERVER_TLS_ARGS=""
-    CLIENT_TLS_ARGS=""
-
     if [ "${HAS_QUIC}" -eq 1 ]; then
         CA_KEY="${TMP_DIR}/test_ca.key"
         CA_CRT="${TMP_DIR}/test_ca.crt"
@@ -1167,48 +1172,51 @@ EOF
         openssl x509 -req -in "${CLI_CSR}" -CA "${CA_CRT}" -CAkey "${CA_KEY}" \
             -CAcreateserial -out "${CLI_CRT}" -days 1 \
             -extfile "${CLI_EXT}" 2>/dev/null
-
-        if [ "${ENABLE_MTLS}" -eq 1 ]; then
-            SERVER_TLS_ARGS="--tls-key ${SRV_KEY} --tls-cert ${SRV_CRT} --tls-ca ${CA_CRT}"
-            CLIENT_TLS_ARGS="--tls-hostname localhost --tls-ca ${CA_CRT} --tls-key ${CLI_KEY} --tls-cert ${CLI_CRT}"
-        else
-            SERVER_TLS_ARGS="--tls-key ${SRV_KEY} --tls-cert ${SRV_CRT}"
-            CLIENT_TLS_ARGS="--tls-hostname localhost --tls-ca ${CA_CRT}"
-        fi
     fi
 
-    SERVER_LOG_ARGS=""
-    CLIENT_LOG_ARGS=""
-    if [ "${VERIFY_LOGFILE}" -eq 1 ]; then
-        SERVER_LOG_ARGS="--loglevel=2 --logfile=${TMP_DIR}/server_custom.log"
-        CLIENT_LOG_ARGS="--loglevel=2 --logfile=${TMP_DIR}/client_custom.log"
-    elif [ "${VERIFY_LOGAPPEND}" -eq 1 ]; then
+    if [ "${VERIFY_LOGAPPEND}" -eq 1 ]; then
         printf "SENTINEL_SERVER_HEADER\n" >"${TMP_DIR}/server_append.log"
         printf "SENTINEL_CLIENT_HEADER\n" >"${TMP_DIR}/client_append.log"
-        SERVER_LOG_ARGS="--loglevel=2 --logappend=${TMP_DIR}/server_append.log"
-        CLIENT_LOG_ARGS="--loglevel=2 --logappend=${TMP_DIR}/client_append.log"
     fi
 
     # 1. Start passive node
+    set -- "${NETPERFMETER}" "${PORT}"
     if [ "${CONTROL_OVER_QUIC}" -eq 1 ]; then
-        SERVER_CONTROL_ARGS="-no-control-over-tcp -no-control-over-sctp -control-over-quic"
+        set -- "$@" -no-control-over-tcp -no-control-over-sctp -control-over-quic
         CLIENT_CONTROL_ARG="-control-over-quic"
         CTRL_PROBE_PROTO="quic"
     elif [ "${CONTROL_OVER_SCTP}" -eq 1 ]; then
-        SERVER_CONTROL_ARGS="-control-over-tcp -control-over-sctp"
+        set -- "$@" -control-over-tcp -control-over-sctp
         CLIENT_CONTROL_ARG="-control-over-sctp"
         CTRL_PROBE_PROTO="sctp"
     elif [ "${CONTROL_OVER_MPTCP}" -eq 1 ]; then
-        SERVER_CONTROL_ARGS="-control-over-tcp -control-over-mptcp -no-control-over-sctp"
+        set -- "$@" -control-over-tcp -control-over-mptcp -no-control-over-sctp
         CLIENT_CONTROL_ARG="-control-over-mptcp"
         CTRL_PROBE_PROTO="tcp"
     else
-        SERVER_CONTROL_ARGS="-control-over-tcp -no-control-over-sctp"
+        set -- "$@" -control-over-tcp -no-control-over-sctp
         CLIENT_CONTROL_ARG="-control-over-tcp"
         CTRL_PROBE_PROTO="tcp"
     fi
+    if [ "${HAS_QUIC}" -eq 1 ]; then
+        set -- "$@" --tls-key "${SRV_KEY}" --tls-cert "${SRV_CRT}"
+        if [ "${ENABLE_MTLS}" -eq 1 ]; then
+            set -- "$@" --tls-ca "${CA_CRT}"
+        fi
+    fi
+    if [ "${VERIFY_LOGFILE}" -eq 1 ]; then
+        set -- "$@" --loglevel=2 "--logfile=${TMP_DIR}/server_custom.log"
+    elif [ "${VERIFY_LOGAPPEND}" -eq 1 ]; then
+        set -- "$@" --loglevel=2 "--logappend=${TMP_DIR}/server_append.log"
+    fi
+    if [ -n "${SERVER_EXTRA_ARGS}" ]; then
+        set -f
+        # shellcheck disable=SC2086
+        set -- "$@" ${SERVER_EXTRA_ARGS}
+        set +f
+    fi
 
-    "${NETPERFMETER}" "${PORT}" ${SERVER_CONTROL_ARGS} ${SERVER_TLS_ARGS} ${SERVER_LOG_ARGS} ${SERVER_EXTRA_ARGS} >"${TMP_DIR}/server.log" 2>&1 &
+    "$@" >"${TMP_DIR}/server.log" 2>&1 &
     SERVER_PID=$!
 
     # 2. Wait until control channel (PORT + 1) is ready
@@ -1231,30 +1239,33 @@ EOF
     fi
 
     # 3. Run active node (client) in background and wait so signals interrupt immediately
-    SCALAR_ARG=""
-    VECTOR_ARG=""
-    if [ "${ENABLE_SCALAR}" -eq 1 ]; then
-        SCALAR_ARG="-scalar=${TMP_DIR}/test.sca${EXT}"
-    fi
-    if [ "${ENABLE_VECTOR}" -eq 1 ]; then
-        VECTOR_ARG="-vector=${TMP_DIR}/test.vec${EXT}"
-    fi
-
     # General options precede flow specifications, allowing extra stream specs
     # passed in ${STREAM_ARGS} to follow "-${PROTOCOL}" "${SPEC}"
-    "${NETPERFMETER}" "${TARGET}:${PORT}" \
-        ${CLIENT_CONTROL_ARG} \
-        ${CLIENT_TLS_ARGS} \
-        ${CLIENT_LOG_ARGS} \
-        -runtime="${RUNTIME}" \
-        --config="${TMP_DIR}/test.config" \
-        ${SCALAR_ARG} \
-        ${VECTOR_ARG} \
-        ${GENERAL_EXTRA_ARGS} \
-        "-${PROTOCOL}" "${SPEC}" \
-        ${STREAM_ARGS} \
-        ${EXTRA_CONN_ARGS} \
-        >"${TMP_DIR}/client.log" 2>&1 &
+    set -- "${NETPERFMETER}" "${TARGET}:${PORT}" "${CLIENT_CONTROL_ARG}"
+    if [ "${HAS_QUIC}" -eq 1 ]; then
+        set -- "$@" --tls-hostname localhost --tls-ca "${CA_CRT}"
+        if [ "${ENABLE_MTLS}" -eq 1 ]; then
+            set -- "$@" --tls-key "${CLI_KEY}" --tls-cert "${CLI_CRT}"
+        fi
+    fi
+    if [ "${VERIFY_LOGFILE}" -eq 1 ]; then
+        set -- "$@" --loglevel=2 "--logfile=${TMP_DIR}/client_custom.log"
+    elif [ "${VERIFY_LOGAPPEND}" -eq 1 ]; then
+        set -- "$@" --loglevel=2 "--logappend=${TMP_DIR}/client_append.log"
+    fi
+    set -- "$@" -runtime="${RUNTIME}" "--config=${TMP_DIR}/test.config"
+    if [ "${ENABLE_SCALAR}" -eq 1 ]; then
+        set -- "$@" "-scalar=${TMP_DIR}/test.sca${EXT}"
+    fi
+    if [ "${ENABLE_VECTOR}" -eq 1 ]; then
+        set -- "$@" "-vector=${TMP_DIR}/test.vec${EXT}"
+    fi
+    set -f
+    # shellcheck disable=SC2086
+    set -- "$@" ${GENERAL_EXTRA_ARGS} "-${PROTOCOL}" "${SPEC}" ${STREAM_ARGS} ${EXTRA_CONN_ARGS}
+    set +f
+
+    "$@" >"${TMP_DIR}/client.log" 2>&1 &
     CLIENT_PID=$!
 
     _client_rc=0
@@ -1355,6 +1366,7 @@ TMP_DIR=""
 SERVER_PID=""
 CLIENT_PID=""
 
+# shellcheck disable=SC2317,SC2329
 cleanup_processes() {
     for _pid in ${CLIENT_PID} ${SERVER_PID}; do
         if [ -n "${_pid}" ] && kill -0 "${_pid}" 2>/dev/null; then
@@ -1370,11 +1382,13 @@ cleanup_processes() {
     SERVER_PID=""
 }
 
+# shellcheck disable=SC2317,SC2329
 cleanup_exit() {
     trap - EXIT INT TERM
     cleanup_processes
 }
 
+# shellcheck disable=SC2317,SC2329
 cleanup_signal() {
     _sig="$1"
     trap - EXIT INT TERM
