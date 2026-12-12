@@ -52,6 +52,7 @@ SERVER_PID=""
 CLIENT_PID=""
 RELAY_PID=""
 
+# shellcheck disable=SC2317,SC2329
 cleanup_processes() {
     for _pid in ${CLIENT_PID} ${RELAY_PID} ${SERVER_PID}; do
         if [ -n "${_pid}" ] && kill -0 "${_pid}" 2>/dev/null; then
@@ -71,11 +72,13 @@ cleanup_processes() {
     fi
 }
 
+# shellcheck disable=SC2317,SC2329
 cleanup_exit() {
     trap - EXIT INT TERM
     cleanup_processes
 }
 
+# shellcheck disable=SC2317,SC2329
 cleanup_signal() {
     _sig="$1"
     trap - EXIT INT TERM

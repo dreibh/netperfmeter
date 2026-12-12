@@ -38,6 +38,7 @@ export LC_ALL LANGUAGE
 EXTRACTVECTORS="${1:-extractvectors}"
 TMP_DIR=$(mktemp -d 2>/dev/null || mktemp -d -t 'npm_extractvectors_test')
 
+# shellcheck disable=SC2317,SC2329
 cleanup() {
     trap - EXIT INT TERM
     if [ -n "${TMP_DIR}" ] && [ -d "${TMP_DIR}" ]; then
@@ -45,6 +46,7 @@ cleanup() {
     fi
 }
 
+# shellcheck disable=SC2317,SC2329
 cleanup_signal() {
     _sig="$1"
     cleanup

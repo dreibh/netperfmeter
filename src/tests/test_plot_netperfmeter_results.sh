@@ -45,6 +45,7 @@ TMP_DIR=$(mktemp -d 2>/dev/null || mktemp -d -t 'npm_plot_test')
 SERVER_PID=""
 CLIENT_PID=""
 
+# shellcheck disable=SC2317,SC2329
 cleanup_processes() {
     for _pid in ${CLIENT_PID} ${SERVER_PID}; do
         if [ -n "${_pid}" ] && kill -0 "${_pid}" 2>/dev/null; then
@@ -60,6 +61,7 @@ cleanup_processes() {
     SERVER_PID=""
 }
 
+# shellcheck disable=SC2317,SC2329
 cleanup() {
     trap - EXIT INT TERM
     cleanup_processes
@@ -68,6 +70,7 @@ cleanup() {
     fi
 }
 
+# shellcheck disable=SC2317,SC2329
 cleanup_signal() {
     _sig="$1"
     cleanup

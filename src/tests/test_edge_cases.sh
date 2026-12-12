@@ -73,11 +73,13 @@ cleanup_processes() {
     fi
 }
 
+# shellcheck disable=SC2317,SC2329
 cleanup_exit() {
     trap - EXIT INT TERM
     cleanup_processes
 }
 
+# shellcheck disable=SC2317,SC2329
 cleanup_signal() {
     _sig="$1"
     trap - EXIT INT TERM
