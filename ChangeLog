@@ -1,3 +1,222 @@
+commit 9c35af29718b1bbecb322ef8ada6f9797f948221
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Dec 12 20:07:49 2026 +0100
+
+    Version bump.
+
+commit f0f3fb966d26d944edd91125e053013cbdd561d5
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Dec 12 17:59:50 2026 +0100
+
+    Some test clean-ups.
+
+commit 5b232837e7e9395e26d76e8c8a94a224ebaa65cd
+Merge: 16ea16a 52f931e
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Dec 12 17:53:16 2026 +0100
+
+    Merge branch 'dreibh/github-actions' of github.com:dreibh/netperfmeter into dreibh/github-actions
+
+commit 16ea16af94f3c21143666fe9aa9094778ccc5995
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Dec 12 16:08:01 2026 +0100
+
+    ShellCheck clean-ups.
+
+commit 52f931e907703cc5f643860bff8dfc3a3e5a3602
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Dec 11 12:47:09 2026 +0100
+
+    Updated CI configuration
+
+commit 40b5c7d13dc0c65c75325d2dabbd9d8925fdb02a
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Dec 11 12:47:08 2026 +0100
+
+    Updated CI scripts
+
+commit 5d2e13ccf1656e32f23e4f797d0b6998d911f617
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Dec 10 22:41:51 2026 +0100
+
+    Improved documentation.
+
+commit 0b4a51a895cac272f23af959b12128ac8b9937fb
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Dec 10 21:40:42 2026 +0100
+
+    Packaging improvements.
+
+commit ad3c0ca84ebfb0a965427306bb7eef938d164173
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Dec 10 21:40:32 2026 +0100
+
+    Improved tests.
+
+commit 2f72c2d331089e0797ad8123485ec49f18f70671
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Dec 10 20:22:11 2026 +0100
+
+    Packaging improvements.
+
+commit e40bf649dc6b0e198a8b8f3787d31d162c9da274
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Dec 10 18:59:16 2026 +0100
+
+    Minor clean-ups.
+
+commit e7652b44e988cc2cc41420ec1d30a65ffe274d6f
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Dec 10 16:57:37 2026 +0100
+
+    Updated PO files.
+
+commit 9d8524128523d275613b67183264188f8a5fd195
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Dec 10 16:57:09 2026 +0100
+
+    Using computeDisplayWidth() for presenting the bandwidth results.
+
+commit 59c25bb2006141b2a3ae965c1ffa5cf91beb458c
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Dec 10 16:42:27 2026 +0100
+
+    Further clean-ups.
+
+commit 371fcec641f34ecac319c4fbee5d4376d1ef983b
+Merge: b3c6042 18f47cc
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Dec 10 11:29:28 2026 +0100
+
+    Merge branch 'dreibh/github-actions' of github.com:dreibh/netperfmeter into dreibh/github-actions
+
+commit b3c6042d5ae9deed66882e734d982016fbde9361
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Dec 10 11:28:53 2026 +0100
+
+    Improved CMakeLists.txt.
+
+commit 18f47cc66104a2f3a271552d5d1ed426886c6295
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 9 20:36:09 2026 +0100
+
+    Updated CI scripts
+
+commit 7473d8a59b76cd93e37292cbb7f6257393d2acdc
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 9 20:34:46 2026 +0100
+
+    Packaging improvements.
+
+commit 50be41681b9d862dbb005fb8a9184d7cf503d976
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 9 20:26:08 2026 +0100
+
+    Header updates.
+
+commit 0b171a828f997c8aead8f41867c75f9faa25d2b6
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 9 19:13:18 2026 +0100
+
+    Packaging updates.
+
+commit 3f636d69da8e4b0aaa1491f41d1132b8ae95e0aa
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 9 18:58:05 2026 +0100
+
+    Moved directories.
+
+commit 53c11d9926619026a7c215606b8ca17e6e8995d3
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 9 18:07:32 2026 +0100
+
+    Updated PO files.
+
+commit fa3895eb84479e13a308d9ee4833a49689f1f7ac
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 9 13:29:38 2026 +0100
+
+    Updated CI scripts
+
+commit c90cbbdbbb496839a9b2b17f60b7006e3a5d9697
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 9 10:22:32 2026 +0100
+
+    Made components configurable.
+
+commit 88edf010afe2fbcbf7226ad52f5f8c9dcbeaa1c4
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 9 09:45:42 2026 +0100
+
+    Minor CMakeLists.txt update.
+
+commit f7a62b40bea3940d1a0f444bbefdcd8ec258368c
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Dec 8 16:46:15 2026 +0100
+
+    Some I18N testing.
+
+commit 4fe264dfb4a7a3551c6101e62cf802775d93ed7c
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Dec 8 10:20:09 2026 +0100
+
+    Debian packaging improvements.
+
+commit 22765c2204ecd7acd6f295f12e0f1ee8db492cc1
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Dec 8 10:20:00 2026 +0100
+
+    GNU Hurd compatibility fix.
+
+commit e849af761d9c685c347d080cbe34e5857ffed4ad
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Dec 7 22:55:45 2026 +0100
+
+    Log output consistency improvements.
+
+commit b72caeac4ed6862d6c7e89ef7f7c9e9a07594831
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Dec 7 17:23:21 2026 +0100
+
+    CMakeLists.txt fix.
+
+commit 7e09984322c483b3c5c4822aa807fd2f0826bc08
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Dec 7 17:06:42 2026 +0100
+
+    Updated FreeBSD port Makefile.
+
+commit 265e9850f718080ec5968b0e2dee6aed01686edb
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Dec 7 16:42:36 2026 +0100
+
+    Updated CI scripts
+
+commit 44063c33cb1f1e38a0a9ac0581b2330c797951f4
+Merge: 4b40d99 a2800e4
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Dec 7 16:39:20 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/github-actions
+
+commit a2800e4adaceebac570b44cf37d64fff555cb9b5
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Dec 7 14:02:38 2026 +0100
+
+    Minor documentation update.
+
+commit fb11a5865e11089ac9e6e5fda9b336860a001ad3
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Dec 7 14:01:39 2026 +0100
+
+    Packaging updates.
+
+commit 71452f52609b0a730e42eb079138f97d86ea7b17
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Dec 7 13:39:05 2026 +0100
+
+    New release netperfmeter-2.0.20.
+
 commit 2265163317713f5849b12221987efb7a20324e7d
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Mon Dec 7 12:33:33 2026 +0100
@@ -40,6 +259,20 @@ Date:   Fri Dec 4 17:17:42 2026 +0100
 
     RPM spec update.
 
+commit 4f3487d934e7222fcb22fa46244ff205dedf7174
+Merge: 9a26d9a deff534
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Dec 4 17:04:13 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
+commit 9a26d9a16258ce24dc04803abc106ac7a8831879
+Merge: 8add9d2 8e08447
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Dec 4 17:03:51 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
 commit deff5341f0fac9d56a60070b3c8843bbf4aec0bc
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Fri Dec 4 17:03:15 2026 +0100
@@ -64,6 +297,18 @@ Date:   Fri Dec 4 16:33:55 2026 +0100
 
     New release netperfmeter-2.0.19.
 
+commit 8add9d25a8f8a642951dd7f3cbe85c0822249941
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Dec 4 16:24:10 2026 +0100
+
+    Data handling improvements.
+
+commit d259c845689f3e03a803aaa8bfae057256180597
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Dec 4 15:52:53 2026 +0100
+
+    Fixed merge conflict.
+
 commit 2c67d066b70fd2ccd6c26567b6a487135f86719f
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Fri Dec 4 14:57:10 2026 +0100
@@ -76,6 +321,19 @@ Date:   Fri Dec 4 11:55:48 2026 +0100
 
     Data handling improvements.
 
+commit a6d5b830c5254b2bdcd8d18ad4655b7e5b50993c
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Dec 3 13:06:17 2026 +0100
+
+    Updated PropertyFormatter.
+
+commit 56e68ab39091b463fd6a3fb829e4c1a730d43f70
+Merge: 2fee3b1 c0773bb
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Dec 3 10:46:50 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
 commit c0773bbf718f344bc91bda60ee6c66126e154fb8
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Thu Dec 3 10:45:28 2026 +0100
@@ -87,6 +345,13 @@ Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Wed Dec 2 21:31:29 2026 +0100
 
     Another workflow update.
+
+commit 2fee3b1975cd95e389bab29f788f6df2b28cd18e
+Merge: 7cfb8e5 3adc3e1
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 2 21:07:54 2026 +0100
+
+    Merge branch 'dreibh/c++' of github.com:dreibh/netperfmeter into dreibh/c++
 
 commit 7cfb8e5a24533ac1b7f81531f45f0c9c861f46f6
 Author: Thomas Dreibholz <dreibh@simula.no>
@@ -125,6 +390,13 @@ Date:   Wed Dec 2 19:32:41 2026 +0100
 
     Updated workflows.
 
+commit 3adc3e11d835125212ff00a551991c48c6c6bfb8
+Merge: 8f21a25 4c9ce09
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 2 19:16:42 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
 commit 4c9ce092d4a2b67643775ef9b0327a6ef70dcc57
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Wed Dec 2 16:50:45 2026 +0100
@@ -143,6 +415,19 @@ Date:   Wed Dec 2 14:19:45 2026 +0100
 
     Backported fixes.
 
+commit 8f21a25edafe28fedf7bf100ed6d6b18eac61f6a
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Dec 1 23:32:53 2026 +0100
+
+    Logging improvements.
+
+commit db99fca49a42597eb041592a3df8fe998a87ed08
+Merge: ddb782f 10c735a
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Dec 1 16:56:53 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
 commit 10c735a84b31f790cf4d8c974c8fdcc4ff4aa5df
 Merge: caf5de0 78be861
 Author: Thomas Dreibholz <dreibh@simula.no>
@@ -156,11 +441,90 @@ Date:   Tue Dec 1 16:54:29 2026 +0100
 
     Bugfix: Modules lookup fix.
 
+commit ddb782fe6c0e98c5a2a913b03931314d5cbc567f
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Dec 1 10:36:45 2026 +0100
+
+    QUIC fix for connection break on large results uploads, and a corresponding test case.
+
+commit b4207e137429b0c5cfc6dbfe676485db8cca108b
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Nov 30 23:24:23 2026 +0100
+
+    Flow parameter handling improvements.
+
+commit 9c4e944ebb8b0e061991cabe6fe96a645d50a1b4
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Nov 29 23:28:40 2026 +0100
+
+    Improved tests.
+
+commit 71fee1e1cad4514a3a2c3146c421d276a8a38ba4
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Nov 29 23:13:18 2026 +0100
+
+    Trying a NetBSD fix for edge_passive_upload_results_stalled_client.
+
+commit 5faee8dcd9dcf28804139f68d5dd724070d0a16d
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Nov 29 20:32:28 2026 +0100
+
+    Bugfixes: Fixed further stalled connection issues.
+
+commit c042e7608e42b9b46ef7f2c9b4edbf2b41c38439
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Nov 29 20:31:36 2026 +0100
+
+    Added tests.
+
+commit fab1900e18a5e41658dad896f745d494c3a98ca3
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Nov 29 16:56:45 2026 +0100
+
+    Bug fixes and test cases for stalled control channel scenarios.
+
+commit cbb1d5c1ccc40d5cc3953db67480878a9dbc9582
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Nov 29 15:31:10 2026 +0100
+
+    Bug fixes and test cases for issues with stalled sessions.
+
+commit c816eae9b7a32b63ea0a78ba8f12dc800ae25a0f
+Merge: 47f57b6 78be861
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Nov 28 21:16:14 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
 commit 78be861168565ff72866e16c4a7d546545278b5e
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Sat Nov 28 21:15:12 2026 +0100
 
     Compatibility fixes.
+
+commit 47f57b6267ce8e966e49794cb58c830248053a07
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Nov 28 17:27:56 2026 +0000
+
+    Solaris TOS/Traffic Class handling fix.
+
+commit a823c1e8a457af131dde6c153e3ad7268ac3b9c2
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Nov 28 16:34:15 2026 +0100
+
+    FreeBSD address handling fix.
+
+commit a8c60c0b660c18718d54a5d9d784091ffd89b74c
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Nov 28 15:37:01 2026 +0100
+
+    Keep-alive handling improvements.
+
+commit 0a9b5b7a302e1005af8530dbfd077873f737a093
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Nov 28 15:15:41 2026 +0100
+
+    PR-SCTP handling improvements.
 
 commit 599184bf9780735fb0f19ca010a9b6d8fb0a16a5
 Author: Thomas Dreibholz <dreibh@simula.no>
@@ -168,9 +532,39 @@ Date:   Sat Nov 28 13:50:52 2026 +0100
 
     Backport of fixes and improvements.
 
+commit d3dec00ae9282d7851d0d763463a09cde51b4565
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Nov 28 12:30:01 2026 +0100
+
+    Logging improvements.
+
+commit e7f3191088a323177ad9da57c2c4cb5ef180c4e5
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Nov 28 11:14:17 2026 +0100
+
+    Some more testing.
+
+commit 40ab1bdb9f02b270af1b85e794d6be5c755ecd87
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Nov 28 11:05:59 2026 +0100
+
+    Updated tests.
+
+commit 71ccbfb574bc50c81e731911f82150dc9a2efc3a
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 27 23:25:31 2026 +0100
+
+    Flow management improvements.
+
 commit f2210b6642a0b43becfd80696bc81b0593d5a9af
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Fri Nov 27 22:19:54 2026 +0100
+
+    Bugfix: ExtractVectors parsing fix.
+
+commit 5277823a13fea5f89a7839c30f488808b9a93053
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 27 22:13:46 2026 +0100
 
     Bugfix: ExtractVectors parsing fix.
 
@@ -180,15 +574,77 @@ Date:   Fri Nov 27 22:01:10 2026 +0100
 
     Bugfix: CreateSummary/CombinedSummary separator handling fix.
 
+commit b2f638447cc670273daffb80b3315bcd8094998b
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 27 21:44:33 2026 +0100
+
+    Bugfix: CreateSummary/CombinedSummary separator handling fix.
+
+commit dc21e327daf4ceb95ca7d2e75407e2b6d290b628
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 27 18:08:10 2026 +0100
+
+    CMakeLists.txt fix.
+
+commit 130a145a35f738999a005c75c28b0b17acad3198
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 27 17:57:41 2026 +0100
+
+    Improved tests and split them into multiple files.
+
+commit fd879e916157eeb80fa3ded84e09c29a0d778528
+Merge: c35622f adfaf69
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 27 17:26:58 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
 commit adfaf6988f5fefe8816df4d6f3b4dc4cab177b04
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Fri Nov 27 17:17:57 2026 +0100
 
     Bugfix: SCTP multi-streaming flow clean-up fix.
 
+commit c35622f8d0323dd24e616200d460c4df86dbadcf
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 27 16:45:39 2026 +0100
+
+    Linux MPTCP does not support IPV6_TCLASS.
+
+commit ac24358fc87e6392ecacb368afc0c6992ba8e7ed
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 27 16:44:54 2026 +0100
+
+    Updated tests.
+
+commit e6ec9d71206752fc7e9dbfff494ea0f62cb57eb6
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 27 15:59:51 2026 +0100
+
+    Updated documentation.
+
+commit 54d021a62ed5bc0c716de1dea80270aab990fc1a
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 27 15:49:17 2026 +0100
+
+    Added Type of Service/Traffic Class as well as IPv6 Flow Label support.
+
+commit f9559d707016bdb9c28d749f07f929e29e0a269d
+Merge: 3dcfa6d 1dc045a
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 27 12:58:27 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
 commit 1dc045aac7e8f3ac273ebee808e2f8067c2ecb41
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Fri Nov 27 12:41:43 2026 +0100
+
+    CMakeLists.txt update.
+
+commit 3dcfa6d153160ed0412db1e6c48ad64a62b8c6f2
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 27 12:40:46 2026 +0100
 
     CMakeLists.txt update.
 
@@ -228,6 +684,13 @@ Date:   Thu Nov 26 12:22:05 2026 +0100
 
     New release netperfmeter-2.0.18.
 
+commit 6cd5b3108fd8685516f64546536139719170fd29
+Merge: 6ee690d c83c489
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Nov 26 12:14:51 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
 commit c83c489ef3ddda902999e1955fccd3d6536a9964
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Thu Nov 26 11:17:18 2026 +0100
@@ -240,17 +703,43 @@ Date:   Thu Nov 26 10:49:20 2026 +0100
 
     Bugfix: DCCP default needs to set a frame rate as well.
 
+commit 6ee690d570d58c8726255f4de991ea519dd33fa2
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Nov 26 09:58:34 2026 +0100
+
+    Updated usage() functions.
+
+commit fc1a09c2be982c7aab40d33b5d3155aa0fee209d
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Nov 25 18:03:33 2026 +0100
+
+    Some improvements and clean-ups.
+
 commit 6707d10eef4abc26ba2e3b229a0cb79c2f0bd3e7
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Wed Nov 25 17:56:33 2026 +0100
 
     A few more fixes.
 
+commit 6622e6363cfe3c1433fbfe80b49e717c4286409c
+Merge: 93242f7 847c871
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Nov 25 17:40:53 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
 commit 847c8717c2d124fb5b7290337ed4d46ca16db4f9
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Wed Nov 25 17:37:47 2026 +0100
 
     Minor clean-up.
+
+commit 93242f75adcd27084eb1900bb7a16c3f21d7c977
+Merge: f6724ef 9eeb0ed
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Nov 25 17:31:31 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
 
 commit 9eeb0eda35069b2d96cc3b4150ac6ba161ff72fb
 Author: Thomas Dreibholz <dreibh@simula.no>
@@ -264,17 +753,38 @@ Date:   Wed Nov 25 17:13:25 2026 +0100
 
     Bugfix: NetBSD TCP control socket options fix.
 
+commit f6724ef97a642ff95f419913aa16f5252b28d51a
+Merge: 3901b8f 0a29b2c
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Nov 25 16:47:30 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
 commit 0a29b2cfe55a03ff0d97e71aa309662e221bb4ff
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Wed Nov 25 16:44:58 2026 +0100
 
     Bugfix: Also perform graceful shutdown for MPTCP.
 
+commit 3901b8fa0b3f475f46ae97210d2558534fcdd0b8
+Merge: 426ab60 76d187b
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 24 09:38:08 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
 commit 76d187befb1dbbc973c06193e28ff0504335e9e8
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Tue Nov 24 09:37:38 2026 +0100
 
     Packaging updates.
+
+commit 426ab6061756415b990846b4da60ca216a5a09d5
+Merge: b3d4e2b 768c1b0
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Nov 23 14:58:15 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
 
 commit 768c1b0f8f915c6fae373f6b60d19d3d84d72502
 Author: Thomas Dreibholz <dreibh@simula.no>
@@ -300,11 +810,41 @@ Date:   Mon Nov 23 14:30:07 2026 +0100
 
     Updated CI scripts
 
+commit b3d4e2b52879e637df742aaba0c43ee4db95358b
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Nov 23 14:29:36 2026 +0100
+
+    Further build system improvements.
+
 commit e8c8ec50180ecd755246a3ba46434b95c95497d6
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Mon Nov 23 14:27:56 2026 +0100
 
     Packaging update.
+
+commit 49d5a5872d514c6321fd672e90b08281c703b8be
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Nov 23 13:30:01 2026 +0100
+
+    Updates for libdisplaywidth and libpropertyformatter.
+
+commit 1d04eb4300f818e680a7959512e3fefb50761457
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Nov 23 13:22:24 2026 +0100
+
+    Build system improvements.
+
+commit 46cd65cc51d6ac81a55b40d67f80b09fe0bd85ae
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Nov 23 13:21:07 2026 +0100
+
+    Updated CI configuration
+
+commit f8a98c81e18779666ba3f4f4b307130fdf86adb3
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Nov 23 13:21:06 2026 +0100
+
+    Updated CI scripts
 
 commit e385a7c8e4b29dcabf43884d732b911fc451e57c
 Merge: 3e0e654 3d79c52
@@ -315,11 +855,25 @@ Date:   Fri Nov 20 15:50:06 2026 +0100
     
     Fix FD leak
 
+commit 00db08237cea7e8dec8e343cf0f7372909ed6e72
+Merge: cebf645 3e0e654
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 20 15:22:38 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
 commit 3e0e6545d85df08adf6be250a64838b0c6caccee
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Fri Nov 20 15:18:21 2026 +0100
 
     Updated FreeBSD port.
+
+commit cebf645dcb698e3b7ec9e893c706da3fa8f08482
+Merge: 5622ce9 298bd0a
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 20 13:43:25 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
 
 commit 298bd0ad7d94dff00e451f3046f39ae0c9da0cb7
 Author: Thomas Dreibholz <dreibh@simula.no>
@@ -357,6 +911,19 @@ Date:   Fri Nov 20 12:39:17 2026 +0100
 
     Improved CI script.
 
+commit 5622ce907a48abe7ba51846d665fc24ae50237a2
+Merge: 406b5a7 da61d53
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 20 10:56:08 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
+commit 406b5a7bf1a23f3ed90430709523947966d43c33
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 20 10:55:40 2026 +0100
+
+    DCCP fix: DCCP_SOCKOPT_QPOLICY_TXQLEN is required for frames exceeding 5 packets.
+
 commit da61d535a2b881544ea9dd9e88a2c326bea75182
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Fri Nov 20 10:55:05 2026 +0100
@@ -368,6 +935,19 @@ Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Fri Nov 20 10:33:41 2026 +0100
 
     DCCP fix: DCCP_SOCKOPT_QPOLICY_TXQLEN is required for frames exceeding 5 packets.
+
+commit 52e40242fea35621a39f39d21d832814d247a69e
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Nov 19 17:59:31 2026 +0100
+
+    Further packaging updates.
+
+commit d42df69f8e2139303f7a0a366c798012511ecebf
+Merge: 215076b 3303d12
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Nov 19 17:50:56 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
 
 commit 3303d127ea9ccd1508cae117abe1a85b66fe76fe
 Author: Thomas Dreibholz <dreibh@simula.no>
@@ -394,11 +974,37 @@ Date:   Thu Nov 19 17:16:13 2026 +0100
 
     Packaging updates.
 
+commit 215076bffc6c33732cbfac909d72722292f9149c
+Merge: cca25d7 792b378
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Nov 19 16:39:58 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
+commit cca25d7aa14e085d4272cedcb1179fcd197e0cfe
+Merge: 4324c9f a3c87f0
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Nov 19 16:28:18 2026 +0100
+
+    Merge branch 'dreibh/c++' of github.com:dreibh/netperfmeter into dreibh/c++
+
+commit 4324c9ff5c9f6cf70f833dc8997fce52936f7071
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Nov 19 16:27:55 2026 +0100
+
+    MPTCP compatibility fix for older Linux kernels.
+
 commit 792b3787f939f90e9749775dfd3be64552305ced
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Thu Nov 19 16:09:06 2026 +0100
 
     MPTCP compatibility fix for older Linux kernels.
+
+commit a3c87f0d007bb212a92a36cfb7f5a4c02c00c45c
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Nov 19 15:57:05 2026 +0100
+
+    Further NetBSD improvements.
 
 commit 9254f34e56dd4ad4d3c64b95e83811b97eeb961f
 Author: Thomas Dreibholz <dreibh@simula.no>
@@ -412,11 +1018,43 @@ Date:   Thu Nov 19 15:27:44 2026 +0100
 
     New release netperfmeter-2.0.15.
 
+commit a84053b740fc2554b0bf205ebdfa500312fb7cd6
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Nov 19 13:57:32 2026 +0100
+
+    NetBSD build fix.
+
+commit 96b3bc177cba9709f9227014e71f5e4dc588ba1f
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Nov 19 13:46:37 2026 +0100
+
+    CMakeLists.txt improvements.
+
+commit 222aa4ada1d62e3a1f0960b602cc0fefd6a4d7e1
+Merge: 77bd2a6 882a473
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Nov 19 13:22:44 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
 commit 882a4738c855b3fcb37e86b55f14b68f3d5a6c98
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Wed Nov 18 18:17:18 2026 +0000
 
     GNU Hurd fix.
+
+commit 77bd2a63b7ea7c62844e334e2dedac8349fe2bb4
+Merge: 4ded788 a360d16
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Nov 19 13:20:46 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
+commit 4ded788d0339e77e37dedcdef2ed683b541d1a3e
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Nov 19 13:13:20 2026 +0100
+
+    Merged the NetBSD fixes.
 
 commit a360d16f205321237d176c706efd04c274d946ea
 Author: Thomas Dreibholz <dreibh@simula.no>
@@ -485,6 +1123,20 @@ Date:   Wed Nov 18 20:24:18 2026 +0100
 
     Updated CMakeLists.txt.
 
+commit 5e422f0c329c90889bda1a92cf419129d1291284
+Merge: 420c40d 31c82c1
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Nov 18 20:18:39 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
+commit 420c40d9d60dc6c1790933dddba6c6a36b3e4f43
+Merge: ad57517 3a2c481
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Nov 18 20:18:23 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
 commit 31c82c182c4dcfab1f73f0a13a6068d4d38d0b8f
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Wed Nov 18 20:18:11 2026 +0100
@@ -503,6 +1155,13 @@ Date:   Wed Nov 18 20:05:44 2026 +0100
 
     sctp_bindx() parametrisation improvements.
 
+commit ad57517c797c5603739509a2c9689d590cadd49e
+Merge: 1fdcd3d 5961233
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Nov 18 19:44:44 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
 commit 596123346644ee6f5a7bad155e8d8750720de541
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Wed Nov 18 19:44:19 2026 +0100
@@ -515,17 +1174,37 @@ Date:   Wed Nov 18 19:41:46 2026 +0100
 
     OpenBSD test fix.
 
+commit 6a7dbeed77422de1bde10b52ab20415b81d15037
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Nov 18 19:35:31 2026 +0100
+
+    Properly handling coarse timing of NetBSD and OpenBSD.
+
 commit 1e06923479fb6f91be52a1dc7e58f565137fd861
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Wed Nov 18 19:18:33 2026 +0100
 
     Properly handling coarse timing of NetBSD and OpenBSD.
 
+commit 5e9b8916f7198b33ef6b18c3ec375c4fe1e68a85
+Merge: 0bf7900 c29b382
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Nov 18 17:25:40 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
 commit c29b382219ea04b2e036ecb941a8ad5b0832b595
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Wed Nov 18 17:04:09 2026 +0100
 
     Test fix: TCP CC change is only possible on systems supporting the TCP_CONGESTION socket option.
+
+commit 0bf7900e5f56f0042bf940196d02b998977b8ad8
+Merge: 665ae06 b6f75f3
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Nov 18 16:39:08 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
 
 commit b6f75f398d5c8d5ea4083a1d2c079433a8183dcc
 Merge: 296b859 1ffd301
@@ -546,6 +1225,13 @@ Date:   Wed Nov 18 16:01:01 2026 +0100
 
     Minor clean-up.
 
+commit 665ae06488b861e289fe4b61a2cc9c84a9f6fa94
+Merge: f8fe964 6b8f29b
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Nov 18 15:49:02 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
 commit 6b8f29b14c3b4ee2987c53c883383ba1cb99e414
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Wed Nov 18 15:36:48 2026 +0100
@@ -564,6 +1250,13 @@ Date:   Wed Nov 18 13:56:21 2026 +0100
 
     Updated tests.
 
+commit f8fe964724c144fabea843993a124f291a3568b7
+Merge: fabda0a 1ca61f4
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Nov 18 12:30:40 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
 commit 1ca61f46c041859107c4dc980c8c4183446526f6
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Wed Nov 18 12:29:29 2026 +0100
@@ -575,6 +1268,25 @@ Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Wed Nov 18 11:58:50 2026 +0100
 
     Got rid of the obsolete ext_poll() wrapper for Apple builds.
+
+commit fbbeecb7d3a2dd82a0836e6b3fa02f70b30fd501
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Nov 18 11:52:40 2026 +0100
+
+    Solaris SCTP fixes.
+
+commit aec1dcfee3f37a13e360f557b1023fcd7bbd6340
+Merge: 915514b 8e1f5a8
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Nov 18 11:24:40 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
+commit 915514bdd39b142e248843e9de361f0561674d42
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Nov 18 11:23:33 2026 +0100
+
+    Solaris SCTP fixes.
 
 commit 8e1f5a8cb5b69a6ea436d1762363ad5bbc3365ca
 Author: Thomas Dreibholz <dreibh@simula.no>
@@ -607,11 +1319,25 @@ Date:   Wed Nov 18 08:57:27 2026 +0100
 
     Solaris SCTP fix.
 
+commit 9c714624f219b7467e0c794e3f9b321be845c41f
+Merge: 27fb7af eb3f7f8
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 17 17:03:18 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
 commit eb3f7f80ad5e808a1e4acac7e4a5f3b6aab9cf67
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Tue Nov 17 16:02:48 2026 +0000
 
     Improved SCTP detection in CMakeLists.txt.
+
+commit 27fb7af615dbd81ad80ce0bf36f92a3f766dd414
+Merge: 64c1449 07b9242
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 17 16:48:25 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
 
 commit 07b9242d49a79a61e2d400496bf7035020c51423
 Author: Thomas Dreibholz <dreibh@simula.no>
@@ -619,11 +1345,30 @@ Date:   Tue Nov 17 16:44:14 2026 +0100
 
     Test fix.
 
+commit 64c14494c1e85faa99f6c34f973eb8823402b4d3
+Merge: 168a9d6 3c7169b
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 17 16:37:14 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
 commit 3c7169bc850c1b15b15e71ecc3cdbaf8fbfc0308
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Tue Nov 17 16:31:15 2026 +0100
 
     Bugfix: Fixed if { ... } block issues in certain build cases in combination with logging.
+
+commit 168a9d6936a3c22b0d5c1c2cd1f4eb289973bae1
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 17 15:16:44 2026 +0100
+
+    Output fix for FreeBSD.
+
+commit 30d0e232b01cd6c27a1e4d2cd5575952f5b4a84e
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 17 14:54:01 2026 +0100
+
+    Fixed FreeBSD compile warning.
 
 commit 509ffd8a16253f4c6700957c13d2e326aa92af91
 Author: Thomas Dreibholz <dreibh@simula.no>
@@ -631,17 +1376,45 @@ Date:   Tue Nov 17 13:50:32 2026 +0100
 
     Updated Fedora workflow.
 
+commit 5263e107cbb677845fd47cc608a4bfea90fa5dec
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 17 13:47:05 2026 +0100
+
+    Fixed CMakeLists.txt.
+
+commit 168142898b777a7edd68852efb467a1223d1748f
+Merge: c98628a 6b2fbf4
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 17 13:34:11 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
 commit 6b2fbf4601b00661a728d2c247eb28525a5162aa
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Tue Nov 17 13:32:53 2026 +0100
 
     Updated tests.
 
+commit c98628a475d7bbd239fb59d54fcb41c2f1068157
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 17 13:17:17 2026 +0100
+
+    Bugfixes:
+    * --no-control-over-sctp is fine even without SCTP support compiled in.
+    * --no-control-over-quic is fine even without QUIC support compiled in.
+
 commit dcc95869028e1d9692e86fcb06cd0086b0e83450
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Tue Nov 17 13:16:23 2026 +0100
 
     Bugfix: --no-control-over-sctp is fine even without SCTP support compiled in.
+
+commit d2b632ff36adf840ae928505290cf68fc7b8b868
+Merge: f8f42b2 9d004ba
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 17 11:54:22 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
 
 commit 9d004ba55c7d36c58d80b10505bc153266ff3f47
 Author: Thomas Dreibholz <dreibh@simula.no>
@@ -660,6 +1433,31 @@ Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Tue Nov 17 11:41:49 2026 +0100
 
     Bugfix: IPv4/IPv6 multi-homing fixes for createSocket() and bindSocket().
+
+commit 4c9cb7080f0985f05561e161353fdc35bc5f1f8f
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 17 11:35:34 2026 +0100
+
+    Updated and improved tests.
+
+commit 7dae90c4d5b9d6de203f50866a02032c8040d4bf
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 17 11:34:51 2026 +0100
+
+    Bugfix: IPv4/IPv6 multi-homing fixes for createSocket() and bindSocket().
+
+commit 7f211412e17a88d6bbcf472fd487fb93e58c301c
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 17 10:59:36 2026 +0100
+
+    Improved tests.
+
+commit 33ad60d6e8713da888a69b51837347951085b49f
+Merge: b75353f c1eefef
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 17 10:51:31 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
 
 commit c1eefef44181f7f5a3581738b9f8e8c0cbd69d4f
 Author: Thomas Dreibholz <dreibh@simula.no>
@@ -685,6 +1483,31 @@ Date:   Tue Nov 17 10:45:45 2026 +0100
 
     Improved tests.
 
+commit b75353f25f1529284604b536eec2039bbc9d5557
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 17 10:27:16 2026 +0100
+
+    Added more DCCP tests.
+
+commit bd3788fb27697a3bae18443c0c2d27e109b5189f
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 17 10:16:03 2026 +0100
+
+    DCCP socket options fix.
+
+commit bd5970068f8163b9d0d47737d849d364e004a2fa
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 17 09:32:22 2026 +0100
+
+    Added initial set of DCCP tests.
+
+commit 66fa93e2716bfcc97b8196e8363e3d242ebc38a4
+Merge: 2678987 1e10344
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Nov 16 23:56:54 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
 commit 22ebd20d1deeeb9eefb2f699b2ff5868714e211b
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Mon Nov 16 23:54:30 2026 +0100
@@ -697,11 +1520,35 @@ Date:   Mon Nov 16 23:43:18 2026 +0100
 
     Bugfix: Measurement abort clean-up fix.
 
+commit 267898709ba573909163bac775901fd53fffd184
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Nov 16 23:31:17 2026 +0100
+
+    Minor clean-up.
+
+commit 8b3aaa1fb0277b8aac9d83171b0f2686ed215b63
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Nov 16 23:27:35 2026 +0100
+
+    Bugfix: Measurement abort clean-up fix, part 2.
+
+commit a7cb168eb233f014d4a9d641ecfc0cd0f2b50a62
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Nov 16 21:43:02 2026 +0100
+
+    Bugfix: Measurement abort clean-up fix.
+
 commit e4896d8ce82e7ba14562ee7bdbd25b052bac6df9
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Mon Nov 16 17:59:45 2026 +0100
 
     Bugfix: Fixed DCCP options handling.
+
+commit bad895d795f25d7dd73dabde2157814a6a98a27e
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Nov 16 17:22:26 2026 +0100
+
+    Improved tests.
 
 commit 9e2c90083da11310dac3eeab15c4e006b5e54783
 Author: Thomas Dreibholz <dreibh@simula.no>
@@ -709,11 +1556,30 @@ Date:   Mon Nov 16 14:01:51 2026 +0100
 
     Added MPTCP tests.
 
+commit 87e12d58edb6f7a938593866576748187ed7c29a
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Nov 16 13:53:15 2026 +0100
+
+    Updated tests.
+
+commit 0b6bf21f466362aa7ad8eeec557411b79480c6ba
+Merge: 6555f39 f6aeff6
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Nov 16 13:28:32 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
 commit f6aeff68c50563b4d27fdc205eee710d115ba703
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Mon Nov 16 13:25:29 2026 +0100
 
     Further clean-ups.
+
+commit 6555f3983ac91ec5ea10fa0a229e207a77a18c69
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Nov 16 13:23:11 2026 +0100
+
+    Runtime estimator clean-ups.
 
 commit 605d66a15a32c0c9ee6bcba45669b39a02c8c188
 Merge: 49a3bff ea2fb2d
@@ -728,11 +1594,131 @@ Date:   Mon Nov 16 13:12:05 2026 +0100
 
     Minor clean-ups.
 
+commit 4f7e01a53e65d7b88c2e2894bcfe98c09fc33bab
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Nov 16 13:00:44 2026 +0100
+
+    Added more tests.
+
+commit 7b145de9a9e242d9e0e3d0185094feb062496b42
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Nov 16 11:50:46 2026 +0100
+
+    Further test improvements.
+
+commit 9a1aa9ddf79a8199b740f770f94a068074747cc5
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Nov 16 11:43:27 2026 +0100
+
+    Added MPTCP distribution tests.
+
+commit 8532b74d3cf8dd1a582023a7fa39ce95141b0b31
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Nov 16 11:37:02 2026 +0100
+
+    Added MPTCP tests.
+
+commit e438830aeeef8bac619e47a3dbd5ed8457a26193
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Nov 15 22:21:00 2026 +0100
+
+    Log output improvements.
+
+commit 0806a5480f20ce3892c11bec64855c4a1e499fef
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Nov 15 22:20:48 2026 +0100
+
+    Some code clean-ups.
+
 commit ea2fb2dea5f095f6147b8fe35f1141d058b3a61a
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Sun Nov 15 22:09:58 2026 +0100
 
     String fix.
+
+commit 482ce116a1d7026d5f2b8fbe8bd59f760efdb861
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Nov 15 21:51:20 2026 +0100
+
+    CMakeLists.txt improvements.
+
+commit bbb4137f69e68fec92e36d82e6832c7ffb6ef2a5
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Nov 15 21:26:35 2026 +0100
+
+    Log message clean-ups.
+
+commit 3783c419e7fd95da9646d4cfba3e271ba7b27905
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Nov 15 20:41:20 2026 +0100
+
+    Further PropertyFormatter clean-ups.
+
+commit b6793c1048c3731c1e7d0eda7c6fa34d0b34b3a7
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Nov 15 20:27:42 2026 +0100
+
+    Improved documentation.
+
+commit 5b26f296f4cf2ea309d2c89b35ce41d95186b24d
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Nov 15 20:22:18 2026 +0100
+
+    Header update.
+
+commit cb3136346ea391e4238f17fa518ae517562508ee
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Nov 15 20:22:09 2026 +0100
+
+    Updated manpage.
+
+commit 9583fa3a6d908e9cf7dfe7f555bf5cecd7255e6b
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Nov 15 20:21:46 2026 +0100
+
+    Clean-ups in createsummary.
+
+commit 5297e33461e6b317d3f1dafd894a837fbc960fcf
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Nov 15 20:21:22 2026 +0100
+
+    Added --batch / --interactive option to combinesummaries as well.
+
+commit 666488e85012e9684fca83303567ff9fa6b2d490
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Nov 15 18:17:59 2026 +0100
+
+    Some improvements.
+
+commit 3cdf7c0c15ae7c69aedb6a028f3401444278394a
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Nov 15 12:53:33 2026 +0100
+
+    Packaging update.
+
+commit 956f7d42f9dc8f4c94c7c8eeaeb47988a04cd15d
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Nov 15 12:50:50 2026 +0100
+
+    Added build configuration file.
+
+commit 2d1a0f00c8808812428b0d801681e44c95662596
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Nov 15 12:49:34 2026 +0100
+
+    Added shell completions.
+
+commit 6110989a90349fda6791aa458d6127f9b77b08bc
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Nov 15 12:45:49 2026 +0100
+
+    Added manpage.
+
+commit d6332b02cfaaa5c29b1f83c9fe705cc9db357122
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Nov 15 12:41:13 2026 +0100
+
+    Added getrelativepath tool.
 
 commit f5c2d20fbd60f3487b5cc9c1b7d630f394be6f2c
 Author: Thomas Dreibholz <dreibh@simula.no>
@@ -740,17 +1726,79 @@ Date:   Sat Nov 14 23:12:55 2026 +0100
 
     Bugfix: Fixed client shutdown issue on server shutdown.
 
+commit 97988fee2b8fcb41cb07c9a3dc01e77b0d7815a8
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Nov 14 23:03:09 2026 +0100
+
+    Bugfix: Fixed client shutdown issue on server shutdown.
+
+commit 3d1b7f5a52ad3fdd79dc88267a774509e6eef596
+Merge: bba3c9a e31b192
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Nov 14 22:44:08 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
 commit e31b1922c54c94a0fed60214c4bd0f64f17295d1
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Sat Nov 14 22:43:53 2026 +0100
 
     Manpage fix.
 
+commit bba3c9a85e52b54ac68973d9467b5e6d531f770a
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Nov 14 22:43:27 2026 +0100
+
+    Manpage fix.
+
+commit 53353e9cf546137a97ede91ce3b93b8da72ff28a
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Nov 14 22:38:27 2026 +0100
+
+    Updated CreateSummary, CombineSummaries, and ExtractVectors to use PropertyFormatter.
+
+commit fae3ab384c4f892bd9a69fc8b751ac166486d9d7
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Nov 14 20:47:15 2026 +0100
+
+    Updated CMakeLists.txt.
+
+commit f146078cedbb3668e2c4c21087f79718df6535ff
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Nov 14 20:17:53 2026 +0100
+
+    Using PropertyFormatter for NetPerfMeter.
+
+commit d839250ea1623d16448d411bd909ce783fc78b36
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Nov 14 18:54:18 2026 +0100
+
+    Added PropertyFormatter.
+
+commit 1b2eb9ee527949a7955335f54ce77f34ba488871
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Nov 14 16:14:31 2026 +0100
+
+    FreeBSD build fix.
+
+commit e1be92d4990f4c90913d668c223345e2568655a6
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Nov 14 16:03:14 2026 +0100
+
+    CMakeLists.txt update for FreeBSD builds.
+
 commit ea8518e560e5ee8ab0b3789b64f2721f4d8cf6b8
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Sat Nov 14 15:57:11 2026 +0100
 
     FreeBSD port dependency improvements.
+
+commit 45835610368d6326ffe1eadd8364bffd107d0460
+Merge: a521578 783cd5f
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Nov 14 15:55:05 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
 
 commit 783cd5fb2fe793032fb58391eecd8dda4a40059b
 Merge: 751e3f5 bb57ea7
@@ -783,17 +1831,61 @@ Date:   Sat Nov 14 15:45:08 2026 +0100
 
     Dependency improvements.
 
+commit a52157888fd1601c1a3fea7ece2cefca81b1e321
+Merge: 7222e24 6cd1a57
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Nov 14 15:41:38 2026 +0100
+
+    Merge branch 'dreibh/c++' of https://github.com/dreibh/netperfmeter into dreibh/c++
+
+commit 7222e24c27b3ed593598c308c452380714ff1ffc
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Nov 14 15:41:31 2026 +0100
+
+    Dependency improvements.
+
+commit 6cd1a5770538ebde54d7e5dfd1bf67c40a2b9170
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Nov 14 15:41:05 2026 +0100
+
+    Dependency improvements.
+
+commit bc8ac21f7aea6f51c2a505c589e51d1d53ce3d05
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Nov 14 14:36:19 2026 +0100
+
+    Fedora fix.
+
+commit a1f4298db762d9aa188972f93f8b96ce9dec100a
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Nov 14 14:00:20 2026 +0100
+
+    CMakeLists.txt update.
+
 commit 016b6921e36afb24188510f27c291d6700daafde
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Sat Nov 14 13:25:44 2026 +0100
 
     RPM spec fix.
 
+commit 5cd4f0f5751edbde644604809a07c6d35766e9c1
+Merge: bbf5354 021cf8b
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Nov 14 13:24:45 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
 commit 021cf8bf2ab6f44021799826ec594230f3b12b39
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Sat Nov 14 13:17:32 2026 +0100
 
     RPM spec update.
+
+commit bbf5354c846c4c897de8b9d3c259509c4307cbbf
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Nov 14 13:07:19 2026 +0100
+
+    Minor clean-ups.
 
 commit 3e21c497260a50903b199fb9e26435fc38d3ef57
 Author: Thomas Dreibholz <dreibh@simula.no>
@@ -804,6 +1896,12 @@ Date:   Sat Nov 14 13:03:45 2026 +0100
 commit 6d92b43758dc98419d5bbe7cd28a834c49161631
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Sat Nov 14 13:03:35 2026 +0100
+
+    Improved documentation.
+
+commit 6cdf01e17461d79e2117a1507439bd079296b02f
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Nov 14 13:03:14 2026 +0100
 
     Improved documentation.
 
@@ -831,17 +1929,144 @@ Date:   Sat Nov 14 11:34:33 2026 +0100
 
     Minor clean-ups.
 
+commit a1edde0b7326d0f2637e434f1b164559a59fb680
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Nov 14 11:25:56 2026 +0100
+
+    Improved test.
+
+commit 4b2d0065665323668750663b76f47799c0488477
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 13 23:10:54 2026 +0100
+
+    Improved protocol documentation.
+
+commit 2c6997343d8899763bee13c6715e72b889f8f042
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 13 23:10:41 2026 +0100
+
+    QUIC stream setup fix.
+
+commit 4fff68addbc0f0a2bbcf46f884895ab19c5c8b41
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 13 22:44:46 2026 +0100
+
+    Improved documentation.
+
+commit b142df4a9b38387e343aa4164e4a9d8d4f95f1a5
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 13 22:41:16 2026 +0100
+
+    Updated shell completion.
+
+commit 435db8218f0ad5c07bf4d63bcf9547cadd50a06c
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 13 22:06:36 2026 +0100
+
+    Added QUIC support for the control channel.
+
+commit 6b6d0d4cd19cef5e7fe094266b5ae0e661111a51
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 13 21:22:34 2026 +0100
+
+    QUIC handling improvements to apply quic_handshake() and GnuTLS for the session management.
+
 commit 53ef6e5c94f60cf185c69c8350dd7219a049f111
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Fri Nov 13 16:25:03 2026 +0100
 
     ShellCheck fixes.
 
+commit 68ef9b6198cb06000fc85c46fb269fd404e7f76e
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 13 16:23:52 2026 +0100
+
+    Test dependency updates.
+
+commit 172f7dfd6ec00d24dbeb73edc802a59b1305e815
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 13 16:23:43 2026 +0100
+
+    Further clean-ups.
+
+commit 364883d4ca79beb097891af6e65b7feebb63e760
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 13 16:09:17 2026 +0100
+
+    Added missing file.
+
+commit 9e35a0cf1912e749de7d991f9469c25c71898801
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 13 16:08:54 2026 +0100
+
+    Minor update.
+
+commit 1cd97630f4e83842344fbd1924c25e08d4e54857
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 13 16:03:09 2026 +0100
+
+    Some clean-ups.
+
 commit 7bc1f245289717cc9005291b605fccabb34f2a13
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Fri Nov 13 15:42:31 2026 +0100
 
     Test dependency updates.
+
+commit 7a9167605a43e5f1da41accc980571117a53294a
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 13 15:10:09 2026 +0100
+
+    Packaging updates.
+
+commit ea7990bf0085912e9d8f0a037d7e9f3c3960b815
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 13 15:04:15 2026 +0100
+
+    Log output improvements.
+
+commit 1e01950bc048ab4a20a018edb843fa7c03b5c82c
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 13 15:04:01 2026 +0100
+
+    Updated usage() function.
+
+commit 9a02526afb431f519a38bf7b88476855ef90edd6
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 13 15:02:50 2026 +0100
+
+    Added build files.
+
+commit d096a15c06e6dbd5a0efa8f01a2f7834b0abd0f8
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 13 14:32:56 2026 +0100
+
+    Added createsummary tests.
+
+commit 67406b372578c4f255de328b6716567cfdd552a5
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 13 14:23:35 2026 +0100
+
+    Log output improvements.
+
+commit 15ce4197f40975aaebac13f9beda10014ec8c251
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 13 14:11:27 2026 +0100
+
+    Log output improvements.
+
+commit bc04d60796679afff057b885bd11c11c8a65f908
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 13 14:04:33 2026 +0100
+
+    Added tests for extractvectors.
+
+commit c81927c9b7e065344b84611a681fdea17e040782
+Merge: 69caee3 f2c9ec4
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 13 13:53:38 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
 
 commit f2c9ec417469548843c4769490d43f3989edb2d1
 Author: Thomas Dreibholz <dreibh@simula.no>
@@ -855,11 +2080,25 @@ Date:   Fri Nov 13 13:49:16 2026 +0100
 
     Improved tests.
 
+commit 69caee3dd560be0bdc9d724e6fb0e1baddbbdcb8
+Merge: b0278b9 a12419b
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 13 13:38:07 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
 commit a12419bad558edd75f88131354cfe8c8bde52a1c
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Fri Nov 13 13:37:31 2026 +0100
 
     Added tests for plot-netperfmeter-results.
+
+commit b0278b93df8b415330408119b0d15c991fcbe77c
+Merge: b2864eb 1ae1dd9
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 13 13:28:47 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
 
 commit 1ae1dd9a19ccd1d9c34e00245e0e31ec20ce4278
 Author: Thomas Dreibholz <dreibh@simula.no>
@@ -897,17 +2136,50 @@ Date:   Fri Nov 13 13:06:41 2026 +0100
 
     Added tests for getabstime.
 
+commit b2864eb9cba34ad2dc18187d5a43fd35c514e889
+Merge: 87976a8 66bf367
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 13 12:36:32 2026 +0100
+
+    Merge branch 'dreibh/c++' of https://github.com/dreibh/netperfmeter into dreibh/c++
+
+commit 87976a8abc9af7137b1a62bcd089505a4bd4006d
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 13 12:36:20 2026 +0100
+
+    RPM spec improvements.
+
+commit 66bf3678aa874a22ea9d4cf9333de4863cef9bbb
+Merge: 8c13003 0863e82
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 13 12:34:26 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
 commit 0863e82bb73384d7ec29c9707d82f94dba113d07
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Fri Nov 13 12:34:04 2026 +0100
 
     Improved test scripts.
 
+commit 8c13003067761a24f826839ccabafd5345bc8cff
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 13 11:54:01 2026 +0100
+
+    FreeBSD compile fix.
+
 commit be1bb9ee628cbb17bda91c1728c85a6605bb83ec
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Fri Nov 13 11:41:12 2026 +0100
 
     Minor CMakeLists.txt clean-ups.
+
+commit 55c4ddccd8e298a0d293310705f5062f857bfec4
+Merge: 7d0b207 8cf6bc9
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 13 11:27:28 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
 
 commit 8cf6bc9afb57d610952fe23629e36da0241a6022
 Author: Thomas Dreibholz <dreibh@simula.no>
@@ -966,6 +2238,18 @@ Date:   Fri Nov 13 10:45:20 2026 +0100
 
     Added CTest test suite.
 
+commit 7d0b20767fa25f45e6712545a69aa17a37bbbcea
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 13 10:21:58 2026 +0100
+
+    Updated documentation.
+
+commit 2e451bbe6b565cc8ba8347cac6ca3621550da401
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 13 10:21:53 2026 +0100
+
+    Updated manpage.
+
 commit c31b3b45fe6cce03facbc650f512cb95566a4005
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Fri Nov 13 09:58:58 2026 +0100
@@ -978,17 +2262,97 @@ Date:   Fri Nov 13 09:58:48 2026 +0100
 
     QUIC support improvements.
 
+commit 1e886ca4c7a79385f42384d39eb861874a58f474
+Merge: 709e779 2c1a49a
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Nov 12 18:12:38 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
 commit 2c1a49aa88d19ddf01667196a8b453f15a098c0a
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Thu Nov 12 18:09:59 2026 +0100
 
     Updated documentation.
 
+commit 709e7790e8a7a3832d8d749427c12d4e966669bc
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Nov 12 16:54:03 2026 +0100
+
+    Improved error messages for QUIC.
+
+commit bc8f81d1da91879a2b0fba71078bec3d6b731e9d
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Nov 12 15:12:07 2026 +0100
+
+    Further tests improvements.
+
+commit 7c5436f2c6289028d7d5cb53373e9fd14021d390
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Nov 12 14:58:34 2026 +0100
+
+    Improved documentation.
+
+commit 3e4975e9e949a1779c67bd3f1e562f9a2a7420a6
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Nov 12 14:40:13 2026 +0100
+
+    Updated shell completion.
+
+commit ebf068096bd6f0885cf12d482339610df367b1c7
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Nov 12 14:38:48 2026 +0100
+
+    Updated manpage.
+
+commit 8d17348a82cde9201880c0a845953453339dee5b
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Nov 12 14:38:30 2026 +0100
+
+    Added mTLS support.
+
+commit b11b1ed37604f8efae7eb82cd31e0abd1eaf446e
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Nov 12 14:35:32 2026 +0100
+
+    Improved tests.
+
+commit d8486e68ae569d3f68c6bda041d4fb126508f267
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Nov 11 22:05:18 2026 +0100
+
+    Updated usage() functions.
+
+commit 45e840fb5955cef0f63654ee4840f0529dbef6d1
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Nov 11 21:58:54 2026 +0100
+
+    Added QUIC multi-stream and multi-flow tests.
+
+commit 48615e53f671ac499ed1c876ae494a97fb96b5f9
+Merge: 53f0ecc 637c6a1
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Nov 11 20:01:45 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
 commit 637c6a18ff268a18c53ebd025919a7cf05bfa4f4
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Wed Nov 11 19:58:08 2026 +0100
 
     Bugfix: QUIC MSG_QUIC_STREAM_NEW may only be set on the first message of the first frame.
+
+commit 53f0ecc12d5f7d5a3c34e740afb3e6d286348e29
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Nov 11 18:43:03 2026 +0100
+
+    Added more QUIC tests.
+
+commit 39455bd467ff3f7442c7704fc25c17a8d3c05555
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 10 23:12:35 2026 +0100
+
+    Minor clean-ups.
 
 commit b34ee058ef45bd7f1f10368f2c531b2727805b36
 Author: Thomas Dreibholz <dreibh@simula.no>
@@ -1002,6 +2366,18 @@ Date:   Tue Nov 10 22:53:26 2026 +0100
 
     Improved log messages.
 
+commit 5c110d0893c2bb4c70403a7960e323fc0128a4d5
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 10 22:44:19 2026 +0100
+
+    Added basic QUIC tests as well.
+
+commit 7274d05d8b4cc0281737ff19701a009ed90200dd
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 10 22:43:41 2026 +0100
+
+    Error message consistency improvements.
+
 commit 7e925fe062a585d331aef58e3405183e893c8560
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Tue Nov 10 22:43:08 2026 +0100
@@ -1014,9 +2390,33 @@ Date:   Tue Nov 10 22:12:23 2026 +0100
 
     Bugfix: QUIC options parametrisation fix.
 
+commit 4fd1a2788dfc14d0f976f34c48740c28966f59ab
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 10 21:51:34 2026 +0100
+
+    Improved QUIC part in CMakeLists.txt.
+
 commit 3805a8fdfcd558c8ae3d9fde8fb83cf6e1b20573
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Tue Nov 10 21:31:50 2026 +0100
+
+    Using MSG_MORE for data messages over TCP if isFrameEnd == false.
+
+commit 6d046d9f1c0e7fed9951333966ba9f33a005faa9
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 10 21:27:59 2026 +0100
+
+    Minor clean-ups.
+
+commit bffcb69fa0011c255c4a5b496e3ee3afdc07edc3
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 10 21:20:25 2026 +0100
+
+    Bugfix: Fixed and simplified flow clean-up in FlowManager destructor.
+
+commit 6029de14888aeee5b3836261939b1d2361810239
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 10 21:19:15 2026 +0100
 
     Using MSG_MORE for data messages over TCP if isFrameEnd == false.
 
@@ -1026,15 +2426,40 @@ Date:   Tue Nov 10 20:55:59 2026 +0100
 
     Bugfix: Fixed and simplified flow clean-up in FlowManager destructor.
 
+commit 677aa330173cfd380238c12b42f9d6563a0d4f07
+Merge: c4e4282 f2897fb
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 10 20:13:53 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
 commit f2897fb7fa12c0e3fddf9a1dddefc98fa8afae97
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Tue Nov 10 19:23:34 2026 +0100
 
     Bugfix: Fixed UDP flow removal in case of multiple UDP flows.
 
+commit c4e42823dbb752cb03892f5a5e050db7ddb05941
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 10 18:42:29 2026 +0100
+
+    Improved tests.
+
 commit d1c00e53cfbdf4db5154e326d6b8f35b753c7b4a
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Mon Nov 9 10:59:15 2026 +0100
+
+    Bugfix: Fixed flow identification for UDP multi-flow handling.
+
+commit d4fc66ac13da90237a213f0efa00cf0770c17f74
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Nov 9 10:53:30 2026 +0100
+
+    Improved tests.
+
+commit 58f80329ab490a7b25d8112d87c42e66408d5d72
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Nov 9 10:52:29 2026 +0100
 
     Bugfix: Fixed flow identification for UDP multi-flow handling.
 
@@ -1044,11 +2469,78 @@ Date:   Fri Nov 6 16:41:37 2026 +0100
 
     Bugfix: Fixes for SCTP multi-streaming association teardown and locking issue.
 
+commit 794ce8f3bd1dbd1fe2543704fcb5e6deeee6bdbe
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 6 15:13:34 2026 +0100
+
+    Bugfix: Fixes for SCTP multi-streaming association teardown and locking issue.
+
+commit d3a8cd04b99a35d13ffac561f71aa59679bde30f
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 6 15:12:37 2026 +0100
+
+    Added further SCTP tests: multi-streaming, PR-SCTP, unordered messages.
+
+commit 803ef5818f069cf9d177cb3aed57e88d1e8f0841
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 6 11:34:24 2026 +0100
+
+    Added some saturated flows tests.
+
+commit 75f030808fcf50511ac583b2345e157c8dfb8c49
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Nov 5 12:31:08 2026 +0100
+
+    Improved tests.
+
+commit 73dee65867733fb18decb690d7d7181ae96a31d2
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Nov 2 15:10:24 2026 +0100
+
+    Further tests improvements.
+
+commit 01a1744d81b8ad1222bbce0985b19da3a2e518d3
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 30 23:13:07 2026 +0100
+
+    Minor test update.
+
+commit 85371905147cd15ae3f6c9109d9017effd2c04be
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 30 22:55:04 2026 +0100
+
+    Added SCTP tests as well.
+
+commit c9f9c9914b78ca0532f0cdb68fd1aca3efb26cd0
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 30 19:41:52 2026 +0100
+
+    Improved tests.
+
+commit b99f025ca3f009847cb3752f5d8b1cb545674153
+Merge: a87eff6 c4efc60
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 30 15:49:28 2026 +0100
+
+    Merge remote-tracking branch 'origin/master' into dreibh/c++
+
+commit a87eff61f1e4afe3078a9b496ed31f8aef32b71b
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 30 15:48:05 2026 +0100
+
+    Bugfix: Fixed issue with counting a successful frame transmission when sending a packet failed.
+
 commit c4efc607ef6e9bc59d6f267cda3366dfaf0c4325
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Fri Oct 30 15:46:35 2026 +0100
 
     Bugfix: Fixed issue with counting a successful frame transmission when sending a packet failed.
+
+commit ebe6eba2178062b866140d9402cf23485663a2f0
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Oct 27 17:06:08 2026 +0100
+
+    Further test improvements.
 
 commit d02d2e120a7d98495c8e1962f267c70359f66204
 Author: Thomas Dreibholz <dreibh@simula.no>
@@ -1056,11 +2548,84 @@ Date:   Tue Oct 27 16:08:50 2026 +0100
 
     Bugfix: Ensure that the last vector statistics is written before removing the flows.
 
+commit c85d984929d5a9039264fd2d669951dec3edb99d
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Oct 27 16:02:21 2026 +0100
+
+    Improved tests.
+
+commit adc66b63bd73684d62b3e4333acfd5b2205d36cd
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Oct 27 15:42:08 2026 +0100
+
+    Improved tests.
+
+commit 66644eec399d9a00935c244a9599abc65573eba6
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Oct 27 15:41:21 2026 +0100
+
+    Bugfix: Ensure that the last vector statistics is written before removing the flows.
+
+commit d1fb2e607fc27ad6e83e67f45a977ebaa1053977
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Oct 27 14:52:26 2026 +0100
+
+    Further test improvements.
+
+commit 87b056dc56759c63e31562de69ae4b299e77f8a1
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Oct 27 14:02:30 2026 +0100
+
+    Added more tests, including different distributions.
+
 commit 53a915a1c9d613c7a223ec1cbb101c41f19bc6ec
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Tue Oct 27 13:11:15 2026 +0100
 
     Bugfix: Fix for using old byte sequence number in case of multiple fragments.
+
+commit 5c7189dfbc34797bb099174d926a66d9080be262
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Oct 27 13:01:15 2026 +0100
+
+    Minor clean-up.
+
+commit c795039adfe9a884e4d4ba1196f96f225e569550
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Oct 27 13:00:31 2026 +0100
+
+    Bugfix: Fix for using old byte sequence number in case of multiple fragments.
+
+commit 8b0a1579dff82b76e4d3592f7498f65ecd1f6cd2
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Oct 27 12:59:59 2026 +0100
+
+    Improved tests.
+
+commit 528f39e79b5a9a299e91fe1b9076b684e08c37b1
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Oct 27 10:58:33 2026 +0100
+
+    Added more tests.
+
+commit 6ea3245d6d63d1ba9c5f7221eddf63fed3485b10
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Oct 27 10:51:25 2026 +0100
+
+    Improved tests.
+
+commit c2de7e69991a492fc25c2b336ffef10e6247f112
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Oct 27 10:30:35 2026 +0100
+
+    Minor test update.
+
+commit d3e049c432d6be9dee4a7ffa87aa1db3b68c1704
+Merge: d344293 2304c0b
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Oct 27 10:12:42 2026 +0100
+
+    Merge branch 'master' into dreibh/c++
 
 commit 2304c0b355793bec0e908baef2578ea19bc7109e
 Author: Thomas Dreibholz <dreibh@simula.no>
@@ -1074,17 +2639,49 @@ Date:   Mon Oct 26 11:11:20 2026 +0100
 
     New release netperfmeter-2.0.14.
 
+commit d34429325820e914b0a4e597e0bbfab7301f2d27
+Merge: b505c75 0e0d802
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Oct 25 18:49:18 2026 +0100
+
+    Merge branch 'master' into dreibh/c++
+
 commit 0e0d802a8f3218f882a0714784b4519a3de3f1ba
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Sun Oct 25 18:48:28 2026 +0100
 
     Fixed version string.
 
+commit b505c757442a2d004d19f767d083b8c658360370
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Oct 25 18:43:47 2026 +0100
+
+    Updated tests.
+
+commit b8de82de2ab1050a0d8e73a89ebfcb64f1ef4698
+Merge: 1b685c0 5af9504
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Oct 25 17:54:25 2026 +0100
+
+    Merge branch 'master' into dreibh/c++
+
 commit 5af9504b1c1c9420a310a8ba7bd2f7673eeb9983
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Sun Oct 25 17:53:46 2026 +0100
 
     Bugfix: Parameter handling fix for --optimise.
+
+commit 1b685c043b925067fa43239f78a550488830c060
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Oct 25 17:49:31 2026 +0100
+
+    Updated usage() function.
+
+commit 6d3a15d9f79211735af35323cef7ebf7e3ec1834
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Oct 25 17:32:57 2026 +0100
+
+    Removed debug output.
 
 commit f9ff367fb9f4c1fde5a66f4cecbd45c11b0a90eb
 Author: Thomas Dreibholz <dreibh@simula.no>
@@ -1100,11 +2697,356 @@ Date:   Sun Oct 25 17:12:53 2026 +0100
     
     Bugfix: This fixes handling of UDP flows with very short runtime.
 
+commit ec009516dbdf72b3ab63e7f01f40a47ba417a4a1
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Oct 25 17:01:33 2026 +0100
+
+    Simplified code.
+
+commit 9e1dc8054b1dd6fb9ea9436cfb0ca2e9fa378409
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Oct 25 16:55:09 2026 +0100
+
+    Added wake-up pipe to remove timeout-based waiting for events.
+    
+    Bugfix: This fixes handling of UDP flows with very short runtime.
+
+commit 9c7578ee2d2c1020611eaaa561bb421380e29d84
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Oct 25 15:30:02 2026 +0100
+
+    Improved tests.
+
+commit 4809f5592fedc8431e02fcbafe3309b9902de479
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Oct 25 15:14:01 2026 +0100
+
+    Bugfix: Fix for frame counting.
+
+commit 4efa85ab8f0dfe6816a26fbf3863987a3ab9d7a9
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Oct 25 13:05:22 2026 +0100
+
+    Some progress.
+
+commit 5cea1882343155f4c220bb8df7792c6068a51b90
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Oct 25 12:35:46 2026 +0100
+
+    Improved initialisation.
+
+commit 8674a818b13a7cf1fc8e3036fa16bf0bf3172004
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Oct 25 12:21:31 2026 +0100
+
+    Improved tests.
+
+commit d56931d276fc92b4bfc407da916d269e42f3f330
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Oct 25 11:00:14 2026 +0100
+
+    Improved documentation.
+
+commit a4a643e00ce5f95da211ec46e0f648c4690044ee
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 24 23:40:40 2026 +0200
+
+    Updated usage() functions.
+
+commit e1a856d6d0c31edb8300b6b1f6dd9836527a9dd1
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 24 23:38:40 2026 +0200
+
+    Further code clean-ups.
+
+commit 965c9407a73bf3c7298cfc1c59b350b4a2e4113c
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 24 23:38:27 2026 +0200
+
+    CMakeLists.txt improvement.
+
+commit 68b0d21c4d4a2461402072404e1fc4cbbe0dfb90
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 24 22:42:15 2026 +0200
+
+    Time handling improvements.
+
+commit 03cf14ede17689432df7aaebf1bafa721eb1bbba
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 24 21:36:23 2026 +0200
+
+    Another clean-up.
+
+commit c9494267c387425cacf73b70453d3b84208a7d7d
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 24 21:26:26 2026 +0200
+
+    Further clean-ups.
+
+commit 8a185e9db1e0b825ca6f9450eaadcd642404ecc4
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 24 18:35:22 2026 +0200
+
+    Packaging improvements.
+
+commit aaa73d5e7704297ca23cb3fd3c8ae78206ca47bd
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 24 17:42:40 2026 +0200
+
+    Improved CMakeLists.txt.
+
+commit 94ad245fc91f2f37eb7a11f60d0d1b29a5b7d02b
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 24 17:29:46 2026 +0200
+
+    Versioning updates.
+
+commit 7937c7972e6aa1257af6de6be98202dd6100f8be
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 24 17:28:46 2026 +0200
+
+    Packaging updates.
+
+commit bb26f83d1a1b058cf51bfdd4cdf112981618b9ac
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 24 16:53:36 2026 +0200
+
+    CPU status clean-ups.
+
+commit de5c93ec89d802210e79ed3212cedb1251bccef4
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 24 16:39:54 2026 +0200
+
+    Removed legacy Apple ext_poll_wrapper.
+
+commit 8f607c1cfeb653d44ccc30c18183bcfe76ee36f9
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 24 16:23:56 2026 +0200
+
+    Further clean-ups.
+
+commit b752845e12929b8703d4a26d95ab7257ead64e7e
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 24 16:03:06 2026 +0200
+
+    Further clean-ups.
+
+commit 6fd8cdad4b3122e72f09dd7f1abc2bd4b1aaa963
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 24 15:49:52 2026 +0200
+
+    Code clean-ups to replace legacy InputFileFormat and OutputFileFormat.
+
+commit ba2d511766ed8c71ab4e583fe995878c96402e64
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 24 14:58:59 2026 +0200
+
+    Improved libfileio.
+
+commit 28baf4988ae8b74cd2216753df5b1cd1b5c13531
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 24 14:16:04 2026 +0200
+
+    Moved file I/O to new library libfileio.
+
+commit aa9f22f834ffa29fd426dad2a10936786278a293
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 24 13:54:48 2026 +0200
+
+    Further improvements.
+
+commit 188f0d4b07f6566f0486625af9353a0463dd75b5
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 24 13:44:32 2026 +0200
+
+    File I/O improvements.
+
+commit f6e2e35b0cf12929353e86901347ccf825ae24ff
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 24 13:08:47 2026 +0200
+
+    Improved handling of legacy NetPerfMeter instances < version 2.1.
+
+commit 588008c29d55065d438130b4ebcec0dfe2f175da
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 24 12:42:34 2026 +0200
+
+    Further clean-ups.
+
+commit 26dc460681366e2757981f4509977463b0738e42
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 24 12:10:08 2026 +0200
+
+    Further progress.
+
+commit c333413317f3d83582e2280ab952d7943e79582f
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 24 10:45:20 2026 +0200
+
+    Header clean-ups.
+
+commit 819108de3250004be4d28d242470030cce440657
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 24 10:44:55 2026 +0200
+
+    Measurement configuration improvements.
+
+commit 42b57ed46790fb6179f49e91c0f0d0c66c245d33
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 24 09:57:10 2026 +0200
+
+    Further progress.
+
+commit 5c75a8d2f013e9895a7cff048093323ce3f230b7
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 24 09:26:40 2026 +0200
+
+    Further progress.
+
+commit 3c6a263678c1e6d37c9b3ecad3ec116b7886a1ac
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 23 23:59:52 2026 +0200
+
+    Further progress.
+
+commit d15d7d8041212510885eb7983d11982a29f42199
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 23 23:36:27 2026 +0200
+
+    Minor clean-ups.
+
+commit 1c3b5012e458aaf093a62b24fe450abf87c57e1d
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 23 23:36:13 2026 +0200
+
+    Started to update NetPerfMeter.
+
+commit f5eeebc82c0a96d74a9ba9612a66970a305660c8
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 23 23:17:07 2026 +0200
+
+    Minor clean-ups.
+
+commit 10b5b23b32e89c71f03042e8c71f1d066a74b568
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 23 23:09:03 2026 +0200
+
+    Some clean-ups.
+
+commit 144babe1f2f3f0426778faf360d572e9ee572382
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 23 23:05:39 2026 +0200
+
+    Some improvements.
+
+commit 41358378cf5e8cd322bba6d2190aeacd5f54e591
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 23 22:43:26 2026 +0200
+
+    Updated ExtractVectors as well.
+
+commit cff58650f1d67b61a050cd8428547b33f67131cd
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 23 22:32:42 2026 +0200
+
+    Updated the CombineSummaries tool with new compression handling as well.
+
+commit 075efeeec32acb13e864c763101c8770a2b8acd2
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 23 22:14:25 2026 +0200
+
+    Improved shell completion.
+
+commit c675aec151bdf92191e8d3ef87b723ce300c8c1e
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 23 22:01:27 2026 +0200
+
+    Moved obsolete files.
+
+commit 1533500df8df4a0a9a69582f86b5135da99347cb
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 23 22:01:20 2026 +0200
+
+    Updated manpage.
+
+commit b0155b4fbe63ce8f5cdf037f36c32769bb85b954
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 23 22:00:54 2026 +0200
+
+    Updated the CreateSummary tool with new compression configuration.
+
+commit a4079f58de044aa6ee812d0685188cdca0c252e7
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 23 21:58:42 2026 +0200
+
+    Added support for GZip, XZ, and ZSTD.
+
+commit 6b8a13f33f41e950559dce5f55dc42be2d9f53a7
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 23 20:50:48 2026 +0200
+
+    Further manpage improvements.
+
+commit 7fe40324211d5fcd73cf5f526580bbce2d43e175
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 23 20:34:23 2026 +0200
+
+    Improved manpages.
+
+commit 9e7870a604aa39d6f9c1b819aeb641c53c4f6071
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 23 20:25:55 2026 +0200
+
+    Modernised the ExtractVectors tool.
+
+commit 40b8a1bca2585dcb73eec4a3520b88ade6480e51
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 23 20:18:26 2026 +0200
+
+    Modernised the CombineSummaries tool.
+
+commit bba17156af73f9ca7639a0c8b705f418d5995f13
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 23 20:00:28 2026 +0200
+
+    Improved manpage.
+
+commit 416879aa2ef284c1b23654fc32f8e36906194ab6
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 23 19:50:51 2026 +0200
+
+    Modernised the CreateSummary tool.
+
+commit dceff6ebd410ba1fbc847131b4022538738d36b2
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 23 17:51:10 2026 +0200
+
+    Further code clean-ups.
+
 commit af4dec3d5b5b72042b929a39e57d00aeab9c0617
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Fri Oct 23 17:37:54 2026 +0200
 
     Shell completion fixes.
+
+commit 0ab12d06c3970490029bd3fc61de1b78d9feb095
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 23 17:36:59 2026 +0200
+
+    Improved shell completions.
+
+commit c0980a51aa3e5789e6fe4fccea303cc3f7940b69
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 23 17:22:27 2026 +0200
+
+    Improved usage() functions.
+
+commit af6ada0890f8b9a5c670b2ae54f504c5416d2645
+Merge: e55f293 e8aef66
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 23 16:57:15 2026 +0200
+
+    Merge branch 'master' into dreibh/c++
 
 commit e8aef663e712d31b8baa4d465aa8d8ee4a0e8942
 Author: Thomas Dreibholz <dreibh@simula.no>
@@ -1180,6 +3122,54 @@ Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Fri Oct 23 09:49:41 2026 +0200
 
     Updated manpage.
+
+commit e55f293466d3dfd26059d19bc6f4ec02e04d4f8c
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Oct 22 23:50:10 2026 +0200
+
+    Further updates.
+
+commit 96b42a6beec421a4f09eff229435eee1c01170b1
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Oct 22 23:39:31 2026 +0200
+
+    Further sources modernisation.
+
+commit e37172b62fc9e0bb725ddb852b84793730bb34d0
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Oct 22 22:53:11 2026 +0200
+
+    Further progress.
+
+commit a8ae9fd2531249e60635ea28cea40cc4460426b3
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Oct 22 22:37:11 2026 +0200
+
+    Further progress.
+
+commit f1a49e860f3e04a37d23f436ef85c4fbbc984bf0
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Oct 22 22:22:29 2026 +0200
+
+    Some progress.
+
+commit 8f7bf7d7826e3a46705ad36efeb9fbc46e2b5ffc
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Oct 22 22:10:31 2026 +0200
+
+    Modernised netperfmeter.cc.
+
+commit 64dddf873bb105fc2c12924b290be25ce44b7aea
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Oct 22 22:03:23 2026 +0200
+
+    Modernised tools.h/tools.cc.
+
+commit d86f015aa2b3244fced5e21c463b98c18c5f90e3
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Oct 22 21:37:07 2026 +0200
+
+    Some clean-ups.
 
 commit 7ed76f63c91cdb764e71d1bc83bd718fd564c960
 Author: Thomas Dreibholz <dreibh@simula.no>
