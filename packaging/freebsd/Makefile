@@ -15,15 +15,10 @@ TEST_DEPENDS=	bash:shells/bash \
 
 USES=		cmake:testing compiler:c++20-lang pathfix shebangfix tar:xz
 
+SHEBANG_FILES=	src/examples/plot-experiment src/netperfmeter-module-loader \
+		src/pdfembedfonts src/plot-netperfmeter-results \
+		src/plot-netperfmeter-results.R src/setpdfmetadata
 SHEBANG_LANG=	Rscript
-Rscript_OLD_CMD="/usr/bin/env Rscript"
-Rscript_CMD=	${LOCALBASE}/bin/Rscript
-SHEBANG_FILES=	src/examples/plot-experiment \
-		src/netperfmeter-module-loader \
-		src/pdfembedfonts \
-		src/plot-netperfmeter-results \
-		src/plot-netperfmeter-results.R \
-		src/setpdfmetadata
 
 # Work-around for build issue on ARM:
 # https://bugs.freebsd.org/285706 https://bugs.freebsd.org/292237
@@ -64,27 +59,27 @@ CREATESUMMARY_CMAKE_BOOL=	WITH_CREATESUMMARY
 
 EXAMPLE_RESULTS_CMAKE_BOOL=	WITH_EXAMPLE_RESULTS
 
-EXAMPLE_SCRIPTS_RUN_DEPENDS=	R-cran-data.table>0:devel/R-cran-data.table \
-				R-cran-dplyr>0:math/R-cran-dplyr \
-				bash:shells/bash \
-				getopt>=0:misc/getopt
+EXAMPLE_SCRIPTS_RUN_DEPENDS=	bash:shells/bash \
+				getopt>=0:misc/getopt \
+				R-cran-data.table>0:devel/R-cran-data.table \
+				R-cran-dplyr>0:math/R-cran-dplyr
 EXAMPLE_SCRIPTS_CMAKE_BOOL=	WITH_EXAMPLE_SCRIPTS
 
 EXTRACTVECTORS_IMPLIES=		LIBFILEIO
 EXTRACTVECTORS_CMAKE_BOOL=	WITH_EXTRACTVECTORS
 
-GETABSTIME_CMAKE_BOOL=		WITH_GETABSTIME
+GETABSTIME_CMAKE_BOOL=	WITH_GETABSTIME
 
 GETRELATIVEPATH_CMAKE_BOOL=	WITH_GETRELATIVEPATH
 
-ICONS_BUILD_DEPENDS=		gm:graphics/GraphicsMagick \
-				pdf2svg:graphics/pdf2svg
-ICONS_USES=			ghostscript:build
-ICONS_CMAKE_BOOL=		WITH_ICONS
+ICONS_BUILD_DEPENDS=	gm:graphics/GraphicsMagick \
+			pdf2svg:graphics/pdf2svg
+ICONS_USES=		ghostscript:build
+ICONS_CMAKE_BOOL=	WITH_ICONS
 
-LIBFILEIO_LIB_DEPENDS=		libzstd.so:archivers/zstd
-LIBFILEIO_USE=			LDCONFIG=yes
-LIBFILEIO_CMAKE_BOOL=		WITH_LIBFILEIO
+LIBFILEIO_LIB_DEPENDS=	libzstd.so:archivers/zstd
+LIBFILEIO_USE=		LDCONFIG=yes
+LIBFILEIO_CMAKE_BOOL=	WITH_LIBFILEIO
 
 NETPERFMETER_IMPLIES=		LIBFILEIO
 NETPERFMETER_RUN_DEPENDS=	bash:shells/bash \
@@ -92,8 +87,8 @@ NETPERFMETER_RUN_DEPENDS=	bash:shells/bash \
 NETPERFMETER_USES=		shared-mime-info
 NETPERFMETER_CMAKE_BOOL=	WITH_NETPERFMETER
 
-NLS_USES=			gettext-runtime gettext-tools
-NLS_CMAKE_BOOL=			WITH_I18N
+NLS_USES=	gettext-runtime gettext-tools
+NLS_CMAKE_BOOL=	WITH_I18N
 
 PDFEMBEDFONTS_RUN_DEPENDS=	bash:shells/bash \
 				getopt>=0:misc/getopt \
@@ -102,11 +97,11 @@ PDFEMBEDFONTS_USES=		ghostscript
 PDFEMBEDFONTS_CMAKE_BOOL=	WITH_PDFEMBEDFONTS
 
 PLOT_PROGRAMS_IMPLIES=		COMBINESUMMARIES PDFEMBEDFONTS SETPDFMETADATA
-PLOT_PROGRAMS_RUN_DEPENDS=	R-cran-data.table>0:devel/R-cran-data.table \
+PLOT_PROGRAMS_RUN_DEPENDS=	bash:shells/bash \
+				getopt>=0:misc/getopt \
+				R-cran-data.table>0:devel/R-cran-data.table \
 				R-cran-dplyr>0:math/R-cran-dplyr \
-				R-cran-ggplot2>0:graphics/R-cran-ggplot2 \
-				bash:shells/bash \
-				getopt>=0:misc/getopt
+				R-cran-ggplot2>0:graphics/R-cran-ggplot2
 PLOT_PROGRAMS_CMAKE_BOOL=	WITH_PLOT_PROGRAMS
 
 RUNTIMEESTIMATOR_CMAKE_BOOL=	WITH_RUNTIMEESTIMATOR
