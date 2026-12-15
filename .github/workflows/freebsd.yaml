@@ -37,8 +37,8 @@ jobs:
       matrix:
         include:
           # ====== FreeBSD ==================================================
-          - label: "FreeBSD 15.1 with Clang/x86_64"
-            release: "15.1"
+          - label: "FreeBSD 15.2 with Clang/x86_64"
+            release: "15.2"
             cc: clang
             cxx: clang++
           - label: "FreeBSD 14.5 with Clang/x86_64"
