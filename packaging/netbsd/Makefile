@@ -11,7 +11,8 @@ COMMENT=	Network Performance Meter
 LICENSE=	gnu-gpl-v3
 
 USE_LANGUAGES=		c c++
-USE_CXX_FEATURES=	c++20
+USE_CXX_FEATURES=	c++20 charconv filesystem
+GCC_REQD+=		14
 USE_TOOLS+=		pkg-config
 
 # Work-around for build issue on ARM:
