@@ -38,6 +38,10 @@ SUBST_FILES.prefix=	src/netperfmeter.rc src/netperfmeter-module-loader.rc
 SUBST_SED.prefix=	-e 's,/usr/local,${PREFIX},g'
 SUBST_NOOP_OK.prefix=	yes
 
+do-test:
+	cd ${WRKSRC}/${CMAKE_BUILD_DIR} && \
+		${SETENV} ${TEST_ENV} ${PREFIX}/bin/ctest -LE sctp --output-on-failure
+
 .include "../../mk/bsd.prefs.mk"
 .include "options.mk"
 
