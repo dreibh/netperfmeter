@@ -5,7 +5,7 @@ BUILDLINK_TREE+=	netperfmeter
 .if !defined(NETPERFMETER_BUILDLINK3_MK)
 NETPERFMETER_BUILDLINK3_MK:=
 
-BUILDLINK_API_DEPENDS.netperfmeter+=	netperfmeter>=2.0.20
+BUILDLINK_API_DEPENDS.netperfmeter+=	netperfmeter>=3.0.0
 BUILDLINK_PKGSRCDIR.netperfmeter?=	../../benchmarks/netperfmeter
 
 pkgbase := netperfmeter

@@ -36,6 +36,7 @@ SUBST_FILES.prefix=	src/netperfmeter.rc src/netperfmeter-module-loader.rc
 SUBST_SED.prefix=	-e 's,/usr/local,${PREFIX},g'
 SUBST_NOOP_OK.prefix=	yes
 
+.include "../../mk/bsd.prefs.mk"
 .include "options.mk"
 
 .include "../../devel/cmake/build.mk"

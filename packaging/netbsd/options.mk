@@ -48,15 +48,16 @@ PKG_FAIL_REASON+=	"Option 'plot-programs' requires 'combinesummaries', 'pdfembed
 
 # ====== Native Language Support (i18n) =====================================
 .if !empty(PKG_OPTIONS:Mnls)
+USE_PKGLOCALEDIR=	yes
+USE_TOOLS+=		msgfmt msgmerge xgettext
+TOOL_DEPENDS+=		gettext-tools>=0.19:../../devel/gettext-tools
+CMAKE_CONFIGURE_ARGS+=	-DWITH_I18N=ON
 PLIST.nls=		yes
-DEPENDS+=		gettext-tools>=0.19:../../devel/gettext-tools
-CMAKE_CONFIGURE_ARGS+=	-DWITH_I18N:BOOL=ON
-CMAKE_CONFIGURE_ARGS+=	-DXGETTEXT:FILEPATH=${PREFIX}/bin/xgettext
-CMAKE_CONFIGURE_ARGS+=	-DMSGMERGE:FILEPATH=${PREFIX}/bin/msgmerge
-CMAKE_CONFIGURE_ARGS+=	-DMSGFMT:FILEPATH=${PREFIX}/bin/msgfmt
-.include "../../devel/gettext-lib/buildlink3.mk"
+# Requires GNU libintl (bind_textdomain_codeset, LANGUAGE fallback, GNU .mo support)
+USE_BUILTIN.gettext=	no
+.  include "../../devel/gettext-lib/buildlink3.mk"
 .else
-CMAKE_CONFIGURE_ARGS+=	-DWITH_I18N:BOOL=OFF
+CMAKE_CONFIGURE_ARGS+=	-DWITH_I18N=OFF
 .endif
 
 # ====== libfileio ==========================================================
