@@ -13,7 +13,7 @@ LICENSE=	gnu-gpl-v3
 USE_LANGUAGES=		c c++
 USE_CXX_FEATURES=	c++20 charconv filesystem
 GCC_REQD+=		14
-USE_TOOLS+=		pkg-config
+USE_TOOLS+=		perl:test pkg-config
 
 # Work-around for build issue on ARM:
 MAKE_ENV+=		OMP_NUM_THREADS=1
@@ -26,6 +26,7 @@ PKGCONFIG_OVERRIDE_STAGE=	pre-configure
 PLIST_SUBST+=			PKGVERSION_NOREV=${PKGVERSION_NOREV}
 
 TEST_TARGET=		test
+TEST_ENV+=		CTEST_OUTPUT_ON_FAILURE=1
 TEST_DEPENDS+=		bash-[0-9]*:../../shells/bash
 TEST_DEPENDS+=		getopt-[0-9]*:../../misc/getopt
 

@@ -48,16 +48,21 @@ PKG_FAIL_REASON+=	"Option 'plot-programs' requires 'combinesummaries', 'pdfembed
 
 # ====== Native Language Support (i18n) =====================================
 .if !empty(PKG_OPTIONS:Mnls)
-USE_PKGLOCALEDIR=	yes
-USE_TOOLS+=		msgfmt msgmerge xgettext
-TOOL_DEPENDS+=		gettext-tools>=0.19:../../devel/gettext-tools
-CMAKE_CONFIGURE_ARGS+=	-DWITH_I18N=ON
 PLIST.nls=		yes
+.  if !empty(PKG_OPTIONS:Mpdfembedfonts) || !empty(PKG_OPTIONS:Mplot-programs)
+DEPENDS+=		gettext-tools>=0.19:../../devel/gettext-tools
+.  else
+TOOL_DEPENDS+=		gettext-tools>=0.19:../../devel/gettext-tools
+.  endif
+CMAKE_CONFIGURE_ARGS+=	-DWITH_I18N:BOOL=ON
+CMAKE_CONFIGURE_ARGS+=	-DXGETTEXT:FILEPATH=${PREFIX}/bin/xgettext
+CMAKE_CONFIGURE_ARGS+=	-DMSGMERGE:FILEPATH=${PREFIX}/bin/msgmerge
+CMAKE_CONFIGURE_ARGS+=	-DMSGFMT:FILEPATH=${PREFIX}/bin/msgfmt
 # Requires GNU libintl (bind_textdomain_codeset, LANGUAGE fallback, GNU .mo support)
 USE_BUILTIN.gettext=	no
 .  include "../../devel/gettext-lib/buildlink3.mk"
 .else
-CMAKE_CONFIGURE_ARGS+=	-DWITH_I18N=OFF
+CMAKE_CONFIGURE_ARGS+=	-DWITH_I18N:BOOL=OFF
 .endif
 
 # ====== libfileio ==========================================================
@@ -200,7 +205,6 @@ PLIST.example_scripts=	yes
 CMAKE_CONFIGURE_ARGS+=	-DWITH_EXAMPLE_SCRIPTS:BOOL=ON
 DEPENDS+=		R-data.table-[0-9]*:../../textproc/R-data.table
 DEPENDS+=		R-dplyr-[0-9]*:../../math/R-dplyr
-DEPENDS+=		R-ggplot2-[0-9]*:../../graphics/R-ggplot2
 REPLACE_FILES.Rscript+=	src/examples/plot-experiment
 .else
 CMAKE_CONFIGURE_ARGS+=	-DWITH_EXAMPLE_SCRIPTS:BOOL=OFF

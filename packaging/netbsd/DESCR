@@ -5,8 +5,8 @@ bandwidths and QoS. Flows can be saturated (i.e. "send as much as possible")
 or non-saturated with frame rate and frame sizes (like a multimedia
 transmission). Non-saturated flows can be configured with constant or
 variable frame rate/frame size, i.e. to realise Constant Bit Rate (CBR) or
-Variable Bit Rate (VBR) traffic. For both, frame rate and frame size, it is
-not only possible to set constant values but to also to use random
+Variable Bit Rate (VBR) traffic. For both frame rate and frame size, it is
+not only possible to set constant values, but also to use random
 distributions. Furthermore, flows can be set up as on/off flows. Of course,
 the flow parameters can be configured individually per flow and flow
 direction. The measurement results can be recorded as scalar files (summary
