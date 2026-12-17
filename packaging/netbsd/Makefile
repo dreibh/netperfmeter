@@ -12,6 +12,7 @@ LICENSE=	gnu-gpl-v3
 
 USE_LANGUAGES=		c c++
 USE_CXX_FEATURES=	c++20 charconv filesystem
+# C++20 <format> (std::format) requires GCC 13+; target GCC 14:
 GCC_REQD+=		14
 USE_TOOLS+=		perl:test pkg-config
 
