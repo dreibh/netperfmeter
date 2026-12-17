@@ -1,0 +1,14 @@
+netperfmeter-combinesummaries	Build NetPerfMeter CombineSummaries tool.
+netperfmeter-createsummary	Build NetPerfMeter CreateSummary tool.
+netperfmeter-example-results	Include NetPerfMeter example measurement results.
+netperfmeter-example-scripts	Include NetPerfMeter example measurement scripts.
+netperfmeter-extractvectors	Build NetPerfMeter ExtractVectors tool.
+netperfmeter-getabstime	Build NetPerfMeter GetAbsTime tool.
+netperfmeter-getrelativepath	Build NetPerfMeter GetRelativePath tool.
+netperfmeter-icons	Build NetPerfMeter application icons and logo files.
+netperfmeter-libfileio	Build NetPerfMeter File I/O library (libfileio).
+netperfmeter-pdfembedfonts	Include NetPerfMeter PDFEmbedFonts tool.
+netperfmeter-plot-programs	Include NetPerfMeter R-based plotting programs.
+netperfmeter-program	Build NetPerfMeter measurement program.
+netperfmeter-runtimeestimator	Build NetPerfMeter RuntimeEstimator tool.
+netperfmeter-setpdfmetadata	Include NetPerfMeter SetPDFMetadata tool.

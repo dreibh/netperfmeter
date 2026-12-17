@@ -11,7 +11,7 @@ BUILDLINK_PKGSRCDIR.netperfmeter?=	../../benchmarks/netperfmeter
 pkgbase := netperfmeter
 .include "../../mk/pkg-build-options.mk"
 
-.if ${PKG_BUILD_OPTIONS.netperfmeter:Mlibfileio}
+.if ${PKG_BUILD_OPTIONS.netperfmeter:Mnetperfmeter-libfileio}
 .include "../../archivers/bzip2/buildlink3.mk"
 .include "../../archivers/xz/buildlink3.mk"
 .include "../../archivers/zstd/buildlink3.mk"
